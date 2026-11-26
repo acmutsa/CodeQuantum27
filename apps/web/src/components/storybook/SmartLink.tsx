@@ -22,7 +22,10 @@ export default function SmartLink({
 }: SmartLinkProps) {
 	if (href === null) {
 		return (
+			// Tri Nguyen: Focusable with role="link" so keyboard and screen reader users still find it and hear that it is disabled.
 			<span
+				role="link"
+				tabIndex={0}
 				aria-disabled="true"
 				aria-label={ariaLabel ? `${ariaLabel} (coming soon)` : undefined}
 				title="Coming soon"
