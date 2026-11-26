@@ -1,4 +1,8 @@
-import { DRAGONS, FINALE_LANDSCAPE, HERO_ART } from "@/components/schedule/sky/assets";
+import {
+	DRAGONS,
+	FINALE_LANDSCAPE,
+	HERO_ART,
+} from "@/components/schedule/sky/assets";
 
 // Tri Nguyen: Every image the storybook landing (/) and organizers (/organizers) pages use. Swapping art is a one line change here.
 // Tri Nguyen: New art lives in /public/img/landing as WebP exported from the Figma file "CodeQuantum 27 – Schedule". Shared art (castle, cloud bank, dragons, finale) is reused from the schedule page.
@@ -45,9 +49,13 @@ export const SCROLL_BUTTON_ART = {
 } as const;
 
 export const SCROLL_ART = {
+	// Tri Nguyen: Phones use the tall scroll (parchment between a top and bottom roll), desktop the wide one (parchment between side rolls).
 	parchment: `${ART_DIR}/mobile-parchment.webp`,
 	rollTop: `${ART_DIR}/mobile-roll-top.webp`,
 	rollBottom: `${ART_DIR}/mobile-roll-bottom.webp`,
+	wideRollLeft: `${ART_DIR}/about/scroll-roll-left.webp`,
+	wideParchment: `${ART_DIR}/about/scroll-parchment.webp`,
+	wideRollRight: `${ART_DIR}/about/scroll-roll-right.webp`,
 	sealBuild: `${ART_DIR}/seal-build.webp`,
 	sealLearn: `${ART_DIR}/seal-learn.webp`,
 	sealWin: `${ART_DIR}/seal-win.webp`,

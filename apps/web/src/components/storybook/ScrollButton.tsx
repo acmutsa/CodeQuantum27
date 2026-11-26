@@ -40,7 +40,9 @@ export default function ScrollButton({
 			<span
 				aria-hidden
 				className={cn(roll, "motion-safe:group-hover:-translate-x-1.5")}
-				style={{ backgroundImage: `url(${SCROLL_BUTTON_ART.rollLeft})` }}
+				style={{
+					backgroundImage: `url(${SCROLL_BUTTON_ART.rollLeft})`,
+				}}
 			/>
 			<span
 				className={cn(

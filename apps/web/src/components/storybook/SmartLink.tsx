@@ -27,7 +27,9 @@ export default function SmartLink({
 				role="link"
 				tabIndex={0}
 				aria-disabled="true"
-				aria-label={ariaLabel ? `${ariaLabel} (coming soon)` : undefined}
+				aria-label={
+					ariaLabel ? `${ariaLabel} (coming soon)` : undefined
+				}
 				title="Coming soon"
 				className={className}
 			>
