@@ -21,7 +21,7 @@ export default function ChapterHeading({
 	return (
 		<Reveal
 			className={cn(
-				"relative z-10 mx-auto flex max-w-[820px] flex-col items-center px-5 text-center",
+				"relative z-10 mx-auto flex max-w-[1180px] flex-col items-center px-5 text-center",
 				className,
 			)}
 		>
