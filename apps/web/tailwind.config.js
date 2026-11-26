@@ -125,6 +125,11 @@ module.exports = {
 					from: { opacity: "0", transform: "translateY(24px)" },
 					to: { opacity: "1", transform: "translateY(0)" },
 				},
+				// Tri Nguyen: Soft fade when a storybook page first loads, so moving between /, /organizers, /schedule, and /register never pops.
+				"cq-page-in": {
+					from: { opacity: "0" },
+					to: { opacity: "1" },
+				},
 				// Tri Nguyen: Sword click. Raises the tip a little, chops down fast, then snaps straight back, like an attack in a game.
 				"cq-sword-swing": {
 					"0%, 100%": { transform: "rotate(0deg)" },
@@ -162,6 +167,7 @@ module.exports = {
 				"cq-drift": "cq-drift 18s ease-in-out infinite",
 				"cq-bob": "cq-bob 6s ease-in-out infinite",
 				"cq-rise": "cq-rise 0.8s ease-out both",
+				"cq-page-in": "cq-page-in 0.45s ease-out both",
 				"cq-sword-swing":
 					"cq-sword-swing 170ms cubic-bezier(0.2, 0.9, 0.3, 1)",
 				"cq-staff-cast": "cq-staff-cast 180ms ease-out",

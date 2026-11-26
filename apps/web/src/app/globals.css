@@ -187,3 +187,10 @@
 .cq-themed-cursor * {
 	cursor: none !important;
 }
+
+/* Tri Nguyen: Smooth scrolling for the storybook nav anchors (/#about, /#faq ...). Skipped for people who prefer reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
