@@ -1,0 +1,81 @@
+import { DRAGONS, FINALE_LANDSCAPE, HERO_ART } from "@/components/schedule/sky/assets";
+
+// Tri Nguyen: Every image the storybook landing (/) and organizers (/organizers) pages use. Swapping art is a one line change here.
+// Tri Nguyen: New art lives in /public/img/landing as WebP exported from the Figma file "CodeQuantum 27 – Schedule". Shared art (castle, cloud bank, dragons, finale) is reused from the schedule page.
+const ART_DIR = "/img/landing";
+
+export const SHARED_ART = {
+	castle: HERO_ART.castle,
+	cloudBank: HERO_ART.cloudBank,
+	finale: FINALE_LANDSCAPE,
+} as const;
+
+export const DRAGON_ART = {
+	hero: `${ART_DIR}/dragon-hero.webp`,
+	gold: DRAGONS.gold,
+	ice: DRAGONS.ice,
+	chestnut: DRAGONS.chestnut,
+	plum: DRAGONS.plum,
+} as const;
+
+export const SCENERY_ART = {
+	treesLeft: `${ART_DIR}/trees-left.webp`,
+	treesRight: `${ART_DIR}/trees-right.webp`,
+	driftCloudA: `${ART_DIR}/drift-cloud-1.webp`,
+	driftCloudB: `${ART_DIR}/drift-cloud-2.webp`,
+	duskValley: `${ART_DIR}/dusk-valley.webp`,
+	pennants: `${ART_DIR}/pennants.webp`,
+	cathedral: `${ART_DIR}/cathedral.webp`,
+	village: `${ART_DIR}/village.webp`,
+} as const;
+
+// Tri Nguyen: The four hero clouds. Apply, Mentor, and Volunteer have their lettering painted in. Judge's curved lettering was rendered from Figma into the same image.
+export const CTA_CLOUD_ART = {
+	apply: `${ART_DIR}/cta-apply.webp`,
+	mentor: `${ART_DIR}/cta-mentor.webp`,
+	judge: `${ART_DIR}/cta-judge.webp`,
+	volunteer: `${ART_DIR}/cta-volunteer.webp`,
+} as const;
+
+// Tri Nguyen: Pieces of the parchment scroll button (left roll, stretchy middle, right roll).
+export const SCROLL_BUTTON_ART = {
+	rollLeft: `${ART_DIR}/scroll-roll-left.webp`,
+	parchment: `${ART_DIR}/scroll-parchment.webp`,
+	rollRight: `${ART_DIR}/scroll-roll-right.webp`,
+} as const;
+
+export const SCROLL_ART = {
+	parchment: `${ART_DIR}/mobile-parchment.webp`,
+	rollTop: `${ART_DIR}/mobile-roll-top.webp`,
+	rollBottom: `${ART_DIR}/mobile-roll-bottom.webp`,
+	sealBuild: `${ART_DIR}/seal-build.webp`,
+	sealLearn: `${ART_DIR}/seal-learn.webp`,
+	sealWin: `${ART_DIR}/seal-win.webp`,
+} as const;
+
+export const BOOK_ART = {
+	open: `${ART_DIR}/book-open.webp`,
+	closed: `${ART_DIR}/book-closed.webp`,
+} as const;
+
+export const TRACK_ICON_ART = {
+	ai: `${ART_DIR}/track-ai.webp`,
+	map: `${ART_DIR}/track-map.webp`,
+	forge: `${ART_DIR}/track-forge.webp`,
+	game: `${ART_DIR}/track-game.webp`,
+	health: `${ART_DIR}/track-health.webp`,
+	squire: `${ART_DIR}/track-squire.webp`,
+} as const;
+
+export const JOURNEY_CLOUD_ART = [
+	`${ART_DIR}/journey-cloud-1.webp`,
+	`${ART_DIR}/journey-cloud-2.webp`,
+	`${ART_DIR}/journey-cloud-3.webp`,
+] as const;
+
+export const GUILD_BANNER_ART = {
+	tech: `${ART_DIR}/banner-tech.webp`,
+	design: `${ART_DIR}/banner-design.webp`,
+	prFinance: `${ART_DIR}/banner-pr-finance.webp`,
+	logistics: `${ART_DIR}/banner-logistics.webp`,
+} as const;

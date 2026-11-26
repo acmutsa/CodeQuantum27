@@ -1,0 +1,41 @@
+import c from "config";
+
+// Tri Nguyen: One map of every link the storybook pages use, so routing can be reviewed and changed in one place. See README.md in this folder for the full routing table.
+export const ROUTES = {
+	home: "/",
+	register: "/register",
+	schedule: "/schedule",
+	organizers: "/organizers",
+	pass: "/pass",
+	contact: "/contact",
+	// Tri Nguyen: Section anchors on the landing page. The ids live on each <section> (see SECTION_IDS).
+	about: "/#about",
+	tracks: "/#tracks",
+	journey: "/#journey",
+	patrons: "/#patrons",
+	keepers: "/#keepers",
+	faq: "/#faq",
+} as const;
+
+export const SECTION_IDS = {
+	about: "about",
+	tracks: "tracks",
+	journey: "journey",
+	patrons: "patrons",
+	keepers: "keepers",
+	faq: "faq",
+} as const;
+
+export const EXTERNAL_LINKS = {
+	discord: c.links.discord,
+	instagram: c.links.instagram,
+	codeOfConduct: "https://mlh.io/code-of-conduct",
+} as const;
+
+// Tri Nguyen: A link target, or null for a button that is not wired up yet (it renders as "coming soon" instead of a dead link).
+export type Href = string | null;
+
+// Tri Nguyen: Anything that leaves the site opens in a new tab with rel="noopener noreferrer" (see SmartLink).
+export function isExternal(href: string) {
+	return /^https?:\/\//.test(href) || href.startsWith("mailto:");
+}
