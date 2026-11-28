@@ -67,12 +67,12 @@ The official `MLHBadge` (from `components/landing/MLHBadge.tsx`) renders right a
 
 On desktop (1024px and wider) the landing and organizers pages move one screen at a time. Phones and tablets scroll normally and use the mobile layout. The code is in `screen/`.
 
-| Piece                     | What it does                                                                                                                                                                |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `screen/Screen.tsx`       | Wraps one section. Lays it out on a 1440px stage (the Figma width) and zooms the stage so it fills the screen. Marks itself `data-active` while in view for the transition. |
-| `screen/screen-math.ts`   | The zoom rule. `fit="screen"` fits width and height. `fit="flow"` (tall sections: Keepers, FAQ, guild cards, footer) fits width only and scrolls.                           |
-| `screen/ScreenScroll.tsx` | Put once per page. Sets a first zoom before React loads (no sideways flash) and turns on snapping for that page only.                                                       |
-| `app/globals.css`         | `.cq-stage`, `.cq-screen`, `html.cq-snap` rules and the screen to screen transition.                                                                                        |
+| Piece                     | What it does                                                                                                                                                                                                         |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `screen/Screen.tsx`       | Wraps one section. Lays it out on a 1440px stage (the Figma width) and zooms the stage so it fills the screen. Marks itself `data-active` while in view for the transition.                                          |
+| `screen/screen-math.ts`   | The zoom rule. `fit="screen"` fits width and height. `fit="flow"` (tall sections: Keepers, FAQ, guild cards, footer) fits width only and scrolls.                                                                    |
+| `screen/ScreenScroll.tsx` | Put once per page. Sets a first zoom guess before React loads (no sideways flash, anchors land right), turns on snapping for that page only, and re-aligns `/#hash` links once the screens have measured themselves. |
+| `app/globals.css`         | `.cq-stage`, `.cq-screen`, `html.cq-snap` rules and the screen to screen transition.                                                                                                                                 |
 
 Rules for section code:
 
@@ -81,7 +81,7 @@ Rules for section code:
 -   Keep decoration inside the section's own box vertically. Each stage is its own layer, so anything hanging into the next section is drawn under it.
 -   Full width backgrounds (castle art, cloud banks, trees) should reach past the stage's sides on desktop, for example `lg:inset-x-[-20cqw]`, and the section must not clip sideways on desktop (`lg:overflow-x-visible`). When a short window makes a screen shrink to fit its height, the stage is narrower than the window, and this fills the gap. The page wrapper clips at the window edge.
 -   A short section can fill the whole screen height with `lg:min-h-[var(--cq-screen-h)]` (set by `Screen`, in design px).
--   A `fit="screen"` section should be at most about 830px tall on the 1440 stage. If fitting would shrink it below 72% of the width zoom (very short windows), it scrolls instead of getting tiny text.
+-   A `fit="screen"` section should be at most `SCREEN_TARGET_HEIGHT` (830px) tall on the 1440 stage. If fitting would shrink it below 72% of the width zoom (very short windows), it scrolls instead of getting tiny text.
 
 ## Motion
 
@@ -90,3 +90,14 @@ Pages fade in (`animate-cq-page-in`), sections rise in with `Reveal`, clouds bob
 ## Tests
 
 `pnpm --filter web test`
+
+## Testing the screens
+
+Checked in Chrome at 1024 x 768 (with a classic 15px scrollbar), 1280 x 720, 1470 x 801, 1920 x 1080, 2560 x 1440, a very short 1440 x 600, and a 390 x 844 phone. What to check after changing a section:
+
+-   No sideways scroll: `document.documentElement.scrollWidth` equals `clientWidth`.
+-   Each `.cq-screen[data-fit="screen"]` has `data-fits="true"` on a 1440 x 900 window.
+-   Mouse wheel, Page Down, Space, and the nav links (`/#about`, `/#faq` ...) each land on the start of a screen, also when the link is opened in a fresh tab.
+-   The phone layout looks the same as before.
+
+Bugs found while building this and their fixes are logged in `CQ27-debug-log.md` in the folder above the repo.
