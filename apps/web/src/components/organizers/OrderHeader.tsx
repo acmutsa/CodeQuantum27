@@ -9,11 +9,12 @@ import GuildBanner from "./GuildBanner";
 // Tri Nguyen: Figma "Header · The Whole Order". The schedule castle sketch (55%) fades into parchment behind the page title, with the four guild banners as jump links to their cards.
 export default function OrderHeader() {
 	return (
-		<header className="relative isolate overflow-hidden">
-			{/* Tri Nguyen: Castle art, a light parchment wash, then a fade to plain parchment at the bottom. */}
+		<header className="relative isolate overflow-hidden lg:min-h-[var(--cq-screen-h)] lg:overflow-visible">
+			{/* Tri Nguyen: Castle art, a light parchment wash, then a fade to plain parchment at the bottom.
+			On desktop the header fills the first screen (--cq-screen-h from Screen), and the art reaches 20cqw past each side so it still meets the window edges when the screen shrinks to fit a short window. */}
 			<div
 				aria-hidden
-				className="absolute inset-x-0 top-0 -z-10 h-[460px] lg:h-[640px]"
+				className="absolute inset-x-0 top-0 -z-10 h-[460px] lg:inset-x-[-20cqw] lg:h-full"
 			>
 				<Image
 					src={SHARED_ART.castle}
@@ -66,7 +67,7 @@ export default function OrderHeader() {
 										guild={guild}
 										priority
 										sizes="(min-width: 1024px) 116px, 82px"
-										className="w-[min(82px,21vw)] lg:w-[116px]"
+										className="w-[min(82px,21cqw)] lg:w-[116px]"
 									/>
 								</SmartLink>
 							</Reveal>

@@ -5,18 +5,20 @@ import { DIRECTORS } from "@/components/storybook/order";
 import { CROWN_COPY, ORGANIZER_IDS } from "./content";
 import FluidPortrait from "./FluidPortrait";
 import { TierHeading } from "./GoldDivider";
+import { CrownRoadStart } from "./OrderRoad";
 import LinkedInCoin from "@/components/storybook/LinkedInCoin";
 
 // Tri Nguyen: Tier I · The Crown. The two directors as big arched windows in front of a faded cathedral, each with a plaque (title, name, role, LinkedIn).
 // Columns are 320px apart by 60px on desktop (window centers 190px from the middle) and two halves of a 360px row on phones. OrderRoad's crown pieces assume these positions.
+// Tri Nguyen: Desktop: this is its own snap screen, so the cathedral is cut at the bottom and everything fades out over the last 80px, with the road starts leading on to Tier II.
 export default function CrownTier() {
 	return (
 		<section
 			id={ORGANIZER_IDS.crown}
 			aria-labelledby={`${ORGANIZER_IDS.crown}-title`}
-			className="relative scroll-mt-16 pt-3 lg:scroll-mt-[72px] lg:pt-8"
+			className="relative scroll-mt-16 pt-3 lg:scroll-mt-[72px] lg:pt-8 lg:[mask-image:linear-gradient(to_top,transparent,black_80px)]"
 		>
-			{/* Tri Nguyen: Faded cathedral (16%) behind both tiers on desktop, and a warm gold glow behind the directors. */}
+			{/* Tri Nguyen: Faded cathedral (16%) behind the directors on desktop, and a warm gold glow behind the directors. */}
 			<div
 				aria-hidden
 				className="pointer-events-none absolute left-1/2 top-0 hidden h-[1050px] w-[760px] -translate-x-1/2 opacity-[0.16] lg:block"
@@ -72,6 +74,9 @@ export default function CrownTier() {
 					</li>
 				))}
 			</ul>
+			<div className="mt-2.5 hidden lg:block">
+				<CrownRoadStart />
+			</div>
 		</section>
 	);
 }

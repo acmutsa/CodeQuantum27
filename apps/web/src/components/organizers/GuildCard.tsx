@@ -14,7 +14,7 @@ export default function GuildCard({ guild }: { guild: Guild }) {
 		<article
 			id={ORGANIZER_IDS.guild(guild.id)}
 			aria-labelledby={titleId}
-			className="flex h-full scroll-mt-20 flex-col items-center gap-3 rounded-b-2xl rounded-t-[80px] border-[2.5px] border-[#5A3A22] bg-[#FFF7E5]/[0.94] px-4 pb-7 pt-[22px] text-center lg:scroll-mt-24 lg:rounded-t-[100px] lg:px-3 min-[1400px]:px-5"
+			className="flex h-full scroll-mt-20 flex-col items-center gap-3 rounded-b-2xl rounded-t-[80px] border-[2.5px] border-[#5A3A22] bg-[#FFF7E5]/[0.94] px-4 pb-7 pt-[22px] text-center lg:scroll-mt-24 lg:rounded-t-[100px] lg:px-5"
 		>
 			<GuildBanner
 				guild={guild}
@@ -23,7 +23,7 @@ export default function GuildCard({ guild }: { guild: Guild }) {
 			/>
 			<h3
 				id={titleId}
-				className="font-gotisch text-[30px] font-bold leading-tight text-cq-title lg:text-[26px] min-[1400px]:text-[30px]"
+				className="font-gotisch text-[30px] font-bold leading-tight text-cq-title"
 			>
 				{guild.name}
 			</h3>
@@ -36,7 +36,7 @@ export default function GuildCard({ guild }: { guild: Guild }) {
 				<FluidPortrait
 					person={guild.lead}
 					shape="window"
-					sizes={{ base: 172, wide: 196 }}
+					sizes={{ base: 172, lg: 196 }}
 				/>
 				<p className="mt-4 font-grenze text-xs font-semibold uppercase tracking-[0.16em] text-[#B07F22]">
 					{GUILDS_COPY.leadTitle}
@@ -59,19 +59,19 @@ export default function GuildCard({ guild }: { guild: Guild }) {
 			{/* Tri Nguyen: Three across on phones, two across on desktop (Figma). Wraps by itself at in between widths. */}
 			<ul
 				aria-label={`${guild.name} ${GUILDS_COPY.members.toLowerCase()}`}
-				className="flex flex-wrap justify-center gap-x-2.5 gap-y-5 min-[1400px]:gap-x-[22px]"
+				className="flex flex-wrap justify-center gap-x-2.5 gap-y-5 lg:gap-x-[22px]"
 			>
 				{guild.members.map((member) => (
 					<li
 						key={member.id}
-						className="flex w-24 flex-col items-center gap-1 min-[1400px]:w-[120px]"
+						className="flex w-24 flex-col items-center gap-1 lg:w-[120px]"
 					>
 						<FluidPortrait
 							person={member}
 							shape="pane"
-							sizes={{ base: 96, wide: 116 }}
+							sizes={{ base: 96, lg: 116 }}
 						/>
-						<p className="font-gotisch text-base font-bold leading-tight text-cq-title min-[1400px]:text-lg">
+						<p className="font-gotisch text-base font-bold leading-tight text-cq-title lg:text-lg">
 							{member.name}
 						</p>
 						<p className="font-grenze text-sm italic leading-tight text-cq-muted">

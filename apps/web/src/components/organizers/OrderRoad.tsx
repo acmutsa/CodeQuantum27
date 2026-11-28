@@ -122,11 +122,23 @@ function Swirl({ className }: { className?: string }) {
 	);
 }
 
-// Tri Nguyen: Desktop. Two roads leave the directors (190px each side of center), meet under the Tier II label, and continue straight down.
+// Tri Nguyen: Desktop, end of the Tier I screen. The two roads leave the directors (190px each side of center) and run down off the screen. CrownTier fades them out.
+export function CrownRoadStart() {
+	return (
+		<RoadSvg
+			width={420}
+			height={80}
+			paths={["M20 0V80", "M400 0V80"]}
+			className="mx-auto"
+		/>
+	);
+}
+
+// Tri Nguyen: Desktop, top of the Tier II screen. The roads come in from the top (fading in, since Tier I is its own screen above), meet under the Tier II label, and continue straight down.
 // Figma coordinates shifted so the left director sits at x=20. The label is laid on top by the parent at y=73.
 export function CrownRoadDesktop() {
 	return (
-		<div className="relative mx-auto h-[101px] w-[420px]">
+		<div className="relative mx-auto h-[101px] w-[420px] [mask-image:linear-gradient(transparent,black_36px)]">
 			<RoadSvg
 				width={420}
 				height={101}

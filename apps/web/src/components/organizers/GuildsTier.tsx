@@ -37,11 +37,11 @@ export default function GuildsTier() {
 				</TierHeading>
 			</div>
 
-			<div className="mx-auto max-w-[1324px] px-4 lg:px-6 min-[1400px]:px-0">
+			<div className="mx-auto max-w-[1324px] px-4 lg:px-0">
 				<div className="hidden lg:block">
 					<GuildFan />
 				</div>
-				<ul className="mx-auto grid max-w-[400px] grid-cols-1 lg:max-w-none lg:grid-cols-4 lg:gap-x-4 min-[1400px]:gap-x-5">
+				<ul className="mx-auto grid max-w-[400px] grid-cols-1 lg:max-w-none lg:grid-cols-4 lg:gap-x-5">
 					{GUILDS.map((guild, index) => (
 						<li key={guild.id} className="flex flex-col">
 							{index > 0 && (
