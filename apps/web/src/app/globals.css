@@ -226,7 +226,8 @@
 	}
 }
 
-/* Tri Nguyen: Screen to screen transition: the screen you leave dims and sinks a little, the one you reach rises in. Off for reduced motion. */
+/* Tri Nguyen: Screen to screen transition: the screen you leave dims and shrinks a little toward its center, the one you reach grows back in. Off for reduced motion.
+   It only scales inward (no sliding), so a screen never pokes into the next one. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
 	.cq-screen > .cq-stage {
 		transition:
@@ -236,6 +237,6 @@
 
 	.cq-screen[data-active="false"] > .cq-stage {
 		opacity: 0.35;
-		transform: translateY(40px) scale(0.97);
+		transform: scale(0.96);
 	}
 }
