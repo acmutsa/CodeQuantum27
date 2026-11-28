@@ -10,7 +10,6 @@ import { type Href, ROUTES } from "@/components/storybook/routes";
 // Comments marked PLACEHOLDER point at copy that still needs real details from the team.
 
 export const HERO_COPY = {
-	presenter: "ACM UTSA Presents",
 	title: "CodeQuantum",
 	tagline:
 		"A one-day quest of building, learning, and a little bit of magic.",

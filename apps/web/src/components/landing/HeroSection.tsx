@@ -25,10 +25,12 @@ export default function HeroSection() {
 			aria-labelledby="hero-title"
 			className="relative overflow-x-clip"
 		>
-			{/* Tri Nguyen: Figma draws the castle from the very top of the frame, under the nav, so it is pulled up by the nav height and clipped. Phones keep it 1040px wide and centered like Figma. */}
+			{/* Tri Nguyen: Figma draws the castle from the very top of the frame, under the nav, so it is pulled up by the nav height and clipped. Phones keep it 1040px wide and centered like Figma.
+			The art itself fades out at the bottom (mask), so it melts into the parchment on any screen width instead of ending in a hard line. */}
 			<div
 				aria-hidden
 				className="absolute left-1/2 top-[-60px] h-[460px] w-[max(100%,1040px)] -translate-x-1/2 overflow-hidden lg:top-[-72px] lg:h-[640px] lg:w-full"
+				style={fadeOut("55%")}
 			>
 				<Image
 					src={SHARED_ART.castle}
@@ -40,11 +42,6 @@ export default function HeroSection() {
 				/>
 				<div className="absolute inset-0 bg-cq-parchment/25" />
 			</div>
-			{/* Tri Nguyen: Fade the art into plain parchment before the clouds start. */}
-			<div
-				aria-hidden
-				className="absolute inset-x-0 top-[240px] h-[180px] bg-gradient-to-b from-cq-parchment/0 to-cq-parchment lg:top-[308px] lg:h-[280px]"
-			/>
 			{/* Tri Nguyen: Soft glow behind the title, same radial fade as Figma. */}
 			<div
 				aria-hidden
@@ -78,13 +75,11 @@ export default function HeroSection() {
 				/>
 			</div>
 
-			<div className="relative z-10 flex flex-col items-center px-4 pt-[68px] text-center lg:pt-[78px]">
-				<p className="font-grenze text-sm font-semibold uppercase tracking-[0.16em] text-[#B07F22] motion-safe:animate-cq-rise lg:text-xl lg:tracking-[0.18em]">
-					{HERO_COPY.presenter}
-				</p>
+			{/* Tri Nguyen: Top padding also covers the space the old "ACM UTSA Presents" line used, so the title and clouds stay where Figma puts them. */}
+			<div className="relative z-10 flex flex-col items-center px-4 pt-[103px] text-center lg:pt-[111px]">
 				<h1
 					id="hero-title"
-					className="mt-[15px] font-gotisch text-[60px] font-bold leading-none text-cq-title motion-safe:animate-cq-rise sm:text-[96px] lg:mt-[5px] lg:text-[clamp(120px,11.7vw,168px)]"
+					className="font-gotisch text-[60px] font-bold leading-none text-cq-title motion-safe:animate-cq-rise sm:text-[96px] lg:text-[clamp(120px,11.7vw,168px)]"
 					style={{ animationDelay: "100ms" }}
 				>
 					{HERO_COPY.title}
@@ -122,14 +117,14 @@ export default function HeroSection() {
 					priority
 					className="w-[min(77vw,340px)] lg:w-[clamp(380px,32vw,460px)]"
 				/>
-				<div className="flex flex-wrap justify-center gap-x-[2.6vw] lg:-mt-[80px] lg:flex-nowrap lg:gap-x-[2.8vw]">
+				<div className="flex w-full flex-wrap justify-center gap-x-[3%] lg:-mt-[80px] lg:w-auto lg:flex-nowrap lg:gap-x-[2.8vw]">
 					<CtaCloud
 						cloud={CTA_CLOUDS.mentor}
 						width={720}
 						height={388}
 						sizes="(min-width: 1024px) 300px, 220px"
 						bobDelayMs={1500}
-						className="w-[min(45.6vw,220px)] lg:w-[clamp(240px,20.8vw,300px)]"
+						className="w-[min(46%,220px)] lg:w-[clamp(240px,20.8vw,300px)]"
 					/>
 					<CtaCloud
 						cloud={CTA_CLOUDS.judge}
@@ -137,7 +132,7 @@ export default function HeroSection() {
 						height={387}
 						sizes="(min-width: 1024px) 300px, 220px"
 						bobDelayMs={3000}
-						className="w-[min(45.6vw,220px)] lg:mt-6 lg:w-[clamp(240px,20.8vw,300px)]"
+						className="w-[min(46%,220px)] lg:mt-6 lg:w-[clamp(240px,20.8vw,300px)]"
 					/>
 					<CtaCloud
 						cloud={CTA_CLOUDS.volunteer}
@@ -145,7 +140,7 @@ export default function HeroSection() {
 						height={390}
 						sizes="(min-width: 1024px) 300px, 220px"
 						bobDelayMs={4500}
-						className="mt-1.5 w-[min(45.6vw,220px)] lg:mt-0 lg:w-[clamp(240px,20.8vw,300px)]"
+						className="mt-1.5 w-[min(46%,220px)] lg:mt-0 lg:w-[clamp(240px,20.8vw,300px)]"
 					/>
 				</div>
 			</div>
@@ -173,21 +168,27 @@ export default function HeroSection() {
 						className="object-contain object-bottom"
 					/>
 				</div>
-				{BANK_LAYERS.map((left, index) => (
-					<div
-						key={index}
-						className="absolute top-0 hidden aspect-[2880/560] w-[108%] lg:block"
-						style={{ left, ...fadeOut("62%") }}
-					>
-						<Image
-							src={SHARED_ART.cloudBank}
-							alt=""
-							fill
-							sizes="108vw"
-							className="object-cover"
-						/>
-					</div>
-				))}
+				{/* Tri Nguyen: One mask over all the layers. Masking each layer on its own made the spots where they overlap fade less, which showed as a box at the bottom. */}
+				<div
+					className="absolute inset-0 hidden lg:block"
+					style={fadeOut("62%")}
+				>
+					{BANK_LAYERS.map((left, index) => (
+						<div
+							key={index}
+							className="absolute inset-y-0 w-[108%]"
+							style={{ left }}
+						>
+							<Image
+								src={SHARED_ART.cloudBank}
+								alt=""
+								fill
+								sizes="108vw"
+								className="object-cover"
+							/>
+						</div>
+					))}
+				</div>
 				{/* Tri Nguyen: Phones use a single, larger layer like the mobile frame. */}
 				<div
 					className="absolute left-[-60%] top-0 aspect-[2880/560] w-[210%] lg:hidden"
