@@ -69,10 +69,11 @@ export default function DesktopBook({
 			aria-label={TRACKS_COPY.title}
 			tabIndex={0}
 			onKeyDown={(e) => bookKeyDown(e, turnBy)}
-			className="relative mx-auto mt-12 hidden w-full max-w-[1440px] rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold lg:block"
+			className="relative mx-auto mt-4 hidden w-full max-w-[1440px] rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold lg:block"
 		>
+			{/* Tri Nguyen: 864px wide on the 1440 stage (Figma draws it at 1080) so the whole chapter fits one screen. Everything inside scales with it through --u. */}
 			<div
-				className="relative mx-auto aspect-[1080/675] w-3/4 [container-type:inline-size] [perspective:2400px]"
+				className="relative mx-auto aspect-[1080/675] w-[60%] [container-type:inline-size] [perspective:2400px]"
 				style={BOOK_UNIT}
 			>
 				<div
@@ -149,7 +150,7 @@ export default function DesktopBook({
 						src={BOOK_ART.open}
 						alt=""
 						fill
-						sizes="(min-width: 1440px) 1080px, 75vw"
+						sizes="(min-width: 1440px) 864px, 60vw"
 						className="pointer-events-none object-contain drop-shadow-[0_16px_15px_rgba(61,36,64,0.18)]"
 					/>
 
@@ -222,7 +223,7 @@ export default function DesktopBook({
 				</div>
 			</div>
 
-			<div className="mt-10 flex items-center justify-center gap-[clamp(32px,5.3vw,76px)]">
+			<div className="mt-4 flex items-center justify-center gap-[76px]">
 				<PageButton onClick={() => turnBy(-1)}>
 					<span aria-hidden>‹&nbsp;&nbsp;</span>
 					{TRACKS_COPY.previous}

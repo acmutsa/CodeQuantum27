@@ -13,7 +13,7 @@ const DIRECTOR_IDS = new Set(DIRECTORS.map((director) => director.id));
 // Phones: directors on top, then the four leads in a 2 x 2 grid (CSS order moves the directors first).
 export default function LeadWindows() {
 	return (
-		<ul className="relative z-10 mx-auto grid w-fit grid-cols-2 justify-items-center gap-x-8 gap-y-12 px-5 lg:flex lg:items-end lg:gap-[26px] xl:gap-[34px]">
+		<ul className="relative z-10 mx-auto grid w-fit grid-cols-2 justify-items-center gap-x-8 gap-y-12 px-5 lg:flex lg:items-end lg:gap-[34px]">
 			{LANDING_WINDOWS.map((person, index) => {
 				const isDirector = DIRECTOR_IDS.has(person.id);
 				return (
@@ -37,7 +37,7 @@ export default function LeadWindows() {
 }
 
 // Tri Nguyen: Portrait is drawn at its Figma desktop width (196 or 156) and scaled with --s, so the frame stays crisp and every breakpoint is one CSS variable.
-// Phones: 140 and 118 wide. lg: 160 and 128 so six fit in 1024. xl and up: Figma desktop.
+// Phones: 140 and 118 wide. Desktop: Figma size, since the 1440 stage always has room for all six.
 function LeadWindow({
 	person,
 	isDirector,
@@ -54,8 +54,8 @@ function LeadWindow({
 				className={cn(
 					"relative",
 					isDirector
-						? "[--s:0.714] lg:[--s:0.82] xl:[--s:1]"
-						: "[--s:0.756] lg:[--s:0.82] xl:[--s:1]",
+						? "[--s:0.714] lg:[--s:1]"
+						: "[--s:0.756] lg:[--s:1]",
 				)}
 				style={{
 					width: `calc(${width}px * var(--s))`,
@@ -77,10 +77,10 @@ function LeadWindow({
 			</div>
 			{/* Tri Nguyen: Plaque under the sill. A little wider than the window, like Figma. */}
 			<figcaption className="-mx-5 mt-4 flex flex-col items-center gap-0.5 text-center">
-				<span className="whitespace-nowrap font-gotisch text-[21px] font-bold leading-tight text-cq-title xl:text-2xl">
+				<span className="whitespace-nowrap font-gotisch text-[21px] font-bold leading-tight text-cq-title lg:text-2xl">
 					{person.name}
 				</span>
-				<span className="whitespace-nowrap font-grenze text-sm italic text-cq-muted xl:text-base">
+				<span className="whitespace-nowrap font-grenze text-sm italic text-cq-muted lg:text-base">
 					{person.role}
 				</span>
 			</figcaption>

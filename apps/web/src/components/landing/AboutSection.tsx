@@ -17,7 +17,7 @@ export default function AboutSection() {
 		<section
 			id={SECTION_IDS.about}
 			aria-labelledby="about-title"
-			className="relative scroll-mt-16 overflow-x-clip pb-[120px] pt-14 lg:scroll-mt-[72px] lg:pb-[250px] lg:pt-[90px]"
+			className="relative scroll-mt-16 overflow-x-clip pb-[120px] pt-14 lg:scroll-mt-[72px] lg:overflow-x-visible lg:pb-[130px] lg:pt-[40px]"
 		>
 			<Decorations />
 
@@ -27,7 +27,7 @@ export default function AboutSection() {
 				title={ABOUT_COPY.title}
 			/>
 
-			<Reveal className="relative mx-auto mt-[50px] flex w-[calc(100%-40px)] max-w-[480px] flex-col drop-shadow-[0_12px_11px_rgba(61,35,64,0.14)] lg:mt-[42px] lg:w-[calc(100%-64px)] lg:max-w-[1180px] lg:flex-row lg:drop-shadow-[0_14px_13px_rgba(61,36,64,0.12)]">
+			<Reveal className="relative mx-auto mt-[50px] flex w-[calc(100%-40px)] max-w-[480px] flex-col drop-shadow-[0_12px_11px_rgba(61,35,64,0.14)] lg:z-20 lg:mt-[24px] lg:w-[calc(100%-64px)] lg:max-w-[1180px] lg:flex-row lg:drop-shadow-[0_14px_13px_rgba(61,36,64,0.12)]">
 				<ScrollPiece
 					src={SCROLL_ART.rollTop}
 					className="aspect-[732/177] w-full lg:hidden"
@@ -35,7 +35,7 @@ export default function AboutSection() {
 				/>
 				<ScrollPiece
 					src={SCROLL_ART.wideRollLeft}
-					className="hidden w-[clamp(118px,10.8vw,155px)] shrink-0 lg:block"
+					className="hidden w-[clamp(118px,10.8cqw,155px)] shrink-0 lg:block"
 					sizes="155px"
 				/>
 
@@ -60,7 +60,7 @@ export default function AboutSection() {
 
 				<ScrollPiece
 					src={SCROLL_ART.wideRollRight}
-					className="hidden w-[clamp(118px,10.8vw,155px)] shrink-0 lg:block"
+					className="hidden w-[clamp(118px,10.8cqw,155px)] shrink-0 lg:block"
 					sizes="155px"
 				/>
 				<ScrollPiece
@@ -84,7 +84,7 @@ export default function AboutSection() {
 				</div>
 			</Reveal>
 
-			<CloudBank withTrees />
+			<CloudBank withTrees className="lg:h-[16cqw]" />
 		</section>
 	);
 }
@@ -109,12 +109,12 @@ function ScrollPiece({
 // Tri Nguyen: The words on the scroll. Phones stack everything in one column with a short gold divider; desktop uses three columns with a tall divider in the middle.
 function ScrollContent() {
 	return (
-		<div className="relative flex flex-col gap-[18px] px-[11%] pb-[34px] pt-[30px] lg:grid lg:min-h-[560px] lg:grid-cols-[minmax(0,390fr)_auto_minmax(0,370fr)] lg:items-center lg:gap-x-[clamp(20px,2.2vw,32px)] lg:px-6 lg:py-[100px] xl:min-h-[640px] xl:pl-[17px] xl:pr-[35px]">
+		<div className="relative flex flex-col gap-[18px] px-[11%] pb-[34px] pt-[30px] lg:grid lg:min-h-[520px] lg:grid-cols-[minmax(0,390fr)_auto_minmax(0,370fr)] lg:items-center lg:gap-x-8 lg:py-[60px] lg:pl-[17px] lg:pr-[35px]">
 			<div className="flex flex-col gap-[18px] lg:gap-3">
 				<p className="flex items-center gap-2 lg:gap-2.5">
 					<span
 						aria-hidden
-						className="font-gotisch text-[62px] font-bold leading-none text-[#B07F22] lg:text-[80px] xl:text-[92px]"
+						className="font-gotisch text-[62px] font-bold leading-none text-[#B07F22] lg:text-[92px]"
 					>
 						{ABOUT_COPY.dropCap}
 					</span>
@@ -125,15 +125,15 @@ function ScrollContent() {
 					</span>
 					<span
 						aria-hidden
-						className="font-grenze text-[22px] italic text-cq-plum lg:text-2xl xl:text-[28px]"
+						className="font-grenze text-[22px] italic text-cq-plum lg:text-[28px]"
 					>
 						{ABOUT_COPY.lead}
 					</span>
 				</p>
-				<p className="font-grenze text-[17px] leading-[1.5] text-cq-ink lg:text-lg lg:leading-[1.52] xl:text-[21px]">
+				<p className="font-grenze text-[17px] leading-[1.5] text-cq-ink lg:text-[21px] lg:leading-[1.52]">
 					{ABOUT_COPY.body}
 				</p>
-				<p className="font-grenze text-[17px] font-semibold leading-[1.4] text-cq-plum lg:text-lg xl:text-[21px]">
+				<p className="font-grenze text-[17px] font-semibold leading-[1.4] text-cq-plum lg:text-[21px]">
 					{ABOUT_COPY.callout}
 				</p>
 			</div>
@@ -142,9 +142,9 @@ function ScrollContent() {
 				aria-hidden
 				className="flex items-center gap-2 text-base font-semibold text-cq-gold lg:flex-col lg:text-[22px]"
 			>
-				<span className="h-[1.5px] w-[100px] max-w-[38%] bg-cq-gold lg:h-20 lg:w-0.5 lg:max-w-none lg:bg-cq-gold/70 xl:h-[120px]" />
+				<span className="h-[1.5px] w-[100px] max-w-[38%] bg-cq-gold lg:h-[120px] lg:w-0.5 lg:max-w-none lg:bg-cq-gold/70" />
 				✦
-				<span className="h-[1.5px] w-[100px] max-w-[38%] bg-cq-gold lg:h-20 lg:w-0.5 lg:max-w-none lg:bg-cq-gold/70 xl:h-[120px]" />
+				<span className="h-[1.5px] w-[100px] max-w-[38%] bg-cq-gold lg:h-[120px] lg:w-0.5 lg:max-w-none lg:bg-cq-gold/70" />
 			</div>
 
 			<ul className="flex flex-col gap-[18px] lg:gap-[22px]">
@@ -158,13 +158,13 @@ function ScrollContent() {
 							alt=""
 							width={68}
 							height={68}
-							className="size-[52px] shrink-0 lg:size-14 xl:size-[68px]"
+							className="size-[52px] shrink-0 lg:size-[68px]"
 						/>
 						<div className="min-w-0">
-							<h3 className="font-gotisch text-[22px] font-bold text-cq-title lg:text-2xl xl:text-[28px]">
+							<h3 className="font-gotisch text-[22px] font-bold text-cq-title lg:text-[28px]">
 								{feature.title}
 							</h3>
-							<p className="font-grenze text-[15px] font-medium leading-[1.3] text-cq-muted lg:max-w-[286px] lg:text-base lg:leading-[1.35] xl:text-lg">
+							<p className="font-grenze text-[15px] font-medium leading-[1.3] text-cq-muted lg:max-w-[286px] lg:text-lg lg:leading-[1.35]">
 								<span className="lg:hidden">
 									{feature.textShort}
 								</span>
@@ -184,7 +184,7 @@ function ScrollContent() {
 function Decorations() {
 	return (
 		<div aria-hidden className="pointer-events-none">
-			<div className="absolute left-3 top-3 aspect-[676/536] w-[84px] opacity-90 motion-safe:animate-cq-float-slow lg:left-[10.4%] lg:top-[70px] lg:w-[13.9%]">
+			<div className="absolute left-3 top-3 aspect-[676/536] w-[84px] opacity-90 motion-safe:animate-cq-float-slow lg:left-[10.4%] lg:top-[20px] lg:w-[13.9%]">
 				<Image
 					src={DRAGON_ART.ice}
 					alt=""
@@ -193,7 +193,7 @@ function Decorations() {
 					className="object-contain"
 				/>
 			</div>
-			<div className="absolute left-[69%] top-20 aspect-[440/213] w-[110px] opacity-80 motion-safe:animate-cq-drift lg:left-[79.9%] lg:top-10 lg:w-[15.3%]">
+			<div className="absolute left-[69%] top-20 aspect-[440/213] w-[110px] opacity-80 motion-safe:animate-cq-drift lg:left-[79.9%] lg:top-0 lg:w-[15.3%]">
 				<Image
 					src={SCENERY_ART.driftCloudA}
 					alt=""
@@ -202,7 +202,7 @@ function Decorations() {
 					className="object-contain"
 				/>
 			</div>
-			<div className="absolute left-[-20px] top-[300px] aspect-[360/178] w-[90px] opacity-70 motion-safe:animate-cq-drift lg:left-[6.25%] lg:top-[250px] lg:w-[12.5%]">
+			<div className="absolute left-[-20px] top-[300px] aspect-[360/178] w-[90px] opacity-70 motion-safe:animate-cq-drift lg:left-[6.25%] lg:top-[200px] lg:w-[12.5%]">
 				<Image
 					src={SCENERY_ART.driftCloudB}
 					alt=""

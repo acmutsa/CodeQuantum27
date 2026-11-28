@@ -3,6 +3,8 @@ import { grenze, grenzeGotisch } from "@/components/schedule/sky/fonts";
 import StoryFooter from "@/components/storybook/StoryFooter";
 import StoryNav from "@/components/storybook/StoryNav";
 import { ROUTES } from "@/components/storybook/routes";
+import Screen from "@/components/storybook/screen/Screen";
+import ScreenScroll from "@/components/storybook/screen/ScreenScroll";
 import AboutSection from "./AboutSection";
 import FaqSection from "./FaqSection";
 import HeroSection from "./HeroSection";
@@ -21,16 +23,33 @@ export default function LandingPage() {
 			<StoryNav current={ROUTES.home} />
 			{/* Tri Nguyen: Official MLH trust badge, required on the site. Keep every z-index on this page below the badge (z-50). */}
 			<MLHBadge />
+			<ScreenScroll />
 			<main>
-				<HeroSection />
-				<AboutSection />
-				<TracksSection />
-				<JourneySection />
-				<PatronsSection />
-				<KeepersSection />
-				<FaqSection />
+				<Screen>
+					<HeroSection />
+				</Screen>
+				<Screen>
+					<AboutSection />
+				</Screen>
+				<Screen>
+					<TracksSection />
+				</Screen>
+				<Screen>
+					<JourneySection />
+				</Screen>
+				<Screen>
+					<PatronsSection />
+				</Screen>
+				<Screen fit="flow">
+					<KeepersSection />
+				</Screen>
+				<Screen fit="flow">
+					<FaqSection />
+				</Screen>
 			</main>
-			<StoryFooter />
+			<Screen fit="flow">
+				<StoryFooter />
+			</Screen>
 		</div>
 	);
 }

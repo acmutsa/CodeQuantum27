@@ -22,10 +22,10 @@ export default function FaqSection() {
 			className="relative scroll-mt-16 overflow-x-clip bg-cq-parchment pt-10 lg:scroll-mt-[72px] lg:pt-[80px]"
 		>
 			<div className="relative mx-auto max-w-[1440px]">
-				{/* Tri Nguyen: Gold dragon perched beside the title. Only from xl up, where the long title leaves room for it. */}
+				{/* Tri Nguyen: Gold dragon perched beside the title. Desktop only, where the 1440 stage leaves room for it next to the long title. */}
 				<div
 					aria-hidden
-					className="pointer-events-none absolute right-[6.25%] top-[10px] hidden aspect-[180/98] w-[180px] opacity-80 motion-safe:animate-cq-float-slow xl:block"
+					className="pointer-events-none absolute right-[6.25%] top-[10px] hidden aspect-[180/98] w-[180px] opacity-80 motion-safe:animate-cq-float-slow lg:block"
 				>
 					<Image
 						src={DRAGON_ART.gold}
@@ -93,7 +93,7 @@ export default function FaqSection() {
 			{/* Tri Nguyen: Village skyline with the cloud bank over its lower half. Both scale with the screen, so the bank always covers the same part of the houses. */}
 			<div
 				aria-hidden
-				className="pointer-events-none relative mt-14 h-[45vw] lg:h-[30.9vw]"
+				className="pointer-events-none relative mt-14 h-[45cqw] lg:h-[30.9cqw]"
 			>
 				<div className="absolute left-1/2 top-0 aspect-[1920/395] w-[150%] -translate-x-1/2 opacity-90 lg:w-[104%]">
 					<Image

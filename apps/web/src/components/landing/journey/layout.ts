@@ -1,11 +1,12 @@
-// Tri Nguyen: Desktop layout of Chapter III, measured from Figma "Journey · Schedule Teaser" (182:365).
-// The desktop stage is 1440 x 810 design pixels. Every value is a percent of the stage (or of the cloud) so the whole scene scales with the screen.
+// Tri Nguyen: Desktop layout of Chapter III, from Figma "Journey · Schedule Teaser" (182:365) squeezed so the chapter fits one screen.
+// Figma's stage is 1440 x 810. Ours is 1440 x 540: the clouds keep their size and sides but sit closer together, and the road bends between them the same way.
+// Every value is a percent of the stage (or of the cloud) so the whole scene scales with the stage.
 
-// Tri Nguyen: The road is 760 tall inside the 810 stage, starting at the top edge under the chapter title.
+// Tri Nguyen: The road is 520 tall inside the 540 stage, starting at the top edge under the chapter title. It passes through the three numeral markers.
 export const ROAD = {
 	width: 1440,
-	height: 760,
-	path: "M720 0C720 70 640 90 600 150C560 210 620 300 760 330C900 360 880 470 840 520C800 570 600 600 600 660C600 720 700 740 720 760",
+	height: 520,
+	path: "M720 0C720 64 640 82 600 136C560 160 620 197 760 209C900 221 880 266 840 286C800 332 600 360 600 416C600 478 700 499 720 520",
 } as const;
 
 export type StopPlacement = {
@@ -16,9 +17,9 @@ export type StopPlacement = {
 	markerX: string;
 };
 
-// Tri Nguyen: Clouds alternate sides: left, right, left. Figma boxes are 470 x 232 at (110, 34), (900, 406), (110, 542).
+// Tri Nguyen: Clouds alternate sides: left, right, left. Boxes are 470 x 232 at (110, 20), (900, 170), (110, 300) on the 1440 x 540 stage.
 export const STOP_PLACEMENTS: StopPlacement[] = [
-	{ left: "7.64%", top: "4.2%", markerX: "104.3%" },
-	{ left: "62.5%", top: "50.12%", markerX: "-12.8%" },
-	{ left: "7.64%", top: "66.91%", markerX: "104.3%" },
+	{ left: "7.64%", top: "3.7%", markerX: "104.3%" },
+	{ left: "62.5%", top: "31.48%", markerX: "-12.8%" },
+	{ left: "7.64%", top: "55.56%", markerX: "104.3%" },
 ];
