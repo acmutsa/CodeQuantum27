@@ -1,0 +1,79 @@
+"use client";
+
+import { type ReactNode, useEffect, useRef } from "react";
+import { cn } from "@/lib/utils/client/cn";
+import { DESIGN_WIDTH, type ScreenFit, screenZoom } from "./screen-math";
+
+type ScreenProps = {
+	children: ReactNode;
+	// Tri Nguyen: "screen" fits the section in one screen, "flow" lets it be taller (see screen-math.ts).
+	fit?: ScreenFit;
+	className?: string;
+};
+
+// Tri Nguyen: One snap stop on the desktop landing and organizers pages. Wrap each top level section in it (see ScreenScroll for the page side).
+// Desktop: the section is laid out on the 1440px stage (.cq-stage in globals.css) and zoomed to fill the screen, recalculated on resize and when its content changes height (an FAQ opening).
+// It also marks itself data-active while it is the screen in view, which drives the slide-in transition in globals.css.
+// Phones: zoom stays 1 and the stage is full width, so the mobile layout is untouched. .cq-stage is also a size container, so sections use cqw instead of vw.
+export default function Screen({
+	children,
+	fit = "screen",
+	className,
+}: ScreenProps) {
+	const screen = useRef<HTMLDivElement>(null);
+	const stage = useRef<HTMLDivElement>(null);
+
+	useEffect(() => {
+		const screenEl = screen.current;
+		const stageEl = stage.current;
+		if (!screenEl || !stageEl) return;
+
+		const update = () => {
+			const viewportWidth = document.documentElement.clientWidth;
+			const rect = stageEl.getBoundingClientRect();
+			// Tri Nguyen: The stage is always 1440 design px wide, so height / width * 1440 is its height in design px whatever zoom is applied now.
+			const contentHeight =
+				rect.width > 0 ? (rect.height / rect.width) * DESIGN_WIDTH : 0;
+			const { zoom, fits } = screenZoom({
+				viewportWidth,
+				viewportHeight: window.innerHeight,
+				contentHeight,
+				fit,
+			});
+			stageEl.style.zoom = String(zoom);
+			screenEl.dataset.fits = String(fits);
+		};
+
+		update();
+		const resize = new ResizeObserver(update);
+		resize.observe(stageEl);
+		window.addEventListener("resize", update);
+
+		// Tri Nguyen: Active while the section crosses the middle of the screen.
+		const view = new IntersectionObserver(
+			([entry]) => {
+				screenEl.dataset.active = String(entry.isIntersecting);
+			},
+			{ rootMargin: "-45% 0px -45% 0px" },
+		);
+		view.observe(screenEl);
+
+		return () => {
+			resize.disconnect();
+			view.disconnect();
+			window.removeEventListener("resize", update);
+		};
+	}, [fit]);
+
+	return (
+		<div
+			ref={screen}
+			data-fit={fit}
+			className={cn("cq-screen relative", className)}
+		>
+			<div ref={stage} className="cq-stage">
+				{children}
+			</div>
+		</div>
+	);
+}

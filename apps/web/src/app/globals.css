@@ -194,3 +194,48 @@
 		scroll-behavior: smooth;
 	}
 }
+
+/* Tri Nguyen: One screen at a time on the desktop landing (/) and organizers (/organizers) pages. See components/storybook/screen/. */
+/* Tri Nguyen: Every stage is a size container, so sections size things with cqw (share of the stage) instead of vw (share of the window). */
+.cq-stage {
+	container-type: inline-size;
+}
+
+@media (min-width: 1024px) {
+	/* Tri Nguyen: Snap to the start of each section. Sections taller than the screen still scroll inside before snapping on. 72px is the sticky nav. */
+	html.cq-snap {
+		scroll-snap-type: y mandatory;
+		scroll-padding-top: 72px;
+	}
+
+	/* Tri Nguyen: A screen is the window minus the nav, with its stage centered in it. */
+	.cq-screen {
+		scroll-snap-align: start;
+		display: flex;
+		min-height: calc(100svh - 72px);
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+	}
+
+	/* Tri Nguyen: Sections are laid out at the 1440px Figma width, then zoomed. --cq-zoom is the first guess set by ScreenScroll before React loads. */
+	.cq-stage {
+		width: 1440px;
+		flex: none;
+		zoom: var(--cq-zoom, 1);
+	}
+}
+
+/* Tri Nguyen: Screen to screen transition: the screen you leave dims and sinks a little, the one you reach rises in. Off for reduced motion. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+	.cq-screen > .cq-stage {
+		transition:
+			opacity 0.7s ease,
+			transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.cq-screen[data-active="false"] > .cq-stage {
+		opacity: 0.35;
+		transform: translateY(40px) scale(0.97);
+	}
+}
