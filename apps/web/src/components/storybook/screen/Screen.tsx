@@ -2,7 +2,12 @@
 
 import { type ReactNode, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils/client/cn";
-import { DESIGN_WIDTH, type ScreenFit, screenZoom } from "./screen-math";
+import {
+	DESIGN_WIDTH,
+	NAV_HEIGHT,
+	type ScreenFit,
+	screenZoom,
+} from "./screen-math";
 
 type ScreenProps = {
 	children: ReactNode;
@@ -42,6 +47,11 @@ export default function Screen({
 			});
 			stageEl.style.zoom = String(zoom);
 			screenEl.dataset.fits = String(fits);
+			// Tri Nguyen: Screen height in design px, so a short section can stretch to fill the screen with lg:min-h-[var(--cq-screen-h)].
+			stageEl.style.setProperty(
+				"--cq-screen-h",
+				`${(window.innerHeight - NAV_HEIGHT) / zoom}px`,
+			);
 		};
 
 		update();

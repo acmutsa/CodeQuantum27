@@ -63,6 +63,26 @@ Names, roles, and LinkedIn handles in `order.ts` are placeholders from Figma. To
 
 The official `MLHBadge` (from `components/landing/MLHBadge.tsx`) renders right after the nav, as MLH requires. Keep z-indexes on these pages at `z-30` or below (nav is `z-40`, badge is `z-50`).
 
+## One screen at a time (desktop)
+
+On desktop (1024px and wider) the landing and organizers pages move one screen at a time. Phones and tablets scroll normally and use the mobile layout. The code is in `screen/`.
+
+| Piece                     | What it does                                                                                                                                                                |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `screen/Screen.tsx`       | Wraps one section. Lays it out on a 1440px stage (the Figma width) and zooms the stage so it fills the screen. Marks itself `data-active` while in view for the transition. |
+| `screen/screen-math.ts`   | The zoom rule. `fit="screen"` fits width and height. `fit="flow"` (tall sections: Keepers, FAQ, guild cards, footer) fits width only and scrolls.                           |
+| `screen/ScreenScroll.tsx` | Put once per page. Sets a first zoom before React loads (no sideways flash) and turns on snapping for that page only.                                                       |
+| `app/globals.css`         | `.cq-stage`, `.cq-screen`, `html.cq-snap` rules and the screen to screen transition.                                                                                        |
+
+Rules for section code:
+
+-   Size things with `cqw` (share of the stage), not `vw`. On phones they are the same, on desktop `vw` would be scaled twice.
+-   Breakpoints above `lg` (`xl:`, `min-[1400px]:`) do nothing useful on desktop because the stage is always 1440px wide. Use `lg:` with the 1440 value.
+-   Keep decoration inside the section's own box vertically. Each stage is its own layer, so anything hanging into the next section is drawn under it.
+-   Full width backgrounds (castle art, cloud banks, trees) should reach past the stage's sides on desktop, for example `lg:inset-x-[-20cqw]`, and the section must not clip sideways on desktop (`lg:overflow-x-visible`). When a short window makes a screen shrink to fit its height, the stage is narrower than the window, and this fills the gap. The page wrapper clips at the window edge.
+-   A short section can fill the whole screen height with `lg:min-h-[var(--cq-screen-h)]` (set by `Screen`, in design px).
+-   A `fit="screen"` section should be at most about 830px tall on the 1440 stage. If fitting would shrink it below 72% of the width zoom (very short windows), it scrolls instead of getting tiny text.
+
 ## Motion
 
 Pages fade in (`animate-cq-page-in`), sections rise in with `Reveal`, clouds bob, dragons float, and nav anchors scroll smoothly. All of it uses `motion-safe:` so "reduce motion" in the operating system turns it off.
