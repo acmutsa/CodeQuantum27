@@ -4,6 +4,7 @@ import { type ReactNode, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils/client/cn";
 import {
 	DESIGN_WIDTH,
+	DESKTOP_QUERY,
 	NAV_HEIGHT,
 	type ScreenFit,
 	screenZoom,
@@ -40,6 +41,7 @@ export default function Screen({
 			const contentHeight =
 				rect.width > 0 ? (rect.height / rect.width) * DESIGN_WIDTH : 0;
 			const { zoom, fits } = screenZoom({
+				desktop: matchMedia(DESKTOP_QUERY).matches,
 				viewportWidth,
 				viewportHeight: window.innerHeight,
 				contentHeight,

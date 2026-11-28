@@ -4,17 +4,24 @@
 
 // Tri Nguyen: Width of the Figma desktop frames. Section code is written for exactly this width on desktop.
 export const DESIGN_WIDTH = 1440;
-// Tri Nguyen: Tailwind's lg breakpoint. Below it the mobile layout is used and nothing is scaled.
-export const DESKTOP_MIN_WIDTH = 1024;
+// Tri Nguyen: Tailwind's lg breakpoint, as the same media query the CSS uses. Below it the mobile layout is used and nothing is scaled.
+// Checked with matchMedia, not by comparing widths: media queries count the scrollbar, clientWidth does not, and on a 1024 to 1039px window with a classic scrollbar the two disagree.
+export const DESKTOP_QUERY = "(min-width: 1024px)";
 // Tri Nguyen: Height of the sticky StoryNav on desktop (lg:h-[72px]). A screen is the viewport minus this bar.
 export const NAV_HEIGHT = 72;
 // Tri Nguyen: A "screen" section may shrink to this share of the width zoom to fit the height. Shrinking further would make text too small, so it scrolls instead.
 export const MIN_FIT_RATIO = 0.72;
 
+// Tri Nguyen: Tallest a "screen" section should be on the 1440 stage. Also used for the first zoom guess before React loads (ScreenScroll).
+export const SCREEN_TARGET_HEIGHT = 830;
+
 // Tri Nguyen: "screen" sections are scaled to fit one screen. "flow" sections (FAQ, Keepers, the guild cards, the footer) only follow the width and may be taller than the screen.
 export type ScreenFit = "screen" | "flow";
 
 export type ScreenZoomInput = {
+	// Tri Nguyen: Whether DESKTOP_QUERY matches.
+	desktop: boolean;
+	// Tri Nguyen: Width without the scrollbar (document.documentElement.clientWidth), so the zoomed stage never causes sideways scrolling.
 	viewportWidth: number;
 	viewportHeight: number;
 	// Tri Nguyen: Height of the section's content on the 1440 stage, in design px.
@@ -29,12 +36,13 @@ export type ScreenZoom = {
 };
 
 export function screenZoom({
+	desktop,
 	viewportWidth,
 	viewportHeight,
 	contentHeight,
 	fit,
 }: ScreenZoomInput): ScreenZoom {
-	if (viewportWidth < DESKTOP_MIN_WIDTH) return { zoom: 1, fits: false };
+	if (!desktop) return { zoom: 1, fits: false };
 
 	// Tri Nguyen: Width zoom makes the stage exactly as wide as the screen: bigger screens grow, smaller ones shrink.
 	const widthZoom = viewportWidth / DESIGN_WIDTH;

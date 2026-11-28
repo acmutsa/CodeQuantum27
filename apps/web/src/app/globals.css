@@ -224,6 +224,11 @@
 		flex: none;
 		zoom: var(--cq-zoom, 1);
 	}
+
+	/* Tri Nguyen: First guess for sections that fit one screen, until Screen sets the exact zoom. */
+	.cq-screen[data-fit="screen"] > .cq-stage {
+		zoom: var(--cq-fit-zoom, var(--cq-zoom, 1));
+	}
 }
 
 /* Tri Nguyen: Screen to screen transition: the screen you leave dims and shrinks a little toward its center, the one you reach grows back in. Off for reduced motion.
