@@ -1,11 +1,12 @@
 import Reveal from "@/components/schedule/sky/Reveal";
 import NightStars, { Constellation } from "@/components/storybook/NightStars";
-import NightValley from "@/components/storybook/NightValley";
+import NightValley, { MOONLIT_TEXT } from "@/components/storybook/NightValley";
 import { DIRECTORS } from "@/components/storybook/order";
+import LinkedInCoin from "@/components/storybook/LinkedInCoin";
+import { cn } from "@/lib/utils/client/cn";
 import { CROWN_COPY, ORGANIZER_IDS } from "./content";
 import FluidPortrait from "./FluidPortrait";
 import { TierHeading } from "./GoldDivider";
-import LinkedInCoin from "@/components/storybook/LinkedInCoin";
 
 // Tri Nguyen: Tier I · The Crown. The two directors as big arched windows in front of the inked night valley (Figma "Ultimate" mockup), each with a plaque (title, name, role, LinkedIn).
 // Columns are 320px apart by 60px on desktop (window centers 190px from the middle) and two halves of a 360px row on phones. OrderRoad's crown pieces assume these positions.
@@ -17,16 +18,12 @@ export default function CrownTier() {
 			aria-labelledby={`${ORGANIZER_IDS.crown}-title`}
 			className="relative"
 		>
-			{/* Tri Nguyen: Night dusk valley behind the whole section (NightValley), with stars and two inked constellations in the top corners.
-			It starts from the header lavender at the top (one continuous sky) and melts into parchment at the bottom for the guild cards, and a parchment wash behind the windows and plaques (with the content below) keeps the names readable over the dark hills. */}
+			{/* Tri Nguyen: Night dusk valley behind the whole section (NightValley), with stars and two inked constellations in the top corners. Its sky starts right under the header's inked edge, with no fade, so the mountains stay in full view.
+			The valley runs a little past the plaques, and only that stretch of ground melts into parchment for the guild cards, so no text sits on the light fade. */}
 			<NightValley
-				className="inset-0"
+				className="inset-x-0 -bottom-24 top-0 lg:-bottom-[140px]"
 				fades={
-					<>
-						<div className="absolute inset-x-0 top-0 h-20 bg-[linear-gradient(to_bottom,theme(colors.cq.night)_25%,transparent)] lg:h-[160px]" />
-						{/* Tri Nguyen: The last stretch is solid parchment, so the sky melts into the guild cards with no edge. */}
-						<div className="absolute inset-x-0 bottom-0 h-[160px] bg-[linear-gradient(to_bottom,transparent,theme(colors.cq.parchment/90%)_65%,theme(colors.cq.parchment)_85%)] lg:h-[260px]" />
-					</>
+					<div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_bottom,transparent,theme(colors.cq.parchment)_85%)] lg:h-[140px]" />
 				}
 			>
 				<NightStars
@@ -42,18 +39,8 @@ export default function CrownTier() {
 				/>
 			</NightValley>
 
+			{/* Tri Nguyen: No wash behind the directors. The plaques are moonlit gold (MOONLIT_TEXT) so they read on the valley. */}
 			<div className="relative pt-3 lg:pt-8">
-				{/* Tri Nguyen: Parchment wash behind the windows and plaques so the gold titles, roles and handles read over the dark valley. */}
-				<div
-					aria-hidden
-					className="pointer-events-none absolute inset-x-0 bottom-6 top-16 mx-auto w-[400px] max-w-full rounded-[45%] bg-cq-parchment/85 blur-3xl lg:bottom-10 lg:top-24 lg:w-[880px]"
-				/>
-				{/* Tri Nguyen: Warm gold glow behind the directors. */}
-				<div
-					aria-hidden
-					className="pointer-events-none absolute left-1/2 top-10 h-[340px] w-[380px] max-w-full -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(247,209,115,0.4),rgba(247,209,115,0))] lg:top-[60px] lg:h-[520px] lg:w-[760px]"
-				/>
-
 				<TierHeading id={`${ORGANIZER_IDS.crown}-title`} tone="night">
 					{CROWN_COPY.tier}
 				</TierHeading>
@@ -71,13 +58,28 @@ export default function CrownTier() {
 									sizes={{ base: 150, lg: 260 }}
 									priority
 								/>
-								<p className="mt-4 font-grenze text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B07F22] lg:mt-5 lg:text-sm lg:tracking-[0.16em]">
+								<p
+									className={cn(
+										"mt-4 font-grenze text-[11px] font-semibold uppercase tracking-[0.14em] lg:mt-5 lg:text-sm lg:tracking-[0.16em]",
+										MOONLIT_TEXT,
+									)}
+								>
 									{director.title}
 								</p>
-								<h3 className="font-gotisch text-2xl font-bold text-cq-title lg:text-[34px]">
+								<h3
+									className={cn(
+										"font-gotisch text-2xl font-bold lg:text-[34px]",
+										MOONLIT_TEXT,
+									)}
+								>
 									{director.name}
 								</h3>
-								<p className="font-grenze text-[15px] italic text-cq-muted lg:text-lg">
+								<p
+									className={cn(
+										"font-grenze text-[15px] italic lg:text-lg",
+										MOONLIT_TEXT,
+									)}
+								>
 									{director.role}
 								</p>
 								{director.linkedIn && (
@@ -85,6 +87,7 @@ export default function CrownTier() {
 										name={director.name}
 										handle={director.linkedIn}
 										variant="handle"
+										night
 										className="mt-1 lg:mt-1.5"
 									/>
 								)}
