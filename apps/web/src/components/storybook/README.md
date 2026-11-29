@@ -22,6 +22,7 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 | Top nav (desktop links, phone menu)                | `StoryNav.tsx`, `StoryNavMenu.tsx`                                             |
 | Footer with the castle on the lake                 | `StoryFooter.tsx`                                                              |
 | Night sky stars, constellation, crescent moon      | `NightStars.tsx` (placement math `placeSkyStars` in `sparkle-math.ts`)         |
+| Thorn-rose vines around the Tracks book            | `landing/TracksSection.tsx` (`VINES`)                                          |
 
 ## Routing
 
@@ -62,12 +63,12 @@ Notes:
 
 `/organizers` sits under a night sky (Figma "Ultimate" mockup), in the same hand-inked style as the rest of the book.
 
--   Art: `NIGHT_ART` in `assets.ts` (`castle`, `duskValley`, `finale`), night recolors of the day art. The sky lavender is `#8F75A3`, moonlit gold text `#F6E3A8`.
+-   Art: `NIGHT_ART` in `assets.ts` (`castle`, `duskValley`, `finale`), night recolors of the day art. The sky lavender is `cq-night` (`#8F75A3`), moonlit gold text `cq-moon` (`#F6E3A8`), both in `tailwind.config.js`.
 -   `organizers/OrderHeader.tsx`: night castle on lavender, `NightStars`, and the `Moon`. Its bottom fades to lavender.
 -   `organizers/CrownTier.tsx`: `NIGHT_ART.duskValley`, starting from the same lavender at the top so header and Tier I are one sky, with `NightStars` and two `Constellation`s. It fades to parchment at the bottom for the guild cards.
 -   `organizers/GuildsTier.tsx`: a few `NightStars tone="day"` in the desktop side gutters only.
 -   `StoryFooter.tsx` takes `night` (default false): `NIGHT_ART.finale`, a `Moon`, a few `NightStars` and a gold glow over the castle windows. Only `/organizers` passes it, `/` and `/schedule` keep the day footer.
--   `NightStars` props: `count` (big stars, dots are added at 60% of that), `seed` (same seed, same sky on server and client), `clear` (share of the width kept empty in the middle), `tone` (`night` bright, `day` soft), `className` (places the absolute layer). Phones show only the first 60% of the stars.
+-   `NightStars` props: `count` (big stars, dots are added at 60% of that), `seed` (same seed, same sky on server and client), `clear` (share of the width kept empty in the middle), `tone` (`night` bright, `day` soft), `maxSize` (biggest star in px), `phoneShare` (share of the stars phones keep, default 0.6; pass 1 on layers that are already `lg:hidden`), `className` (places the absolute layer).
 -   `TierHeading` in `organizers/GoldDivider.tsx` takes `tone`: `night` (moonlit gold, Tier I) or `day` (old gold with a parchment glow that hides the magic road, Tier II).
 
 ## Organizer photos
@@ -104,7 +105,6 @@ Rules for section code:
 Pages fade in (`animate-cq-page-in`), sections rise in with `Reveal`, clouds bob, dragons float, and nav anchors scroll smoothly. All of it uses `motion-safe:` so "reduce motion" in the operating system turns it off.
 
 -   Header words (`StoryNav.tsx`): the wordmark and nav links lift, grow a little, and get a soft gold glow on hover or keyboard focus. With reduced motion only the color and glow change.
--   Thorn-rose vines (`SCENERY_ART.thornRoses`) frame the Tracks book from four corners, one mirrored image driven by the `VINES` array in `landing/TracksSection.tsx`. They sit behind the book and ignore pointer events.
 -   Text ink-in (`InkText.tsx`): the hero title and every `ChapterHeading` title write themselves in letter by letter (`animate-cq-ink`, 350ms per letter, 35ms apart, whole stagger capped at 450ms). The hero plays on load, with the tagline and date fading up at 400ms and 480ms (`animate-cq-rise-quick`); section titles play once when 30% visible. Screen readers read an sr-only copy, and without JS the text stays visible.
 -   Magic roads (`OrderRoad.tsx`, `JourneyRoad.tsx`, `schedule/sky/WindingPath.tsx`): a gold "Magic glow" under the road (Figma organizers Branches frame: #D7A33D, opacity 0.25, blur 10, 5px past the rope) and gold "Sparkle" stars beside it (`Sparkle.tsx`, a 4 point star with inner radius 0.32, sizes 10 to 16px). `MagicSparkles.tsx` spreads them along a road's path about every 200px on alternating sides (math in `sparkle-math.ts`, seeded so they never move) and fades each in as the draw-in reaches it. They twinkle with `motion-safe:animate-cq-twinkle` and stay still with reduced motion.
 -   `ScrollButton.tsx`: on hover the scroll ends slide out and the paper stretches under them, so no gap shows.
