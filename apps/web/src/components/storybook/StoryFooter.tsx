@@ -2,6 +2,7 @@ import c from "config";
 import Image from "next/image";
 import { cn } from "@/lib/utils/client/cn";
 import { NIGHT_ART, SHARED_ART } from "./assets";
+import CloudBank from "./CloudBank";
 import NightStars from "./NightStars";
 import { EXTERNAL_LINKS, ROUTES } from "./routes";
 import SmartLink from "./SmartLink";
@@ -46,7 +47,12 @@ const LINK_CLASS =
 export default function StoryFooter({ night = false }: { night?: boolean }) {
 	return (
 		<footer className="relative overflow-hidden bg-cq-parchment lg:flex lg:min-h-[var(--cq-screen-h,auto)] lg:flex-col lg:overflow-visible">
-			<div className="relative z-10 flex flex-col items-center gap-9 px-5 pb-6 pt-12 lg:flex-auto lg:justify-center lg:gap-12 lg:px-[120px] lg:pb-6 lg:pt-20">
+			<div
+				className={cn(
+					"relative z-10 flex flex-col items-center gap-9 px-5 pb-6 pt-12 lg:flex-auto lg:justify-center lg:gap-12 lg:px-[120px] lg:pb-6 lg:pt-20",
+					night && "pb-12 lg:pb-[112px]",
+				)}
+			>
 				<div className="flex w-full max-w-[1100px] flex-col items-center gap-9 lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-20 lg:gap-y-8">
 					<div className="flex items-center gap-3 lg:col-start-1 lg:row-start-1 lg:gap-5">
 						{/* Tri Nguyen: The crest is a square plum badge, so it stays square with no rounding. */}
@@ -160,6 +166,13 @@ export default function StoryFooter({ night = false }: { night?: boolean }) {
 						</>
 					)}
 				</div>
+				{/* Tri Nguyen: Night only: a dark cloud band floating on the strip's inked top edge. It sits mostly above the edge, in the room the text area leaves (pb-12, lg:pb-[112px]), so its lower puffs dip into the strip's sky but stay clear of the castle flag. */}
+				{night && (
+					<CloudBank
+						night
+						className="bottom-full translate-y-[12%] lg:translate-y-[12%]"
+					/>
+				)}
 			</div>
 		</footer>
 	);
