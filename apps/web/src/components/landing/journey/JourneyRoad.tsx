@@ -9,7 +9,7 @@ type JourneyRoadProps = {
 	className?: string;
 };
 
-// Tri Nguyen: Desktop "magic road" for Chapter III. Same look as the schedule page WindingPath: a cream road with rope edges and gold dashed runes down the middle.
+// Tri Nguyen: Desktop "magic road" for Chapter III. Same look as the schedule page WindingPath: a cream road with rope edges.
 // The viewBox makes it scale with the stage. It draws itself as you scroll (reduced motion shows it whole right away).
 export default function JourneyRoad({ className }: JourneyRoadProps) {
 	const svgRef = useRef<SVGSVGElement>(null);
@@ -25,7 +25,7 @@ export default function JourneyRoad({ className }: JourneyRoadProps) {
 			fill="none"
 			className={cn("pointer-events-none", className)}
 		>
-			{/* Tri Nguyen: One wide stroke in a mask reveals all three layers together, so the dashed runes draw in step with the road. pathLength={1} lets one number control how much is shown. */}
+			{/* Tri Nguyen: One wide stroke in a mask reveals both layers together, so the rope edges draw in step with the road. pathLength={1} lets one number control how much is shown. */}
 			<mask
 				id={maskId}
 				maskUnits="userSpaceOnUse"
@@ -55,12 +55,6 @@ export default function JourneyRoad({ className }: JourneyRoadProps) {
 					d={ROAD.path}
 					className="stroke-cq-path"
 					strokeWidth={22}
-				/>
-				<path
-					d={ROAD.path}
-					className="stroke-cq-gold"
-					strokeWidth={3}
-					strokeDasharray="3 12"
 				/>
 			</g>
 		</svg>

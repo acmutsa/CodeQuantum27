@@ -44,7 +44,7 @@ type Drag = {
 	moved: boolean;
 };
 
-// Tri Nguyen: Figma "Order Wheel": every member who is not a director or lead, as round panes on a dashed gold ring.
+// Tri Nguyen: Figma "Order Wheel": every member who is not a director or lead, as round panes on a gold ring.
 // Turn it by dragging (mouse), swiping (touch), the ‹ › buttons, the arrow keys, or by tapping a pane.
 // `rotation` is a continuous angle. Each pane's spot is computed from it (wheel-math.ts) and CSS transitions animate between spots.
 // Transitions are off while dragging (the pane follows the finger) and for reduced motion (motion-safe), so the wheel jumps instead.
@@ -135,7 +135,7 @@ export default function OrderWheel() {
 				)}
 				style={{ height: geometry.height }}
 			>
-				{/* Tri Nguyen: Soft glow and the dashed elliptical track the panes ride on. */}
+				{/* Tri Nguyen: Soft glow and the solid elliptical track the panes ride on. */}
 				<div
 					aria-hidden
 					className="pointer-events-none absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,226,150,0.55),rgba(255,226,150,0.18)_70%,transparent)] blur-md"
@@ -159,9 +159,8 @@ export default function OrderWheel() {
 						ry={geometry.trackHeight / 2 - 2}
 						fill="rgba(255, 243, 214, 0.35)"
 						stroke="#D7A33D"
-						strokeOpacity={0.6}
+						strokeOpacity={0.45}
 						strokeWidth={2}
-						strokeDasharray="7 7"
 					/>
 				</svg>
 				{SPARKLES.map((sparkle) => (

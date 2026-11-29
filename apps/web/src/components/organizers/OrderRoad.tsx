@@ -2,7 +2,7 @@ import { type CSSProperties, useId } from "react";
 import { cn } from "@/lib/utils/client/cn";
 import { GoldStar } from "./GoldDivider";
 
-// Tri Nguyen: The "magic road" from Figma "Branches": a cream road (#FFFDF3) with rope edges (#E2CC9C), gold rune dashes, and a soft gold glow, like the schedule page's WindingPath.
+// Tri Nguyen: The "magic road" from Figma "Branches": a cream road (#FFFDF3) with rope edges (#E2CC9C) and a soft gold glow, like the schedule page's WindingPath.
 // Each piece is an inline SVG with a viewBox. Stretchy pieces use preserveAspectRatio="none" and non-scaling strokes, so the road keeps its width while the curves follow the layout.
 
 type RoadSvgProps = {
@@ -75,7 +75,6 @@ function RoadSvg({
 			</g>
 			{layer("#E2CC9C", road + 5)}
 			{layer("#FFFDF3", road)}
-			{layer("#D7A33D", 1.5, { strokeDasharray: "2 9", opacity: 0.8 })}
 		</svg>
 	);
 }
