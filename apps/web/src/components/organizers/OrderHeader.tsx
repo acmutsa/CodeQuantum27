@@ -26,13 +26,13 @@ export default function OrderHeader() {
 					className="object-cover object-top"
 				/>
 				<div className="absolute inset-x-0 bottom-0 h-[180px] bg-gradient-to-b from-[#8F75A3]/0 to-[#8F75A3] lg:h-[260px]" />
-				<div className="absolute left-1/2 top-6 h-[300px] w-[420px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(246,236,214,0.7),rgba(246,236,214,0.4)_55%,rgba(246,236,214,0))] lg:top-[40px] lg:h-[440px] lg:w-[1100px]" />
-				{/* Tri Nguyen: The phone title fills the width, so phone stars keep to thin strips at the sides above the banners. */}
+				<div className="absolute left-1/2 top-6 h-[300px] w-[420px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(246,236,214,0.8),rgba(246,236,214,0.5)_60%,rgba(246,236,214,0))] lg:top-[40px] lg:h-[440px] lg:w-[1100px]" />
+				{/* Tri Nguyen: The phone title fills the width, so phone stars keep to thin strips at the sides, above the moon and the banners. */}
 				<NightStars
 					count={8}
 					seed={2}
 					clear={0.8}
-					className="inset-x-1 top-2 h-[170px] lg:hidden"
+					className="inset-x-1 top-2 h-[120px] lg:hidden"
 				/>
 				<NightStars
 					count={14}
@@ -62,7 +62,7 @@ export default function OrderHeader() {
 				>
 					{HEADER_COPY.title}
 				</h1>
-				<p className="mt-3 font-grenze text-[15px] text-cq-muted lg:text-lg">
+				<p className="mt-3 font-grenze text-[15px] font-semibold text-cq-title lg:text-lg">
 					{HEADER_COPY.count}
 				</p>
 			</Reveal>
