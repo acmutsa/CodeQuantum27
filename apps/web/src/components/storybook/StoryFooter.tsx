@@ -1,5 +1,6 @@
 import c from "config";
 import Image from "next/image";
+import { cn } from "@/lib/utils/client/cn";
 import { NIGHT_ART, SHARED_ART } from "./assets";
 import NightStars from "./NightStars";
 import { EXTERNAL_LINKS, ROUTES } from "./routes";
@@ -27,6 +28,12 @@ const LINK_GROUPS = [
 		],
 	},
 ] as const;
+
+// Tri Nguyen: The day finale has open sky at the top, so it fades in from the parchment.
+const FADE_IN = {
+	maskImage: "linear-gradient(to bottom, transparent, black 22%)",
+	WebkitMaskImage: "linear-gradient(to bottom, transparent, black 22%)",
+};
 
 const LINK_CLASS =
 	"rounded-sm underline-offset-4 hover:text-cq-title hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cq-parchment";
@@ -111,24 +118,26 @@ export default function StoryFooter({ night = false }: { night?: boolean }) {
 				</div>
 			</div>
 
-			{/* Tri Nguyen: The castle strip is 411px tall on the 1440 stage, like the /schedule finale, and does not grow. On desktop the art reaches 20cqw past each side so it meets the window edges when the screen shrinks to fit a short window. */}
+			{/* Tri Nguyen: The castle strip is 411px tall on the 1440 stage, like the /schedule finale, and does not grow. On desktop the art reaches 20cqw past each side so it meets the window edges when the screen shrinks to fit a short window.
+			The night peaks and castle flag nearly touch the top of the art, so the night strip is not faded in: its own sky meets the parchment at a thin ink line. It is anchored to the top so a wide bleed trims foreground trees, not the peaks. */}
 			<div className="relative aspect-[1440/411] min-h-[150px] w-full shrink-0 lg:min-h-0">
 				<div
 					aria-hidden
-					className="absolute inset-0 lg:inset-x-[-20cqw]"
+					className={cn(
+						"absolute inset-0 lg:inset-x-[-20cqw]",
+						night && "border-t-2 border-cq-ink",
+					)}
 				>
 					<Image
 						src={night ? NIGHT_ART.finale : SHARED_ART.finale}
 						alt=""
 						fill
 						sizes="100vw"
-						className="object-cover object-bottom"
-						style={{
-							maskImage:
-								"linear-gradient(to bottom, transparent, black 22%)",
-							WebkitMaskImage:
-								"linear-gradient(to bottom, transparent, black 22%)",
-						}}
+						className={cn(
+							"object-cover",
+							night ? "object-top" : "object-bottom",
+						)}
+						style={night ? undefined : FADE_IN}
 					/>
 					{night && (
 						<>
