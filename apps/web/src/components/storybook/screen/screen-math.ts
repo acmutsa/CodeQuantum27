@@ -1,4 +1,4 @@
-// Tri Nguyen: Sizing rules for the one-screen-at-a-time desktop layout on the landing (/) and organizers (/organizers) pages.
+// Tri Nguyen: Sizing rules for the desktop layout of the landing (/, one screen at a time) and organizers (/organizers, one continuous flow stage) pages.
 // Every desktop section is laid out on a 1440px wide design stage (the Figma frame width), then scaled with CSS zoom so it fills the screen.
 // Phones and tablets (under 1024px) skip all of this and scroll normally.
 
@@ -15,7 +15,7 @@ export const MIN_FIT_RATIO = 0.72;
 // Tri Nguyen: Tallest a "screen" section should be on the 1440 stage. Also used for the first zoom guess before React loads (ScreenScroll).
 export const SCREEN_TARGET_HEIGHT = 830;
 
-// Tri Nguyen: "screen" sections are scaled to fit one screen. "flow" sections (FAQ, Keepers, the guild cards) only follow the width and may be taller than the screen.
+// Tri Nguyen: "screen" sections are scaled to fit one screen. "flow" sections (FAQ, Keepers, the whole /organizers page) only follow the width and may be taller than the screen.
 export type ScreenFit = "screen" | "flow";
 
 export type ScreenZoomInput = {
