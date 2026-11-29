@@ -65,6 +65,7 @@ Notes:
 -   `organizers/OrderHeader.tsx`: night castle on lavender, `NightStars`, and the `Moon`. Its bottom fades to lavender.
 -   `organizers/CrownTier.tsx`: `NIGHT_ART.duskValley`, starting from the same lavender at the top so header and Tier I are one sky, with `NightStars` and two `Constellation`s. It fades to parchment at the bottom for the guild cards.
 -   `organizers/GuildsTier.tsx`: a few `NightStars tone="day"` in the desktop side gutters only.
+-   `StoryFooter.tsx` takes `night` (default false): `NIGHT_ART.finale`, a `Moon`, a few `NightStars` and a gold glow over the castle windows. Only `/organizers` passes it, `/` and `/schedule` keep the day footer.
 -   `NightStars` props: `count` (big stars, dots are added at 60% of that), `seed` (same seed, same sky on server and client), `clear` (share of the width kept empty in the middle), `tone` (`night` bright, `day` soft), `className` (places the absolute layer). Phones show only the first 60% of the stars.
 -   `TierHeading` in `organizers/GoldDivider.tsx` takes `tone`: `night` (moonlit gold, Tier I) or `day` (old gold with a parchment glow that hides the magic road, Tier II).
 
