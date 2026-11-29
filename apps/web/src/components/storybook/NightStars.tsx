@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils/client/cn";
 import { placeSkyStars, sparklePointsAttr } from "./sparkle-math";
 
@@ -9,8 +10,21 @@ const PHONE_SHARE = 0.6;
 const OUTER = sparklePointsAttr(8);
 const INNER = sparklePointsAttr(3.5);
 
-// Tri Nguyen: One 4 point star, gold with a light center and a thin ink outline, on a 16 unit box.
-function InkStar({ x = 0, y = 0, size = 16 }) {
+// Tri Nguyen: One 4 point star, gold with a light center and an ink outline, on a 16 unit box. Works on its own or inside another svg (x, y = center).
+// The outline scales with the star, so big stars get a bolder ink line and tiny ones (phone constellations) almost none.
+function InkStar({
+	x = 0,
+	y = 0,
+	size = 16,
+	className,
+	style,
+}: {
+	x?: number;
+	y?: number;
+	size?: number;
+	className?: string;
+	style?: CSSProperties;
+}) {
 	return (
 		<svg
 			x={x - size / 2}
@@ -19,14 +33,15 @@ function InkStar({ x = 0, y = 0, size = 16 }) {
 			height={size}
 			viewBox="0 0 16 16"
 			overflow="visible"
+			className={className}
+			style={style}
 		>
 			<polygon
 				points={OUTER}
 				fill="#F2C75C"
 				stroke={INK}
-				strokeWidth={1}
+				strokeWidth={0.8}
 				strokeLinejoin="round"
-				vectorEffect="non-scaling-stroke"
 			/>
 			<polygon
 				points={INNER}
@@ -45,6 +60,8 @@ type NightStarsProps = {
 	tone?: "night" | "day";
 	// Tri Nguyen: Share of the width kept empty in the middle (for titles), 0 to 1.
 	clear?: number;
+	// Tri Nguyen: Biggest star in px, lower it for narrow layers so no star pokes out.
+	maxSize?: number;
 };
 
 // Tri Nguyen: A layer of seeded stars plus small dot stars. Place and size the layer with className (it is absolute). Positions never change between server and client.
@@ -54,8 +71,9 @@ export default function NightStars({
 	className,
 	tone = "night",
 	clear = 0,
+	maxSize = 34,
 }: NightStarsProps) {
-	const stars = placeSkyStars(count, seed, { clear });
+	const stars = placeSkyStars(count, seed, { clear, max: maxSize });
 	const dots = placeSkyStars(Math.round(count * PHONE_SHARE), seed + 50, {
 		min: 2,
 		max: 4,
@@ -74,8 +92,9 @@ export default function NightStars({
 			)}
 		>
 			{stars.map((star, i) => (
-				<span
+				<InkStar
 					key={`s${i}`}
+					size={star.size}
 					className={cn(
 						"absolute motion-safe:animate-cq-twinkle",
 						GLOW,
@@ -84,19 +103,10 @@ export default function NightStars({
 					style={{
 						left: `${star.x}%`,
 						top: `${star.y}%`,
-						width: star.size,
-						height: star.size,
 						margin: -star.size / 2,
 						animationDelay: `${star.delay}s`,
 					}}
-				>
-					<svg
-						viewBox="0 0 16 16"
-						className="size-full overflow-visible"
-					>
-						<InkStar x={8} y={8} />
-					</svg>
-				</span>
+				/>
 			))}
 			{dots.map((dot, i) => (
 				<span

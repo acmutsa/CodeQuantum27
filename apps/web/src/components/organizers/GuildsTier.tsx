@@ -22,17 +22,19 @@ export default function GuildsTier() {
 			aria-labelledby={titleId}
 			className="relative mt-2.5 scroll-mt-16 lg:scroll-mt-[72px]"
 		>
-			{/* Tri Nguyen: A soft sprinkle of day stars in the desktop side gutters (outside the 1324px card row). The 28px boxes keep even the biggest star clear of the cards. */}
+			{/* Tri Nguyen: A soft sprinkle of day stars in the desktop side gutters (outside the 1324px card row). The 28px boxes and 22px star cap keep every star clear of the cards. */}
 			<NightStars
 				count={5}
 				seed={11}
 				tone="day"
+				maxSize={22}
 				className="inset-y-24 left-3 hidden w-[28px] lg:block"
 			/>
 			<NightStars
 				count={5}
 				seed={12}
 				tone="day"
+				maxSize={22}
 				className="inset-y-24 right-3 hidden w-[28px] lg:block"
 			/>
 			{/* Tri Nguyen: The road is drawn first, the label sits on top of it where the two director roads meet (y=73 desktop, y=60 phones). */}
