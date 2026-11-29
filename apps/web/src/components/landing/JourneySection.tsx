@@ -3,7 +3,6 @@ import type { CSSProperties } from "react";
 import Reveal from "@/components/schedule/sky/Reveal";
 import { DRAGON_ART, SCENERY_ART } from "@/components/storybook/assets";
 import ChapterHeading from "@/components/storybook/ChapterHeading";
-import CloudBank from "@/components/storybook/CloudBank";
 import { ROUTES, SECTION_IDS } from "@/components/storybook/routes";
 import ScrollButton from "@/components/storybook/ScrollButton";
 import { JOURNEY_COPY } from "./content";
@@ -14,12 +13,13 @@ const HEADING_ID = "journey-title";
 
 // Tri Nguyen: Chapter III (Figma 182:365 desktop, 182:574 mobile). A dusk valley painting, a winding magic road with three numbered stops, and an event cloud at each stop.
 // Phones stack the clouds down a straight road. From lg up the clouds alternate sides of the winding road on a 1440 x 540 stage (see journey/layout.ts), so the chapter fits one screen.
+// No cloud bank at the bottom: the valley painting already fades out, and the parchment meets the Patrons sand band, which starts on the same color.
 export default function JourneySection() {
 	return (
 		<section
 			id={SECTION_IDS.journey}
 			aria-labelledby={HEADING_ID}
-			className="relative isolate scroll-mt-16 overflow-x-clip bg-cq-parchment pb-[25cqw] pt-[50px] lg:scroll-mt-[72px] lg:overflow-x-visible lg:pb-8 lg:pt-6"
+			className="relative isolate scroll-mt-16 overflow-x-clip bg-cq-parchment pb-16 pt-[50px] lg:scroll-mt-[72px] lg:overflow-x-visible lg:pb-8 lg:pt-6"
 		>
 			{/* Tri Nguyen: Dusk valley painting, faded into parchment at the top and bottom like the Figma "Valley fade". On desktop it is 140% of the stage wide so it still fills the window when a short window shrinks the stage. */}
 			<div
@@ -74,11 +74,6 @@ export default function JourneySection() {
 					{JOURNEY_COPY.cta}
 				</ScrollButton>
 			</div>
-
-			<CloudBank
-				withTrees
-				className="h-[41cqw] max-h-[303px] translate-y-0 lg:h-[16cqw]"
-			/>
 		</section>
 	);
 }
