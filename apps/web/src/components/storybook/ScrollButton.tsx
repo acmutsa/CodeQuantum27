@@ -13,7 +13,9 @@ type ScrollButtonProps = {
 };
 
 // Tri Nguyen: Figma "Scroll Button". A parchment scroll with rolled ends that replaces boxed buttons on the storybook pages.
-// On hover the ends slide out a little and the label turns gold. Reduced motion keeps the color change only.
+// On hover the ends slide out a little and the paper stretches under them so no gap opens, and the label turns gold.
+// The paper grows on a layer behind the label, so the button keeps its width and nearby items do not shift.
+// Reduced motion keeps the color change only.
 export default function ScrollButton({
 	href,
 	children,
@@ -21,11 +23,6 @@ export default function ScrollButton({
 	className,
 	ariaCurrent,
 }: ScrollButtonProps) {
-	const roll = cn(
-		"h-full w-[13px] shrink-0 bg-contain bg-no-repeat transition-transform duration-300",
-		size === "lg" && "w-[16px]",
-	);
-
 	return (
 		<SmartLink
 			href={href}
@@ -37,6 +34,27 @@ export default function ScrollButton({
 				className,
 			)}
 		>
+			<ScrollFace size={size}>{children}</ScrollFace>
+		</SmartLink>
+	);
+}
+
+// Tri Nguyen: The rolls and paper of the scroll, shared by ScrollButton and the book's page turn buttons.
+// It needs a parent with the "group" class so hover reaches it.
+export function ScrollFace({
+	size = "md",
+	children,
+}: {
+	size?: "md" | "lg";
+	children: ReactNode;
+}) {
+	const roll = cn(
+		"relative z-10 h-full w-[13px] shrink-0 bg-contain bg-no-repeat transition-transform duration-300",
+		size === "lg" && "w-[16px]",
+	);
+
+	return (
+		<>
 			<span
 				aria-hidden
 				className={cn(roll, "motion-safe:group-hover:-translate-x-1.5")}
@@ -46,13 +64,18 @@ export default function ScrollButton({
 			/>
 			<span
 				className={cn(
-					"flex items-center whitespace-nowrap bg-[length:100%_100%] px-[22px] font-grenze font-semibold text-cq-title transition-colors duration-300 group-hover:text-[#B07F22]",
+					"relative isolate flex items-center whitespace-nowrap px-[22px] font-grenze font-semibold text-cq-title transition-colors duration-300 group-hover:text-[#B07F22]",
 					size === "md" ? "text-lg" : "px-7 text-[21px]",
 				)}
-				style={{
-					backgroundImage: `url(${SCROLL_BUTTON_ART.parchment})`,
-				}}
 			>
+				{/* Tri Nguyen: The paper reaches out by the same 1.5 the rolls travel, sliding under them. */}
+				<span
+					aria-hidden
+					className="absolute inset-y-0 left-0 right-0 -z-10 bg-[length:100%_100%] transition-[left,right] duration-300 motion-safe:group-hover:-left-1.5 motion-safe:group-hover:-right-1.5"
+					style={{
+						backgroundImage: `url(${SCROLL_BUTTON_ART.parchment})`,
+					}}
+				/>
 				{children}
 			</span>
 			<span
@@ -62,6 +85,6 @@ export default function ScrollButton({
 					backgroundImage: `url(${SCROLL_BUTTON_ART.rollRight})`,
 				}}
 			/>
-		</SmartLink>
+		</>
 	);
 }

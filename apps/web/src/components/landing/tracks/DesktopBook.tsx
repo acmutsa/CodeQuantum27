@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { type CSSProperties, type ReactNode, useEffect, useRef } from "react";
-import { BOOK_ART, SCROLL_BUTTON_ART } from "@/components/storybook/assets";
+import { BOOK_ART } from "@/components/storybook/assets";
+import { ScrollFace } from "@/components/storybook/ScrollButton";
 import { cn } from "@/lib/utils/client/cn";
 import { TRACKS, TRACKS_COPY } from "../content";
 import {
@@ -341,36 +342,13 @@ function PageButton({
 	onClick: () => void;
 	children: ReactNode;
 }) {
-	const roll =
-		"h-full w-[13px] shrink-0 bg-contain bg-no-repeat transition-transform duration-300";
 	return (
 		<button
 			type="button"
 			onClick={onClick}
 			className="group inline-flex h-[52px] items-stretch drop-shadow-[0_5px_5px_rgba(61,36,64,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cq-parchment"
 		>
-			<span
-				aria-hidden
-				className={cn(roll, "motion-safe:group-hover:-translate-x-1.5")}
-				style={{
-					backgroundImage: `url(${SCROLL_BUTTON_ART.rollLeft})`,
-				}}
-			/>
-			<span
-				className="flex items-center whitespace-nowrap bg-[length:100%_100%] px-[22px] font-grenze text-lg font-semibold text-cq-title transition-colors duration-300 group-hover:text-[#B07F22]"
-				style={{
-					backgroundImage: `url(${SCROLL_BUTTON_ART.parchment})`,
-				}}
-			>
-				{children}
-			</span>
-			<span
-				aria-hidden
-				className={cn(roll, "motion-safe:group-hover:translate-x-1.5")}
-				style={{
-					backgroundImage: `url(${SCROLL_BUTTON_ART.rollRight})`,
-				}}
-			/>
+			<ScrollFace size="md">{children}</ScrollFace>
 		</button>
 	);
 }
