@@ -35,7 +35,7 @@ export const SCENERY_ART = {
 	village: `${ART_DIR}/village.webp`,
 } as const;
 
-// Tri Nguyen: The four hero clouds. Apply, Mentor, and Volunteer have their lettering painted in. Judge's curved lettering was rendered from Figma into the same image.
+// Tri Nguyen: The four hero clouds. Apply, Mentor, and Volunteer have their lettering painted in. Judges has its curved lettering rendered from Figma into the same image, with a capital uncial G so it reads clearly.
 export const CTA_CLOUD_ART = {
 	apply: `${ART_DIR}/cta-apply.webp`,
 	mentor: `${ART_DIR}/cta-mentor.webp`,

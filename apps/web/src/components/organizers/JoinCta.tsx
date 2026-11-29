@@ -3,10 +3,10 @@ import SmartLink from "@/components/storybook/SmartLink";
 import { cn } from "@/lib/utils/client/cn";
 import { CTA_COPY, ORGANIZER_IDS } from "./content";
 
-// Tri Nguyen: Figma "CTA · Take a seat in the Order". An empty plum pane with a "?" (the seat waiting for you), the title, and the volunteer button.
+// Tri Nguyen: Figma "CTA · Take a seat in the Order". An empty plum pane with a "?" (the seat waiting for you), the title, and the organizer button.
 export default function JoinCta() {
 	const titleId = `${ORGANIZER_IDS.cta}-title`;
-	// Tri Nguyen: CTA_COPY.href is null until a volunteer page exists. SmartLink then renders a plain span with a "Coming soon" tooltip that cannot be clicked.
+	// Tri Nguyen: CTA_COPY.href is null until an organizer page exists. SmartLink then renders a plain span with a "Coming soon" tooltip that cannot be clicked.
 	const isPlaceholder = CTA_COPY.href === null;
 
 	return (

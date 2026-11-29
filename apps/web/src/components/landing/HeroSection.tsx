@@ -113,7 +113,7 @@ export default function HeroSection() {
 				</p>
 			</div>
 
-			{/* Tri Nguyen: The four CTA clouds. Phones: Apply, then Mentor and Judge side by side, then Volunteer. Desktop: Apply, then a row of three that arcs (Judge sits 24px lower) and tucks 80px under Apply. */}
+			{/* Tri Nguyen: The four CTA clouds. Phones: Apply, then Mentor and Judges side by side, then Volunteer. Desktop: Apply, then a row of three that arcs (Judges sits 24px lower) and tucks 80px under Apply. */}
 			<div className="relative z-20 mt-[152px] flex flex-col items-center px-3 lg:mt-6 lg:px-0">
 				<CtaCloud
 					cloud={CTA_CLOUDS.apply}

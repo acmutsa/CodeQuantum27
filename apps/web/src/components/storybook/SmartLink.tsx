@@ -12,7 +12,7 @@ type SmartLinkProps = {
 
 // Tri Nguyen: One link component for the storybook pages.
 // Internal routes use next/link, outside links open in a new tab with noopener so the new page cannot control this one,
-// and a null href renders a "coming soon" placeholder that cannot be clicked (used by the Mentor, Judge, and Volunteer clouds until their pages exist).
+// and a null href renders a "coming soon" placeholder that cannot be clicked (used by the Mentor, Judges, and Volunteer clouds until their pages exist).
 export default function SmartLink({
 	href,
 	children,

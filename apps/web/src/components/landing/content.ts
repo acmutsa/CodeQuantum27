@@ -28,12 +28,12 @@ export type CtaCloud = {
 	href: Href;
 };
 
-// Tri Nguyen: The four hero clouds. Apply is the big one on top, the other three sit in a row under it (Judge in the middle, slightly lower).
-// To wire up Mentor, Judge, or Volunteer later, replace null with the route, for example "/mentor".
+// Tri Nguyen: The four hero clouds. Apply is the big one on top, the other three sit in a row under it (Judges in the middle, slightly lower).
+// To wire up Mentor, Judges, or Volunteer later, replace null with the route, for example "/mentor".
 export const CTA_CLOUDS = {
 	apply: { label: "Apply", art: CTA_CLOUD_ART.apply, href: ROUTES.register },
 	mentor: { label: "Mentor", art: CTA_CLOUD_ART.mentor, href: null },
-	judge: { label: "Judge", art: CTA_CLOUD_ART.judge, href: null },
+	judge: { label: "Judges", art: CTA_CLOUD_ART.judge, href: null },
 	volunteer: {
 		label: "Volunteer",
 		art: CTA_CLOUD_ART.volunteer,

@@ -34,8 +34,8 @@ export const GUILDS_COPY = {
 
 export const CTA_COPY = {
 	title: "Take a seat in the Order",
-	button: "Become a volunteer",
-	// Tri Nguyen: PLACEHOLDER. There is no volunteer page yet, so null renders a "coming soon" button. Set a route here when it exists.
+	button: "Become an organizer",
+	// Tri Nguyen: PLACEHOLDER. There is no organizer page yet, so null renders a "coming soon" button. Set a route here when it exists.
 	href: null as Href,
 } as const;
 
