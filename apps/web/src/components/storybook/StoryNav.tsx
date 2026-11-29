@@ -46,7 +46,7 @@ export default async function StoryNav({ current }: StoryNavProps) {
 						alt=""
 						width={36}
 						height={36}
-						className="size-8 rounded-lg transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:-rotate-6 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:-rotate-6 lg:size-9"
+						className="size-8 transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:-rotate-6 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:-rotate-6 lg:size-9"
 					/>
 					<span className="inline-block origin-bottom-left font-gotisch text-[22px] font-bold text-cq-title transition-[transform,color,text-shadow] duration-200 ease-out group-hover:text-cq-plum group-hover:[text-shadow:0_2px_0_rgba(215,163,61,0.4),0_0_12px_rgba(215,163,61,0.3)] group-focus-visible:text-cq-plum group-focus-visible:[text-shadow:0_2px_0_rgba(215,163,61,0.4),0_0_12px_rgba(215,163,61,0.3)] motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:scale-110 lg:text-[26px]">
 						{c.hackathonName}

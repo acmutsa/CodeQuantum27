@@ -37,7 +37,7 @@ export default function OrganizersPage() {
 					<JoinCta />
 				</Screen>
 			</main>
-			<Screen fit="flow">
+			<Screen>
 				<StoryFooter />
 			</Screen>
 		</div>

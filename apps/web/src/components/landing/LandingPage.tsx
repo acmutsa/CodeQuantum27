@@ -47,7 +47,7 @@ export default function LandingPage() {
 					<FaqSection />
 				</Screen>
 			</main>
-			<Screen fit="flow">
+			<Screen>
 				<StoryFooter />
 			</Screen>
 		</div>

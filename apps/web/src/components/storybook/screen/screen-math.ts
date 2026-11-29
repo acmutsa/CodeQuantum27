@@ -15,7 +15,7 @@ export const MIN_FIT_RATIO = 0.72;
 // Tri Nguyen: Tallest a "screen" section should be on the 1440 stage. Also used for the first zoom guess before React loads (ScreenScroll).
 export const SCREEN_TARGET_HEIGHT = 830;
 
-// Tri Nguyen: "screen" sections are scaled to fit one screen. "flow" sections (FAQ, Keepers, the guild cards, the footer) only follow the width and may be taller than the screen.
+// Tri Nguyen: "screen" sections are scaled to fit one screen. "flow" sections (FAQ, Keepers, the guild cards) only follow the width and may be taller than the screen.
 export type ScreenFit = "screen" | "flow";
 
 export type ScreenZoomInput = {
