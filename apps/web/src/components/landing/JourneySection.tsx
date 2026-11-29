@@ -43,7 +43,6 @@ export default function JourneySection() {
 
 			<ChapterHeading
 				id={HEADING_ID}
-				chapter={JOURNEY_COPY.chapter}
 				title={JOURNEY_COPY.title}
 				subtitle={JOURNEY_COPY.subtitle}
 			/>
@@ -55,7 +54,7 @@ export default function JourneySection() {
 					aria-hidden
 					className="absolute bottom-12 left-1/2 top-0 w-[18px] -translate-x-1/2 rounded-full border-x-2 border-cq-rope bg-cq-path lg:hidden"
 				>
-					<span className="absolute inset-y-2 left-1/2 -translate-x-1/2 border-l-[3px] border-dashed border-cq-gold" />
+					<span className="absolute inset-y-2 left-1/2 -translate-x-1/2 border-l-[3px] border-solid border-cq-gold" />
 				</div>
 				{/* Tri Nguyen: Desktop road. It keeps its own 1440 x 520 shape at the top of the 1440 x 540 stage. */}
 				<JourneyRoad className="absolute inset-x-0 top-0 hidden aspect-[1440/520] w-full lg:block" />

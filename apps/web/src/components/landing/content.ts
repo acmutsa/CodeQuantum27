@@ -42,7 +42,6 @@ export const CTA_CLOUDS = {
 } satisfies Record<string, CtaCloud>;
 
 export const ABOUT_COPY = {
-	chapter: "Chapter I",
 	title: "A Quest Awaits",
 	dropCap: "O",
 	lead: "nce upon a hackathon...",
@@ -88,7 +87,6 @@ export type Track = {
 };
 
 export const TRACKS_COPY = {
-	chapter: "Chapter II",
 	title: "The Book of Tracks",
 	subtitle:
 		"Turn the pages to explore each path. Drag a corner, tap a ribbon, or use the arrows.",
@@ -222,7 +220,6 @@ export const TRACKS: Track[] = [
 ];
 
 export const JOURNEY_COPY = {
-	chapter: "Chapter III",
 	title: "The Day’s Journey",
 	subtitle:
 		"From the opening horn to the final feast. Exact times are still being inked.",
@@ -266,7 +263,6 @@ export const PATRONS_COPY = {
 } as const;
 
 export const KEEPERS_COPY = {
-	chapter: "Chapter V",
 	title: "The Keepers of the Cathedral",
 	subtitle:
 		"The organizers behind CodeQuantum. Our leads keep the windows, and the rest of the Order turns the wheel.",

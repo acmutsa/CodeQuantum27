@@ -21,11 +21,7 @@ export default function AboutSection() {
 		>
 			<Decorations />
 
-			<ChapterHeading
-				id="about-title"
-				chapter={ABOUT_COPY.chapter}
-				title={ABOUT_COPY.title}
-			/>
+			<ChapterHeading id="about-title" title={ABOUT_COPY.title} />
 
 			<Reveal className="relative mx-auto mt-[50px] flex w-[calc(100%-40px)] max-w-[480px] flex-col drop-shadow-[0_12px_11px_rgba(61,35,64,0.14)] lg:z-20 lg:mt-[24px] lg:w-[calc(100%-64px)] lg:max-w-[1180px] lg:flex-row lg:drop-shadow-[0_14px_13px_rgba(61,36,64,0.12)]">
 				<ScrollPiece

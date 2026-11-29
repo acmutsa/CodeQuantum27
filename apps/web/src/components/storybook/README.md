@@ -15,7 +15,7 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 | Organizers page copy                               | `../organizers/content.ts`                                                     |
 | Links (internal, external, "coming soon")          | `SmartLink.tsx`                                                                |
 | Parchment scroll button                            | `ScrollButton.tsx`                                                             |
-| Section title ("CHAPTER II" + title)               | `ChapterHeading.tsx`                                                           |
+| Section title (title + subtitle)                   | `ChapterHeading.tsx`                                                           |
 | Gold cloud bank between sections                   | `CloudBank.tsx`                                                                |
 | Stained glass photo frame                          | `Portrait.tsx`                                                                 |
 | Top nav (desktop links, phone menu)                | `StoryNav.tsx`, `StoryNavMenu.tsx`                                             |
@@ -70,7 +70,7 @@ On desktop (1024px and wider) the landing and organizers pages move one screen a
 | Piece                     | What it does                                                                                                                                                                                                         |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `screen/Screen.tsx`       | Wraps one section. Lays it out on a 1440px stage (the Figma width) and zooms the stage so it fills the screen. Marks itself `data-active` while in view for the transition.                                          |
-| `screen/screen-math.ts`   | The zoom rule. `fit="screen"` fits width and height. `fit="flow"` (tall sections: Keepers, FAQ, guild cards, footer) fits width only and scrolls.                                                                    |
+| `screen/screen-math.ts`   | The zoom rule. `fit="screen"` fits width and height. `fit="flow"` (tall sections: Keepers, FAQ, guild cards) fits width only and scrolls.                                                                            |
 | `screen/ScreenScroll.tsx` | Put once per page. Sets a first zoom guess before React loads (no sideways flash, anchors land right), turns on snapping for that page only, and re-aligns `/#hash` links once the screens have measured themselves. |
 | `app/globals.css`         | `.cq-stage`, `.cq-screen`, `html.cq-snap` rules and the screen to screen transition.                                                                                                                                 |
 
@@ -81,6 +81,7 @@ Rules for section code:
 -   Keep decoration inside the section's own box vertically. Each stage is its own layer, so anything hanging into the next section is drawn under it.
 -   Full width backgrounds (castle art, cloud banks, trees) should reach past the stage's sides on desktop, for example `lg:inset-x-[-20cqw]`, and the section must not clip sideways on desktop (`lg:overflow-x-visible`). When a short window makes a screen shrink to fit its height, the stage is narrower than the window, and this fills the gap. The page wrapper clips at the window edge.
 -   A short section can fill the whole screen height with `lg:min-h-[var(--cq-screen-h)]` (set by `Screen`, in design px).
+-   The footer is the last screen, like the closing page of the book: it fills the screen with `lg:min-h-[var(--cq-screen-h,auto)]` and the castle art grows to fill what the brand and links leave. Outside a `Screen` the min height falls back to auto.
 -   A `fit="screen"` section should be at most `SCREEN_TARGET_HEIGHT` (830px) tall on the 1440 stage. If fitting would shrink it below 72% of the width zoom (very short windows), it scrolls instead of getting tiny text.
 
 ## Motion
@@ -88,6 +89,7 @@ Rules for section code:
 Pages fade in (`animate-cq-page-in`), sections rise in with `Reveal`, clouds bob, dragons float, and nav anchors scroll smoothly. All of it uses `motion-safe:` so "reduce motion" in the operating system turns it off.
 
 -   Header words (`StoryNav.tsx`): the wordmark and nav links lift, grow a little, and get a soft gold glow on hover or keyboard focus. With reduced motion only the color and glow change.
+-   Text ink-in (`InkText.tsx`): the hero title and every `ChapterHeading` title write themselves in letter by letter (`animate-cq-ink`, 350ms per letter, 35ms apart, whole stagger capped at 450ms). The hero plays on load, with the tagline and date fading up at 400ms and 480ms (`animate-cq-rise-quick`); section titles play once when 30% visible. Screen readers read an sr-only copy, and without JS the text stays visible.
 -   `ScrollButton.tsx`: on hover the scroll ends slide out and the paper stretches under them, so no gap shows.
 
 ## Tests

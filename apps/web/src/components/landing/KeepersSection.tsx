@@ -45,7 +45,6 @@ export default function KeepersSection() {
 
 			<ChapterHeading
 				id={HEADING_ID}
-				chapter={KEEPERS_COPY.chapter}
 				title={KEEPERS_COPY.title}
 				subtitle={
 					<span className="text-cq-muted">

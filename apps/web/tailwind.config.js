@@ -125,6 +125,19 @@ module.exports = {
 					from: { opacity: "0", transform: "translateY(24px)" },
 					to: { opacity: "1", transform: "translateY(0)" },
 				},
+				// Tri Nguyen: One letter being inked onto the page: fades in from a small blur while it rises and straightens (InkText).
+				"cq-ink": {
+					from: {
+						opacity: "0",
+						filter: "blur(4px)",
+						transform: "translateY(0.12em) rotate(-6deg)",
+					},
+					to: {
+						opacity: "1",
+						filter: "blur(0)",
+						transform: "translateY(0) rotate(0deg)",
+					},
+				},
 				// Tri Nguyen: Soft fade when a storybook page first loads, so moving between /, /organizers, /schedule, and /register never pops.
 				"cq-page-in": {
 					from: { opacity: "0" },
@@ -167,6 +180,8 @@ module.exports = {
 				"cq-drift": "cq-drift 18s ease-in-out infinite",
 				"cq-bob": "cq-bob 6s ease-in-out infinite",
 				"cq-rise": "cq-rise 0.8s ease-out both",
+				"cq-rise-quick": "cq-rise 0.4s ease-out both",
+				"cq-ink": "cq-ink 350ms cubic-bezier(0.2, 0.7, 0.3, 1) both",
 				"cq-page-in": "cq-page-in 0.45s ease-out both",
 				"cq-sword-swing":
 					"cq-sword-swing 170ms cubic-bezier(0.2, 0.9, 0.3, 1)",

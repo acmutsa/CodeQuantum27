@@ -17,7 +17,6 @@ export default function TracksSection() {
 		>
 			<ChapterHeading
 				id={HEADING_ID}
-				chapter={TRACKS_COPY.chapter}
 				title={TRACKS_COPY.title}
 				subtitle={
 					<>
