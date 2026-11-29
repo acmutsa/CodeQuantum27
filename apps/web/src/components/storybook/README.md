@@ -68,7 +68,7 @@ Notes:
 -   `organizers/OrderHeader.tsx`: night castle on lavender, `NightStars`, and the `Moon`. Its bottom fades to lavender.
 -   `organizers/CrownTier.tsx`: `NIGHT_ART.duskValley`, starting from the same lavender at the top so header and Tier I are one sky, with `NightStars` and two `Constellation`s. It fades to parchment at the bottom for the guild cards.
 -   `organizers/GuildsTier.tsx`: a few `NightStars tone="day"` in the desktop side gutters only.
--   `StoryFooter.tsx` takes `night` (default false): `NIGHT_ART.finale`, a `Moon`, a few `NightStars` and a gold glow over the castle windows. Only `/organizers` passes it, `/` and `/schedule` keep the day footer.
+-   `StoryFooter.tsx` takes `night` (default false): a `cq-ink` text area (the night nav color) with parchment links, moon gold name and copyright, `cq-gold` headings, then `NIGHT_ART.finale` fading into that ink, a few `NightStars` and a gold glow over the castle windows. No moon (the header has one). Colors live in `TONES` at the top of the file. Only `/organizers` passes it, `/` and `/schedule` keep the day footer.
 -   `NightStars` props: `count` (big stars, dots are added at 60% of that), `seed` (same seed, same sky on server and client), `clear` (share of the width kept empty in the middle), `tone` (`night` bright, `day` soft), `maxSize` (biggest star in px), `phoneShare` (share of the stars phones keep, default 0.6; pass 1 on layers that are already `lg:hidden`), `className` (places the absolute layer).
 -   Fades between the sky, the parchment and the tree lines are written as plain `bg-[linear-gradient(...theme(colors.cq.night)...)]`, not `from-cq-*`/`to-cq-*`. Some browser extensions inject Tailwind v4 `@property` rules that make Tailwind 3's gradient variables invalid, and those fades then render fully transparent (a hard seam). Plain gradients do not use those variables.
 -   `TierHeading` in `organizers/GoldDivider.tsx` takes `tone`: `night` (moonlit gold, Tier I) or `day` (old gold with a parchment glow that hides the magic road, Tier II).
@@ -93,14 +93,15 @@ On desktop (1024px and wider) both pages are laid out on the 1440px stage and zo
 
 -   `/` (`landing/LandingPage.tsx`) moves one screen at a time: each section is its own `<Screen>`, and `<ScreenScroll />` turns snapping on.
 -   A screen is the whole window high (`100svh`). The nav scrolls away, so nothing is subtracted, except on the first screen of a page (`<Screen belowNav>`: the landing hero, the /organizers page), which fills the window minus the 72px bar (`NAV_HEIGHT`) and snaps by its end so the bar shows with it.
--   `/organizers` (`organizers/OrganizersPage.tsx`) is one continuous page like the Figma frame: the whole page (header, Tier I, Tier II, the call, footer) sits in a single `<Screen fit="flow">` and `<ScreenScroll snap={false} />` keeps normal scrolling. No snapping, no screen fade, no gaps, so the night sky and the magic road run unbroken. Add new organizers sections inside that one Screen, not in a Screen of their own.
+-   `/organizers` (`organizers/OrganizersPage.tsx`) is one continuous page like the Figma frame: the page (header, Tier I, Tier II, the call) sits in a single `<Screen fit="flow" belowNav>` and `<ScreenScroll snap={false} />` keeps normal scrolling. No snapping, no screen fade, no gaps, so the night sky and the magic road run unbroken. Add new organizers sections inside that one Screen, not in a Screen of their own. The footer is the one exception: it has its own `<Screen className="bg-cq-ink">` (default `fit="screen"`), sized like the landing footer, so scrolling to the end shows the whole footer in one window and none of the call above it. The ink background fills the sides when the footer shrinks to fit a short window.
+-   The screen fade (inactive screens dim and shrink) only runs on snapping pages (`html.cq-snap` in `globals.css`), so nothing on `/organizers` ever dims.
 
 | Piece                     | What it does                                                                                                                                                                                                    |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `screen/Screen.tsx`       | Wraps one section (or the whole /organizers page). Lays it out on a 1440px stage (the Figma width) and zooms it to the screen. Marks itself `data-active` while in view for the transition.                     |
 | `screen/screen-math.ts`   | The zoom rule. `fit="screen"` fits width and height. `fit="flow"` (tall sections: Keepers, FAQ, the whole /organizers page) fits width only and scrolls.                                                        |
 | `screen/ScreenScroll.tsx` | Put once per page. Sets a first zoom guess before React loads (no sideways flash, anchors land right), turns on snapping for that page only (`snap={false}` skips it), and re-aligns `#hash` links once zoomed. |
-| `app/globals.css`         | `.cq-stage`, `.cq-screen`, `html.cq-snap` rules and the screen to screen transition.                                                                                                                            |
+| `app/globals.css`         | `.cq-stage`, `.cq-screen`, `html.cq-snap` rules and the screen to screen transition (snapping pages only).                                                                                                      |
 
 Rules for section code:
 
@@ -109,7 +110,7 @@ Rules for section code:
 -   Keep decoration inside the section's own box vertically. Each stage is its own layer, so anything hanging into the next section is drawn under it.
 -   Full width backgrounds (castle art, cloud banks, trees) should reach past the stage's sides on desktop, for example `lg:inset-x-[-20cqw]`, and the section must not clip sideways on desktop (`lg:overflow-x-visible`). When a short window makes a screen shrink to fit its height, the stage is narrower than the window, and this fills the gap. The page wrapper clips at the window edge.
 -   A short section can fill the whole screen height with `lg:min-h-[var(--cq-screen-h)]` (set by `Screen`, in design px).
--   The footer is the last screen, like the closing page of the book: it fills the screen with `lg:min-h-[var(--cq-screen-h,auto)]`. On /organizers it is already taller than that on most windows, so it just ends the page. The castle art is a fixed strip (411px on the 1440 stage, the same as the /schedule finale) and the crest, link groups, social coins (`SocialIcons.tsx`), and credit lines are centered in the space above it. Outside a `Screen` the min height falls back to auto.
+-   The footer is the last screen, like the closing page of the book: it fills the screen with `lg:min-h-[var(--cq-screen-h,auto)]`. On /organizers it is a screen of its own too (see above). The castle art is a fixed strip (411px on the 1440 stage, the same as the /schedule finale) and the crest, link groups, social coins (`SocialIcons.tsx`), and credit lines are centered in the space above it. Outside a `Screen` the min height falls back to auto.
 -   A `fit="screen"` section should be at most `SCREEN_TARGET_HEIGHT` (830px) tall on the 1440 stage. If fitting would shrink it below 72% of the width zoom (very short windows), it scrolls instead of getting tiny text.
 
 ## Motion
@@ -132,7 +133,7 @@ Checked in Chrome at 1024 x 768 (with a classic 15px scrollbar), 1280 x 720, 147
 -   No sideways scroll: `document.documentElement.scrollWidth` equals `clientWidth`.
 -   Each `.cq-screen[data-fit="screen"]` has `data-fits="true"` on a 1440 x 900 window.
 -   Mouse wheel, Page Down, Space, and the nav links (`/#about`, `/#faq` ...) each land on the start of a screen flush with the window top, also when the link is opened in a fresh tab. Scrolling back to the top shows the nav and the hero together.
--   `/organizers` never gets `html.cq-snap`, and the header guild banners land their card flush with the window top.
+-   `/organizers` never gets `html.cq-snap` and never dims, the header guild banners land their card flush with the window top, and End shows the whole night footer with none of the "Become an organizer" button.
 -   The phone layout looks the same as before.
 
 Bugs found while building this and their fixes are logged in `CQ27-debug-log.md` in the folder above the repo.
