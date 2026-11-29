@@ -87,6 +87,9 @@ Rules for section code:
 
 Pages fade in (`animate-cq-page-in`), sections rise in with `Reveal`, clouds bob, dragons float, and nav anchors scroll smoothly. All of it uses `motion-safe:` so "reduce motion" in the operating system turns it off.
 
+-   Header words (`StoryNav.tsx`): the wordmark and nav links lift, grow a little, and get a soft gold glow on hover or keyboard focus. With reduced motion only the color and glow change.
+-   `ScrollButton.tsx`: on hover the scroll ends slide out and the paper stretches under them, so no gap shows.
+
 ## Tests
 
 `pnpm --filter web test`

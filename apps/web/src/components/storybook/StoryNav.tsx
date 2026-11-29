@@ -36,18 +36,19 @@ export default async function StoryNav({ current }: StoryNavProps) {
 	return (
 		<header className="sticky top-0 z-40 h-16 border-b border-[#D9C49A] bg-cq-parchment/[0.82] backdrop-blur-[4px] lg:h-[72px]">
 			<div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 lg:px-12">
+				{/* Tri Nguyen: The wordmark and nav words pop out on hover or keyboard focus. They lift, grow a little, and get a soft gold glow so they stand off the parchment. Only transform changes, so the row never shifts, and with reduced motion only the color and glow change. */}
 				<Link
 					href={ROUTES.home}
-					className="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold"
+					className="group flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold"
 				>
 					<Image
 						src={c.icon.sm}
 						alt=""
 						width={36}
 						height={36}
-						className="size-8 rounded-lg lg:size-9"
+						className="size-8 rounded-lg transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:-rotate-6 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:-rotate-6 lg:size-9"
 					/>
-					<span className="font-gotisch text-[22px] font-bold text-cq-title lg:text-[26px]">
+					<span className="inline-block origin-bottom-left font-gotisch text-[22px] font-bold text-cq-title transition-[transform,color,text-shadow] duration-200 ease-out group-hover:text-cq-plum group-hover:[text-shadow:0_2px_0_rgba(215,163,61,0.4),0_0_12px_rgba(215,163,61,0.3)] group-focus-visible:text-cq-plum group-focus-visible:[text-shadow:0_2px_0_rgba(215,163,61,0.4),0_0_12px_rgba(215,163,61,0.3)] motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:scale-110 lg:text-[26px]">
 						{c.hackathonName}
 					</span>
 				</Link>
@@ -63,7 +64,7 @@ export default async function StoryNav({ current }: StoryNavProps) {
 							ariaCurrent={
 								current === link.href ? "page" : undefined
 							}
-							className="font-grenze text-[19px] font-medium text-cq-muted transition-colors hover:text-cq-plum aria-[current=page]:font-semibold aria-[current=page]:text-cq-plum"
+							className="inline-block origin-bottom rounded-sm font-grenze text-[19px] font-medium text-cq-muted transition-[transform,color,text-shadow] duration-200 ease-out hover:text-cq-plum hover:[text-shadow:0_2px_0_rgba(215,163,61,0.4),0_0_12px_rgba(215,163,61,0.3)] focus-visible:text-cq-plum focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold focus-visible:[text-shadow:0_2px_0_rgba(215,163,61,0.4),0_0_12px_rgba(215,163,61,0.3)] aria-[current=page]:font-semibold aria-[current=page]:text-cq-plum motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-110 motion-safe:focus-visible:-translate-y-0.5 motion-safe:focus-visible:scale-110"
 						>
 							{link.label}
 						</SmartLink>
