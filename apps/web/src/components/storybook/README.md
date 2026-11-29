@@ -20,6 +20,7 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 | Stained glass photo frame                          | `Portrait.tsx`                                                                 |
 | Top nav (desktop links, phone menu)                | `StoryNav.tsx`, `StoryNavMenu.tsx`                                             |
 | Footer with the castle on the lake                 | `StoryFooter.tsx`                                                              |
+| Night sky stars, constellation, crescent moon      | `NightStars.tsx` (placement math `placeSkyStars` in `sparkle-math.ts`)         |
 
 ## Routing
 
@@ -55,6 +56,17 @@ Notes:
 -   A `null` href anywhere means "not built yet". `SmartLink` renders it as a non-clickable "Coming soon" item instead of a dead link.
 -   Outside links always open in a new tab with `rel="noopener noreferrer"`.
 -   `/contact` and `/pass` require sign in (they are not in `publicRoutes`).
+
+## Night sky (/organizers)
+
+`/organizers` sits under a night sky (Figma "Ultimate" mockup), in the same hand-inked style as the rest of the book.
+
+-   Art: `NIGHT_ART` in `assets.ts` (`castle`, `duskValley`, `finale`), night recolors of the day art. The sky lavender is `#8F75A3`, moonlit gold text `#F6E3A8`.
+-   `organizers/OrderHeader.tsx`: night castle on lavender, `NightStars`, and the `Moon`. Its bottom fades to lavender.
+-   `organizers/CrownTier.tsx`: `NIGHT_ART.duskValley`, starting from the same lavender at the top so header and Tier I are one sky, with `NightStars` and two `Constellation`s. It fades to parchment at the bottom for the guild cards.
+-   `organizers/GuildsTier.tsx`: a few `NightStars tone="day"` in the desktop side gutters only.
+-   `NightStars` props: `count` (big stars, dots are added at 60% of that), `seed` (same seed, same sky on server and client), `clear` (share of the width kept empty in the middle), `tone` (`night` bright, `day` soft), `className` (places the absolute layer). Phones show only the first 60% of the stars.
+-   `TierHeading` in `organizers/GoldDivider.tsx` takes `tone`: `night` (moonlit gold, Tier I) or `day` (old gold with a parchment glow that hides the magic road, Tier II).
 
 ## Organizer photos
 
