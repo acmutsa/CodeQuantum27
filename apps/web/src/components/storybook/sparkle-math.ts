@@ -103,3 +103,35 @@ export function placeSparkles(
 	}
 	return placements;
 }
+
+export type SkyStar = {
+	// Tri Nguyen: Center as a percent of the layer box (0 to 100).
+	x: number;
+	y: number;
+	size: number;
+	// Tri Nguyen: Negative twinkle delay in seconds, so the stars are already out of step on load.
+	delay: number;
+};
+
+// Tri Nguyen: R2 low discrepancy steps. Any first few stars of the list are already spread over the whole box, so phones can show just the first ones.
+const R2_X = 0.7548776662;
+const R2_Y = 0.569840291;
+
+// Tri Nguyen: Seeded stars for a night sky layer, sizes from min to max (skewed small). clear keeps that share of the width empty in the middle, for titles.
+export function placeSkyStars(
+	count: number,
+	seed: number,
+	{ min = 11, max = 34, clear = 0 } = {},
+): SkyStar[] {
+	return Array.from({ length: count }, (_, i) => {
+		const u = (seeded(seed, 5) + i * R2_X) % 1;
+		const v = (seeded(seed, 6) + i * R2_Y) % 1;
+		const x = u * (1 - clear);
+		return {
+			x: round((x < (1 - clear) / 2 ? x : x + clear) * 100),
+			y: round(v * 100),
+			size: Math.round(min + seeded(i, seed + 7) ** 2 * (max - min)),
+			delay: -round(seeded(i, seed + 8) * 2.4),
+		};
+	});
+}

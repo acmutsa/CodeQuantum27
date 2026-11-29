@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 	SPARKLE_INNER_RATIO,
 	SPARKLE_SIZES,
+	placeSkyStars,
 	placeSparkles,
 	sparklePoints,
 } from "./sparkle-math";
@@ -46,5 +47,31 @@ describe("sparkle placement", () => {
 
 	it("is the same every time", () => {
 		expect(placeSparkles(800, line)).toEqual(placeSparkles(800, line));
+	});
+});
+
+describe("sky stars", () => {
+	it("is the same on every call (server and client match)", () => {
+		expect(placeSkyStars(10, 3)).toEqual(placeSkyStars(10, 3));
+	});
+
+	it("stays in the box, in the size range, and out of the clear middle", () => {
+		const stars = placeSkyStars(40, 1, { min: 11, max: 34, clear: 0.4 });
+		stars.forEach(({ x, y, size, delay }) => {
+			expect(x).toBeGreaterThanOrEqual(0);
+			expect(x).toBeLessThanOrEqual(100);
+			expect(x <= 30 || x >= 70).toBe(true);
+			expect(y).toBeGreaterThanOrEqual(0);
+			expect(y).toBeLessThan(100);
+			expect(size).toBeGreaterThanOrEqual(11);
+			expect(size).toBeLessThanOrEqual(34);
+			expect(delay).toBeLessThanOrEqual(0);
+		});
+	});
+
+	it("spreads even the first few stars over both halves", () => {
+		const firstFive = placeSkyStars(5, 2).map((s) => s.x);
+		expect(firstFive.some((x) => x < 50)).toBe(true);
+		expect(firstFive.some((x) => x >= 50)).toBe(true);
 	});
 });
