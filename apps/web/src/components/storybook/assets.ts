@@ -35,6 +35,13 @@ export const SCENERY_ART = {
 	village: `${ART_DIR}/village.webp`,
 } as const;
 
+// Tri Nguyen: Night recolors of the day art (darker, cooler, plum) made to match the Figma "Ultimate" mockup for /organizers.
+export const NIGHT_ART = {
+	castle: `${ART_DIR}/castle-night.webp`,
+	duskValley: `${ART_DIR}/dusk-valley-night.webp`,
+	finale: `${ART_DIR}/finale-night.webp`,
+} as const;
+
 // Tri Nguyen: The four hero clouds. Apply, Mentor, and Volunteer have their lettering painted in. Judges has its curved lettering rendered from Figma into the same image, with a capital uncial G so it reads clearly.
 export const CTA_CLOUD_ART = {
 	apply: `${ART_DIR}/cta-apply.webp`,
