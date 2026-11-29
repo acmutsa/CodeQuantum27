@@ -19,7 +19,8 @@ export default function OrganizersPage() {
 		<div
 			className={`${grenze.variable} ${grenzeGotisch.variable} w-full overflow-x-clip bg-cq-parchment font-grenze text-cq-ink motion-safe:animate-cq-page-in`}
 		>
-			<StoryNav current={ROUTES.organizers} />
+			{/* Tri Nguyen: Dark nav to match the night sky. */}
+			<StoryNav current={ROUTES.organizers} tone="night" />
 			{/* Tri Nguyen: Official MLH trust badge, required on the site. Keep every z-index on this page below the badge (z-50). */}
 			<MLHBadge />
 			<ScreenScroll snap={false} />

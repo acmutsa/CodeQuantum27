@@ -64,6 +64,7 @@ Notes:
 `/organizers` sits under a night sky (Figma "Ultimate" mockup), in the same hand-inked style as the rest of the book.
 
 -   Art: `NIGHT_ART` in `assets.ts` (`castle`, `duskValley`, `finale`), night recolors of the day art. The sky lavender is `cq-night` (`#8F75A3`), moonlit gold text `cq-moon` (`#F6E3A8`), both in `tailwind.config.js`.
+-   Nav: `StoryNav tone="night"` (see Top nav).
 -   `organizers/OrderHeader.tsx`: night castle on lavender, `NightStars`, and the `Moon`. Its bottom fades to lavender.
 -   `organizers/CrownTier.tsx`: `NIGHT_ART.duskValley`, starting from the same lavender at the top so header and Tier I are one sky, with `NightStars` and two `Constellation`s. It fades to parchment at the bottom for the guild cards.
 -   `organizers/GuildsTier.tsx`: a few `NightStars tone="day"` in the desktop side gutters only.
@@ -79,6 +80,8 @@ Names, roles, and LinkedIn handles in `order.ts` are placeholders from Figma. To
 ## Top nav
 
 `StoryNav.tsx` is a normal bar at the top of every storybook page (`/`, `/organizers`, `/schedule`, `/register`). It is not sticky: it scrolls away with the page at every width. So anchors and sections need no `scroll-mt-*` or `scroll-padding-top` for it; do not add them back. The phone menu (`StoryNavMenu.tsx`) opens as a panel right under the bar (the bar is `relative`). Its height (`h-16`, `lg:h-[72px]`) only matters to the first desktop screen (see Desktop screens).
+
+`StoryNav` takes `tone`: `day` (default, parchment bar) or `night` (dark `cq-ink` bar, muted gold border, parchment links, moon gold for hover and the current page). Only `/organizers` passes `tone="night"`; the phone menu button and panel follow the same tone. Colors live in the `TONES` maps at the top of `StoryNav.tsx` and `StoryNavMenu.tsx`.
 
 ## MLH badge
 
