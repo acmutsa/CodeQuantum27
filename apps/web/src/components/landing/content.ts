@@ -263,7 +263,7 @@ export const PATRONS_COPY = {
 } as const;
 
 export const KEEPERS_COPY = {
-	title: "The Keepers of the Cathedral",
+	title: "The Keepers of the Order",
 	subtitle:
 		"The organizers behind CodeQuantum. Our leads keep the windows, and the rest of the Order turns the wheel.",
 	leadsDivider: "The Crown & the Guild Leads",

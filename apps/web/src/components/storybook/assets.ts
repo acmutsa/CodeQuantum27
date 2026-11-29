@@ -29,7 +29,6 @@ export const SCENERY_ART = {
 	driftCloudB: `${ART_DIR}/drift-cloud-2.webp`,
 	duskValley: `${ART_DIR}/dusk-valley.webp`,
 	pennants: `${ART_DIR}/pennants.webp`,
-	cathedral: `${ART_DIR}/cathedral.webp`,
 	village: `${ART_DIR}/village.webp`,
 	thornRoses: `${ART_DIR}/thorn-roses.webp`,
 } as const;

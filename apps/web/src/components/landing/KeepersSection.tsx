@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Reveal from "@/components/schedule/sky/Reveal";
-import { SCENERY_ART } from "@/components/storybook/assets";
 import ChapterHeading from "@/components/storybook/ChapterHeading";
+import NightStars, { Constellation } from "@/components/storybook/NightStars";
+import NightValley from "@/components/storybook/NightValley";
 import { ROUTES, SECTION_IDS } from "@/components/storybook/routes";
 import ScrollButton from "@/components/storybook/ScrollButton";
 import { KEEPERS_COPY } from "./content";
@@ -12,53 +12,65 @@ import OrderWheel from "./keepers/OrderWheel";
 
 const HEADING_ID = "keepers-heading";
 
-// Tri Nguyen: Chapter V, Figma "Organizers · Keepers of the Cathedral" (desktop 183:332, mobile 184:336).
-// A faded cathedral behind everything, the six lead windows, the turning Order wheel, a link to /organizers, and the locked "Join the Order" seat.
+// Tri Nguyen: Chapter V, Figma "Organizers · Keepers of the Cathedral" (desktop 183:332, mobile 184:336), now under the /organizers night sky instead of the cathedral.
+// The six lead windows, the turning Order wheel, a link to /organizers, and the locked "Join the Order" seat.
 export default function KeepersSection() {
 	return (
 		<section
 			id={SECTION_IDS.keepers}
 			aria-labelledby={HEADING_ID}
-			className="relative overflow-x-clip bg-cq-parchment pb-24 pt-16 lg:pb-[120px] lg:pt-[90px]"
+			className="relative overflow-x-clip bg-cq-parchment pb-24 pt-16 lg:overflow-x-visible lg:pb-[120px] lg:pt-[90px]"
 		>
-			{/* Tri Nguyen: Backdrop. Cathedral at 22% under a parchment wash that fades it out at the top and bottom, plus a warm glow behind the windows. */}
-			<div
-				aria-hidden
-				className="pointer-events-none absolute left-1/2 top-[250px] aspect-[900/1242] w-[min(100%,900px)] -translate-x-1/2 opacity-[0.22] lg:top-[150px]"
-			>
-				<Image
-					src={SCENERY_ART.cathedral}
-					alt=""
-					fill
-					sizes="(min-width: 900px) 900px, 100vw"
-					className="object-contain"
+			{/* Tri Nguyen: The title and the lead windows sit under the same inked night sky as the /organizers Crown. The sky melts in from the parchment above and back out before the Order wheel, which stays on parchment. */}
+			<div className="relative">
+				<NightValley
+					className="inset-x-0 -bottom-12 -top-16 lg:-bottom-16 lg:-top-[90px]"
+					fades={
+						<>
+							<div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(to_bottom,theme(colors.cq.parchment)_15%,transparent)] lg:h-[220px]" />
+							<div className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_bottom,transparent,theme(colors.cq.parchment)_85%)] lg:h-[220px]" />
+						</>
+					}
+				>
+					<NightStars
+						count={10}
+						seed={27}
+						clear={0.6}
+						className="inset-x-3 top-[140px] h-[40%] lg:top-[200px]"
+					/>
+					<Constellation className="left-1 top-6 w-[80px] lg:left-[70px] lg:top-[110px] lg:w-[220px]" />
+					<Constellation
+						flip
+						className="right-1 top-6 w-[80px] lg:right-[70px] lg:top-[110px] lg:w-[220px]"
+					/>
+				</NightValley>
+				{/* Tri Nguyen: Moonlit glow behind the title and a parchment wash behind the windows and plaques, so the plum names and roles read over the dark hills. */}
+				<div
+					aria-hidden
+					className="pointer-events-none absolute -top-6 left-1/2 h-[340px] w-[min(100%,560px)] -translate-x-1/2 bg-[radial-gradient(closest-side,theme(colors.cq.parchment)_45%,transparent)] lg:-top-10 lg:h-[320px] lg:w-[1100px]"
 				/>
-			</div>
-			<div
-				aria-hidden
-				className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#F6ECD6_0%,rgba(246,236,214,0.2)_18%,rgba(246,236,214,0.2)_80%,#F6ECD6_100%)]"
-			/>
-			<div
-				aria-hidden
-				className="pointer-events-none absolute left-1/2 top-[300px] h-[360px] w-[min(100%,620px)] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,224,150,0.45),transparent)] lg:top-[374px] lg:h-[460px]"
-			/>
+				<div
+					aria-hidden
+					className="pointer-events-none absolute inset-x-0 bottom-0 top-[22%] mx-auto w-[400px] max-w-full rounded-[45%] bg-cq-parchment/85 blur-3xl lg:top-[40%] lg:w-[1300px]"
+				/>
 
-			<ChapterHeading
-				id={HEADING_ID}
-				title={KEEPERS_COPY.title}
-				subtitle={
-					<span className="text-cq-muted">
-						{KEEPERS_COPY.subtitle}
-					</span>
-				}
-			/>
+				<ChapterHeading
+					id={HEADING_ID}
+					title={KEEPERS_COPY.title}
+					subtitle={
+						<span className="text-cq-muted">
+							{KEEPERS_COPY.subtitle}
+						</span>
+					}
+				/>
 
-			<GoldDivider
-				label={KEEPERS_COPY.leadsDivider}
-				className="mt-8 lg:mt-14"
-			/>
-			<div className="mt-12 lg:mt-[68px]">
-				<LeadWindows />
+				<GoldDivider
+					label={KEEPERS_COPY.leadsDivider}
+					className="mt-8 lg:mt-14"
+				/>
+				<div className="mt-12 lg:mt-[68px]">
+					<LeadWindows />
+				</div>
 			</div>
 
 			<GoldDivider
