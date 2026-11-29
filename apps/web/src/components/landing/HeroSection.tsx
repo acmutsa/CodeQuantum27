@@ -1,21 +1,29 @@
 import Image from "next/image";
-import {
-	DRAGON_ART,
-	SCENERY_ART,
-	SHARED_ART,
-} from "@/components/storybook/assets";
+import { DRAGON_ART, SHARED_ART } from "@/components/storybook/assets";
 import InkText from "@/components/storybook/InkText";
+import TreeLine, { type Tree } from "@/components/storybook/TreeLine";
 import { CTA_CLOUDS, HERO_COPY } from "./content";
 import CtaCloud from "./hero/CtaCloud";
 
-// Tri Nguyen: Figma stacks three copies of the gold cloud bank (two on top of each other, one shifted right) so the puffs look thick and uneven. Values are left offsets in cqw of the 1440 stage.
-// Tri Nguyen: The two full width copies are repeated mirrored just left and right of the stage, so the bank keeps its thickness, without a seam, in the gap beside a stage that a short window has shrunk.
-const BANK_LAYERS = [
-	...[-2.8, 11.8, -2.8].map((left) => ({ left, mirror: false })),
-	...[-110.8, -110.8, 105.2, 105.2].map((left) => ({ left, mirror: true })),
+// Tri Nguyen: Tree line along the bottom of the hero. Thick at the sides, a few small trees in the middle so the CTA clouds and the scroll hint stay clear.
+const HERO_TREES: readonly Tree[] = [
+	{ art: "right", x: -14, w: 12, y: 18, flip: true, back: true },
+	{ art: "left", x: 6, w: 10, y: 22, back: true },
+	{ art: "right", x: 27, w: 6, y: 10, back: true },
+	{ art: "left", x: 36, w: 5, y: 6, flip: true, back: true },
+	{ art: "right", x: 59, w: 5, y: 6, flip: true, back: true },
+	{ art: "left", x: 68, w: 6, y: 10, back: true },
+	{ art: "left", x: 84, w: 10, y: 22, flip: true, back: true },
+	{ art: "right", x: 102, w: 12, y: 18, back: true },
+	{ art: "left", x: -24, w: 14 },
+	{ art: "left", x: -6, w: 15 },
+	{ art: "right", x: 7, w: 12, flip: true },
+	{ art: "left", x: 16, w: 9, y: 4, flip: true },
+	{ art: "left", x: 75, w: 9, y: 4 },
+	{ art: "right", x: 81, w: 12 },
+	{ art: "left", x: 91, w: 15, flip: true },
+	{ art: "right", x: 110, w: 14, flip: true },
 ];
-// Tri Nguyen: How far desktop backdrops reach past each side of the stage. The stage is never narrower than 72% of the window, so 20cqw covers the gap.
-const BLEED = 20;
 
 // Tri Nguyen: Mask that fades the bottom of an image to transparent so its edge never shows as a hard line.
 const fadeOut = (from: string) => ({
@@ -24,7 +32,7 @@ const fadeOut = (from: string) => ({
 });
 
 // Tri Nguyen: Top of the landing page (Figma "Hero", desktop 182:247, mobile 182:452). Starts right under the sticky StoryNav.
-// Castle art with a parchment wash, the title, two dragons, the four CTA clouds, then the gold cloud bank with trees.
+// Castle art with a parchment wash, the title, two dragons, the four CTA clouds, then a line of trees.
 // Keep every z-index at z-30 or below so the nav (z-40) and the MLH badge (z-50) stay on top.
 export default function HeroSection() {
 	return (
@@ -152,68 +160,9 @@ export default function HeroSection() {
 				</div>
 			</div>
 
-			{/* Tri Nguyen: Gold cloud bank across the bottom with the tree clusters peeking out behind it. Phones: the art (2880 x 560) at 210% of the screen.
-			Desktop: 108% of the stage, cut to its top 210px so the bank is the bottom edge of the first screen, and overlapping the CTA row by 100px. */}
-			<div
-				aria-hidden
-				className="pointer-events-none relative z-10 mt-9 h-[41cqw] lg:-mt-[100px] lg:h-[210px]"
-			>
-				<div className="absolute bottom-[48%] left-[-3.6%] aspect-[448/541] w-[42%] lg:bottom-[50px] lg:left-[-0.7%] lg:w-[15.5%]">
-					<Image
-						src={SCENERY_ART.treesLeft}
-						alt=""
-						fill
-						sizes="(min-width: 1024px) 16vw, 42vw"
-						className="object-contain object-bottom"
-					/>
-				</div>
-				<div className="absolute bottom-[47%] right-[-5.9%] aspect-[426/422] w-[33.6%] lg:bottom-[77px] lg:right-[-0.8%] lg:w-[13.4%]">
-					<Image
-						src={SCENERY_ART.treesRight}
-						alt=""
-						fill
-						sizes="(min-width: 1024px) 15vw, 34vw"
-						className="object-contain object-bottom"
-					/>
-				</div>
-				{/* Tri Nguyen: One mask over all the layers. Masking each layer on its own made the spots where they overlap fade less, which showed as a box at the bottom. */}
-				<div
-					className="absolute inset-y-0 hidden lg:block"
-					style={{
-						...fadeOut("62%"),
-						left: `-${BLEED}cqw`,
-						right: `-${BLEED}cqw`,
-					}}
-				>
-					{BANK_LAYERS.map(({ left, mirror }, index) => (
-						<div
-							key={index}
-							className={`absolute inset-y-0 w-[108cqw] ${mirror ? "-scale-x-100" : ""}`}
-							style={{ left: `${BLEED + left}cqw` }}
-						>
-							<Image
-								src={SHARED_ART.cloudBank}
-								alt=""
-								fill
-								sizes="108vw"
-								className="object-cover object-top"
-							/>
-						</div>
-					))}
-				</div>
-				{/* Tri Nguyen: Phones use a single, larger layer like the mobile frame. */}
-				<div
-					className="absolute left-[-60%] top-0 aspect-[2880/560] w-[210%] lg:hidden"
-					style={fadeOut("62%")}
-				>
-					<Image
-						src={SHARED_ART.cloudBank}
-						alt=""
-						fill
-						sizes="210vw"
-						className="object-cover"
-					/>
-				</div>
+			{/* Tri Nguyen: Tree line as the bottom edge of the first screen. Phones: below the CTA clouds. Desktop: 250px tall, tucked 140px behind the CTA row. */}
+			<div className="pointer-events-none relative z-10 -mt-6 h-[52cqw] lg:-mt-[140px] lg:h-[250px]">
+				<TreeLine trees={HERO_TREES} />
 			</div>
 			<p className="absolute inset-x-0 bottom-[48px] z-20 hidden text-center font-grenze text-lg italic text-cq-muted lg:block">
 				{HERO_COPY.scrollHint}
