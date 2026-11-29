@@ -13,7 +13,7 @@ import OrderHeader from "./OrderHeader";
 // Tri Nguyen: /organizers page (Figma "Organizers Page v2 · Illustrated banners", desktop and mobile). Rendered by app/organizers/page.tsx.
 // Order: header with guild banners, Tier I (directors), Tier II (guilds joined by the magic road), the organizer call, then the night footer (StoryFooter night, only this page uses it).
 // All people come from storybook/order.ts and all wording from ./content.ts.
-// Tri Nguyen: Desktop shows one section per screen (storybook/screen). The guild cards and the footer are taller than a screen, so they scroll as "flow" sections.
+// Tri Nguyen: Desktop is one continuous page like the Figma frame: everything sits on a single 1440 flow stage zoomed by width, with no snapping and no screen fade, so the sky and the magic road run unbroken.
 export default function OrganizersPage() {
 	return (
 		<div
@@ -22,22 +22,14 @@ export default function OrganizersPage() {
 			<StoryNav current={ROUTES.organizers} />
 			{/* Tri Nguyen: Official MLH trust badge, required on the site. Keep every z-index on this page below the badge (z-50). */}
 			<MLHBadge />
-			<ScreenScroll />
-			<main>
-				<Screen>
+			<ScreenScroll snap={false} />
+			<Screen fit="flow">
+				<main>
 					<OrderHeader />
-				</Screen>
-				<Screen>
 					<CrownTier />
-				</Screen>
-				<Screen fit="flow">
 					<GuildsTier />
-				</Screen>
-				<Screen>
 					<JoinCta />
-				</Screen>
-			</main>
-			<Screen>
+				</main>
 				<StoryFooter night />
 			</Screen>
 		</div>
