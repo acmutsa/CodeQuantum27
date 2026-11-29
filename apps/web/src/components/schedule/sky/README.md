@@ -17,7 +17,11 @@ Events come from the admin events page (`/admin/events`). Hidden events are filt
 
 ## Castle finale
 
-`FinaleTransition.tsx` is the castle and lake landscape at the bottom of the page, matching Figma v4. The path runs behind the mountains and ends at the castle. That spacing is set by `FINALE_SPACE` and `PATH_END_LIFT` in `sky-layout.ts`.
+`FinaleTransition.tsx` is the castle and lake landscape at the bottom of the page, matching Figma v4. The path runs behind the mountains and ends at the castle. That spacing is set by `FINALE_SPACE` and `PATH_END_LIFT` in `sky-layout.ts`. Its last strip of foreground rocks fades (CSS mask) into the footer below.
+
+## Footer
+
+The page uses the same `StoryFooter` as the landing page (crest, link groups, social coins, credits) with `landscape={false}`, because this page already ends on the finale castle where the road stops. The road has no dots on it at the events, only the gold swirls beside it.
 
 ## Animations
 

@@ -4,8 +4,8 @@ import MLHBadge from "@/components/landing/MLHBadge";
 import { SCHEDULE_COPY } from "./content";
 import DayHeader from "./DayHeader";
 import { grenze, grenzeGotisch } from "./fonts";
-import ScheduleFooter from "./ScheduleFooter";
 import ScheduleHero from "./ScheduleHero";
+import StoryFooter from "@/components/storybook/StoryFooter";
 import StoryNav from "@/components/storybook/StoryNav";
 import { ROUTES } from "@/components/storybook/routes";
 import { buildHackDay } from "./schedule-data";
@@ -50,7 +50,8 @@ export default async function SkySchedulePage() {
 				)}
 			</main>
 
-			<ScheduleFooter />
+			{/* Tri Nguyen: Same footer as the landing page (crest, links, social coins, credits), minus its castle strip: the magic road already ends at this page's finale castle just above it. */}
+			<StoryFooter landscape={false} />
 		</div>
 	);
 }
