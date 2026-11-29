@@ -35,18 +35,18 @@ export default function CrownTier() {
 				/>
 			</NightValley>
 			{/* Tri Nguyen: Dark cloud bands are the transitions, drawn after the valley and before the text so they sit over the art but under every title and plaque.
-			One is centered on the header's inked edge, the other on the valley's end, where the parchment starts (its lower puffs stay clear of the Tier II label). */}
+			One is centered on the header's inked edge. The other sits a little above the valley's end so that end still falls inside the band's solid middle while its lower puffs stay clear of the Tier II label. */}
 			<CloudBank
 				night
 				className="bottom-auto top-0 -translate-y-1/2 lg:-translate-y-1/2"
 			/>
 			<CloudBank
 				night
-				className="bottom-auto top-[calc(100%+28px)] -translate-y-1/2 lg:top-[calc(100%+68px)] lg:-translate-y-1/2"
+				className="bottom-auto top-[calc(100%+22px)] -translate-y-1/2 lg:top-[calc(100%+50px)] lg:-translate-y-1/2"
 			/>
 
 			{/* Tri Nguyen: No wash behind the directors. The plaques are moonlit gold (MOONLIT_TEXT) so they read on the valley. The top padding clears the lower puffs of the header cloud band. */}
-			<div className="relative pt-8 lg:pt-[76px]">
+			<div className="relative pt-11 lg:pt-[112px]">
 				<TierHeading id={`${ORGANIZER_IDS.crown}-title`} tone="night">
 					{CROWN_COPY.tier}
 				</TierHeading>
