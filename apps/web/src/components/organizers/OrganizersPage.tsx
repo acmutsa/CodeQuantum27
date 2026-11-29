@@ -13,7 +13,8 @@ import OrderHeader from "./OrderHeader";
 // Tri Nguyen: /organizers page (Figma "Organizers Page v2 · Illustrated banners", desktop and mobile). Rendered by app/organizers/page.tsx.
 // Order: header with guild banners, Tier I (directors), Tier II (guilds joined by the magic road), the organizer call, then the night footer (StoryFooter night, only this page uses it).
 // All people come from storybook/order.ts and all wording from ./content.ts.
-// Tri Nguyen: Desktop is one continuous page like the Figma frame: everything sits on a single 1440 flow stage zoomed by width, with no snapping and no screen fade, so the sky and the magic road run unbroken.
+// Tri Nguyen: Desktop is one continuous page like the Figma frame: the page sits on a single 1440 flow stage zoomed by width, with no snapping and no screen fade, so the sky and the magic road run unbroken.
+// The footer gets its own fit="screen" Screen like the landing one, so the end of the page shows the whole footer in one window and nothing of the call above it.
 export default function OrganizersPage() {
 	return (
 		<div
@@ -31,6 +32,9 @@ export default function OrganizersPage() {
 					<GuildsTier />
 					<JoinCta />
 				</main>
+			</Screen>
+			{/* Tri Nguyen: Night color behind the footer stage too, so a footer shrunk to fit a short window has no parchment bands beside it. */}
+			<Screen className="bg-cq-ink">
 				<StoryFooter night />
 			</Screen>
 		</div>

@@ -19,7 +19,7 @@ type ScreenProps = {
 	className?: string;
 };
 
-// Tri Nguyen: One snap stop on the desktop landing page, wrapped around each top level section (see ScreenScroll for the page side). /organizers wraps its whole page in one flow Screen instead.
+// Tri Nguyen: One snap stop on the desktop landing page, wrapped around each top level section (see ScreenScroll for the page side). /organizers wraps its page in one flow Screen and its footer in another.
 // Desktop: the section is laid out on the 1440px stage (.cq-stage in globals.css) and zoomed to fill the screen, recalculated on resize and when its content changes height (an FAQ opening).
 // It also marks itself data-active while it is the screen in view, which drives the slide-in transition in globals.css.
 // Phones: zoom stays 1 and the stage is full width, so the mobile layout is untouched. .cq-stage is also a size container, so sections use cqw instead of vw.
@@ -62,7 +62,7 @@ export default function Screen({
 		resize.observe(stageEl);
 		window.addEventListener("resize", update);
 
-		// Tri Nguyen: Active while the section crosses the middle of the screen. A single page tall Screen (/organizers) always does, so it never dims.
+		// Tri Nguyen: Active while the section crosses the middle of the screen. Only snapping pages (html.cq-snap) dim the inactive ones.
 		const view = new IntersectionObserver(
 			([entry]) => {
 				screenEl.dataset.active = String(entry.isIntersecting);
