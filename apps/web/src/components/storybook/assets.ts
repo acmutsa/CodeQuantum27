@@ -44,7 +44,7 @@ export const NIGHT_ART = {
 export const CTA_CLOUD_ART = {
 	apply: `${ART_DIR}/cta-apply.webp`,
 	mentor: `${ART_DIR}/cta-mentor.webp`,
-	judge: `${ART_DIR}/cta-judge.webp`,
+	judge: `${ART_DIR}/cta-judges.webp`,
 	volunteer: `${ART_DIR}/cta-volunteer.webp`,
 } as const;
 
