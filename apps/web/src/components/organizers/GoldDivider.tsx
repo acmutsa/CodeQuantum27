@@ -25,33 +25,45 @@ type TierHeadingProps = {
 	id: string;
 	children: string;
 	className?: string;
+	// Tri Nguyen: night is moonlit gold for labels over the dark sky (Tier I), day is the old gold on parchment.
+	tone?: "day" | "night";
 };
 
-// Tri Nguyen: Figma "Tier" label ("— ✦ TIER I · THE CROWN ✦ —"). It is the <h2> of each tier. The parchment pill hides the magic road where they cross.
-export function TierHeading({ id, children, className }: TierHeadingProps) {
+// Tri Nguyen: Figma "Tier" label ("— ✦ TIER I · THE CROWN ✦ —"). It is the <h2> of each tier. No pill: the night sky and magic road show around it.
+export function TierHeading({
+	id,
+	children,
+	className,
+	tone = "day",
+}: TierHeadingProps) {
+	const night = tone === "night";
+	const line = cn(
+		"h-0.5 w-6 shrink-0 sm:w-12",
+		night ? "bg-[#F6E3A8]" : "bg-cq-gold",
+	);
+	const star = cn("size-2 lg:size-2.5", night && "fill-[#F6E3A8]");
+
 	return (
 		<div
 			className={cn(
-				"relative z-10 mx-auto flex w-fit max-w-full items-center gap-2 rounded-lg bg-cq-parchment px-3.5 py-1.5 lg:gap-3",
+				"relative z-10 mx-auto flex w-fit max-w-full items-center gap-2 lg:gap-3",
+				night && "[filter:drop-shadow(0_1px_2px_rgba(40,24,48,0.6))]",
 				className,
 			)}
 		>
-			<span
-				aria-hidden
-				className="h-0.5 w-6 shrink-0 bg-cq-gold sm:w-12"
-			/>
-			<GoldStar className="size-2 lg:size-2.5" />
+			<span aria-hidden className={line} />
+			<GoldStar className={star} />
 			<h2
 				id={id}
-				className="whitespace-nowrap font-grenze text-sm font-semibold uppercase tracking-[0.2em] text-[#B07F22] lg:text-[17px]"
+				className={cn(
+					"whitespace-nowrap font-grenze text-sm font-semibold uppercase tracking-[0.2em] lg:text-[17px]",
+					night ? "text-[#F6E3A8]" : "text-[#B07F22]",
+				)}
 			>
 				{children}
 			</h2>
-			<GoldStar className="size-2 lg:size-2.5" />
-			<span
-				aria-hidden
-				className="h-0.5 w-6 shrink-0 bg-cq-gold sm:w-12"
-			/>
+			<GoldStar className={star} />
+			<span aria-hidden className={line} />
 		</div>
 	);
 }
