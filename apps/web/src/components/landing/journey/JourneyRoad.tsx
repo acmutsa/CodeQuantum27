@@ -2,6 +2,7 @@
 
 import { useId, useRef } from "react";
 import { useScrollDrawProgress } from "@/components/schedule/sky/useScrollDrawProgress";
+import MagicSparkles from "@/components/storybook/MagicSparkles";
 import { cn } from "@/lib/utils/client/cn";
 import { ROAD } from "./layout";
 
@@ -15,7 +16,9 @@ export default function JourneyRoad({ className }: JourneyRoadProps) {
 	const svgRef = useRef<SVGSVGElement>(null);
 	const progress = useScrollDrawProgress(svgRef);
 	// Tri Nguyen: useId gives colons, which break url(#id) in some browsers, so strip them.
-	const maskId = `journey-road-${useId().replace(/:/g, "")}`;
+	const id = useId().replace(/:/g, "");
+	const maskId = `journey-road-${id}`;
+	const glowId = `journey-glow-${id}`;
 
 	return (
 		<svg
@@ -34,17 +37,36 @@ export default function JourneyRoad({ className }: JourneyRoadProps) {
 				width={ROAD.width}
 				height={ROAD.height}
 			>
+				{/* Tri Nguyen: 64 wide so the blurred glow edges are not cut off. */}
 				<path
 					d={ROAD.path}
 					stroke="white"
-					strokeWidth={40}
+					strokeWidth={64}
 					strokeLinecap="round"
 					pathLength={1}
 					strokeDasharray="1 2"
 					strokeDashoffset={1 - progress}
 				/>
 			</mask>
+			{/* Tri Nguyen: Figma "Magic glow" (organizers Branches frame): gold, opacity 0.25, layer blur 10 (stdDeviation 5). Figma draws it 28 wide under an 18 road, 5px past the rope on each side, so here it is 22 + 10. */}
+			<filter
+				id={glowId}
+				filterUnits="userSpaceOnUse"
+				x={-40}
+				y={-40}
+				width={ROAD.width + 80}
+				height={ROAD.height + 80}
+			>
+				<feGaussianBlur stdDeviation={5} />
+			</filter>
 			<g mask={`url(#${maskId})`} strokeLinecap="round">
+				<path
+					d={ROAD.path}
+					className="stroke-cq-gold"
+					strokeWidth={32}
+					opacity={0.25}
+					filter={`url(#${glowId})`}
+				/>
 				{/* Tri Nguyen: The rope is a slightly wider stroke under the cream road, so 2px of it shows on both edges. */}
 				<path
 					d={ROAD.path}
@@ -57,6 +79,16 @@ export default function JourneyRoad({ className }: JourneyRoadProps) {
 					strokeWidth={22}
 				/>
 			</g>
+			{/* Tri Nguyen: Outside the mask (it would clip them), so each sparkle fades in once the draw-in reaches it instead. */}
+			<MagicSparkles
+				d={ROAD.path}
+				progress={progress}
+				offset={36}
+				spacing={150}
+				sizeScale={1.6}
+				avoid={[...ROAD.markers]}
+				avoidRadius={48}
+			/>
 		</svg>
 	);
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
+import MagicSparkles from "@/components/storybook/MagicSparkles";
 import { LANE_WIDTH, type SkyLayout } from "./sky-layout";
 import { useScrollDrawProgress } from "./useScrollDrawProgress";
 
@@ -16,6 +17,7 @@ const SWIRL_PATH =
 export default function WindingPath({ layout }: WindingPathProps) {
 	const svgRef = useRef<SVGSVGElement>(null);
 	const progress = useScrollDrawProgress(svgRef);
+	const glowId = `sky-road-glow-${useId().replace(/:/g, "")}`;
 
 	// Tri Nguyen: pathLength={1} lets one number control how much is drawn. Offset 1 hides it, 0 shows it all.
 	// Tri Nguyen: The gap is 2 (not 1) so no zero length dash is left at the ends, which would show as a round dot before scrolling.
@@ -34,7 +36,28 @@ export default function WindingPath({ layout }: WindingPathProps) {
 			height={layout.height}
 			viewBox={`0 0 ${LANE_WIDTH} ${layout.height}`}
 			fill="none"
+			overflow="visible"
 		>
+			{/* Tri Nguyen: Figma "Magic glow" (organizers Branches frame): gold, opacity 0.25, layer blur 10 (stdDeviation 5). Figma draws it 28 wide under an 18 road, 5px past the rope on each side, so here it is 36 + 10. It draws in with the road. */}
+			<filter
+				id={glowId}
+				filterUnits="userSpaceOnUse"
+				x={-40}
+				y={-40}
+				width={LANE_WIDTH + 80}
+				height={layout.height + 80}
+			>
+				<feGaussianBlur stdDeviation={5} />
+			</filter>
+			<path
+				d={layout.path}
+				className="stroke-cq-gold"
+				strokeWidth={46}
+				strokeLinecap="round"
+				opacity={0.25}
+				filter={`url(#${glowId})`}
+				{...drawProps}
+			/>
 			<path
 				d={layout.path}
 				className="stroke-cq-path"
@@ -56,6 +79,15 @@ export default function WindingPath({ layout }: WindingPathProps) {
 				className="stroke-cq-rope"
 				strokeWidth={2}
 				{...drawProps}
+			/>
+
+			{/* Tri Nguyen: Gold sparkles beside the road that appear as it draws in, kept clear of the event markers and their swirls. */}
+			<MagicSparkles
+				d={layout.path}
+				progress={progress}
+				offset={40}
+				avoid={layout.markers}
+				avoidRadius={60}
 			/>
 
 			{layout.markers.map((marker, index) => (

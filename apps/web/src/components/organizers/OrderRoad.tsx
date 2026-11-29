@@ -1,6 +1,6 @@
 import { type CSSProperties, useId } from "react";
 import { cn } from "@/lib/utils/client/cn";
-import { GoldStar } from "./GoldDivider";
+import Sparkle from "@/components/storybook/Sparkle";
 
 // Tri Nguyen: The "magic road" from Figma "Branches": a cream road (#FFFDF3) with rope edges (#E2CC9C) and a soft gold glow, like the schedule page's WindingPath.
 // Each piece is an inline SVG with a viewBox. Stretchy pieces use preserveAspectRatio="none" and non-scaling strokes, so the road keeps its width while the curves follow the layout.
@@ -11,7 +11,7 @@ type RoadSvgProps = {
 	paths: string[];
 	// Tri Nguyen: true = fill the parent box and stretch the curves with it. false = draw at the viewBox size.
 	stretch?: boolean;
-	// Tri Nguyen: Width of the cream road in px (Figma: 18 on desktop, 13 on phones). The rope shows 2.5px on each side and the glow 5px past that.
+	// Tri Nguyen: Width of the cream road in px (Figma: 18 on desktop, 13 on phones). The rope shows 2.5px on each side and the glow 5px past that (Figma "Magic glow": 28 wide on the 18 road).
 	road?: number;
 	className?: string;
 };
@@ -64,13 +64,10 @@ function RoadSvg({
 				width={width + 80}
 				height={height + 80}
 			>
-				<feGaussianBlur stdDeviation="4" />
+				{/* Tri Nguyen: Figma "Magic glow" (organizers Branches frame): #D7A33D, opacity 0.25, layer blur 10, which is stdDeviation 5 here. */}
+				<feGaussianBlur stdDeviation="5" />
 			</filter>
-			<g
-				filter={`url(#${glowId})`}
-				opacity={0.25}
-				className="motion-safe:animate-pulse"
-			>
+			<g filter={`url(#${glowId})`} opacity={0.25}>
 				{layer("#D7A33D", road + 10)}
 			</g>
 			{layer("#E2CC9C", road + 5)}
@@ -79,22 +76,29 @@ function RoadSvg({
 	);
 }
 
-// Tri Nguyen: Tiny twinkling star placed on top of a road piece. left and top are CSS lengths (px or %).
-function Sparkle({
+// Tri Nguyen: Figma "Sparkle" (organizers Branches frame) placed beside a road piece, centered on left and top (CSS lengths, px or %).
+// These pieces stretch with preserveAspectRatio="none", so the stars sit in HTML on top instead of inside the SVG, where they would get squashed. index staggers the twinkle.
+function RoadSparkle({
+	size,
+	index,
 	style,
-	className,
 }: {
+	size: 10 | 12 | 14 | 16;
+	index: number;
 	style: CSSProperties;
-	className?: string;
 }) {
 	return (
-		<GoldStar
-			className={cn(
-				"absolute size-3.5 -translate-x-1/2 -translate-y-1/2 motion-safe:animate-pulse lg:size-4",
-				className,
-			)}
+		<span
+			aria-hidden
+			className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
 			style={style}
-		/>
+		>
+			<Sparkle
+				size={size}
+				className="block"
+				style={{ animationDelay: `${-((index * 0.37) % 2.4)}s` }}
+			/>
+		</span>
 	);
 }
 
@@ -124,12 +128,15 @@ function Swirl({ className }: { className?: string }) {
 // Tri Nguyen: Desktop, end of the Tier I screen. The two roads leave the directors (190px each side of center) and run down off the screen. CrownTier fades them out.
 export function CrownRoadStart() {
 	return (
-		<RoadSvg
-			width={420}
-			height={80}
-			paths={["M20 0V80", "M400 0V80"]}
-			className="mx-auto"
-		/>
+		<div className="relative mx-auto w-[420px]">
+			<RoadSvg
+				width={420}
+				height={80}
+				paths={["M20 0V80", "M400 0V80"]}
+			/>
+			<RoadSparkle size={12} index={0} style={{ left: 46, top: 22 }} />
+			<RoadSparkle size={10} index={1} style={{ left: 372, top: 58 }} />
+		</div>
 	);
 }
 
@@ -147,8 +154,9 @@ export function CrownRoadDesktop() {
 					"M210 73V101",
 				]}
 			/>
-			<Sparkle style={{ left: 50, top: 33 }} />
-			<Sparkle style={{ left: 380, top: 43 }} className="lg:size-3" />
+			<RoadSparkle size={14} index={0} style={{ left: 50, top: 33 }} />
+			<RoadSparkle size={12} index={1} style={{ left: 380, top: 43 }} />
+			<RoadSparkle size={10} index={2} style={{ left: 236, top: 88 }} />
 		</div>
 	);
 }
@@ -194,15 +202,28 @@ export function GuildFan() {
 			/>
 			<Swirl className="-top-2 left-[calc(50%-72px)]" />
 			<Swirl className="-top-2 left-[calc(50%+44px)]" />
-			{FAN_ENDS.map((x) => (
-				<Sparkle
+			{/* Tri Nguyen: One sparkle beside the end of each branch, alternating sides, plus one beside each outer curve. */}
+			{FAN_ENDS.map((x, index) => (
+				<RoadSparkle
 					key={x}
+					index={index}
+					size={([16, 12, 14, 10] as const)[index]}
 					style={{
-						left: `calc(${(x / 1324) * 100}% + 26px)`,
-						top: 80,
+						left: `calc(${(x / 1324) * 100}% ${index % 2 === 0 ? "+" : "-"} 26px)`,
+						top: index % 2 === 0 ? 82 : 92,
 					}}
 				/>
 			))}
+			<RoadSparkle
+				size={12}
+				index={4}
+				style={{ left: `${(380 / 1324) * 100}%`, top: 36 }}
+			/>
+			<RoadSparkle
+				size={12}
+				index={5}
+				style={{ left: `${(944 / 1324) * 100}%`, top: 36 }}
+			/>
 		</div>
 	);
 }
@@ -219,7 +240,11 @@ export function CardLink({ flip }: { flip: boolean }) {
 					flip ? "M46 0C0 25 92 49 46 74" : "M46 0C92 25 0 49 46 74",
 				]}
 			/>
-			<Sparkle style={{ left: flip ? 80 : 12, top: 37 }} />
+			<RoadSparkle
+				size={12}
+				index={flip ? 1 : 0}
+				style={{ left: flip ? 80 : 12, top: 37 }}
+			/>
 		</div>
 	);
 }

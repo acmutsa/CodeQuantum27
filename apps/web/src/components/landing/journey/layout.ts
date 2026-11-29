@@ -7,6 +7,12 @@ export const ROAD = {
 	width: 1440,
 	height: 520,
 	path: "M720 0C720 64 640 82 600 136C560 160 620 197 760 209C900 221 880 266 840 286C800 332 600 360 600 416C600 478 700 499 720 520",
+	// Tri Nguyen: Centers of the three numeral markers on the road (points of the path above), so sparkles can keep clear of them.
+	markers: [
+		{ x: 600, y: 136 },
+		{ x: 840, y: 286 },
+		{ x: 600, y: 416 },
+	],
 } as const;
 
 export type StopPlacement = {

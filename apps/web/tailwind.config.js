@@ -171,6 +171,11 @@ module.exports = {
 						transform: "scale(1.4) rotate(45deg)",
 					},
 				},
+				// Tri Nguyen: Gold sparkles beside the magic roads gently brighten and grow, then settle back.
+				"cq-twinkle": {
+					"0%, 100%": { opacity: "0.55", transform: "scale(0.85)" },
+					"50%": { opacity: "1", transform: "scale(1.1)" },
+				},
 			},
 			animation: {
 				"accordion-down": "accordion-down 0.2s ease-out",
@@ -188,6 +193,7 @@ module.exports = {
 				"cq-staff-cast": "cq-staff-cast 180ms ease-out",
 				"cq-slash": "cq-slash 140ms steps(4, end) forwards",
 				"cq-spark": "cq-spark 320ms ease-out forwards",
+				"cq-twinkle": "cq-twinkle 2.4s ease-in-out infinite",
 			},
 			fontFamily: {
 				oswald: ["var(--font-oswald)"],
