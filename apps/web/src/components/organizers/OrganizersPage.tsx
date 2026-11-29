@@ -33,8 +33,8 @@ export default function OrganizersPage() {
 					<JoinCta />
 				</main>
 			</Screen>
-			{/* Tri Nguyen: Night color behind the footer stage too, so a footer shrunk to fit a short window has no parchment bands beside it. */}
-			<Screen className="bg-cq-ink">
+			{/* Tri Nguyen: No screen color, the page parchment shows beside a footer shrunk to fit a short window and matches its text area. */}
+			<Screen>
 				<StoryFooter night />
 			</Screen>
 		</div>
