@@ -21,14 +21,16 @@ export default function KeepersSection() {
 			aria-labelledby={HEADING_ID}
 			className="relative overflow-x-clip bg-cq-parchment pb-24 pt-16 lg:overflow-x-visible lg:pb-[120px] lg:pt-[90px]"
 		>
-			{/* Tri Nguyen: The title and the lead windows sit under the same inked night sky as the /organizers Crown. The sky melts in from the parchment above and back out before the Order wheel, which stays on parchment. */}
+			{/* Tri Nguyen: The title and the lead windows sit under the same inked night sky as the /organizers Crown. The sky melts in from the parchment above and back out before the Order wheel, which stays on parchment.
+				No parchment glow behind the text, so the valley stays visible; the text on the sky is moonlit gold instead (night).
+				The fades are short and the sky runs past the plaques, so the gold text never sits on the light fade. */}
 			<div className="relative">
 				<NightValley
-					className="inset-x-0 -bottom-12 -top-16 lg:-bottom-16 lg:-top-[90px]"
+					className="inset-x-0 -bottom-[104px] -top-16 lg:-bottom-[128px] lg:-top-[90px]"
 					fades={
 						<>
-							<div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(to_bottom,theme(colors.cq.parchment)_15%,transparent)] lg:h-[220px]" />
-							<div className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_bottom,transparent,theme(colors.cq.parchment)_85%)] lg:h-[220px]" />
+							<div className="absolute inset-x-0 top-0 h-16 bg-[linear-gradient(to_bottom,theme(colors.cq.parchment)_15%,transparent)] lg:h-[100px]" />
+							<div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_bottom,transparent,theme(colors.cq.parchment)_85%)] lg:h-[120px]" />
 						</>
 					}
 				>
@@ -44,29 +46,17 @@ export default function KeepersSection() {
 						className="right-1 top-6 w-[80px] lg:right-[70px] lg:top-[110px] lg:w-[220px]"
 					/>
 				</NightValley>
-				{/* Tri Nguyen: Moonlit glow behind the title and a parchment wash behind the windows and plaques, so the plum names and roles read over the dark hills. */}
-				<div
-					aria-hidden
-					className="pointer-events-none absolute -top-6 left-1/2 h-[340px] w-[min(100%,560px)] -translate-x-1/2 bg-[radial-gradient(closest-side,theme(colors.cq.parchment)_45%,transparent)] lg:-top-10 lg:h-[320px] lg:w-[1100px]"
-				/>
-				<div
-					aria-hidden
-					className="pointer-events-none absolute inset-x-0 bottom-0 top-[22%] mx-auto w-[400px] max-w-full rounded-[45%] bg-cq-parchment/85 blur-3xl lg:top-[40%] lg:w-[1300px]"
-				/>
-
 				<ChapterHeading
 					id={HEADING_ID}
 					title={KEEPERS_COPY.title}
-					subtitle={
-						<span className="text-cq-muted">
-							{KEEPERS_COPY.subtitle}
-						</span>
-					}
+					subtitle={KEEPERS_COPY.subtitle}
+					night
 				/>
 
 				<GoldDivider
 					label={KEEPERS_COPY.leadsDivider}
 					className="mt-8 lg:mt-14"
+					night
 				/>
 				<div className="mt-12 lg:mt-[68px]">
 					<LeadWindows />
@@ -75,7 +65,7 @@ export default function KeepersSection() {
 
 			<GoldDivider
 				label={KEEPERS_COPY.orderDivider}
-				className="mt-14 lg:mt-20"
+				className="mt-24 lg:mt-28"
 			/>
 			<div className="mt-6 lg:mt-10">
 				<OrderWheel />

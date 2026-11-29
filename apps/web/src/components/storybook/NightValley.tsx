@@ -3,6 +3,10 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils/client/cn";
 import { NIGHT_ART } from "./assets";
 
+// Tri Nguyen: Moonlit gold for text drawn straight on the valley. The gold glow lifts it off the dark hills and the thin dark shadow keeps it readable on the lighter sky.
+export const MOONLIT_TEXT =
+	"text-cq-moon [text-shadow:0_0_12px_rgba(247,209,115,0.55),0_1px_2px_rgba(46,27,51,0.7)]";
+
 const SIZES = "(min-width: 1024px) 100vw, 960px";
 const STAGE = "absolute inset-y-0 left-0 w-full lg:left-[20cqw] lg:w-[100cqw]";
 const MIRROR = "absolute inset-y-0 hidden w-[100cqw] -scale-x-100 lg:block";

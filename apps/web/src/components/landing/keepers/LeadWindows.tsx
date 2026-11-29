@@ -4,6 +4,7 @@ import {
 	LANDING_WINDOWS,
 	type Organizer,
 } from "@/components/storybook/order";
+import { MOONLIT_TEXT } from "@/components/storybook/NightValley";
 import Portrait from "@/components/storybook/Portrait";
 import { cn } from "@/lib/utils/client/cn";
 
@@ -75,12 +76,22 @@ function LeadWindow({
 					/>
 				</div>
 			</div>
-			{/* Tri Nguyen: Plaque under the sill. A little wider than the window, like Figma. */}
+			{/* Tri Nguyen: Plaque under the sill. A little wider than the window, like Figma. Moonlit gold because the windows sit on the night sky. */}
 			<figcaption className="-mx-5 mt-4 flex flex-col items-center gap-0.5 text-center">
-				<span className="whitespace-nowrap font-gotisch text-[21px] font-bold leading-tight text-cq-title lg:text-2xl">
+				<span
+					className={cn(
+						"whitespace-nowrap font-gotisch text-[21px] font-bold leading-tight lg:text-2xl",
+						MOONLIT_TEXT,
+					)}
+				>
 					{person.name}
 				</span>
-				<span className="whitespace-nowrap font-grenze text-sm italic text-cq-muted lg:text-base">
+				<span
+					className={cn(
+						"whitespace-nowrap font-grenze text-sm italic lg:text-base",
+						MOONLIT_TEXT,
+					)}
+				>
 					{person.role}
 				</span>
 			</figcaption>
