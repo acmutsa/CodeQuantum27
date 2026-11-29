@@ -41,7 +41,7 @@ export default function OrderHeader() {
 					clear={0.5}
 					className="inset-x-[20cqw] top-[110px] hidden h-[420px] lg:block"
 				/>
-				<Moon className="right-3 top-[120px] size-9 lg:right-[calc(20cqw+210px)] lg:top-[56px] lg:size-[86px]" />
+				<Moon className="right-[12%] top-[176px] size-9 lg:right-[calc(20cqw+210px)] lg:top-[56px] lg:size-[86px]" />
 			</div>
 
 			<div className="mx-auto max-w-[1440px] px-5 pt-[18px] lg:px-14 lg:pt-7">
