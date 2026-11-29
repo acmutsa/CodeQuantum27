@@ -25,7 +25,7 @@ export default function OrderHeader() {
 					sizes="(min-width: 1024px) 100vw, 1040px"
 					className="object-cover object-top"
 				/>
-				<div className="absolute inset-x-0 bottom-0 h-[180px] bg-gradient-to-b from-cq-night/0 to-cq-night lg:h-[260px]" />
+				<div className="absolute inset-x-0 bottom-0 h-[180px] bg-[linear-gradient(to_bottom,transparent,theme(colors.cq.night)_70%)] lg:h-[280px]" />
 				<div className="absolute left-1/2 top-6 h-[300px] w-[420px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(246,236,214,0.8),rgba(246,236,214,0.5)_60%,rgba(246,236,214,0))] lg:top-[40px] lg:h-[440px] lg:w-[1100px]" />
 				{/* Tri Nguyen: The phone title fills the width, so phone stars keep to thin strips at the sides, above the moon and the banners. */}
 				<NightStars

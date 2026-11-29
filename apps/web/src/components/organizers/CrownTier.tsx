@@ -55,7 +55,7 @@ export default function CrownTier() {
 						className={SKY_IMAGE}
 					/>
 				</div>
-				<div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-cq-night to-cq-night/0 lg:h-[90px]" />
+				<div className="absolute inset-x-0 top-0 h-20 bg-[linear-gradient(to_bottom,theme(colors.cq.night)_25%,transparent)] lg:h-[160px]" />
 				<div className="absolute inset-y-0 left-0 w-full lg:left-[20cqw] lg:w-[100cqw]">
 					<NightStars
 						count={14}
@@ -70,7 +70,7 @@ export default function CrownTier() {
 					/>
 				</div>
 				{/* Tri Nguyen: The last stretch is solid parchment, so the sky melts into the guild cards with no edge. */}
-				<div className="absolute inset-x-0 bottom-0 h-[160px] bg-gradient-to-b from-cq-parchment/0 via-cq-parchment/90 via-65% to-cq-parchment to-85% lg:h-[260px]" />
+				<div className="absolute inset-x-0 bottom-0 h-[160px] bg-[linear-gradient(to_bottom,transparent,theme(colors.cq.parchment/90%)_65%,theme(colors.cq.parchment)_85%)] lg:h-[260px]" />
 			</div>
 
 			<div className="relative pt-3 lg:pt-8">
