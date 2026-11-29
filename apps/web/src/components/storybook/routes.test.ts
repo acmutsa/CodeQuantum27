@@ -1,11 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 
-// Tri Nguyen: config reads env and Next.js modules, so tests use a tiny stand in with the two links routes.ts needs.
+// Tri Nguyen: config reads env and Next.js modules, so tests use a tiny stand in with the social links routes.ts needs.
 vi.mock("config", () => ({
 	default: {
 		links: {
 			discord: "https://discord.gg/example",
 			instagram: "https://instagram.com/example",
+			twitter: "https://twitter.com/example",
+			facebook: "https://facebook.com/example",
+			github: "https://github.com/example",
 		},
 	},
 }));

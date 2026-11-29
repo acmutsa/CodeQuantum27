@@ -29,7 +29,13 @@ export const SECTION_IDS = {
 export const EXTERNAL_LINKS = {
 	discord: c.links.discord,
 	instagram: c.links.instagram,
+	twitter: c.links.twitter,
+	facebook: c.links.facebook,
+	github: c.links.github,
 	codeOfConduct: "https://mlh.io/code-of-conduct",
+	acm: "https://acmutsa.org/",
+	openSource: "https://github.com/acmutsa/CodeQuantum27",
+	hackkit: "https://github.com/acmutsa/HackKit",
 } as const;
 
 // Tri Nguyen: A link target, or null for a button that is not wired up yet (it renders as "coming soon" instead of a dead link).

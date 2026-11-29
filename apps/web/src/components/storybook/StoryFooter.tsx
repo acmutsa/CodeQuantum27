@@ -3,54 +3,114 @@ import Image from "next/image";
 import { SHARED_ART } from "./assets";
 import { EXTERNAL_LINKS, ROUTES } from "./routes";
 import SmartLink from "./SmartLink";
+import SocialIcons from "./SocialIcons";
 
-// Tri Nguyen: Footer links from Figma "Footer · Finale". External ones open in a new tab (SmartLink).
-const FOOTER_LINKS = [
-	{ label: "Schedule", href: ROUTES.schedule },
-	{ label: "Hacker Pass", href: ROUTES.pass },
-	{ label: "Discord", href: EXTERNAL_LINKS.discord },
-	{ label: "Instagram", href: EXTERNAL_LINKS.instagram },
-	{ label: "Code of Conduct", href: EXTERNAL_LINKS.codeOfConduct },
-	{ label: "Contact", href: ROUTES.contact },
-];
+// Tri Nguyen: Footer link groups, laid out like the RowdyHacks footer. External ones open in a new tab (SmartLink).
+const LINK_GROUPS = [
+	{
+		title: "Resources",
+		links: [
+			{ label: "Register", href: ROUTES.register },
+			{ label: "FAQ", href: ROUTES.faq },
+			{ label: "Schedule", href: ROUTES.schedule },
+			{ label: "Code of Conduct", href: EXTERNAL_LINKS.codeOfConduct },
+			{ label: "Contact", href: ROUTES.contact },
+			{ label: "ACM UTSA", href: EXTERNAL_LINKS.acm },
+		],
+	},
+	{
+		title: "Links",
+		links: [
+			{ label: "Open Source", href: EXTERNAL_LINKS.openSource },
+			{ label: "Hacker Pass", href: ROUTES.pass },
+		],
+	},
+] as const;
 
-// Tri Nguyen: Last chapter of the storybook pages. Brand and links on parchment, then the castle on the lake from the schedule finale with the copyright pill on top.
-// Desktop: inside a Screen the footer is the closing page of the book. It fills the screen (--cq-screen-h from Screen), the brand and links sit in the upper part, and the castle art grows to fill the rest.
-// Without a Screen (the var is unset) the min height falls back to auto and the art keeps its own aspect ratio, so it reads as a normal footer.
+const LINK_CLASS =
+	"rounded-sm underline-offset-4 hover:text-cq-title hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cq-parchment";
+
+// Tri Nguyen: Last chapter of the storybook pages. Crest and name, two link groups and the social coins on parchment, then the credit and copyright lines, then the castle on the lake as a short strip along the bottom.
+// Desktop: inside a Screen the footer is the closing page of the book. It fills the screen (--cq-screen-h from Screen), the castle strip keeps the same size it has at the end of /schedule, and the text is centered in the space above it.
+// Without a Screen (the var is unset) the min height falls back to auto, so it reads as a normal footer.
+// Phone: everything stacks in the middle, with the two link groups side by side.
 export default function StoryFooter() {
 	return (
 		<footer className="relative overflow-hidden bg-cq-parchment lg:flex lg:min-h-[var(--cq-screen-h,auto)] lg:flex-col lg:overflow-visible">
-			<div className="relative z-10 flex flex-col items-center gap-4 px-5 pt-12 lg:gap-10 lg:pb-4 lg:pt-[110px]">
-				<div className="flex items-center gap-2.5 lg:gap-5">
-					<Image
-						src={c.icon.sm}
-						alt=""
-						width={64}
-						height={64}
-						className="size-9 lg:size-16"
-					/>
-					<p className="font-gotisch text-[28px] font-bold text-cq-title lg:text-[60px] lg:leading-none">
+			<div className="relative z-10 flex flex-col items-center gap-9 px-5 pb-6 pt-12 lg:flex-auto lg:justify-center lg:gap-12 lg:px-[120px] lg:pb-6 lg:pt-20">
+				<div className="flex w-full max-w-[1100px] flex-col items-center gap-9 lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-20 lg:gap-y-8">
+					<div className="flex items-center gap-3 lg:col-start-1 lg:row-start-1 lg:gap-5">
+						{/* Tri Nguyen: The crest is a square plum badge, so it stays square with no rounding. */}
+						<Image
+							src={c.icon.md}
+							alt=""
+							width={128}
+							height={128}
+							className="size-12 lg:size-[84px]"
+						/>
+						<p className="font-gotisch text-[34px] font-bold leading-none text-cq-title lg:text-[68px]">
+							{c.hackathonName}
+						</p>
+					</div>
+
+					<nav
+						aria-label="Footer"
+						className="grid grid-cols-2 gap-x-12 gap-y-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:gap-x-20"
+					>
+						{LINK_GROUPS.map((group) => (
+							<div key={group.title}>
+								{/* Tri Nguyen: A darker gold than cq-gold so the small heading stays readable on parchment. */}
+								<h2 className="font-grenze text-sm font-semibold uppercase tracking-[0.18em] text-[#9E6E1A] lg:text-base">
+									{group.title}
+								</h2>
+								<ul className="mt-3 flex flex-col gap-2 font-grenze text-base font-medium text-cq-plum lg:mt-4 lg:gap-2.5 lg:text-xl">
+									{group.links.map((link) => (
+										<li key={link.label}>
+											<SmartLink
+												href={link.href}
+												className={LINK_CLASS}
+											>
+												{link.label}
+											</SmartLink>
+										</li>
+									))}
+								</ul>
+							</div>
+						))}
+					</nav>
+
+					<SocialIcons className="flex items-center gap-3 lg:col-start-1 lg:row-start-2 lg:gap-4" />
+				</div>
+
+				<div className="flex flex-col items-center gap-1 text-center font-grenze text-sm text-cq-muted lg:gap-1.5 lg:text-base">
+					<p>
+						Created with{" "}
+						<SmartLink
+							href={EXTERNAL_LINKS.hackkit}
+							className={`font-semibold text-cq-plum underline ${LINK_CLASS}`}
+						>
+							HackKit
+						</SmartLink>
+					</p>
+					<p>
+						{/* Tri Nguyen: Screen readers hear "code and love" instead of the symbols. */}
+						Made with{" "}
+						<span aria-hidden className="font-semibold">
+							&lt;/&gt; &amp;{" "}
+							<span className="text-cq-plum">♥</span>
+						</span>
+						<span className="sr-only">code and love</span> @{" "}
 						{c.hackathonName}
 					</p>
+					<p className="mt-1 font-bold text-cq-title lg:text-lg">
+						© {new Date().getFullYear()} {c.hackathonName} · ACM
+						UTSA
+					</p>
 				</div>
-				<nav aria-label="Footer">
-					<ul className="flex flex-wrap justify-center gap-x-8 gap-y-2 font-grenze text-[15px] font-medium text-cq-plum lg:gap-x-14 lg:gap-y-3 lg:text-[22px]">
-						{FOOTER_LINKS.map((link) => (
-							<li key={link.label}>
-								<SmartLink
-									href={link.href}
-									className="underline-offset-4 hover:underline"
-								>
-									{link.label}
-								</SmartLink>
-							</li>
-						))}
-					</ul>
-				</nav>
 			</div>
 
-			{/* Tri Nguyen: On desktop the art box takes the rest of the page height, and the art reaches 20cqw past each side so it meets the window edges when the screen shrinks to fit a short window. */}
-			<div className="relative -mt-2 aspect-[1700/411] min-h-[220px] w-full lg:-mt-4 lg:flex-auto">
+			{/* Tri Nguyen: The castle strip is 411px tall on the 1440 stage, like the /schedule finale, and does not grow. On desktop the art reaches 20cqw past each side so it meets the window edges when the screen shrinks to fit a short window. */}
+			<div className="relative aspect-[1440/411] min-h-[150px] w-full shrink-0 lg:min-h-0">
 				<div
 					aria-hidden
 					className="absolute inset-0 lg:inset-x-[-20cqw]"
@@ -60,7 +120,7 @@ export default function StoryFooter() {
 						alt=""
 						fill
 						sizes="100vw"
-						className="object-cover object-top"
+						className="object-cover object-bottom"
 						style={{
 							maskImage:
 								"linear-gradient(to bottom, transparent, black 22%)",
@@ -69,9 +129,6 @@ export default function StoryFooter() {
 						}}
 					/>
 				</div>
-				<p className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-cq-title/90 px-4 py-1.5 font-grenze text-[13px] text-[#FFF7E5] lg:bottom-8 lg:px-6 lg:py-2 lg:text-lg">
-					© {new Date().getFullYear()} {c.hackathonName} · ACM UTSA
-				</p>
 			</div>
 		</footer>
 	);

@@ -47,7 +47,8 @@ Where each button goes:
 | Organizers page: Back to the realm    | `/`                                                                                                                 |
 | Organizers page: Become a volunteer   | Placeholder ("Coming soon")                                                                                         |
 | LinkedIn coins                        | `https://www.linkedin.com/in/<handle>` (new tab)                                                                    |
-| Footer                                | Schedule, Hacker Pass (`/pass`), Discord, Instagram, Code of Conduct (MLH), Contact (`/contact`)                    |
+| Footer: Resources                     | Register, FAQ (`/#faq`), Schedule, Code of Conduct (MLH), Contact (`/contact`), ACM UTSA (new tab)                  |
+| Footer: Links and socials             | Open Source (CodeQuantum27 repo), Hacker Pass (`/pass`), X, Instagram, Facebook, GitHub, Discord, HackKit credit    |
 
 Notes:
 
@@ -81,7 +82,7 @@ Rules for section code:
 -   Keep decoration inside the section's own box vertically. Each stage is its own layer, so anything hanging into the next section is drawn under it.
 -   Full width backgrounds (castle art, cloud banks, trees) should reach past the stage's sides on desktop, for example `lg:inset-x-[-20cqw]`, and the section must not clip sideways on desktop (`lg:overflow-x-visible`). When a short window makes a screen shrink to fit its height, the stage is narrower than the window, and this fills the gap. The page wrapper clips at the window edge.
 -   A short section can fill the whole screen height with `lg:min-h-[var(--cq-screen-h)]` (set by `Screen`, in design px).
--   The footer is the last screen, like the closing page of the book: it fills the screen with `lg:min-h-[var(--cq-screen-h,auto)]` and the castle art grows to fill what the brand and links leave. Outside a `Screen` the min height falls back to auto.
+-   The footer is the last screen, like the closing page of the book: it fills the screen with `lg:min-h-[var(--cq-screen-h,auto)]`. The castle art is a fixed strip (411px on the 1440 stage, the same as the /schedule finale) and the crest, link groups, social coins (`SocialIcons.tsx`), and credit lines are centered in the space above it. Outside a `Screen` the min height falls back to auto.
 -   A `fit="screen"` section should be at most `SCREEN_TARGET_HEIGHT` (830px) tall on the 1440 stage. If fitting would shrink it below 72% of the width zoom (very short windows), it scrolls instead of getting tiny text.
 
 ## Motion
