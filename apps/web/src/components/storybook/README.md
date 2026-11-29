@@ -79,16 +79,19 @@ Names, roles, and LinkedIn handles in `order.ts` are placeholders from Figma. To
 
 The official `MLHBadge` (from `components/landing/MLHBadge.tsx`) renders right after the nav, as MLH requires. Keep z-indexes on these pages at `z-30` or below (nav is `z-40`, badge is `z-50`).
 
-## One screen at a time (desktop)
+## Desktop screens (landing snaps, organizers flows)
 
-On desktop (1024px and wider) the landing and organizers pages move one screen at a time. Phones and tablets scroll normally and use the mobile layout. The code is in `screen/`.
+On desktop (1024px and wider) both pages are laid out on the 1440px stage and zoomed to the window. Phones and tablets scroll normally and use the mobile layout. The code is in `screen/`.
 
-| Piece                     | What it does                                                                                                                                                                                                         |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `screen/Screen.tsx`       | Wraps one section. Lays it out on a 1440px stage (the Figma width) and zooms the stage so it fills the screen. Marks itself `data-active` while in view for the transition.                                          |
-| `screen/screen-math.ts`   | The zoom rule. `fit="screen"` fits width and height. `fit="flow"` (tall sections: Keepers, FAQ, guild cards) fits width only and scrolls.                                                                            |
-| `screen/ScreenScroll.tsx` | Put once per page. Sets a first zoom guess before React loads (no sideways flash, anchors land right), turns on snapping for that page only, and re-aligns `/#hash` links once the screens have measured themselves. |
-| `app/globals.css`         | `.cq-stage`, `.cq-screen`, `html.cq-snap` rules and the screen to screen transition.                                                                                                                                 |
+-   `/` (`landing/LandingPage.tsx`) moves one screen at a time: each section is its own `<Screen>`, and `<ScreenScroll />` turns snapping on.
+-   `/organizers` (`organizers/OrganizersPage.tsx`) is one continuous page like the Figma frame: the whole page (header, Tier I, Tier II, the call, footer) sits in a single `<Screen fit="flow">` and `<ScreenScroll snap={false} />` keeps normal scrolling. No snapping, no screen fade, no gaps, so the night sky and the magic road run unbroken. Add new organizers sections inside that one Screen, not in a Screen of their own.
+
+| Piece                     | What it does                                                                                                                                                                                                    |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `screen/Screen.tsx`       | Wraps one section (or the whole /organizers page). Lays it out on a 1440px stage (the Figma width) and zooms it to the screen. Marks itself `data-active` while in view for the transition.                     |
+| `screen/screen-math.ts`   | The zoom rule. `fit="screen"` fits width and height. `fit="flow"` (tall sections: Keepers, FAQ, the whole /organizers page) fits width only and scrolls.                                                        |
+| `screen/ScreenScroll.tsx` | Put once per page. Sets a first zoom guess before React loads (no sideways flash, anchors land right), turns on snapping for that page only (`snap={false}` skips it), and re-aligns `#hash` links once zoomed. |
+| `app/globals.css`         | `.cq-stage`, `.cq-screen`, `html.cq-snap` rules and the screen to screen transition.                                                                                                                            |
 
 Rules for section code:
 
@@ -97,7 +100,7 @@ Rules for section code:
 -   Keep decoration inside the section's own box vertically. Each stage is its own layer, so anything hanging into the next section is drawn under it.
 -   Full width backgrounds (castle art, cloud banks, trees) should reach past the stage's sides on desktop, for example `lg:inset-x-[-20cqw]`, and the section must not clip sideways on desktop (`lg:overflow-x-visible`). When a short window makes a screen shrink to fit its height, the stage is narrower than the window, and this fills the gap. The page wrapper clips at the window edge.
 -   A short section can fill the whole screen height with `lg:min-h-[var(--cq-screen-h)]` (set by `Screen`, in design px).
--   The footer is the last screen, like the closing page of the book: it fills the screen with `lg:min-h-[var(--cq-screen-h,auto)]`. The castle art is a fixed strip (411px on the 1440 stage, the same as the /schedule finale) and the crest, link groups, social coins (`SocialIcons.tsx`), and credit lines are centered in the space above it. Outside a `Screen` the min height falls back to auto.
+-   The footer is the last screen, like the closing page of the book: it fills the screen with `lg:min-h-[var(--cq-screen-h,auto)]`. On /organizers it is already taller than that on most windows, so it just ends the page. The castle art is a fixed strip (411px on the 1440 stage, the same as the /schedule finale) and the crest, link groups, social coins (`SocialIcons.tsx`), and credit lines are centered in the space above it. Outside a `Screen` the min height falls back to auto.
 -   A `fit="screen"` section should be at most `SCREEN_TARGET_HEIGHT` (830px) tall on the 1440 stage. If fitting would shrink it below 72% of the width zoom (very short windows), it scrolls instead of getting tiny text.
 
 ## Motion
@@ -120,6 +123,7 @@ Checked in Chrome at 1024 x 768 (with a classic 15px scrollbar), 1280 x 720, 147
 -   No sideways scroll: `document.documentElement.scrollWidth` equals `clientWidth`.
 -   Each `.cq-screen[data-fit="screen"]` has `data-fits="true"` on a 1440 x 900 window.
 -   Mouse wheel, Page Down, Space, and the nav links (`/#about`, `/#faq` ...) each land on the start of a screen, also when the link is opened in a fresh tab.
+-   `/organizers` never gets `html.cq-snap`, and the header guild banners land their card below the nav (`GuildCard` has `lg:scroll-mt-28`, zoomed with the stage).
 -   The phone layout looks the same as before.
 
 Bugs found while building this and their fixes are logged in `CQ27-debug-log.md` in the folder above the repo.
