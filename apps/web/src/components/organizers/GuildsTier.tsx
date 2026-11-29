@@ -11,7 +11,7 @@ import {
 	GuildFan,
 } from "./OrderRoad";
 
-// Tri Nguyen: Tier II · The Guilds. The magic road leaves the directors, passes under the Tier II label, then fans out to four guild cards on desktop.
+// Tri Nguyen: Tier II · The Guilds. The magic road leaves the directors (drawn from the top of this section, right under the Tier I plaques), passes under the Tier II label, then fans out to four guild cards on desktop.
 // On phones the cards stack and a short winding road links each card to the next.
 export default function GuildsTier() {
 	const titleId = `${ORGANIZER_IDS.guilds}-title`;
@@ -37,7 +37,7 @@ export default function GuildsTier() {
 				maxSize={22}
 				className="inset-y-24 right-3 hidden w-[28px] lg:block"
 			/>
-			{/* Tri Nguyen: The road is drawn first, the label sits on top of it where the two director roads meet (y=73 desktop, y=60 phones). */}
+			{/* Tri Nguyen: The road is drawn first, the label sits on top of it where the two director roads meet (y=153 desktop, y=60 phones). */}
 			<div className="relative mx-auto max-w-[360px] lg:max-w-none">
 				<div className="lg:hidden">
 					<CrownRoadMobile />
@@ -47,7 +47,7 @@ export default function GuildsTier() {
 				</div>
 				<TierHeading
 					id={titleId}
-					className="absolute left-1/2 top-[60px] -translate-x-1/2 -translate-y-1/2 lg:top-[73px]"
+					className="absolute left-1/2 top-[60px] -translate-x-1/2 -translate-y-1/2 lg:top-[153px]"
 				>
 					{GUILDS_COPY.tier}
 				</TierHeading>

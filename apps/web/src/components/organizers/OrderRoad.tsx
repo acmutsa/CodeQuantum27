@@ -125,38 +125,26 @@ function Swirl({ className }: { className?: string }) {
 	);
 }
 
-// Tri Nguyen: Desktop, end of the Tier I screen. The two roads leave the directors (190px each side of center) and run down off the screen. CrownTier fades them out.
-export function CrownRoadStart() {
+// Tri Nguyen: Desktop. The two roads leave the directors (190px each side of center), run straight down, meet under the Tier II label, and continue down to the guild fan.
+// One SVG from the directors to the fan, so it reads as one road with no seam (two pieces would draw rope edges across each other where they touch).
+// Figma coordinates shifted so the left director sits at x=20. The label is laid on top by the parent at y=153.
+export function CrownRoadDesktop() {
 	return (
-		<div className="relative mx-auto w-[420px]">
+		<div className="relative mx-auto h-[181px] w-[420px]">
 			<RoadSvg
 				width={420}
-				height={80}
-				paths={["M20 0V80", "M400 0V80"]}
+				height={181}
+				paths={[
+					"M20 0V80C20 120 210 103 210 153",
+					"M400 0V80C400 120 210 103 210 153",
+					"M210 153V181",
+				]}
 			/>
 			<RoadSparkle size={12} index={0} style={{ left: 46, top: 22 }} />
 			<RoadSparkle size={10} index={1} style={{ left: 372, top: 58 }} />
-		</div>
-	);
-}
-
-// Tri Nguyen: Desktop, top of the Tier II screen. The roads come in from the top (fading in, since Tier I is its own screen above), meet under the Tier II label, and continue straight down.
-// Figma coordinates shifted so the left director sits at x=20. The label is laid on top by the parent at y=73.
-export function CrownRoadDesktop() {
-	return (
-		<div className="relative mx-auto h-[101px] w-[420px] [mask-image:linear-gradient(transparent,black_36px)]">
-			<RoadSvg
-				width={420}
-				height={101}
-				paths={[
-					"M20 0C20 40 210 23 210 73",
-					"M400 0C400 40 210 23 210 73",
-					"M210 73V101",
-				]}
-			/>
-			<RoadSparkle size={14} index={0} style={{ left: 50, top: 33 }} />
-			<RoadSparkle size={12} index={1} style={{ left: 380, top: 43 }} />
-			<RoadSparkle size={10} index={2} style={{ left: 236, top: 88 }} />
+			<RoadSparkle size={14} index={2} style={{ left: 50, top: 113 }} />
+			<RoadSparkle size={12} index={3} style={{ left: 380, top: 123 }} />
+			<RoadSparkle size={10} index={4} style={{ left: 236, top: 168 }} />
 		</div>
 	);
 }
