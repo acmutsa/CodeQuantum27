@@ -37,7 +37,7 @@ export default function TreeLine({ trees, className }: TreeLineProps) {
 					className={cn(
 						"absolute w-[calc(var(--w)*2.2cqw)] lg:w-[calc(var(--w)*1cqw)]",
 						flip && "-scale-x-100",
-						back && "opacity-60",
+						back && "opacity-75",
 					)}
 					style={
 						{
@@ -52,7 +52,7 @@ export default function TreeLine({ trees, className }: TreeLineProps) {
 						src={ART[art].src}
 						alt=""
 						fill
-						sizes={`${Math.ceil(w * 2.2)}vw`}
+						sizes={`(min-width: 1024px) ${w}vw, ${Math.ceil(w * 2.2)}vw`}
 						className="object-contain object-bottom"
 					/>
 				</div>

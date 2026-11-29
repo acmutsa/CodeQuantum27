@@ -10,11 +10,11 @@ const HEADING_ID = "tracks-title";
 // Tri Nguyen: The four thorn-rose corners (Figma 254:814 desktop, 254:894 phone). The art grows from the bottom-left, so the other corners are mirrored copies. Phone sizes first, lg: is the 1440 stage.
 const VINES = [
 	{
-		place: "bottom-0 left-[-18px] w-28 lg:left-[-24px] lg:w-[280px]",
+		place: "bottom-6 left-[-18px] w-28 lg:bottom-[30px] lg:left-[-24px] lg:w-[280px]",
 		flip: "",
 	},
 	{
-		place: "bottom-0 right-[-18px] w-28 lg:right-[-28px] lg:w-[240px]",
+		place: "bottom-6 right-[-18px] w-28 lg:bottom-0 lg:right-[-28px] lg:w-[240px]",
 		flip: "-scale-x-100",
 	},
 	{
