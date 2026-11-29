@@ -1,4 +1,5 @@
 import Reveal from "@/components/schedule/sky/Reveal";
+import NightStars from "@/components/storybook/NightStars";
 import { GUILDS } from "@/components/storybook/order";
 import { GUILDS_COPY, ORGANIZER_IDS } from "./content";
 import { TierHeading } from "./GoldDivider";
@@ -21,6 +22,19 @@ export default function GuildsTier() {
 			aria-labelledby={titleId}
 			className="relative mt-2.5 scroll-mt-16 lg:scroll-mt-[72px]"
 		>
+			{/* Tri Nguyen: A soft sprinkle of day stars in the desktop side gutters (outside the 1324px card row). The 28px boxes keep even the biggest star clear of the cards. */}
+			<NightStars
+				count={5}
+				seed={11}
+				tone="day"
+				className="inset-y-24 left-3 hidden w-[28px] lg:block"
+			/>
+			<NightStars
+				count={5}
+				seed={12}
+				tone="day"
+				className="inset-y-24 right-3 hidden w-[28px] lg:block"
+			/>
 			{/* Tri Nguyen: The road is drawn first, the label sits on top of it where the two director roads meet (y=73 desktop, y=60 phones). */}
 			<div className="relative mx-auto max-w-[360px] lg:max-w-none">
 				<div className="lg:hidden">
