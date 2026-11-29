@@ -69,6 +69,7 @@ Notes:
 -   `organizers/GuildsTier.tsx`: a few `NightStars tone="day"` in the desktop side gutters only.
 -   `StoryFooter.tsx` takes `night` (default false): `NIGHT_ART.finale`, a `Moon`, a few `NightStars` and a gold glow over the castle windows. Only `/organizers` passes it, `/` and `/schedule` keep the day footer.
 -   `NightStars` props: `count` (big stars, dots are added at 60% of that), `seed` (same seed, same sky on server and client), `clear` (share of the width kept empty in the middle), `tone` (`night` bright, `day` soft), `maxSize` (biggest star in px), `phoneShare` (share of the stars phones keep, default 0.6; pass 1 on layers that are already `lg:hidden`), `className` (places the absolute layer).
+-   Fades between the sky, the parchment and the tree lines are written as plain `bg-[linear-gradient(...theme(colors.cq.night)...)]`, not `from-cq-*`/`to-cq-*`. Some browser extensions inject Tailwind v4 `@property` rules that make Tailwind 3's gradient variables invalid, and those fades then render fully transparent (a hard seam). Plain gradients do not use those variables.
 -   `TierHeading` in `organizers/GoldDivider.tsx` takes `tone`: `night` (moonlit gold, Tier I) or `day` (old gold with a parchment glow that hides the magic road, Tier II).
 
 ## Organizer photos

@@ -57,7 +57,7 @@ export default function TreeLine({ trees, className }: TreeLineProps) {
 					/>
 				</div>
 			))}
-			<div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-cq-parchment lg:inset-x-[-20cqw]" />
+			<div className="absolute inset-x-0 bottom-0 h-[30%] bg-[linear-gradient(to_top,theme(colors.cq.parchment),transparent)] lg:inset-x-[-20cqw]" />
 		</div>
 	);
 }
