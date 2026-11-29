@@ -7,7 +7,7 @@ export const DESIGN_WIDTH = 1440;
 // Tri Nguyen: Tailwind's lg breakpoint, as the same media query the CSS uses. Below it the mobile layout is used and nothing is scaled.
 // Checked with matchMedia, not by comparing widths: media queries count the scrollbar, clientWidth does not, and on a 1024 to 1039px window with a classic scrollbar the two disagree.
 export const DESKTOP_QUERY = "(min-width: 1024px)";
-// Tri Nguyen: Height of the sticky StoryNav on desktop (lg:h-[72px]). A screen is the viewport minus this bar.
+// Tri Nguyen: Height of StoryNav on desktop (lg:h-[72px]). The nav scrolls away, so a screen is the whole window, except the first one (belowNav) which shares the window with the bar. Keep in sync with .cq-screen[data-below-nav] in globals.css.
 export const NAV_HEIGHT = 72;
 // Tri Nguyen: A "screen" section may shrink to this share of the width zoom to fit the height. Shrinking further would make text too small, so it scrolls instead.
 export const MIN_FIT_RATIO = 0.72;
@@ -23,11 +23,16 @@ export type ScreenZoomInput = {
 	desktop: boolean;
 	// Tri Nguyen: Width without the scrollbar (document.documentElement.clientWidth), so the zoomed stage never causes sideways scrolling.
 	viewportWidth: number;
-	viewportHeight: number;
+	// Tri Nguyen: From screenHeight().
+	screenHeight: number;
 	// Tri Nguyen: Height of the section's content on the 1440 stage, in design px.
 	contentHeight: number;
 	fit: ScreenFit;
 };
+
+// Tri Nguyen: Height a screen fills, in window px.
+export const screenHeight = (viewportHeight: number, belowNav: boolean) =>
+	viewportHeight - (belowNav ? NAV_HEIGHT : 0);
 
 export type ScreenZoom = {
 	zoom: number;
@@ -38,7 +43,7 @@ export type ScreenZoom = {
 export function screenZoom({
 	desktop,
 	viewportWidth,
-	viewportHeight,
+	screenHeight,
 	contentHeight,
 	fit,
 }: ScreenZoomInput): ScreenZoom {
@@ -49,7 +54,7 @@ export function screenZoom({
 	if (fit === "flow" || contentHeight <= 0)
 		return { zoom: widthZoom, fits: false };
 
-	const heightZoom = (viewportHeight - NAV_HEIGHT) / contentHeight;
+	const heightZoom = screenHeight / contentHeight;
 	// Tri Nguyen: Short content already fits at full width, so it is centered in the screen instead of being stretched.
 	if (heightZoom >= widthZoom) return { zoom: widthZoom, fits: true };
 	if (heightZoom >= widthZoom * MIN_FIT_RATIO)

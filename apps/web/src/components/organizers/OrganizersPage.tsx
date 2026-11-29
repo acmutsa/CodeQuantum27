@@ -23,7 +23,7 @@ export default function OrganizersPage() {
 			{/* Tri Nguyen: Official MLH trust badge, required on the site. Keep every z-index on this page below the badge (z-50). */}
 			<MLHBadge />
 			<ScreenScroll snap={false} />
-			<Screen fit="flow">
+			<Screen fit="flow" belowNav>
 				<main>
 					<OrderHeader />
 					<CrownTier />

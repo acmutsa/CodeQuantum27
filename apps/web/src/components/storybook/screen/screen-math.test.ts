@@ -1,14 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { MIN_FIT_RATIO, NAV_HEIGHT, screenZoom } from "./screen-math";
+import {
+	MIN_FIT_RATIO,
+	NAV_HEIGHT,
+	screenHeight,
+	screenZoom,
+} from "./screen-math";
 
 // Tri Nguyen: Checks the desktop scaling rules on common screen sizes.
+describe("screenHeight", () => {
+	it("is the whole window, since the nav scrolls away", () => {
+		expect(screenHeight(900, false)).toBe(900);
+	});
+
+	it("leaves room for the nav on the first screen", () => {
+		expect(screenHeight(900, true)).toBe(900 - NAV_HEIGHT);
+	});
+});
+
 describe("screenZoom", () => {
 	it("leaves phones and tablets alone", () => {
 		expect(
 			screenZoom({
 				desktop: false,
 				viewportWidth: 820,
-				viewportHeight: 1180,
+				screenHeight: 1180,
 				contentHeight: 900,
 				fit: "screen",
 			}),
@@ -19,7 +34,7 @@ describe("screenZoom", () => {
 		const { zoom } = screenZoom({
 			desktop: true,
 			viewportWidth: 1009,
-			viewportHeight: 768,
+			screenHeight: 768,
 			contentHeight: 600,
 			fit: "screen",
 		});
@@ -30,14 +45,14 @@ describe("screenZoom", () => {
 		const big = screenZoom({
 			desktop: true,
 			viewportWidth: 2880,
-			viewportHeight: 1800,
+			screenHeight: 1800,
 			contentHeight: 600,
 			fit: "screen",
 		});
 		const small = screenZoom({
 			desktop: true,
 			viewportWidth: 1280,
-			viewportHeight: 800,
+			screenHeight: 800,
 			contentHeight: 400,
 			fit: "screen",
 		});
@@ -49,25 +64,37 @@ describe("screenZoom", () => {
 		const { zoom, fits } = screenZoom({
 			desktop: true,
 			viewportWidth: 1440,
-			viewportHeight: 800,
+			screenHeight: 800,
 			contentHeight: 900,
 			fit: "screen",
 		});
 		expect(fits).toBe(true);
-		expect(zoom).toBeCloseTo((800 - NAV_HEIGHT) / 900);
+		expect(zoom).toBeCloseTo(800 / 900);
+	});
+
+	it("shrinks the first screen a little more so it fits under the nav", () => {
+		const { zoom, fits } = screenZoom({
+			desktop: true,
+			viewportWidth: 1440,
+			screenHeight: screenHeight(900, true),
+			contentHeight: 900,
+			fit: "screen",
+		});
+		expect(fits).toBe(true);
+		expect(zoom).toBeCloseTo((900 - NAV_HEIGHT) / 900);
 	});
 
 	it("lets a section scroll when fitting would make text too small", () => {
 		const { zoom, fits } = screenZoom({
 			desktop: true,
 			viewportWidth: 1440,
-			viewportHeight: 700,
+			screenHeight: 700,
 			contentHeight: 2000,
 			fit: "screen",
 		});
 		expect(fits).toBe(false);
 		expect(zoom).toBe(1);
-		expect((700 - NAV_HEIGHT) / 2000).toBeLessThan(MIN_FIT_RATIO);
+		expect(700 / 2000).toBeLessThan(MIN_FIT_RATIO);
 	});
 
 	it("only follows the width for flow sections", () => {
@@ -75,7 +102,7 @@ describe("screenZoom", () => {
 			screenZoom({
 				desktop: true,
 				viewportWidth: 1920,
-				viewportHeight: 1080,
+				screenHeight: 1080,
 				contentHeight: 3000,
 				fit: "flow",
 			}),

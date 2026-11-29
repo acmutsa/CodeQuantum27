@@ -33,7 +33,7 @@ Hero copy rises in, dragons float, clouds bob and fade in on scroll, the path dr
 
 ## Routing
 
-`apps/web/src/app/schedule/page.tsx` renders `<SkySchedulePage />` (keep `export const revalidate = 60`). The page uses the storybook nav (`components/storybook/StoryNav.tsx`), and the landing page links here from the nav and the "View the full schedule" button. The full routing table is in `components/storybook/README.md`.
+`apps/web/src/app/schedule/page.tsx` renders `<SkySchedulePage />` (keep `export const revalidate = 60`). The page uses the storybook nav (`components/storybook/StoryNav.tsx`, a plain top bar that scrolls away with the page, so nothing here needs an offset for it), and the landing page links here from the nav and the "View the full schedule" button. The full routing table is in `components/storybook/README.md`.
 
 ## Tests
 

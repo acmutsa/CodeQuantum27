@@ -19,7 +19,7 @@ export default function KeepersSection() {
 		<section
 			id={SECTION_IDS.keepers}
 			aria-labelledby={HEADING_ID}
-			className="relative scroll-mt-16 overflow-x-clip bg-cq-parchment pb-24 pt-16 lg:scroll-mt-[72px] lg:pb-[120px] lg:pt-[90px]"
+			className="relative overflow-x-clip bg-cq-parchment pb-24 pt-16 lg:pb-[120px] lg:pt-[90px]"
 		>
 			{/* Tri Nguyen: Backdrop. Cathedral at 22% under a parchment wash that fades it out at the top and bottom, plus a warm glow behind the windows. */}
 			<div

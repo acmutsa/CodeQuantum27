@@ -17,7 +17,7 @@ export default function PatronsSection() {
 		<section
 			id={SECTION_IDS.patrons}
 			aria-labelledby={HEADING_ID}
-			className={`relative isolate scroll-mt-16 overflow-x-clip pb-10 pt-[150px] lg:flex lg:min-h-[var(--cq-screen-h)] lg:flex-col lg:justify-center lg:overflow-x-visible lg:bg-none lg:pt-[260px] ${SAND_BAND}`}
+			className={`relative isolate overflow-x-clip pb-10 pt-[150px] lg:flex lg:min-h-[var(--cq-screen-h)] lg:flex-col lg:justify-center lg:overflow-x-visible lg:bg-none lg:pt-[260px] ${SAND_BAND}`}
 		>
 			{/* Tri Nguyen: Desktop draws the sand band on a layer 20cqw wider than the stage on each side, so it still fills the window when a short window shrinks the stage. */}
 			<div

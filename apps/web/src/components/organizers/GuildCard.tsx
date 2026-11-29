@@ -7,7 +7,7 @@ import LinkedInCoin from "@/components/storybook/LinkedInCoin";
 
 // Tri Nguyen: Figma "Guild · ..." card. A tall arched cream card: hanging banner, guild name and blurb, the lead's window, then the members as round panes.
 // It fills its grid cell (h-full) so all four cards end at the same line on desktop.
-// Tri Nguyen: The header banners jump here. lg:scroll-mt-28 is zoomed with the stage, so it still clears the 72px nav at the 1024px zoom (0.71).
+// Tri Nguyen: The header banners jump here. The nav scrolls away with the page, so the card lands flush with the top and needs no scroll margin.
 export default function GuildCard({ guild }: { guild: Guild }) {
 	const titleId = `${ORGANIZER_IDS.guild(guild.id)}-title`;
 
@@ -15,7 +15,7 @@ export default function GuildCard({ guild }: { guild: Guild }) {
 		<article
 			id={ORGANIZER_IDS.guild(guild.id)}
 			aria-labelledby={titleId}
-			className="flex h-full scroll-mt-20 flex-col items-center gap-3 rounded-b-2xl rounded-t-[80px] border-[2.5px] border-[#5A3A22] bg-[#FFF7E5]/[0.94] px-4 pb-7 pt-[22px] text-center lg:scroll-mt-28 lg:rounded-t-[100px] lg:px-5"
+			className="flex h-full flex-col items-center gap-3 rounded-b-2xl rounded-t-[80px] border-[2.5px] border-[#5A3A22] bg-[#FFF7E5]/[0.94] px-4 pb-7 pt-[22px] text-center lg:rounded-t-[100px] lg:px-5"
 		>
 			<GuildBanner
 				guild={guild}

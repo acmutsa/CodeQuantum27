@@ -76,6 +76,10 @@ Notes:
 
 Names, roles, and LinkedIn handles in `order.ts` are placeholders from Figma. To add a real photo, put the image in `public/img/organizers/` and set that person's `photo` to its path. Until then `Portrait` draws a silhouette inside the stained glass frame.
 
+## Top nav
+
+`StoryNav.tsx` is a normal bar at the top of every storybook page (`/`, `/organizers`, `/schedule`, `/register`). It is not sticky: it scrolls away with the page at every width. So anchors and sections need no `scroll-mt-*` or `scroll-padding-top` for it; do not add them back. The phone menu (`StoryNavMenu.tsx`) opens as a panel right under the bar (the bar is `relative`). Its height (`h-16`, `lg:h-[72px]`) only matters to the first desktop screen (see Desktop screens).
+
 ## MLH badge
 
 The official `MLHBadge` (from `components/landing/MLHBadge.tsx`) renders right after the nav, as MLH requires. Keep z-indexes on these pages at `z-30` or below (nav is `z-40`, badge is `z-50`).
@@ -85,6 +89,7 @@ The official `MLHBadge` (from `components/landing/MLHBadge.tsx`) renders right a
 On desktop (1024px and wider) both pages are laid out on the 1440px stage and zoomed to the window. Phones and tablets scroll normally and use the mobile layout. The code is in `screen/`.
 
 -   `/` (`landing/LandingPage.tsx`) moves one screen at a time: each section is its own `<Screen>`, and `<ScreenScroll />` turns snapping on.
+-   A screen is the whole window high (`100svh`). The nav scrolls away, so nothing is subtracted, except on the first screen of a page (`<Screen belowNav>`: the landing hero, the /organizers page), which fills the window minus the 72px bar (`NAV_HEIGHT`) and snaps by its end so the bar shows with it.
 -   `/organizers` (`organizers/OrganizersPage.tsx`) is one continuous page like the Figma frame: the whole page (header, Tier I, Tier II, the call, footer) sits in a single `<Screen fit="flow">` and `<ScreenScroll snap={false} />` keeps normal scrolling. No snapping, no screen fade, no gaps, so the night sky and the magic road run unbroken. Add new organizers sections inside that one Screen, not in a Screen of their own.
 
 | Piece                     | What it does                                                                                                                                                                                                    |
@@ -123,8 +128,8 @@ Checked in Chrome at 1024 x 768 (with a classic 15px scrollbar), 1280 x 720, 147
 
 -   No sideways scroll: `document.documentElement.scrollWidth` equals `clientWidth`.
 -   Each `.cq-screen[data-fit="screen"]` has `data-fits="true"` on a 1440 x 900 window.
--   Mouse wheel, Page Down, Space, and the nav links (`/#about`, `/#faq` ...) each land on the start of a screen, also when the link is opened in a fresh tab.
--   `/organizers` never gets `html.cq-snap`, and the header guild banners land their card below the nav (`GuildCard` has `lg:scroll-mt-28`, zoomed with the stage).
+-   Mouse wheel, Page Down, Space, and the nav links (`/#about`, `/#faq` ...) each land on the start of a screen flush with the window top, also when the link is opened in a fresh tab. Scrolling back to the top shows the nav and the hero together.
+-   `/organizers` never gets `html.cq-snap`, and the header guild banners land their card flush with the window top.
 -   The phone layout looks the same as before.
 
 Bugs found while building this and their fixes are logged in `CQ27-debug-log.md` in the folder above the repo.

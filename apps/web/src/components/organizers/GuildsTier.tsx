@@ -20,7 +20,7 @@ export default function GuildsTier() {
 		<section
 			id={ORGANIZER_IDS.guilds}
 			aria-labelledby={titleId}
-			className="relative mt-2.5 scroll-mt-16 lg:scroll-mt-[72px]"
+			className="relative mt-2.5"
 		>
 			{/* Tri Nguyen: A soft sprinkle of day stars in the desktop side gutters (outside the 1324px card row). The 28px boxes and 22px star cap keep every star clear of the cards. */}
 			<NightStars

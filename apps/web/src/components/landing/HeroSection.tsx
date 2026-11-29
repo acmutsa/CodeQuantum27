@@ -31,7 +31,7 @@ const fadeOut = (from: string) => ({
 	WebkitMaskImage: `linear-gradient(to bottom, black ${from}, transparent)`,
 });
 
-// Tri Nguyen: Top of the landing page (Figma "Hero", desktop 182:247, mobile 182:452). Starts right under the sticky StoryNav.
+// Tri Nguyen: Top of the landing page (Figma "Hero", desktop 182:247, mobile 182:452). Starts right under StoryNav, which scrolls away with the page.
 // Castle art with a parchment wash, the title, two dragons, the four CTA clouds, then a line of trees.
 // Keep every z-index at z-30 or below so the nav (z-40) and the MLH badge (z-50) stay on top.
 export default function HeroSection() {

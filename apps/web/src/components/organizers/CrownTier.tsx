@@ -19,7 +19,7 @@ export default function CrownTier() {
 		<section
 			id={ORGANIZER_IDS.crown}
 			aria-labelledby={`${ORGANIZER_IDS.crown}-title`}
-			className="relative scroll-mt-16 lg:scroll-mt-[72px]"
+			className="relative"
 		>
 			{/* Tri Nguyen: Night dusk valley behind the whole section, with stars and two inked constellations in the top corners.
 			Desktop: the sky is stage wide so the far hills and river both show, and mirrored copies fill the 20cqw past each side, which only shows when a short window shrinks the stage. Mirroring keeps the seams invisible.

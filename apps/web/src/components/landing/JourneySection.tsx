@@ -19,7 +19,7 @@ export default function JourneySection() {
 		<section
 			id={SECTION_IDS.journey}
 			aria-labelledby={HEADING_ID}
-			className="relative isolate scroll-mt-16 overflow-x-clip bg-cq-parchment pb-16 pt-[50px] lg:scroll-mt-[72px] lg:overflow-x-visible lg:pb-8 lg:pt-6"
+			className="relative isolate overflow-x-clip bg-cq-parchment pb-16 pt-[50px] lg:overflow-x-visible lg:pb-8 lg:pt-6"
 		>
 			{/* Tri Nguyen: Dusk valley painting, faded into parchment at the top and bottom like the Figma "Valley fade". On desktop it is 140% of the stage wide so it still fills the window when a short window shrinks the stage. */}
 			<div

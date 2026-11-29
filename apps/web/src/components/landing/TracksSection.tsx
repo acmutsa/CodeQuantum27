@@ -34,7 +34,7 @@ export default function TracksSection() {
 		<section
 			id={SECTION_IDS.tracks}
 			aria-labelledby={HEADING_ID}
-			className="relative isolate scroll-mt-16 overflow-x-clip pb-16 pt-14 lg:scroll-mt-[72px] lg:overflow-x-visible lg:pb-6 lg:pt-6"
+			className="relative isolate overflow-x-clip pb-16 pt-14 lg:overflow-x-visible lg:pb-6 lg:pt-6"
 		>
 			{/* Tri Nguyen: Vines sit behind the book and never take clicks. */}
 			<div

@@ -25,6 +25,7 @@ type StoryNavProps = {
 };
 
 // Tri Nguyen: Storybook navbar for the landing, organizers, schedule, and register pages.
+// It sits at the top of the page and scrolls away with it (not sticky). relative keeps the phone menu panel anchored under the bar.
 // The button says "Apply now" (goes to /register, which sends signed out visitors to sign up first). Hackers who already registered see "Dashboard" instead.
 export default async function StoryNav({ current }: StoryNavProps) {
 	const { userId } = await auth();
@@ -34,7 +35,7 @@ export default async function StoryNav({ current }: StoryNavProps) {
 		: { label: "Apply now", href: ROUTES.register };
 
 	return (
-		<header className="sticky top-0 z-40 h-16 border-b border-[#D9C49A] bg-cq-parchment/[0.82] backdrop-blur-[4px] lg:h-[72px]">
+		<header className="relative z-40 h-16 border-b border-[#D9C49A] bg-cq-parchment/[0.82] backdrop-blur-[4px] lg:h-[72px]">
 			<div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 lg:px-12">
 				{/* Tri Nguyen: The wordmark and nav words pop out on hover or keyboard focus. They lift, grow a little, and get a soft gold glow so they stand off the parchment. Only transform changes, so the row never shifts, and with reduced motion only the color and glow change. */}
 				<Link

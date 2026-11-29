@@ -202,20 +202,25 @@
 }
 
 @media (min-width: 1024px) {
-	/* Tri Nguyen: Snap to the start of each section. Sections taller than the screen still scroll inside before snapping on. 72px is the sticky nav. */
+	/* Tri Nguyen: Snap to the start of each section. Sections taller than the screen still scroll inside before snapping on. The nav scrolls away, so no top padding. */
 	html.cq-snap {
 		scroll-snap-type: y mandatory;
-		scroll-padding-top: 72px;
 	}
 
-	/* Tri Nguyen: A screen is the window minus the nav, with its stage centered in it. */
+	/* Tri Nguyen: A screen is the whole window, with its stage centered in it. */
 	.cq-screen {
 		scroll-snap-align: start;
 		display: flex;
-		min-height: calc(100svh - 72px);
+		min-height: 100svh;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
+	}
+
+	/* Tri Nguyen: The first screen sits under the 72px nav (NAV_HEIGHT in screen-math.ts), so it fills the rest of the window. It snaps by its end, which puts the page top (nav included) back in view. */
+	.cq-screen[data-below-nav] {
+		scroll-snap-align: end;
+		min-height: calc(100svh - 72px);
 	}
 
 	/* Tri Nguyen: Sections are laid out at the 1440px Figma width, then zoomed. --cq-zoom is the first guess set by ScreenScroll before React loads. */

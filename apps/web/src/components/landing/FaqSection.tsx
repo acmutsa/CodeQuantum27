@@ -44,7 +44,7 @@ export default function FaqSection() {
 		<section
 			id={SECTION_IDS.faq}
 			aria-labelledby={HEADING_ID}
-			className="relative scroll-mt-16 overflow-x-clip bg-cq-parchment pt-10 lg:scroll-mt-[72px] lg:pt-[80px]"
+			className="relative overflow-x-clip bg-cq-parchment pt-10 lg:pt-[80px]"
 		>
 			<div className="relative mx-auto max-w-[1440px]">
 				{/* Tri Nguyen: Gold dragon perched beside the title. Desktop only, where the 1440 stage leaves room for it next to the long title. */}

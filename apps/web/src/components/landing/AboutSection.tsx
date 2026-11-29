@@ -17,7 +17,7 @@ export default function AboutSection() {
 		<section
 			id={SECTION_IDS.about}
 			aria-labelledby="about-title"
-			className="relative scroll-mt-16 overflow-x-clip pb-[120px] pt-14 lg:scroll-mt-[72px] lg:overflow-x-visible lg:pb-[130px] lg:pt-[40px]"
+			className="relative overflow-x-clip pb-[120px] pt-14 lg:overflow-x-visible lg:pb-[130px] lg:pt-[40px]"
 		>
 			<Decorations />
 

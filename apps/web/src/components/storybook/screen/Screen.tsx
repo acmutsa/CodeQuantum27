@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils/client/cn";
 import {
 	DESIGN_WIDTH,
 	DESKTOP_QUERY,
-	NAV_HEIGHT,
 	type ScreenFit,
+	screenHeight,
 	screenZoom,
 } from "./screen-math";
 
@@ -14,6 +14,8 @@ type ScreenProps = {
 	children: ReactNode;
 	// Tri Nguyen: "screen" fits the section in one screen, "flow" lets it be taller (see screen-math.ts).
 	fit?: ScreenFit;
+	// Tri Nguyen: The first screen of a page, right under the nav. It fills the window minus the bar, so bar and screen show together.
+	belowNav?: boolean;
 	className?: string;
 };
 
@@ -24,6 +26,7 @@ type ScreenProps = {
 export default function Screen({
 	children,
 	fit = "screen",
+	belowNav = false,
 	className,
 }: ScreenProps) {
 	const screen = useRef<HTMLDivElement>(null);
@@ -36,6 +39,7 @@ export default function Screen({
 
 		const update = () => {
 			const viewportWidth = document.documentElement.clientWidth;
+			const height = screenHeight(window.innerHeight, belowNav);
 			const rect = stageEl.getBoundingClientRect();
 			// Tri Nguyen: The stage is always 1440 design px wide, so height / width * 1440 is its height in design px whatever zoom is applied now.
 			const contentHeight =
@@ -43,17 +47,14 @@ export default function Screen({
 			const { zoom, fits } = screenZoom({
 				desktop: matchMedia(DESKTOP_QUERY).matches,
 				viewportWidth,
-				viewportHeight: window.innerHeight,
+				screenHeight: height,
 				contentHeight,
 				fit,
 			});
 			stageEl.style.zoom = String(zoom);
 			screenEl.dataset.fits = String(fits);
 			// Tri Nguyen: Screen height in design px, so a short section can stretch to fill the screen with lg:min-h-[var(--cq-screen-h)].
-			stageEl.style.setProperty(
-				"--cq-screen-h",
-				`${(window.innerHeight - NAV_HEIGHT) / zoom}px`,
-			);
+			stageEl.style.setProperty("--cq-screen-h", `${height / zoom}px`);
 		};
 
 		update();
@@ -75,12 +76,13 @@ export default function Screen({
 			view.disconnect();
 			window.removeEventListener("resize", update);
 		};
-	}, [fit]);
+	}, [fit, belowNav]);
 
 	return (
 		<div
 			ref={screen}
 			data-fit={fit}
+			data-below-nav={belowNav || undefined}
 			className={cn("cq-screen relative", className)}
 		>
 			<div ref={stage} className="cq-stage">

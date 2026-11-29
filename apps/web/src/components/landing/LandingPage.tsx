@@ -25,7 +25,7 @@ export default function LandingPage() {
 			<MLHBadge />
 			<ScreenScroll />
 			<main>
-				<Screen>
+				<Screen belowNav>
 					<HeroSection />
 				</Screen>
 				<Screen>
