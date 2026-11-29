@@ -17,6 +17,7 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 | Parchment scroll button                            | `ScrollButton.tsx`                                                             |
 | Section title (title + subtitle)                   | `ChapterHeading.tsx`                                                           |
 | Gold cloud bank between sections                   | `CloudBank.tsx`                                                                |
+| Tree line along a section bottom (hero, FAQ)       | `TreeLine.tsx`                                                                 |
 | Stained glass photo frame                          | `Portrait.tsx`                                                                 |
 | Top nav (desktop links, phone menu)                | `StoryNav.tsx`, `StoryNavMenu.tsx`                                             |
 | Footer with the castle on the lake                 | `StoryFooter.tsx`                                                              |

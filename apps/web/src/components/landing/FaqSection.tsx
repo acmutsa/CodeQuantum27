@@ -5,14 +5,39 @@ import Image from "next/image";
 import { Accordion, AccordionItem } from "@/components/shadcn/ui/accordion";
 import { DRAGON_ART, SCENERY_ART } from "@/components/storybook/assets";
 import ChapterHeading from "@/components/storybook/ChapterHeading";
-import CloudBank from "@/components/storybook/CloudBank";
 import { EXTERNAL_LINKS, SECTION_IDS } from "@/components/storybook/routes";
 import SmartLink from "@/components/storybook/SmartLink";
+import TreeLine, { type Tree } from "@/components/storybook/TreeLine";
 import { FAQ_COPY } from "./content";
 
 const HEADING_ID = "faq-title";
 
-// Tri Nguyen: Questions from the Village (Figma 182:423 desktop, 182:630 mobile). Cream accordion rows, a Discord line, then the village skyline sinking into the cloud bank above the footer.
+// Tri Nguyen: Two rows of trees in front of the village, the back row smaller and lifted, the front row on the ground. Sizes and mirroring cycle so no two neighbors match.
+// Both rows stay opaque, a faded tree would show the houses through it.
+const row = (xs: number[], widths: number[], y: number) =>
+	xs.map(
+		(x, i): Tree => ({
+			art: i % 2 ? "right" : "left",
+			x,
+			w: widths[i % widths.length],
+			y,
+			flip: i % 3 === 0,
+		}),
+	);
+const VILLAGE_TREES = [
+	...row(
+		[-15, -5, 5, 15, 25, 35, 45, 55, 65, 75, 85, 95, 105],
+		[8, 9, 7],
+		16,
+	),
+	...row(
+		[-20, -10, -1, 9, 19, 29, 39, 48, 58, 68, 77, 87, 97, 107],
+		[11, 13, 10, 12],
+		0,
+	),
+];
+
+// Tri Nguyen: Questions from the Village (Figma 182:423 desktop, 182:630 mobile). Cream accordion rows, a Discord line, then the village skyline behind a line of trees above the footer.
 // Client component because the Radix accordion handles open state, keyboard arrows, and aria-expanded for us.
 export default function FaqSection() {
 	return (
@@ -90,10 +115,10 @@ export default function FaqSection() {
 				.
 			</p>
 
-			{/* Tri Nguyen: Village skyline with the cloud bank over its lower half. Both scale with the screen, so the bank always covers the same part of the houses. */}
+			{/* Tri Nguyen: Village skyline with trees in front of its lower half. Both scale with the screen, so the trees always hide the same part of the houses. */}
 			<div
 				aria-hidden
-				className="pointer-events-none relative mt-14 h-[45cqw] lg:h-[30.9cqw]"
+				className="pointer-events-none relative mt-14 h-[45cqw] lg:h-[27cqw]"
 			>
 				<div className="absolute left-1/2 top-0 aspect-[1920/395] w-[150%] -translate-x-1/2 opacity-90 lg:w-[104%]">
 					<Image
@@ -104,7 +129,7 @@ export default function FaqSection() {
 						className="object-contain object-top"
 					/>
 				</div>
-				<CloudBank className="h-[68%] max-h-none min-h-0 translate-y-0" />
+				<TreeLine trees={VILLAGE_TREES} />
 			</div>
 		</section>
 	);
