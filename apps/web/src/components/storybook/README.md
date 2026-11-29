@@ -64,7 +64,7 @@ Notes:
 
 `/organizers` sits under a night sky (Figma "Ultimate" mockup), in the same hand-inked style as the rest of the book. The landing Keepers chapter borrows the same sky.
 
--   Art: `NIGHT_ART` in `assets.ts` (`castle`, `duskValley`, `finale`), night recolors of the day art. The sky lavender is `cq-night` (`#8F75A3`), moonlit gold text `cq-moon` (`#F6E3A8`), both in `tailwind.config.js`.
+-   Art: `NIGHT_ART` in `assets.ts` (`castle`, `duskValley`, `finale`), night recolors of the day art. `castle` (`castle-night-v2.webp`) has only its swirly sky (above the mountain line) shifted to the Crown valley sky's mean colour so the header and the valley read as one sky; mountains, lake, castle and trees keep their pixels. The sky lavender is `cq-night` (`#8F75A3`), moonlit gold text `cq-moon` (`#F6E3A8`), both in `tailwind.config.js`.
 -   Nav: `StoryNav tone="night"` (see Top nav).
 -   `organizers/OrderHeader.tsx`: night castle, `NightStars`, and the `Moon`, with no fades or washes over the art. On desktop the header is at least `66cqw` tall (the art's 1489:704 ratio across the 140cqw bleed) so the whole picture shows, castle under the banners; phones get `pb-36` for the castle. The eyebrow, count and back link are `MOONLIT_TEXT`; the plum title keeps a small parchment `text-shadow` glow on its letters only. A thin `cq-ink` line closes the art where the Crown valley starts.
 -   `NightValley.tsx`: the `NIGHT_ART.duskValley` layer, stage wide with mirrored copies in the desktop bleed. Place it with `className`; `fades` are full-bleed overlays drawn over the art, `children` (stars, constellations) sit on the stage on top. Used by `CrownTier` and the landing `KeepersSection`, so change the sky there once.

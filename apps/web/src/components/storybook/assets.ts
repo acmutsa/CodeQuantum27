@@ -34,8 +34,9 @@ export const SCENERY_ART = {
 } as const;
 
 // Tri Nguyen: Night recolors of the day art (darker, cooler, plum) made to match the Figma "Ultimate" mockup for /organizers.
+// castle-night-v2 has only its sky shifted to the Crown valley sky tone so the header does not read as a separate box. The new name skips cached copies of the old file.
 export const NIGHT_ART = {
-	castle: `${ART_DIR}/castle-night.webp`,
+	castle: `${ART_DIR}/castle-night-v2.webp`,
 	duskValley: `${ART_DIR}/dusk-valley-night.webp`,
 	finale: `${ART_DIR}/finale-night.webp`,
 } as const;
