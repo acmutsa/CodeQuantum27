@@ -67,9 +67,10 @@ export const SCROLL_ART = {
 	wideRollLeft: `${ART_DIR}/about/scroll-roll-left.webp`,
 	wideParchment: `${ART_DIR}/about/scroll-parchment.webp`,
 	wideRollRight: `${ART_DIR}/about/scroll-roll-right.webp`,
-	sealBuild: `${ART_DIR}/seal-build.webp`,
-	sealLearn: `${ART_DIR}/seal-learn.webp`,
-	sealWin: `${ART_DIR}/seal-win.webp`,
+	// Tri Nguyen: The cartoon wax seals from the hacker pass (Figma player card), shared so both pages show the same seals: knight shield for building, wizard moon for learning, archer bow for winning.
+	sealBuild: "/img/pass/seal-knight.webp",
+	sealLearn: "/img/pass/seal-wizard.webp",
+	sealWin: "/img/pass/seal-archer.webp",
 } as const;
 
 export const BOOK_ART = {
