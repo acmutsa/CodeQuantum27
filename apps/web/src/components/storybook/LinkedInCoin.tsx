@@ -1,6 +1,7 @@
 import SmartLink from "@/components/storybook/SmartLink";
 import { linkedInUrl } from "@/components/storybook/order";
 import { cn } from "@/lib/utils/client/cn";
+import { MOONLIT_TEXT } from "./NightValley";
 
 type LinkedInCoinProps = {
 	name: string;
@@ -8,6 +9,8 @@ type LinkedInCoinProps = {
 	handle: string | null;
 	// Tri Nguyen: "handle" shows the gold coin plus "/in/handle" (directors and leads). "coin" is the coin alone (members).
 	variant?: "handle" | "coin";
+	// Tri Nguyen: night draws the handle in moonlit gold, for plaques that sit on the NightValley sky.
+	night?: boolean;
 	className?: string;
 };
 
@@ -17,6 +20,7 @@ export default function LinkedInCoin({
 	name,
 	handle,
 	variant = "handle",
+	night = false,
 	className,
 }: LinkedInCoinProps) {
 	if (!handle) return null;
@@ -45,7 +49,12 @@ export default function LinkedInCoin({
 			{!isCoin && (
 				<span
 					aria-hidden
-					className="whitespace-nowrap font-grenze text-sm font-semibold text-[#9E6E1A] underline underline-offset-2 group-hover:text-cq-plum lg:text-[15px]"
+					className={cn(
+						"whitespace-nowrap font-grenze text-sm font-semibold underline underline-offset-2 lg:text-[15px]",
+						night
+							? cn(MOONLIT_TEXT, "group-hover:text-cq-parchment")
+							: "text-[#9E6E1A] group-hover:text-cq-plum",
+					)}
 				>
 					/in/{handle}
 				</span>

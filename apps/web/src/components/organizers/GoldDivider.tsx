@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { MOONLIT_TEXT } from "@/components/storybook/NightValley";
 import { cn } from "@/lib/utils/client/cn";
 
 // Tri Nguyen: Four point gold star from the Figma tier labels and the road sparkles.
@@ -25,7 +26,7 @@ type TierHeadingProps = {
 	id: string;
 	children: string;
 	className?: string;
-	// Tri Nguyen: night is moonlit gold for labels over the dark sky (Tier I), day is the old gold on parchment.
+	// Tri Nguyen: night is moonlit gold (MOONLIT_TEXT) for labels over the dark sky (Tier I), day is the old gold on parchment.
 	tone?: "day" | "night";
 };
 
@@ -48,9 +49,8 @@ export function TierHeading({
 			className={cn(
 				"relative z-10 mx-auto flex w-fit max-w-full items-center gap-2 lg:gap-3",
 				// Tri Nguyen: Day labels sit on the magic road in Tier II, so a soft parchment glow fades the road out under the words.
-				night
-					? "[filter:drop-shadow(0_1px_2px_rgba(40,24,48,0.6))]"
-					: "bg-[radial-gradient(closest-side,rgba(246,236,214,1)_60%,rgba(246,236,214,0))] px-6 py-4",
+				!night &&
+					"bg-[radial-gradient(closest-side,rgba(246,236,214,1)_60%,rgba(246,236,214,0))] px-6 py-4",
 				className,
 			)}
 		>
@@ -60,7 +60,7 @@ export function TierHeading({
 				id={id}
 				className={cn(
 					"whitespace-nowrap font-grenze text-sm font-semibold uppercase tracking-[0.2em] lg:text-[17px]",
-					night ? "text-cq-moon" : "text-[#B07F22]",
+					night ? MOONLIT_TEXT : "text-[#B07F22]",
 				)}
 			>
 				{children}
