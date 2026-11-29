@@ -39,8 +39,9 @@ export const NIGHT_ART = {
 	castle: `${ART_DIR}/castle-night-v2.webp`,
 	duskValley: `${ART_DIR}/dusk-valley-night.webp`,
 	finale: `${ART_DIR}/finale-night.webp`,
-	// Tri Nguyen: The cloud bank made dark, beside its mirror (half size puffs) and over an upside-down copy, so it is round on both edges. CloudBank night draws it over the /organizers seams.
-	cloudBank: `${ART_DIR}/cloud-bank-night.webp`,
+	// Tri Nguyen: Whole round clouds from the landing page (drift-cloud-1/2, journey-cloud-1/2/3) in two staggered rows, night tinted, 2400x300. Round on every edge, solid between 45% and 67% of its height.
+	// The end clouds are centered on the strip ends so CloudBank's mirrored copies complete them. CloudBank night draws it over the /organizers seams.
+	cloudBank: `${ART_DIR}/cloud-round-night.webp`,
 } as const;
 
 // Tri Nguyen: The four hero clouds. Apply, Mentor, and Volunteer have their lettering painted in. Judges has its curved lettering rendered from Figma into the same image, with a capital uncial G so it reads clearly.

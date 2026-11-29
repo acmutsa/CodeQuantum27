@@ -166,12 +166,12 @@ export default function StoryFooter({ night = false }: { night?: boolean }) {
 						</>
 					)}
 				</div>
-				{/* Tri Nguyen: Night only: a dark cloud band floating on the strip's inked top edge. The edge sits just below the band's middle, inside its solid part, so no inked line shows between the puffs; the band rises into the room the text area leaves (pb-12, lg:pb-[112px]).
-				Desktop: the band slides 12cqw right so the dip at 30% across its art lands over the castle (about 58cqw), keeping the flag clear of the lower puffs. */}
+				{/* Tri Nguyen: Night only: a dark cloud band floating on the strip's inked top edge. Moving it down 53% puts the edge at 47% of the band, just inside its solid part (as high as it can go, to lift the lower clouds off the castle flag), so no inked line shows between the clouds; the band rises into the room the text area leaves (pb-12, lg:pb-[112px]).
+				Desktop: the band slides 60cqw right so the shallow dip where two mirrored copies meet lands over the castle (about 58cqw), keeping the flag clear of the lower clouds. */}
 				{night && (
 					<CloudBank
 						night
-						className="bottom-full translate-y-[47%] lg:translate-x-[12cqw] lg:translate-y-[47%]"
+						className="bottom-full translate-y-[53%] lg:translate-x-[60cqw] lg:translate-y-[53%]"
 					/>
 				)}
 			</div>

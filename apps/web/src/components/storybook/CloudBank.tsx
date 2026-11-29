@@ -18,22 +18,22 @@ type CloudBankProps = {
 // Place it inside a `relative` section as the last child. It is decorative only, so screen readers skip it.
 // Phones: it hangs 38% below the section into the next one. Desktop: each section is its own screen, so the bank stays inside it as its bottom edge,
 // and mirrored copies of the art reach past the stage sides so a stage that a short window has shrunk shows no hard edge.
-// Tri Nguyen: night draws the dark band (NIGHT_ART.cloudBank: puffs on both edges, opaque middle) with no fade and no z-index, so it hides the art seam it is centered on but stays under the text that comes after it. Place it with className.
-// Its solid middle is only about a third of its height, so the band is drawn bigger (14cqw tall, copies 165cqw wide, the art's own 2400x204 ratio) and each seam must sit inside that middle third.
+// Tri Nguyen: night draws the dark band of round clouds (NIGHT_ART.cloudBank) with no fade and no z-index, so it hides the art seam it sits on but stays under the text that comes after it. Place it with className.
+// It is 13cqw tall with copies 104cqw wide (the art's 8:1 ratio). The art is solid only between 45% and 67% of its height, so put each seam at about 56% (e.g. -translate-y-[56%]); the edge can go as high as 47%.
 export default function CloudBank({
 	withTrees,
 	night,
 	className,
 }: CloudBankProps) {
 	// Tri Nguyen: Width of one copy of the art in cqw; the copies step by this much so mirrored neighbours line up.
-	const step = night ? 165 : 106;
+	const step = night ? 104 : 106;
 	return (
 		<div
 			aria-hidden
 			className={cn(
 				"pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[24cqw] max-h-[340px] min-h-[110px] translate-y-[38%] overflow-hidden lg:translate-y-0 lg:overflow-visible",
 				night &&
-					"z-auto h-[14cqw] max-h-none min-h-[64px] translate-y-0",
+					"z-auto h-[13cqw] max-h-none min-h-[64px] translate-y-0",
 				className,
 			)}
 		>
