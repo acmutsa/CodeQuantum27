@@ -1,6 +1,7 @@
 import c from "config";
 import Image from "next/image";
-import { SHARED_ART } from "./assets";
+import { NIGHT_ART, SHARED_ART } from "./assets";
+import NightStars, { Moon } from "./NightStars";
 import { EXTERNAL_LINKS, ROUTES } from "./routes";
 import SmartLink from "./SmartLink";
 import SocialIcons from "./SocialIcons";
@@ -34,7 +35,8 @@ const LINK_CLASS =
 // Desktop: inside a Screen the footer is the closing page of the book. It fills the screen (--cq-screen-h from Screen), the castle strip keeps the same size it has at the end of /schedule, and the text is centered in the space above it.
 // Without a Screen (the var is unset) the min height falls back to auto, so it reads as a normal footer.
 // Phone: everything stacks in the middle, with the two link groups side by side.
-export default function StoryFooter() {
+// Tri Nguyen: night swaps in the night castle with a moon, a few stars and a warm glow in the castle windows. Only /organizers uses it, the landing page keeps the day footer.
+export default function StoryFooter({ night = false }: { night?: boolean }) {
 	return (
 		<footer className="relative overflow-hidden bg-cq-parchment lg:flex lg:min-h-[var(--cq-screen-h,auto)] lg:flex-col lg:overflow-visible">
 			<div className="relative z-10 flex flex-col items-center gap-9 px-5 pb-6 pt-12 lg:flex-auto lg:justify-center lg:gap-12 lg:px-[120px] lg:pb-6 lg:pt-20">
@@ -116,7 +118,7 @@ export default function StoryFooter() {
 					className="absolute inset-0 lg:inset-x-[-20cqw]"
 				>
 					<Image
-						src={SHARED_ART.finale}
+						src={night ? NIGHT_ART.finale : SHARED_ART.finale}
 						alt=""
 						fill
 						sizes="100vw"
@@ -128,6 +130,26 @@ export default function StoryFooter() {
 								"linear-gradient(to bottom, transparent, black 22%)",
 						}}
 					/>
+					{night && (
+						<>
+							{/* Tri Nguyen: Soft gold light over the castle windows (the castle sits about 57% across the desktop strip). */}
+							<div className="absolute left-[57%] top-[46%] h-[44%] w-[34%] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(246,200,92,0.45),rgba(246,200,92,0.18)_55%,rgba(246,200,92,0))]" />
+							{/* Tri Nguyen: Stars stay in the sky band of the strip, above the castle line and well clear of the footer text. */}
+							<NightStars
+								count={8}
+								seed={7}
+								maxSize={22}
+								className="inset-x-[20cqw] top-[24%] hidden h-[30%] lg:block"
+							/>
+							<NightStars
+								count={5}
+								seed={7}
+								maxSize={16}
+								className="inset-x-0 top-[26%] h-[26%] lg:hidden"
+							/>
+							<Moon className="right-[10%] top-[26%] size-7 lg:right-[calc(20cqw+9%)] lg:top-[22%] lg:size-14" />
+						</>
+					)}
 				</div>
 			</div>
 		</footer>
