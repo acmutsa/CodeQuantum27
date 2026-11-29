@@ -1,7 +1,6 @@
-import Image from "next/image";
 import Reveal from "@/components/schedule/sky/Reveal";
-import { NIGHT_ART } from "@/components/storybook/assets";
 import NightStars, { Constellation } from "@/components/storybook/NightStars";
+import NightValley from "@/components/storybook/NightValley";
 import { DIRECTORS } from "@/components/storybook/order";
 import { CROWN_COPY, ORGANIZER_IDS } from "./content";
 import FluidPortrait from "./FluidPortrait";
@@ -11,9 +10,6 @@ import LinkedInCoin from "@/components/storybook/LinkedInCoin";
 // Tri Nguyen: Tier I · The Crown. The two directors as big arched windows in front of the inked night valley (Figma "Ultimate" mockup), each with a plaque (title, name, role, LinkedIn).
 // Columns are 320px apart by 60px on desktop (window centers 190px from the middle) and two halves of a 360px row on phones. OrderRoad's crown pieces assume these positions.
 // Tri Nguyen: Desktop: the section flows at its natural height on the one page stage. The magic road to the guilds starts right below it (GuildsTier).
-const SKY_SIZES = "(min-width: 1024px) 100vw, 960px";
-const SKY_IMAGE = "object-cover object-[50%_30%]";
-
 export default function CrownTier() {
 	return (
 		<section
@@ -21,57 +17,30 @@ export default function CrownTier() {
 			aria-labelledby={`${ORGANIZER_IDS.crown}-title`}
 			className="relative"
 		>
-			{/* Tri Nguyen: Night dusk valley behind the whole section, with stars and two inked constellations in the top corners.
-			Desktop: the sky is stage wide so the far hills and river both show, and mirrored copies fill the 20cqw past each side, which only shows when a short window shrinks the stage. Mirroring keeps the seams invisible.
+			{/* Tri Nguyen: Night dusk valley behind the whole section (NightValley), with stars and two inked constellations in the top corners.
 			It starts from the header lavender at the top (one continuous sky) and melts into parchment at the bottom for the guild cards, and a parchment wash behind the windows and plaques (with the content below) keeps the names readable over the dark hills. */}
-			<div
-				aria-hidden
-				className="pointer-events-none absolute inset-0 overflow-hidden lg:inset-x-[-20cqw]"
+			<NightValley
+				className="inset-0"
+				fades={
+					<>
+						<div className="absolute inset-x-0 top-0 h-20 bg-[linear-gradient(to_bottom,theme(colors.cq.night)_25%,transparent)] lg:h-[160px]" />
+						{/* Tri Nguyen: The last stretch is solid parchment, so the sky melts into the guild cards with no edge. */}
+						<div className="absolute inset-x-0 bottom-0 h-[160px] bg-[linear-gradient(to_bottom,transparent,theme(colors.cq.parchment/90%)_65%,theme(colors.cq.parchment)_85%)] lg:h-[260px]" />
+					</>
+				}
 			>
-				<div className="absolute inset-y-0 left-0 w-full lg:left-[20cqw] lg:w-[100cqw]">
-					<Image
-						src={NIGHT_ART.duskValley}
-						alt=""
-						fill
-						sizes={SKY_SIZES}
-						className={SKY_IMAGE}
-					/>
-				</div>
-				<div className="absolute inset-y-0 left-[-80cqw] hidden w-[100cqw] -scale-x-100 lg:block">
-					<Image
-						src={NIGHT_ART.duskValley}
-						alt=""
-						fill
-						sizes={SKY_SIZES}
-						className={SKY_IMAGE}
-					/>
-				</div>
-				<div className="absolute inset-y-0 left-[120cqw] hidden w-[100cqw] -scale-x-100 lg:block">
-					<Image
-						src={NIGHT_ART.duskValley}
-						alt=""
-						fill
-						sizes={SKY_SIZES}
-						className={SKY_IMAGE}
-					/>
-				</div>
-				<div className="absolute inset-x-0 top-0 h-20 bg-[linear-gradient(to_bottom,theme(colors.cq.night)_25%,transparent)] lg:h-[160px]" />
-				<div className="absolute inset-y-0 left-0 w-full lg:left-[20cqw] lg:w-[100cqw]">
-					<NightStars
-						count={14}
-						seed={7}
-						clear={0.6}
-						className="inset-x-3 top-[90px] h-[45%] lg:top-[150px]"
-					/>
-					<Constellation className="left-1 top-2 w-[80px] lg:left-[70px] lg:top-[40px] lg:w-[220px]" />
-					<Constellation
-						flip
-						className="right-1 top-2 w-[80px] lg:right-[70px] lg:top-[40px] lg:w-[220px]"
-					/>
-				</div>
-				{/* Tri Nguyen: The last stretch is solid parchment, so the sky melts into the guild cards with no edge. */}
-				<div className="absolute inset-x-0 bottom-0 h-[160px] bg-[linear-gradient(to_bottom,transparent,theme(colors.cq.parchment/90%)_65%,theme(colors.cq.parchment)_85%)] lg:h-[260px]" />
-			</div>
+				<NightStars
+					count={14}
+					seed={7}
+					clear={0.6}
+					className="inset-x-3 top-[90px] h-[45%] lg:top-[150px]"
+				/>
+				<Constellation className="left-1 top-2 w-[80px] lg:left-[70px] lg:top-[40px] lg:w-[220px]" />
+				<Constellation
+					flip
+					className="right-1 top-2 w-[80px] lg:right-[70px] lg:top-[40px] lg:w-[220px]"
+				/>
+			</NightValley>
 
 			<div className="relative pt-3 lg:pt-8">
 				{/* Tri Nguyen: Parchment wash behind the windows and plaques so the gold titles, roles and handles read over the dark valley. */}
