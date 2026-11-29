@@ -30,6 +30,8 @@ export const SCENERY_ART = {
 	duskValley: `${ART_DIR}/dusk-valley.webp`,
 	pennants: `${ART_DIR}/pennants.webp`,
 	cathedral: `${ART_DIR}/cathedral.webp`,
+	// Tri Nguyen: Figma "Organizers BG Idea 2c · Starlit Order (painted)", chosen by Tri. The painted dusk sky behind Tier I on /organizers.
+	starlitDusk: `${ART_DIR}/starlit-dusk.webp`,
 	village: `${ART_DIR}/village.webp`,
 } as const;
 
