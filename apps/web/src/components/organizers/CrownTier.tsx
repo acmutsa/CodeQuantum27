@@ -35,13 +35,14 @@ export default function CrownTier() {
 				/>
 			</NightValley>
 			{/* Tri Nguyen: Dark cloud bands are the transitions, drawn after the valley and before the text so they sit over the art but under every title and plaque.
-			Each seam sits at 56% of its band, inside the solid middle: one on the header's inked edge, one a little above the valley's end so its lower puffs stay clear of the Tier II label. */}
+			Each seam sits at 56% of its band, inside the solid middle: one on the header's inked edge, one a little above the valley's end so its lower puffs stay clear of the Tier II label. That one is shaded dark to light, from the valley into the parchment. */}
 			<CloudBank
 				night
 				className="bottom-auto top-0 -translate-y-[56%] lg:-translate-y-[56%]"
 			/>
 			<CloudBank
 				night
+				shade
 				className="bottom-auto top-[calc(100%+22px)] -translate-y-[56%] lg:top-[calc(100%+50px)] lg:-translate-y-[56%]"
 			/>
 
