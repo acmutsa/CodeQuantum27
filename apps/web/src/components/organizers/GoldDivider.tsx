@@ -47,7 +47,10 @@ export function TierHeading({
 		<div
 			className={cn(
 				"relative z-10 mx-auto flex w-fit max-w-full items-center gap-2 lg:gap-3",
-				night && "[filter:drop-shadow(0_1px_2px_rgba(40,24,48,0.6))]",
+				// Tri Nguyen: Day labels sit on the magic road in Tier II, so a soft parchment glow fades the road out under the words.
+				night
+					? "[filter:drop-shadow(0_1px_2px_rgba(40,24,48,0.6))]"
+					: "bg-[radial-gradient(closest-side,rgba(246,236,214,1)_60%,rgba(246,236,214,0))] px-6 py-4",
 				className,
 			)}
 		>
