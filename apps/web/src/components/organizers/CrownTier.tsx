@@ -26,7 +26,7 @@ export default function CrownTier() {
 			{/* Tri Nguyen: On desktop the section fills its whole screen (--cq-screen-h from Screen) so the sky reaches the screen edges, with no plain parchment strip and hard line above or below it. */}
 			{/* Tri Nguyen: Night dusk valley behind the whole section, with stars and two inked constellations in the top corners.
 			Desktop: the sky is stage wide so the far hills and river both show, and mirrored copies fill the 20cqw past each side, which only shows when a short window shrinks the stage. Mirroring keeps the seams invisible.
-			It starts from the header lavender at the top (one continuous sky) and melts into parchment at the bottom for the guild cards, and a light parchment wash behind the windows and plaques keeps the names readable over the dark hills. */}
+			It starts from the header lavender at the top (one continuous sky) and melts into parchment at the bottom for the guild cards, and a parchment wash behind the windows and plaques (with the content below) keeps the names readable over the dark hills. */}
 			<div
 				aria-hidden
 				className="pointer-events-none absolute inset-0 overflow-hidden lg:inset-x-[-20cqw]"
@@ -58,7 +58,6 @@ export default function CrownTier() {
 						className={SKY_IMAGE}
 					/>
 				</div>
-				<div className="absolute left-1/2 top-12 h-[calc(100%-48px)] w-[460px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(246,236,214,0.8),rgba(246,236,214,0.55)_60%,rgba(246,236,214,0))] lg:top-[110px] lg:h-[680px] lg:w-[1040px]" />
 				<div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#8F75A3] to-[#8F75A3]/0 lg:h-[90px]" />
 				<div className="absolute inset-y-0 left-0 w-full lg:left-[20cqw] lg:w-[100cqw]">
 					<NightStars
@@ -73,10 +72,16 @@ export default function CrownTier() {
 						className="right-1 top-2 w-[58px] lg:right-[70px] lg:top-[40px] lg:w-[220px]"
 					/>
 				</div>
-				<div className="absolute inset-x-0 bottom-0 h-[120px] bg-gradient-to-b from-cq-parchment/0 to-cq-parchment lg:h-[150px]" />
+				{/* Tri Nguyen: The last stretch is solid parchment, so no edge shows when the screen transition shrinks this stage or the screen is taller than it. */}
+				<div className="absolute inset-x-0 bottom-0 h-[160px] bg-[linear-gradient(rgba(246,236,214,0),rgba(246,236,214,0.9)_65%,#F6ECD6_85%)] lg:h-[260px]" />
 			</div>
 
 			<div className="relative pt-3 lg:pt-8 lg:[mask-image:linear-gradient(to_top,transparent,black_80px)]">
+				{/* Tri Nguyen: Parchment wash behind the windows and plaques so the gold titles, roles and handles read over the dark valley. It lives with the content, so it follows the plaques when a tall screen centers them. */}
+				<div
+					aria-hidden
+					className="pointer-events-none absolute inset-x-0 bottom-6 top-16 mx-auto w-[400px] max-w-full rounded-[45%] bg-cq-parchment/85 blur-3xl lg:bottom-10 lg:top-24 lg:w-[880px]"
+				/>
 				{/* Tri Nguyen: Warm gold glow behind the directors. */}
 				<div
 					aria-hidden
