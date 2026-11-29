@@ -9,7 +9,7 @@ type WindingPathProps = {
 	layout: SkyLayout;
 };
 
-// Tri Nguyen: Small gold spiral drawn next to each event marker.
+// Tri Nguyen: Small gold spiral drawn beside the road at each event. The plum dots that used to sit on the road there are gone, so the road reads as one clean line.
 const SWIRL_PATH =
 	"M0 0c3-4 9-3 10 2s-4 10-10 9-11-8-8-15 13-11 20-6 10 15 4 21";
 
@@ -91,27 +91,20 @@ export default function WindingPath({ layout }: WindingPathProps) {
 			/>
 
 			{layout.markers.map((marker, index) => (
-				<g key={`${marker.x}-${marker.y}`}>
-					<circle
-						cx={marker.x}
-						cy={marker.y + 28}
-						r={4}
-						className="fill-cq-plum/70"
+				<g
+					key={`${marker.x}-${marker.y}`}
+					transform={`translate(${marker.x + (index % 2 === 0 ? 38 : -38)} ${marker.y - 12})`}
+				>
+					<path
+						d={SWIRL_PATH}
+						className="stroke-cq-gold motion-safe:animate-[spin_14s_linear_infinite]"
+						strokeWidth={2}
+						strokeLinecap="round"
+						style={{
+							transformBox: "fill-box",
+							transformOrigin: "center",
+						}}
 					/>
-					<g
-						transform={`translate(${marker.x + (index % 2 === 0 ? 38 : -38)} ${marker.y - 12})`}
-					>
-						<path
-							d={SWIRL_PATH}
-							className="stroke-cq-gold motion-safe:animate-[spin_14s_linear_infinite]"
-							strokeWidth={2}
-							strokeLinecap="round"
-							style={{
-								transformBox: "fill-box",
-								transformOrigin: "center",
-							}}
-						/>
-					</g>
 				</g>
 			))}
 		</svg>
