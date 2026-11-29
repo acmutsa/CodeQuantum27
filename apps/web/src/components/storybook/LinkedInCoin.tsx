@@ -38,7 +38,7 @@ export default function LinkedInCoin({
 			<span
 				aria-hidden
 				className={cn(
-					"flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#5A3A22] bg-gradient-to-b from-[#F7D473] to-[#C78F2B] pb-px font-grenze font-semibold leading-none text-cq-title transition-transform group-hover:scale-110 motion-reduce:transition-none",
+					"flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#5A3A22] bg-[linear-gradient(to_bottom,#F7D473,#C78F2B)] pb-px font-grenze font-semibold leading-none text-cq-title transition-transform group-hover:scale-110 motion-reduce:transition-none",
 					isCoin
 						? "size-[26px] text-base"
 						: "size-[22px] text-[13.5px] lg:size-6 lg:text-[15px]",
