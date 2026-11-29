@@ -145,6 +145,7 @@ export default function StoryFooter({ night = false }: { night?: boolean }) {
 								count={5}
 								seed={7}
 								maxSize={16}
+								phoneShare={1}
 								className="inset-x-0 top-[26%] h-[26%] lg:hidden"
 							/>
 							<Moon className="right-[10%] top-[26%] size-7 lg:right-[calc(20cqw+9%)] lg:top-[22%] lg:size-14" />

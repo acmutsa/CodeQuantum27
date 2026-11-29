@@ -39,9 +39,9 @@ export function TierHeading({
 	const night = tone === "night";
 	const line = cn(
 		"h-0.5 w-6 shrink-0 sm:w-12",
-		night ? "bg-[#F6E3A8]" : "bg-cq-gold",
+		night ? "bg-cq-moon" : "bg-cq-gold",
 	);
-	const star = cn("size-2 lg:size-2.5", night && "fill-[#F6E3A8]");
+	const star = cn("size-2 lg:size-2.5", night && "fill-cq-moon");
 
 	return (
 		<div
@@ -60,7 +60,7 @@ export function TierHeading({
 				id={id}
 				className={cn(
 					"whitespace-nowrap font-grenze text-sm font-semibold uppercase tracking-[0.2em] lg:text-[17px]",
-					night ? "text-[#F6E3A8]" : "text-[#B07F22]",
+					night ? "text-cq-moon" : "text-[#B07F22]",
 				)}
 			>
 				{children}

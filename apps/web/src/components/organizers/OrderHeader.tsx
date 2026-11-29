@@ -15,7 +15,7 @@ export default function OrderHeader() {
 			The art covers the whole header (the banners sit on the sky too). On desktop the header fills the first screen (--cq-screen-h from Screen), and the art reaches 20cqw past each side so it still meets the window edges when the screen shrinks to fit a short window. */}
 			<div
 				aria-hidden
-				className="absolute inset-0 -z-10 bg-[#8F75A3] lg:inset-x-[-20cqw]"
+				className="absolute inset-0 -z-10 bg-cq-night lg:inset-x-[-20cqw]"
 			>
 				<Image
 					src={NIGHT_ART.castle}
@@ -25,14 +25,15 @@ export default function OrderHeader() {
 					sizes="(min-width: 1024px) 100vw, 1040px"
 					className="object-cover object-top"
 				/>
-				<div className="absolute inset-x-0 bottom-0 h-[180px] bg-gradient-to-b from-[#8F75A3]/0 to-[#8F75A3] lg:h-[260px]" />
+				<div className="absolute inset-x-0 bottom-0 h-[180px] bg-gradient-to-b from-cq-night/0 to-cq-night lg:h-[260px]" />
 				<div className="absolute left-1/2 top-6 h-[300px] w-[420px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(246,236,214,0.8),rgba(246,236,214,0.5)_60%,rgba(246,236,214,0))] lg:top-[40px] lg:h-[440px] lg:w-[1100px]" />
 				{/* Tri Nguyen: The phone title fills the width, so phone stars keep to thin strips at the sides, above the moon and the banners. */}
 				<NightStars
 					count={8}
 					seed={2}
 					clear={0.8}
-					className="inset-x-1 top-2 h-[120px] lg:hidden"
+					phoneShare={1}
+					className="inset-x-1 top-2 h-[100px] lg:hidden"
 				/>
 				<NightStars
 					count={14}
@@ -40,7 +41,7 @@ export default function OrderHeader() {
 					clear={0.5}
 					className="inset-x-[20cqw] top-[110px] hidden h-[420px] lg:block"
 				/>
-				<Moon className="right-3 top-[146px] size-9 lg:right-[calc(20cqw+210px)] lg:top-[56px] lg:size-[86px]" />
+				<Moon className="right-3 top-[120px] size-9 lg:right-[calc(20cqw+210px)] lg:top-[56px] lg:size-[86px]" />
 			</div>
 
 			<div className="mx-auto max-w-[1440px] px-5 pt-[18px] lg:px-14 lg:pt-7">
@@ -53,7 +54,7 @@ export default function OrderHeader() {
 			</div>
 
 			<Reveal className="mx-auto mt-7 flex max-w-[1440px] flex-col items-center px-5 text-center lg:mt-9">
-				<p className="font-grenze text-[13px] font-semibold uppercase tracking-[0.18em] text-[#F6E3A8] [text-shadow:0_1px_3px_rgba(40,24,48,0.75)] lg:text-lg lg:tracking-[0.22em]">
+				<p className="font-grenze text-[13px] font-semibold uppercase tracking-[0.18em] text-cq-moon [text-shadow:0_1px_3px_rgba(40,24,48,0.75)] lg:text-lg lg:tracking-[0.22em]">
 					{HEADER_COPY.eyebrow}
 				</p>
 				<h1

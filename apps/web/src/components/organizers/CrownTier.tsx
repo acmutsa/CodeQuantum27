@@ -58,7 +58,7 @@ export default function CrownTier() {
 						className={SKY_IMAGE}
 					/>
 				</div>
-				<div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#8F75A3] to-[#8F75A3]/0 lg:h-[90px]" />
+				<div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-cq-night to-cq-night/0 lg:h-[90px]" />
 				<div className="absolute inset-y-0 left-0 w-full lg:left-[20cqw] lg:w-[100cqw]">
 					<NightStars
 						count={14}
@@ -66,14 +66,14 @@ export default function CrownTier() {
 						clear={0.6}
 						className="inset-x-3 top-[90px] h-[45%] lg:top-[150px]"
 					/>
-					<Constellation className="left-1 top-2 w-[58px] lg:left-[70px] lg:top-[40px] lg:w-[220px]" />
+					<Constellation className="left-1 top-2 w-[80px] lg:left-[70px] lg:top-[40px] lg:w-[220px]" />
 					<Constellation
 						flip
-						className="right-1 top-2 w-[58px] lg:right-[70px] lg:top-[40px] lg:w-[220px]"
+						className="right-1 top-2 w-[80px] lg:right-[70px] lg:top-[40px] lg:w-[220px]"
 					/>
 				</div>
 				{/* Tri Nguyen: The last stretch is solid parchment, so no edge shows when the screen transition shrinks this stage or the screen is taller than it. */}
-				<div className="absolute inset-x-0 bottom-0 h-[160px] bg-[linear-gradient(rgba(246,236,214,0),rgba(246,236,214,0.9)_65%,#F6ECD6_85%)] lg:h-[260px]" />
+				<div className="absolute inset-x-0 bottom-0 h-[160px] bg-gradient-to-b from-cq-parchment/0 via-cq-parchment/90 via-65% to-cq-parchment to-85% lg:h-[260px]" />
 			</div>
 
 			<div className="relative pt-3 lg:pt-8 lg:[mask-image:linear-gradient(to_top,transparent,black_80px)]">

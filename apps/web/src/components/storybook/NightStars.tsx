@@ -5,8 +5,6 @@ import { placeSkyStars, sparklePointsAttr } from "./sparkle-math";
 // Tri Nguyen: Night sky pieces for /organizers (Figma "Ultimate" mockup): hand-inked gold stars, a constellation, and the crescent moon. All decorative.
 const INK = "#5A3A22";
 const GLOW = "[filter:drop-shadow(0_0_4px_rgba(242,199,92,0.75))]";
-// Tri Nguyen: Phones show only this share of the stars. The rest are hidden below lg.
-const PHONE_SHARE = 0.6;
 const OUTER = sparklePointsAttr(8);
 const INNER = sparklePointsAttr(3.5);
 
@@ -62,6 +60,8 @@ type NightStarsProps = {
 	clear?: number;
 	// Tri Nguyen: Biggest star in px, lower it for narrow layers so no star pokes out.
 	maxSize?: number;
+	// Tri Nguyen: Share of the stars phones keep (the rest hide below lg). Use 1 on layers that are already lg:hidden so they are not thinned twice.
+	phoneShare?: number;
 };
 
 // Tri Nguyen: A layer of seeded stars plus small dot stars. Place and size the layer with className (it is absolute). Positions never change between server and client.
@@ -72,15 +72,16 @@ export default function NightStars({
 	tone = "night",
 	clear = 0,
 	maxSize = 34,
+	phoneShare = 0.6,
 }: NightStarsProps) {
 	const stars = placeSkyStars(count, seed, { clear, max: maxSize });
-	const dots = placeSkyStars(Math.round(count * PHONE_SHARE), seed + 50, {
+	const phoneStars = Math.round(count * phoneShare);
+	const dots = placeSkyStars(phoneStars, seed + 50, {
 		min: 2,
 		max: 4,
 		clear,
 	});
-	const phoneStars = Math.round(count * PHONE_SHARE);
-	const phoneDots = Math.round(dots.length * PHONE_SHARE);
+	const phoneDots = Math.round(dots.length * phoneShare);
 
 	return (
 		<div

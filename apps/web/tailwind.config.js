@@ -78,6 +78,8 @@ module.exports = {
 					muted: "#6E5270",
 					gold: "#D7A33D",
 					parchment: "#F6ECD6",
+					night: "#8F75A3",
+					moon: "#F6E3A8",
 					sand: "#EBDDBF",
 					path: "#FFFDF3",
 					rope: "#E2CC9C",
