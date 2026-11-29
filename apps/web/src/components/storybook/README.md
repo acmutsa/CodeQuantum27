@@ -22,6 +22,7 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 | Top nav (desktop links, phone menu)                | `StoryNav.tsx`, `StoryNavMenu.tsx`                                             |
 | Footer with the castle on the lake                 | `StoryFooter.tsx`                                                              |
 | Night sky stars, constellation, crescent moon      | `NightStars.tsx` (placement math `placeSkyStars` in `sparkle-math.ts`)         |
+| Inked night valley sky (organizers, landing)       | `NightValley.tsx`                                                              |
 | Thorn-rose vines around the Tracks book            | `landing/TracksSection.tsx` (`VINES`)                                          |
 
 ## Routing
@@ -59,14 +60,16 @@ Notes:
 -   Outside links always open in a new tab with `rel="noopener noreferrer"`.
 -   `/contact` and `/pass` require sign in (they are not in `publicRoutes`).
 
-## Night sky (/organizers)
+## Night sky (/organizers, landing Keepers)
 
-`/organizers` sits under a night sky (Figma "Ultimate" mockup), in the same hand-inked style as the rest of the book.
+`/organizers` sits under a night sky (Figma "Ultimate" mockup), in the same hand-inked style as the rest of the book. The landing Keepers chapter borrows the same sky.
 
 -   Art: `NIGHT_ART` in `assets.ts` (`castle`, `duskValley`, `finale`), night recolors of the day art. The sky lavender is `cq-night` (`#8F75A3`), moonlit gold text `cq-moon` (`#F6E3A8`), both in `tailwind.config.js`.
 -   Nav: `StoryNav tone="night"` (see Top nav).
 -   `organizers/OrderHeader.tsx`: night castle on lavender, `NightStars`, and the `Moon`. Its bottom fades to lavender.
--   `organizers/CrownTier.tsx`: `NIGHT_ART.duskValley`, starting from the same lavender at the top so header and Tier I are one sky, with `NightStars` and two `Constellation`s. It fades to parchment at the bottom for the guild cards.
+-   `NightValley.tsx`: the `NIGHT_ART.duskValley` layer, stage wide with mirrored copies in the desktop bleed. Place it with `className`; `fades` are full-bleed overlays drawn over the art, `children` (stars, constellations) sit on the stage on top. Used by `CrownTier` and the landing `KeepersSection`, so change the sky there once.
+-   `organizers/CrownTier.tsx`: `NightValley`, starting from the same lavender at the top so header and Tier I are one sky, with `NightStars` and two `Constellation`s. It fades to parchment at the bottom for the guild cards.
+-   `landing/KeepersSection.tsx` (`/#keepers`): `NightValley` behind the title and the six lead windows only, melting in from parchment at the top and back to parchment before "The Order", with `NightStars` and two `Constellation`s. A moonlit parchment glow behind the title and a parchment wash behind the windows keep the plum names readable. The Order wheel, the CTA and "Join the Order" stay on parchment. The rest of `/` stays day.
 -   `organizers/GuildsTier.tsx`: a few `NightStars tone="day"` in the desktop side gutters only.
 -   `StoryFooter.tsx` takes `night` (default false): a `cq-ink` text area (the night nav color) with parchment links, moon gold name and copyright, `cq-gold` headings, then `NIGHT_ART.finale` fading into that ink, a few `NightStars` and a gold glow over the castle windows. No moon (the header has one). Colors live in `TONES` at the top of the file. Only `/organizers` passes it, `/` and `/schedule` keep the day footer.
 -   `NightStars` props: `count` (big stars, dots are added at 60% of that), `seed` (same seed, same sky on server and client), `clear` (share of the width kept empty in the middle), `tone` (`night` bright, `day` soft), `maxSize` (biggest star in px), `phoneShare` (share of the stars phones keep, default 0.6; pass 1 on layers that are already `lg:hidden`), `className` (places the absolute layer).
