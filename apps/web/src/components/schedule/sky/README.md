@@ -21,11 +21,11 @@ Events come from the admin events page (`/admin/events`). Hidden events are filt
 
 ## Footer
 
-The page uses the same `StoryFooter` as the landing page (crest, link groups, social coins, credits) with `landscape={false}`, because this page already ends on the finale castle where the road stops. The road has no dots on it at the events, only the gold swirls beside it.
+The page uses the same `StoryFooter` as the landing page (crest, link groups, social coins, credits) with `landscape={false}`, because this page already ends on the finale castle where the road stops.
 
 ## Animations
 
-Hero copy rises in, dragons float, clouds bob and fade in on scroll, the path draws itself as you scroll, finishing at the castle when you reach the bottom. Everything respects "reduce motion" in the operating system settings.
+Hero copy rises in, dragons float, clouds bob and fade in on scroll, the path draws itself as you scroll, finishing at the castle when you reach the bottom. The path (`WindingPath.tsx`) has no dots on it at the events, only the gold swirls beside it. Everything respects "reduce motion" in the operating system settings.
 
 ## MLH badge
 
