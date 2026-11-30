@@ -142,5 +142,3 @@ Checked in Chrome at 1024 x 768 (with a classic 15px scrollbar), 1280 x 720, 147
 -   Mouse wheel, Page Down, Space, and the nav links (`/#about`, `/#faq` ...) each land on the start of a screen flush with the window top, also when the link is opened in a fresh tab. Scrolling back to the top shows the nav and the hero together.
 -   `/organizers` never gets `html.cq-snap` and never dims, the header guild banners land their card flush with the window top, and End shows the whole night footer with none of the "Become an organizer" button.
 -   The phone layout looks the same as before.
-
-Bugs found while building this and their fixes are logged in `CQ27-debug-log.md` in the folder above the repo.
