@@ -1,7 +1,7 @@
 // Tri Nguyen: Math for the gold sparkles beside the magic roads. Kept apart from the React parts so it can be unit tested in plain Node.
 
 // Tri Nguyen: Figma "Sparkle" (organizers Branches frame) is a STAR node with 4 points and an inner radius ratio of 0.32.
-export const SPARKLE_POINTS = 4;
+const SPARKLE_POINTS = 4;
 export const SPARKLE_INNER_RATIO = 0.32;
 
 // Tri Nguyen: The Figma sparkle sizes in px.
@@ -33,7 +33,7 @@ function round(value: number) {
 }
 
 // Tri Nguyen: Seeded stand in for Math.random (0 to 1), so the sparkles land in the same spots on every render.
-export function seeded(index: number, salt = 0): number {
+function seeded(index: number, salt = 0): number {
 	const value = Math.sin(index * 12.9898 + salt * 78.233) * 43758.5453;
 	return value - Math.floor(value);
 }

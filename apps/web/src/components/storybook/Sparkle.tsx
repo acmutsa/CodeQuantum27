@@ -2,13 +2,6 @@ import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils/client/cn";
 import { sparklePointsAttr } from "./sparkle-math";
 
-export {
-	SPARKLE_INNER_RATIO,
-	SPARKLE_SIZES,
-	sparklePoints,
-	sparklePointsAttr,
-} from "./sparkle-math";
-
 type SparkleProps = {
 	// Tri Nguyen: Width and height in px. Figma uses 10, 12, 14, and 16.
 	size?: number;
