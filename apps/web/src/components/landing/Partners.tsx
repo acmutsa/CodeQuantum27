@@ -1,49 +1,44 @@
-import partnerData from "./partners.json";
-import PartnerCard from "./PartnerCard";
-import Image from "next/image";
+import { Grenze_Gotisch } from "next/font/google";
+import PartnerCard, { PartnerPlaceholder } from "./PartnerCard";
+import { MIN_SLOTS, partners } from "./partnerList";
 
-type Partner = {
-	name: string;
-	logo: string;
-	url: string;
-	tier: string;
-};
+const gothic = Grenze_Gotisch({
+	subsets: ["latin"],
+	weight: ["700"],
+	variable: "--font-gothic",
+});
 
-export default async function Partners() {
-	// Christian Walker: Aware of weird bug from 1280px to 1286 px where background dissapears
-	const marathon: Partner = {
-		name: "Marathon",
-		logo: "marathon_logo.svg",
-		url: "https://www.marathonpetroleum.com/",
-		tier: "Title Sponsor",
-	};
+export default function Partners() {
+	const placeholders = Math.max(MIN_SLOTS - partners.length, 0);
 
 	return (
-		<section className="relative flex min-h-screen w-full flex-col items-center justify-center gap-y-10 border-y-2 border-muted-foreground">
-			<div className="flex w-full flex-col items-center justify-center space-y-4">
-				<h1 className="text-center text-4xl font-black md:text-5xl">
-					Partners Sections
-				</h1>
-				<h3 className="px-4 text-center text-lg font-bold md:text-2xl lg:px-0">
-					{
-						"See the Partners Component inside components/landing/Partners for an example"
-					}
-				</h3>
-			</div>
-			{/* Example Code of what our previous partner section looked like */}
-			{/* <h1 className="z-20 text-4xl sm:text-5xl md:text-6xl font-bold font-oswald italic text-[#FEF2E6] text-center pt-7 sm:pb-8">
-        A Huge Thanks To Our Rowdyhacks Partners!
-      </h1>
+		<section
+			id="partners"
+			className={`${gothic.variable} relative w-full bg-gradient-to-b from-[#f3e6c4] via-[#ead7ad] to-[#f6ebd0] px-4 py-24 sm:py-32`}
+		>
+			{/* Bunting art goes here once it's ready. */}
 
-      <div className="z-20 flex justify-center items-center w-full h-full pt-12">
-        <PartnerCard partner={marathon} is_title={true}/>
-      </div>
-     
-      <div className="z-20 grid place-items-center justify-center grid-flow-row grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-10 lg:gap-12 w-[98%] pt-8 sm:pt-10 md:pt-[3.5rem] lg:pt-[4rem] pb-2 sm:pb-8 lg:pb-12 overflow-y-hidden overflow-x-visible no-scrollbar">
-        {partnerData.partners.map((partner: Partner) => (
-          <PartnerCard key={partner.name} partner={partner} is_title={false} />
-        ))}
-      </div> */}
+			<div className="mx-auto flex max-w-5xl flex-col items-center">
+				<h2 className="text-center font-[family-name:var(--font-gothic)] text-5xl font-bold text-[#4e2b4f] sm:text-6xl">
+					Our Partners
+				</h2>
+				<p className="mt-3 text-center font-serif text-base text-[#6b4a6c] sm:text-lg">
+					The noble houses who make the realm possible.
+				</p>
+
+				<ul className="mt-10 grid w-full grid-cols-2 gap-4 sm:gap-5 md:grid-cols-4">
+					{partners.map((p) => (
+						<li key={p.name}>
+							<PartnerCard partner={p} />
+						</li>
+					))}
+					{Array.from({ length: placeholders }, (_, i) => (
+						<li key={`placeholder-${i}`} aria-hidden>
+							<PartnerPlaceholder />
+						</li>
+					))}
+				</ul>
+			</div>
 		</section>
 	);
 }
