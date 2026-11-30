@@ -55,8 +55,6 @@ export default function CtaCloud({
 					priority={priority}
 					className="h-auto w-full"
 				/>
-				{/* Tri Nguyen: Readable name for screen readers on the placeholder span, which has no role to carry its aria-label. */}
-				{isComingSoon && <span className="sr-only">{cloud.label}</span>}
 			</SmartLink>
 			{isComingSoon && (
 				<p className="pointer-events-none absolute inset-x-0 top-full -mt-2 text-center font-grenze text-[15px] italic text-cq-muted opacity-0 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100 lg:text-base">
