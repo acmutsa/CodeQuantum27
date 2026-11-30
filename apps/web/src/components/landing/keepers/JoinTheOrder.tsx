@@ -19,7 +19,6 @@ export default function JoinTheOrder() {
 			<button
 				type="button"
 				disabled
-				aria-disabled="true"
 				className="mt-2.5 inline-flex cursor-not-allowed items-center gap-2.5 rounded-xl border-2 border-dashed border-[#CCAD80] bg-[#E0D6C7] px-8 py-[13px] font-grenze text-lg font-semibold text-cq-muted"
 			>
 				<LockIcon />
