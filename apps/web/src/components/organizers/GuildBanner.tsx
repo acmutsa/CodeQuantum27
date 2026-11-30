@@ -30,7 +30,7 @@ export default function GuildBanner({
 			)}
 		>
 			<Image
-				src={GUILD_BANNER_ART[guild.banner]}
+				src={GUILD_BANNER_ART[guild.id]}
 				alt=""
 				aria-hidden
 				fill

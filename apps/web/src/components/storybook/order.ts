@@ -31,7 +31,6 @@ export type Guild = {
 	label: string;
 	name: string;
 	blurb: string;
-	banner: "tech" | "design" | "prFinance" | "logistics";
 	lead: Organizer;
 	members: Organizer[];
 };
@@ -73,7 +72,6 @@ export const GUILDS: Guild[] = [
 		label: "Tech",
 		name: "The Artificers",
 		blurb: "Build the site, the hacker pass, check-in and the judging tools.",
-		banner: "tech",
 		lead: person("Sage Moreno", "Tech Lead", "tech", "sagemoreno"),
 		members: [
 			person("Finn Gallagher", "Backend", "tech"),
@@ -86,7 +84,6 @@ export const GUILDS: Guild[] = [
 		label: "Design & Media",
 		name: "The Illuminators",
 		blurb: "Draw the art, design every page, and capture the day in photo and video.",
-		banner: "design",
 		lead: person(
 			"Jules Okafor",
 			"Design & Media Lead",
@@ -104,7 +101,6 @@ export const GUILDS: Guild[] = [
 		label: "PR & Finance",
 		name: "The Heralds",
 		blurb: "Bring in sponsors, keep the treasury, and spread the word.",
-		banner: "prFinance",
 		lead: person(
 			"Mei Tanaka",
 			"PR & Finance Lead",
@@ -123,7 +119,6 @@ export const GUILDS: Guild[] = [
 		label: "Logistics",
 		name: "The Quartermasters",
 		blurb: "Venue, food, swag, safety and the schedule of the day.",
-		banner: "logistics",
 		lead: person("Nia Brooks", "Logistics Lead", "logistics", "niabrooks"),
 		members: [
 			person("Kai Nakoa", "Venue", "logistics"),
