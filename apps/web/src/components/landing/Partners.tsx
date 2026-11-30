@@ -1,5 +1,6 @@
 import { Grenze_Gotisch } from "next/font/google";
 import Image from "next/image";
+import JoinUsCard from "./JoinUsCard";
 import PartnerCard, { PartnerPlaceholder } from "./PartnerCard";
 import { MIN_SLOTS, partners } from "./partnerList";
 
@@ -39,6 +40,8 @@ export default function Partners() {
 						</li>
 					))}
 				</ul>
+
+				<JoinUsCard />
 			</div>
 
 			{/* Rose border: full-bleed along the bottom of the section. The
