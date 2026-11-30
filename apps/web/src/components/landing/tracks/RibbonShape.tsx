@@ -5,6 +5,8 @@ const SHADE =
 	"linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(255,255,255,0) 45%, rgba(0,0,0,0.24))";
 const OUTLINE = "#4A2A1C";
 const STITCH = "#E9C46A";
+// Tri Nguyen: The notched tail on the 18 x 40 grid.
+const TAIL = "M0 0H18L7 20L18 40H0Z";
 
 // Tri Nguyen: Figma "Bookmark · ..." ribbon cloth. A swallowtail ribbon in the track color with a dark outline and gold stitching that follows the notch.
 // It stretches to any width: the body is a CSS box and only the notched tail is an SVG (drawn at 18 x 40, scaled to the ribbon height).
@@ -39,7 +41,7 @@ export default function RibbonShape({ color }: { color: string }) {
 			>
 				<defs>
 					<clipPath id={clip}>
-						<path d="M0 0H18L7 20L18 40H0Z" />
+						<path d={TAIL} />
 					</clipPath>
 					<linearGradient id={shade} x1="0" y1="0" x2="0" y2="1">
 						<stop offset="0" stopColor="#fff" stopOpacity="0.2" />
@@ -48,8 +50,8 @@ export default function RibbonShape({ color }: { color: string }) {
 					</linearGradient>
 				</defs>
 				<g clipPath={`url(#${clip})`}>
-					<path d="M0 0H18L7 20L18 40H0Z" fill={color} />
-					<path d="M0 0H18L7 20L18 40H0Z" fill={`url(#${shade})`} />
+					<path d={TAIL} fill={color} />
+					<path d={TAIL} fill={`url(#${shade})`} />
 					{/* Tri Nguyen: Stroke is twice the outline width and clipped to the shape, so only the inner half shows, matching the 2px CSS border. */}
 					<path
 						d="M0 0H18L7 20L18 40H0"
