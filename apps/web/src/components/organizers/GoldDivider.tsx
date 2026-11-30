@@ -1,26 +1,6 @@
-import type { CSSProperties } from "react";
+import GoldStar from "@/components/storybook/GoldStar";
 import { MOONLIT_TEXT } from "@/components/storybook/NightValley";
 import { cn } from "@/lib/utils/client/cn";
-
-// Tri Nguyen: Four point gold star from the Figma tier labels and the road sparkles.
-export function GoldStar({
-	className,
-	style,
-}: {
-	className?: string;
-	style?: CSSProperties;
-}) {
-	return (
-		<svg
-			aria-hidden
-			style={style}
-			viewBox="0 0 16 16"
-			className={cn("shrink-0 fill-cq-gold", className)}
-		>
-			<path d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z" />
-		</svg>
-	);
-}
 
 type TierHeadingProps = {
 	id: string;
@@ -42,7 +22,10 @@ export function TierHeading({
 		"h-0.5 w-6 shrink-0 sm:w-12",
 		night ? "bg-cq-moon" : "bg-cq-gold",
 	);
-	const star = cn("size-2 lg:size-2.5", night && "fill-cq-moon");
+	const star = cn(
+		"size-2 lg:size-2.5",
+		night ? "text-cq-moon" : "text-cq-gold",
+	);
 
 	return (
 		<div

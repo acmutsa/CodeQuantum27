@@ -18,6 +18,7 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 | Section title (title + subtitle)                   | `ChapterHeading.tsx`                                                           |
 | Cloud bank between sections (gold, dark at night)  | `CloudBank.tsx`                                                                |
 | Tree line along a section bottom (hero, FAQ)       | `TreeLine.tsx`                                                                 |
+| Small gold star (dividers, tier labels, wheel)     | `GoldStar.tsx`                                                                 |
 | Stained glass photo frame                          | `Portrait.tsx`                                                                 |
 | Top nav (desktop links, phone menu)                | `StoryNav.tsx`, `StoryNavMenu.tsx`                                             |
 | Footer with the castle on the lake                 | `StoryFooter.tsx`                                                              |

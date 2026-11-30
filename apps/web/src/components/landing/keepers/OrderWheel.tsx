@@ -8,10 +8,10 @@ import {
 	useState,
 } from "react";
 import { GLASS_COLORS, WHEEL_MEMBERS } from "@/components/storybook/order";
+import GoldStar from "@/components/storybook/GoldStar";
 import Portrait from "@/components/storybook/Portrait";
 import { cn } from "@/lib/utils/client/cn";
 import { KEEPERS_COPY } from "../content";
-import { GoldStar } from "./GoldDivider";
 import LinkedInCoin from "@/components/storybook/LinkedInCoin";
 import {
 	angleForIndex,
@@ -169,7 +169,7 @@ export default function OrderWheel() {
 					<GoldStar
 						key={sparkle.x}
 						className={cn(
-							"absolute -translate-x-1/2 motion-safe:animate-pulse",
+							"absolute -translate-x-1/2 text-cq-gold motion-safe:animate-pulse",
 							sparkle.size,
 						)}
 						style={{
