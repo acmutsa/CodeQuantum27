@@ -129,6 +129,8 @@ export default function OrderWheel() {
 				onPointerMove={onPointerMove}
 				onPointerUp={endDrag}
 				onPointerCancel={endDrag}
+				// Tri Nguyen: A press that leaves before it counts as a drag is not captured yet, so its pointerup lands elsewhere. A captured drag never leaves.
+				onPointerLeave={endDrag}
 				className={cn(
 					"relative isolate mx-auto w-full max-w-[1440px] touch-pan-y select-none overflow-x-clip focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cq-gold",
 					dragging ? "cursor-grabbing" : "cursor-grab",
