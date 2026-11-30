@@ -89,15 +89,13 @@ export default function CrownTier() {
 								>
 									{director.role}
 								</p>
-								{director.linkedIn && (
-									<LinkedInCoin
-										name={director.name}
-										handle={director.linkedIn}
-										variant="handle"
-										night
-										className="mt-1 lg:mt-1.5"
-									/>
-								)}
+								<LinkedInCoin
+									name={director.name}
+									handle={director.linkedIn}
+									variant="handle"
+									night
+									className="mt-1 lg:mt-1.5"
+								/>
 							</Reveal>
 						</li>
 					))}

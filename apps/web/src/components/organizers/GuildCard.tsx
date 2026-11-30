@@ -45,14 +45,12 @@ export default function GuildCard({ guild }: { guild: Guild }) {
 				<p className="font-gotisch text-[26px] font-bold leading-tight text-cq-title">
 					{guild.lead.name}
 				</p>
-				{guild.lead.linkedIn && (
-					<LinkedInCoin
-						name={guild.lead.name}
-						handle={guild.lead.linkedIn}
-						variant="handle"
-						className="mt-1"
-					/>
-				)}
+				<LinkedInCoin
+					name={guild.lead.name}
+					handle={guild.lead.linkedIn}
+					variant="handle"
+					className="mt-1"
+				/>
 			</div>
 
 			<MembersRule>{GUILDS_COPY.members}</MembersRule>
@@ -78,13 +76,11 @@ export default function GuildCard({ guild }: { guild: Guild }) {
 						<p className="font-grenze text-sm italic leading-tight text-cq-muted">
 							{member.role}
 						</p>
-						{member.linkedIn && (
-							<LinkedInCoin
-								name={member.name}
-								handle={member.linkedIn}
-								variant="coin"
-							/>
-						)}
+						<LinkedInCoin
+							name={member.name}
+							handle={member.linkedIn}
+							variant="coin"
+						/>
 					</li>
 				))}
 			</ul>
