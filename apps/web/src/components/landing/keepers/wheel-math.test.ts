@@ -114,7 +114,6 @@ describe("wheelGeometry", () => {
 		expect(phone.compact).toBe(1);
 		expect(phone.frontSize).toBeCloseTo(133, 0);
 		expect(phone.spread).toBeGreaterThan(165);
-		expect(phone.trackWidth).toBe(520);
 	});
 
 	it("never places a side pane outside the container", () => {

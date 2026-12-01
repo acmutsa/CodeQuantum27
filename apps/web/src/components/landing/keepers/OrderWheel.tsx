@@ -137,34 +137,7 @@ export default function OrderWheel() {
 				)}
 				style={{ height: geometry.height }}
 			>
-				{/* Tri Nguyen: Soft glow and the solid elliptical track the panes ride on. */}
-				<div
-					aria-hidden
-					className="pointer-events-none absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,226,150,0.55),rgba(255,226,150,0.18)_70%,transparent)] blur-md"
-					style={{
-						top: geometry.trackCenterY,
-						width: geometry.trackWidth + 24,
-						height: geometry.trackHeight + 24,
-					}}
-				/>
-				<svg
-					aria-hidden
-					className="pointer-events-none absolute left-1/2 -translate-x-1/2 -translate-y-1/2 overflow-visible"
-					style={{ top: geometry.trackCenterY }}
-					width={geometry.trackWidth}
-					height={geometry.trackHeight}
-				>
-					<ellipse
-						cx={geometry.trackWidth / 2}
-						cy={geometry.trackHeight / 2}
-						rx={geometry.trackWidth / 2 - 2}
-						ry={geometry.trackHeight / 2 - 2}
-						fill="rgba(255, 243, 214, 0.35)"
-						stroke="#D7A33D"
-						strokeOpacity={0.45}
-						strokeWidth={2}
-					/>
-				</svg>
+				{/* Tri Nguyen: No track behind the panes, they float on the sky on their own. */}
 				{SPARKLES.map((sparkle) => (
 					<GoldStar
 						key={sparkle.x}

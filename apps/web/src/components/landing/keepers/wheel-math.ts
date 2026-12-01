@@ -113,10 +113,6 @@ export function wheelGeometry(width: number) {
 		spread,
 		frontCenterY,
 		height: Math.round(frontCenterY + frontSize / 2 + 24),
-		// Tri Nguyen: Elliptical track, 1020 x 150 on desktop and 520 x 120 on phones (wider than the screen there, clipped).
-		trackWidth: Math.round(lerp(spread * 2.37, width + 130, compact)),
-		trackHeight: Math.round(frontSize * 0.93),
-		trackCenterY: frontCenterY - 17,
 		// Tri Nguyen: Drag distance that turns the wheel by one member.
 		pxPerStep: Math.max(40, spread * 0.43),
 	};
