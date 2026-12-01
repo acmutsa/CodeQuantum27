@@ -30,7 +30,7 @@ export const SCENERY_ART = {
 	duskValley: `${ART_DIR}/dusk-valley.webp`,
 	pennants: `${ART_DIR}/pennants.webp`,
 	village: `${ART_DIR}/village.webp`,
-	roseVine: `${ART_DIR}/rose-vine.webp`,
+	roseVines: [1, 2, 3, 4].map((n) => `${ART_DIR}/rose-vine-${n}.webp`),
 	roseGarland: `${ART_DIR}/rose-garland.webp`,
 } as const;
 

@@ -8,17 +8,42 @@ import TracksBook from "./tracks/TracksBook";
 
 const HEADING_ID = "tracks-title";
 
-// Tri Nguyen: The four rose vines around the book. rose-vine.webp was generated in the style of the design team's rose.png, then snapped to its four flat colors.
-// It climbs from the bottom-left corner up the side and along the bottom, so the other corners are mirrored copies, and each top vine meets its bottom vine halfway up the side.
+// Tri Nguyen: The four rose vines around the book, a different one in each corner (Figma 317:2 to 317:5), generated in the style of the design team's rose.png with small roses, then snapped to its four flat colors.
+// Each is drawn climbing from the bottom-left corner up the side and along the bottom, so the other corners flip theirs, and each top vine meets its bottom vine halfway up the side.
+// width and height are each file's own size, so none of them is stretched.
 // Phone sizes first. On desktop each vine is 54% of the screen tall, so top and bottom overlap at mid side on any window,
 // and they sit at the window edge (--cq-gutter from Screen), so a stage that fits by height has no bare parchment beside it.
 const LEFT = "lg:left-[calc(var(--cq-gutter,0px)*-1)]";
 const RIGHT = "lg:right-[calc(var(--cq-gutter,0px)*-1)]";
 const VINES = [
-	{ place: `bottom-0 left-0 w-28 ${LEFT}`, flip: "" },
-	{ place: `bottom-0 right-0 w-28 ${RIGHT}`, flip: "-scale-x-100" },
-	{ place: `left-0 top-0 w-20 ${LEFT}`, flip: "-scale-y-100" },
-	{ place: `right-0 top-0 w-20 ${RIGHT}`, flip: "-scale-100" },
+	{
+		art: 0,
+		width: 833,
+		height: 1248,
+		place: `bottom-0 left-0 w-28 ${LEFT}`,
+		flip: "",
+	},
+	{
+		art: 1,
+		width: 801,
+		height: 1218,
+		place: `bottom-0 right-0 w-28 ${RIGHT}`,
+		flip: "-scale-x-100",
+	},
+	{
+		art: 2,
+		width: 840,
+		height: 1243,
+		place: `left-0 top-0 w-20 ${LEFT}`,
+		flip: "-scale-y-100",
+	},
+	{
+		art: 3,
+		width: 773,
+		height: 1200,
+		place: `right-0 top-0 w-20 ${RIGHT}`,
+		flip: "-scale-100",
+	},
 ] as const;
 
 // Tri Nguyen: Chapter II, The Book of Tracks (Figma 182:322 desktop, 182:519 mobile). The interactive book lives in tracks/TracksBook.
@@ -35,13 +60,13 @@ export default function TracksSection() {
 				aria-hidden
 				className="pointer-events-none absolute inset-0 -z-10"
 			>
-				{VINES.map(({ place, flip }) => (
+				{VINES.map(({ art, width, height, place, flip }) => (
 					<Image
 						key={place}
-						src={SCENERY_ART.roseVine}
+						src={SCENERY_ART.roseVines[art]}
 						alt=""
-						width={842}
-						height={1256}
+						width={width}
+						height={height}
 						sizes="(min-width: 1024px) 360px, 112px"
 						className={`absolute h-auto lg:h-[54%] lg:w-auto ${place} ${flip}`}
 					/>
