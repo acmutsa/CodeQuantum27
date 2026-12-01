@@ -6,25 +6,26 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 
 ## Where things live
 
-| What                                               | File                                                                           |
-| -------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Every route and outside link                       | `routes.ts`                                                                    |
-| Every image path                                   | `assets.ts` (art in `public/img/landing`, shared art in `public/img/schedule`) |
-| Organizers, guilds, LinkedIn handles, photos       | `order.ts`                                                                     |
-| Landing page copy (hero, tracks, journey, FAQ ...) | `../landing/content.ts`                                                        |
-| Organizers page copy                               | `../organizers/content.ts`                                                     |
-| Links (internal, external, "coming soon")          | `SmartLink.tsx`                                                                |
-| Parchment scroll button                            | `ScrollButton.tsx`                                                             |
-| Section title (title + subtitle)                   | `ChapterHeading.tsx`                                                           |
-| Cloud bank between sections (gold, dark at night)  | `CloudBank.tsx`                                                                |
-| Tree line along a section bottom (hero, FAQ)       | `TreeLine.tsx`                                                                 |
-| Small gold star (dividers, tier labels, wheel)     | `GoldStar.tsx`                                                                 |
-| Stained glass photo frame                          | `Portrait.tsx`                                                                 |
-| Top nav (desktop links, phone menu)                | `StoryNav.tsx`, `StoryNavMenu.tsx`                                             |
-| Footer with the castle on the lake                 | `StoryFooter.tsx`                                                              |
-| Night sky stars, constellation, crescent moon      | `NightStars.tsx` (placement math `placeSkyStars` in `sparkle-math.ts`)         |
-| Inked night valley sky (organizers, landing)       | `NightValley.tsx`                                                              |
-| Rose vines around the Tracks book                  | `landing/TracksSection.tsx` (`VINES`)                                          |
+| What                                                 | File                                                                                                                                               |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Every route and outside link                         | `routes.ts`                                                                                                                                        |
+| Every image path                                     | `assets.ts` (art in `public/img/landing`, shared art in `public/img/schedule`)                                                                     |
+| Organizers, guilds, LinkedIn handles, photos         | `order.ts`                                                                                                                                         |
+| Landing page copy (hero, tracks, journey, FAQ ...)   | `../landing/content.ts`                                                                                                                            |
+| Organizers page copy                                 | `../organizers/content.ts`                                                                                                                         |
+| Links (internal, external, "coming soon")            | `SmartLink.tsx`                                                                                                                                    |
+| Parchment scroll button                              | `ScrollButton.tsx`                                                                                                                                 |
+| Section title (title + subtitle)                     | `ChapterHeading.tsx`                                                                                                                               |
+| Cloud bank between sections (gold, dark at night)    | `CloudBank.tsx`                                                                                                                                    |
+| Tree line along a section bottom (hero, FAQ)         | `TreeLine.tsx`                                                                                                                                     |
+| Small gold star (dividers, tier labels, wheel)       | `GoldStar.tsx`                                                                                                                                     |
+| Stained glass photo frame                            | `Portrait.tsx`                                                                                                                                     |
+| Top nav (desktop links, phone menu)                  | `StoryNav.tsx`, `StoryNavMenu.tsx`                                                                                                                 |
+| Footer with the castle on the lake                   | `StoryFooter.tsx`                                                                                                                                  |
+| Night sky stars, constellation, crescent moon        | `NightStars.tsx` (placement math `placeSkyStars` in `sparkle-math.ts`)                                                                             |
+| Inked night valley sky (organizers, landing)         | `NightValley.tsx`                                                                                                                                  |
+| Rose vines around the Tracks book                    | `landing/TracksSection.tsx` (`VINES`)                                                                                                              |
+| Rose garland, glow, and sparkles on the Tracks title | `landing/tracks/TitleRoses.tsx` (passed as `ChapterHeading` `decor`), motion in `globals.css` (`.cq-garland`, `.cq-title-stars`, `.cq-title-gold`) |
 
 ## Routing
 

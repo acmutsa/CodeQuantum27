@@ -3,6 +3,7 @@ import ChapterHeading from "@/components/storybook/ChapterHeading";
 import { SCENERY_ART } from "@/components/storybook/assets";
 import { SECTION_IDS } from "@/components/storybook/routes";
 import { TRACKS_COPY } from "./content";
+import TitleRoses from "./tracks/TitleRoses";
 import TracksBook from "./tracks/TracksBook";
 
 const HEADING_ID = "tracks-title";
@@ -46,6 +47,9 @@ export default function TracksSection() {
 			<ChapterHeading
 				id={HEADING_ID}
 				title={TRACKS_COPY.title}
+				decor={<TitleRoses />}
+				// Tri Nguyen: Extra room above and below the title so the garland clears the section edge and the subtitle.
+				titleClassName="cq-title-gold mt-12 mb-6 lg:mb-12 lg:mt-[72px]"
 				subtitle={
 					<>
 						<span className="hidden lg:inline">

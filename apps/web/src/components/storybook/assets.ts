@@ -31,6 +31,7 @@ export const SCENERY_ART = {
 	pennants: `${ART_DIR}/pennants.webp`,
 	village: `${ART_DIR}/village.webp`,
 	roseVine: `${ART_DIR}/rose-vine.webp`,
+	roseGarland: `${ART_DIR}/rose-garland.webp`,
 } as const;
 
 // Tri Nguyen: Night recolors of the day art (darker, cooler, plum) made to match the Figma "Ultimate" mockup for /organizers.

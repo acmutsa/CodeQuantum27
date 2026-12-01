@@ -250,3 +250,57 @@
 		transform: scale(0.96);
 	}
 }
+
+/* Tri Nguyen: Gold outline and soft glow for the Book of Tracks title (landing/TracksSection.tsx), so it stays readable where the rose garland crosses it.
+   paint-order draws the stroke behind the fill, so only its outer half shows (about 4px at the 76px desktop size). */
+.cq-title-gold {
+	-webkit-text-stroke: 0.105em theme("colors.cq.gold");
+	paint-order: stroke fill;
+	text-shadow: 0 0 0.24em rgb(215 163 61 / 0.55);
+}
+
+/* Tri Nguyen: Rose garland around the Book of Tracks title (landing/tracks/TitleRoses.tsx). Two mask layers, one from each end, grow toward the middle:
+   first over the rose clusters (the outer quarter), then along the stem until they overlap. The front "weave" copies share the class, so they reveal in step.
+   It waits for the title's ink-in (InkText sets data-ink), so it plays once on first view. Without JS (no data-ink) or with reduced motion it simply shows. */
+.cq-garland {
+	mask:
+		linear-gradient(to left, transparent, #000 8%) left / 60% 100% no-repeat,
+		linear-gradient(to right, transparent, #000 8%) right / 60% 100%
+			no-repeat;
+}
+
+@keyframes cq-garland {
+	from {
+		mask-size:
+			0% 100%,
+			0% 100%;
+		opacity: 0;
+	}
+	22% {
+		mask-size:
+			26% 100%,
+			26% 100%;
+		opacity: 1;
+	}
+}
+
+@keyframes cq-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	h2:has([data-ink="wait"]) :is(.cq-garland, .cq-title-stars) {
+		opacity: 0;
+	}
+
+	h2:has([data-ink="play"]) .cq-garland {
+		animation: cq-garland 1.5s cubic-bezier(0.45, 0, 0.25, 1) 0.3s both;
+	}
+
+	/* Tri Nguyen: The sparkles fade in once the stem has met, then keep Sparkle's own slow twinkle. */
+	h2:has([data-ink="play"]) .cq-title-stars {
+		animation: cq-fade-in 0.4s ease-out 1.6s both;
+	}
+}
