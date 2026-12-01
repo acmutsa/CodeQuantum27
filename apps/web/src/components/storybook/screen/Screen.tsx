@@ -55,6 +55,11 @@ export default function Screen({
 			screenEl.dataset.fits = String(fits);
 			// Tri Nguyen: Screen height in design px, so a short section can stretch to fill the screen with lg:min-h-[var(--cq-screen-h)].
 			stageEl.style.setProperty("--cq-screen-h", `${height / zoom}px`);
+			// Tri Nguyen: Empty space beside a stage that fits by height, in design px, so edge art can reach the window edge with lg:left-[calc(var(--cq-gutter)*-1)]. 0 on phones.
+			stageEl.style.setProperty(
+				"--cq-gutter",
+				`${Math.max(0, (viewportWidth / zoom - DESIGN_WIDTH) / 2)}px`,
+			);
 		};
 
 		update();

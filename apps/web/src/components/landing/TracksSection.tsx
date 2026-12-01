@@ -10,12 +10,15 @@ const HEADING_ID = "tracks-title";
 
 // Tri Nguyen: The four rose vines around the book. rose-vine.webp was generated in the style of the design team's rose.png, then snapped to its four flat colors.
 // It climbs from the bottom-left corner up the side and along the bottom, so the other corners are mirrored copies, and each top vine meets its bottom vine halfway up the side.
-// Phone sizes first, lg: is the 1440 stage.
+// Phone sizes first. On desktop each vine is 54% of the screen tall, so top and bottom overlap at mid side on any window,
+// and they sit at the window edge (--cq-gutter from Screen), so a stage that fits by height has no bare parchment beside it.
+const LEFT = "lg:left-[calc(var(--cq-gutter,0px)*-1)]";
+const RIGHT = "lg:right-[calc(var(--cq-gutter,0px)*-1)]";
 const VINES = [
-	{ place: "bottom-0 left-0 w-28 lg:w-[280px]", flip: "" },
-	{ place: "bottom-0 right-0 w-28 lg:w-[280px]", flip: "-scale-x-100" },
-	{ place: "left-0 top-0 w-20 lg:w-[280px]", flip: "-scale-y-100" },
-	{ place: "right-0 top-0 w-20 lg:w-[280px]", flip: "-scale-100" },
+	{ place: `bottom-0 left-0 w-28 ${LEFT}`, flip: "" },
+	{ place: `bottom-0 right-0 w-28 ${RIGHT}`, flip: "-scale-x-100" },
+	{ place: `left-0 top-0 w-20 ${LEFT}`, flip: "-scale-y-100" },
+	{ place: `right-0 top-0 w-20 ${RIGHT}`, flip: "-scale-100" },
 ] as const;
 
 // Tri Nguyen: Chapter II, The Book of Tracks (Figma 182:322 desktop, 182:519 mobile). The interactive book lives in tracks/TracksBook.
@@ -25,7 +28,7 @@ export default function TracksSection() {
 		<section
 			id={SECTION_IDS.tracks}
 			aria-labelledby={HEADING_ID}
-			className="relative isolate overflow-x-clip pb-16 pt-14 lg:overflow-x-visible lg:pb-6 lg:pt-6"
+			className="relative isolate overflow-x-clip pb-16 pt-14 lg:flex lg:min-h-[var(--cq-screen-h)] lg:flex-col lg:justify-center lg:overflow-x-visible lg:pb-6 lg:pt-6"
 		>
 			{/* Tri Nguyen: Vines sit behind the book and never take clicks. */}
 			<div
@@ -39,8 +42,8 @@ export default function TracksSection() {
 						alt=""
 						width={842}
 						height={1256}
-						sizes="(min-width: 1024px) 280px, 112px"
-						className={`absolute h-auto ${place} ${flip}`}
+						sizes="(min-width: 1024px) 360px, 112px"
+						className={`absolute h-auto lg:h-[54%] lg:w-auto ${place} ${flip}`}
 					/>
 				))}
 			</div>
