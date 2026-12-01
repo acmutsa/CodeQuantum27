@@ -7,7 +7,7 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { GLASS_COLORS, WHEEL_MEMBERS } from "@/components/storybook/order";
+import { WHEEL_MEMBERS } from "@/components/storybook/order";
 import GoldStar from "@/components/storybook/GoldStar";
 import Portrait from "@/components/storybook/Portrait";
 import { cn } from "@/lib/utils/client/cn";
@@ -219,14 +219,7 @@ export default function OrderWheel() {
 					<p className="font-grenze text-base italic text-cq-muted lg:text-lg">
 						{featured.role}
 					</p>
-					<p className="flex items-center gap-1.5 font-grenze text-[15px] font-semibold tracking-[0.06em] text-cq-muted">
-						<span
-							aria-hidden
-							className="size-2.5 rounded-full border border-[#5A3A22]"
-							style={{
-								backgroundColor: GLASS_COLORS[featured.glass],
-							}}
-						/>
+					<p className="font-grenze text-[15px] font-semibold tracking-[0.06em] text-cq-muted">
 						{featured.guild}
 					</p>
 					<LinkedInCoin
