@@ -72,9 +72,9 @@ export default function DesktopBook({
 			onKeyDown={(e) => bookKeyDown(e, turnBy)}
 			className="relative mx-auto mt-4 hidden w-full max-w-[1440px] rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold lg:block"
 		>
-			{/* Tri Nguyen: 864px wide on the 1440 stage (Figma draws it at 1080) so the whole chapter fits one screen. Everything inside scales with it through --u. */}
+			{/* Tri Nguyen: 950px wide on the 1440 stage (Figma draws it at 1080), as big as it can be while the whole chapter still fits one screen. Everything inside scales with it through --u. */}
 			<div
-				className="relative mx-auto aspect-[1080/675] w-[60%] [container-type:inline-size] [perspective:2400px]"
+				className="relative mx-auto aspect-[1080/675] w-[66%] [container-type:inline-size] [perspective:2400px]"
 				style={BOOK_UNIT}
 			>
 				<div
@@ -151,7 +151,7 @@ export default function DesktopBook({
 						src={BOOK_ART.open}
 						alt=""
 						fill
-						sizes="(min-width: 1440px) 864px, 60vw"
+						sizes="(min-width: 1440px) 950px, 66vw"
 						className="pointer-events-none object-contain drop-shadow-[0_16px_15px_rgba(61,36,64,0.18)]"
 					/>
 
