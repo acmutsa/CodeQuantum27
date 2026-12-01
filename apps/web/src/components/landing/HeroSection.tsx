@@ -3,6 +3,7 @@ import { DRAGON_ART, SHARED_ART } from "@/components/storybook/assets";
 import InkText from "@/components/storybook/InkText";
 import TreeLine, { type Tree } from "@/components/storybook/TreeLine";
 import { CTA_CLOUDS, HERO_COPY } from "./content";
+import Countdown from "./hero/Countdown";
 import CtaCloud from "./hero/CtaCloud";
 
 // Tri Nguyen: Tree line along the bottom of the hero. Thick at the sides, a few small trees in the middle so the CTA clouds and the scroll hint stay clear.
@@ -92,33 +93,19 @@ export default function HeroSection() {
 
 			{/* Tri Nguyen: On phones the top padding also covers the space the old "ACM UTSA Presents" line used. Desktop spacing is tighter than Figma so the whole hero fits one screen (about 830px on the 1440 stage). */}
 			<div className="relative z-10 flex flex-col items-center px-4 pt-[103px] text-center lg:pt-[60px]">
-				{/* Tri Nguyen: The title inks in letter by letter on load (about 0.7s), and the tagline and date fade up while the last letters land. */}
+				{/* Tri Nguyen: The title inks in letter by letter on load (about 0.7s), and the countdown fades up while the last letters land. */}
 				<h1
 					id="hero-title"
 					className="font-gotisch text-[60px] font-bold leading-none text-cq-title sm:text-[96px] lg:text-[clamp(120px,11.7cqw,168px)]"
 				>
 					<InkText text={HERO_COPY.title} play="load" />
 				</h1>
-				<p
-					className="mt-3 max-w-[320px] font-grenze text-[19px] font-medium leading-[1.35] text-cq-ink motion-safe:animate-cq-rise-quick sm:max-w-none lg:mt-[18px] lg:text-[26px]"
+				<div
+					className="mt-8 motion-safe:animate-cq-rise-quick lg:mt-7"
 					style={{ animationDelay: "400ms" }}
 				>
-					{HERO_COPY.tagline}
-				</p>
-				<p
-					className="mt-[29px] flex items-center gap-2.5 whitespace-nowrap font-grenze text-lg font-bold text-cq-title motion-safe:animate-cq-rise-quick lg:mt-[22px] lg:gap-3.5 lg:text-2xl"
-					style={{ animationDelay: "480ms" }}
-				>
-					<span className="lg:hidden">{HERO_COPY.dateShort}</span>
-					<span className="hidden lg:inline">{HERO_COPY.date}</span>
-					<span
-						aria-hidden
-						className="text-sm font-semibold text-cq-gold lg:text-lg"
-					>
-						✦
-					</span>
-					<span>{HERO_COPY.place}</span>
-				</p>
+					<Countdown />
+				</div>
 			</div>
 
 			{/* Tri Nguyen: The four CTA clouds. Phones: Apply, then Mentor and Judges side by side, then Volunteer. Desktop: Apply, then a row of three that arcs (Judges sits 24px lower) and tucks 80px under Apply. */}

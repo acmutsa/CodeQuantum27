@@ -11,11 +11,12 @@ import { type Href, ROUTES } from "@/components/storybook/routes";
 
 export const HERO_COPY = {
 	title: "CodeQuantum",
-	tagline:
-		"A one-day quest of building, learning, and a little bit of magic.",
-	date: "February 20, 2027",
-	dateShort: "Feb 20, 2027",
-	place: "San Antonio, TX",
+	countdown: {
+		// Tri Nguyen: Midnight Central time on event day. The kickoff time is still TBD (see /schedule), so move this to the real start once it is set.
+		startsAt: "2027-02-20T00:00:00-06:00",
+		label: "CodeQuantum 27 begins February 20, 2027.",
+		started: "The quest has begun!",
+	},
 	scrollHint: "Scroll to begin the tale ↓",
 	// Tri Nguyen: Caption shown under a cloud whose page is not built yet (href null).
 	comingSoon: "Coming soon",
