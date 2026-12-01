@@ -23,12 +23,17 @@ const LEFT_SLOT: Box = { x: 85, y: 12, w: 455, h: 503 };
 const RIGHT_SLOT: Box = { x: 540, y: 12, w: 455, h: 503 };
 const COVER: Box = { x: 340, y: 0, w: 400, h: 574 };
 const CURL: Box = { x: 952, y: 486, w: 44, h: 44 };
+// Tri Nguyen: Ribbons are drawn 16% bigger than Figma (and spaced to match) so the tabs read well. RIBBON_UNIT scales everything inside them the same way.
+const RIBBON = 1.16;
 const ribbonBox = (i: number, active: boolean): Box => ({
 	x: 1010,
-	y: 69 + i * 70,
-	w: active ? 246 : 222,
-	h: 50,
+	y: 60 + i * 70 * RIBBON,
+	w: (active ? 246 : 222) * RIBBON,
+	h: 50 * RIBBON,
 });
+const RIBBON_UNIT = {
+	"--u": `calc(100cqw / 1080 * ${RIBBON})`,
+} as CSSProperties;
 
 // Tri Nguyen: One Figma pixel at the current book width. The book box is a size container, so 100cqw is its width.
 const BOOK_UNIT = { "--u": "calc(100cqw / 1080)" } as CSSProperties;
@@ -70,11 +75,11 @@ export default function DesktopBook({
 			aria-label={TRACKS_COPY.title}
 			tabIndex={0}
 			onKeyDown={(e) => bookKeyDown(e, turnBy)}
-			className="relative mx-auto mt-4 hidden w-full max-w-[1440px] rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold lg:block"
+			className="relative mx-auto mt-7 hidden w-full max-w-[1440px] rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold lg:block"
 		>
-			{/* Tri Nguyen: 950px wide on the 1440 stage (Figma draws it at 1080), as big as it can be while the whole chapter still fits one screen. Everything inside scales with it through --u. */}
+			{/* Tri Nguyen: 1008px wide on the 1440 stage (Figma draws it at 1080), as big as it can be while the whole chapter still fits one screen. Everything inside scales with it through --u. */}
 			<div
-				className="relative mx-auto aspect-[1080/675] w-[66%] [container-type:inline-size] [perspective:2400px]"
+				className="relative mx-auto aspect-[1080/675] w-[70%] [container-type:inline-size] [perspective:2400px]"
 				style={BOOK_UNIT}
 			>
 				<div
@@ -106,10 +111,13 @@ export default function DesktopBook({
 									aria-controls={panelId}
 									tabIndex={active ? 0 : -1}
 									onClick={() => turnTo(i)}
-									style={boxPercent(
-										ribbonBox(i, active),
-										BOOK,
-									)}
+									style={{
+										...boxPercent(
+											ribbonBox(i, active),
+											BOOK,
+										),
+										...RIBBON_UNIT,
+									}}
 									className={cn(
 										"absolute text-left transition-transform duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold",
 										active
@@ -151,7 +159,7 @@ export default function DesktopBook({
 						src={BOOK_ART.open}
 						alt=""
 						fill
-						sizes="(min-width: 1440px) 950px, 66vw"
+						sizes="(min-width: 1440px) 1008px, 70vw"
 						className="pointer-events-none object-contain drop-shadow-[0_16px_15px_rgba(61,36,64,0.18)]"
 					/>
 

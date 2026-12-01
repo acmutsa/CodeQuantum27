@@ -77,7 +77,7 @@ export default function TracksSection() {
 				title={TRACKS_COPY.title}
 				decor={<TitleRoses />}
 				// Tri Nguyen: Extra room above and below the title so the garland clears the section edge and what follows.
-				titleClassName="cq-title-gold mt-12 mb-6 lg:mb-12 lg:mt-[72px]"
+				titleClassName="cq-title-gold mt-12 mb-6 lg:mb-8 lg:mt-[60px]"
 				// Tri Nguyen: Desktop has no subtitle (the ribbons and arrows explain themselves), phones keep the swipe hint.
 				subtitle={
 					<span className="lg:hidden">
