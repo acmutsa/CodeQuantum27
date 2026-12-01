@@ -35,8 +35,9 @@ export default function AboutSection() {
 					sizes="155px"
 				/>
 
-				{/* Tri Nguyen: The parchment tucks 6px under the top and bottom rolls on phones, and 4px under the side rolls on desktop. */}
-				<div className="relative -my-[6px] mx-[2.86%] lg:mx-[-4px] lg:my-0 lg:flex-1">
+				{/* Tri Nguyen: The parchment tucks 6px under the top and bottom rolls on phones, and 4px under the side rolls on desktop.
+				    Phones: full width, because mobile-parchment.webp's paper (10% to 89% of the image) then lines up with the roll body (10% to 90%). */}
+				<div className="relative -my-[6px] lg:mx-[-4px] lg:my-0 lg:flex-1">
 					<Image
 						src={SCROLL_ART.parchment}
 						alt=""
@@ -103,9 +104,10 @@ function ScrollPiece({
 }
 
 // Tri Nguyen: The words on the scroll. Phones stack everything in one column with a short gold divider; desktop uses three columns with a tall divider in the middle.
+// Phones pad 16% so the words clear the paper's ragged inked border (it starts about 12% in).
 function ScrollContent() {
 	return (
-		<div className="relative flex flex-col gap-[18px] px-[11%] pb-[34px] pt-[30px] lg:grid lg:min-h-[520px] lg:grid-cols-[minmax(0,390fr)_auto_minmax(0,370fr)] lg:items-center lg:gap-x-8 lg:py-[60px] lg:pl-[17px] lg:pr-[35px]">
+		<div className="relative flex flex-col gap-[18px] px-[16%] pb-[34px] pt-[30px] lg:grid lg:min-h-[520px] lg:grid-cols-[minmax(0,390fr)_auto_minmax(0,370fr)] lg:items-center lg:gap-x-8 lg:py-[60px] lg:pl-[17px] lg:pr-[35px]">
 			<div className="flex flex-col gap-[18px] lg:gap-3">
 				<p className="flex items-center gap-2 lg:gap-2.5">
 					<span
@@ -121,7 +123,7 @@ function ScrollContent() {
 					</span>
 					<span
 						aria-hidden
-						className="font-grenze text-[22px] italic text-cq-plum lg:text-[28px]"
+						className="font-grenze text-[22px] italic leading-tight text-cq-plum lg:text-[28px]"
 					>
 						{ABOUT_COPY.lead}
 					</span>
@@ -157,7 +159,7 @@ function ScrollContent() {
 							className="size-[52px] shrink-0 lg:size-[68px]"
 						/>
 						<div className="min-w-0">
-							<h3 className="font-gotisch text-[22px] font-bold text-cq-title lg:text-[28px]">
+							<h3 className="font-gotisch text-[22px] font-bold leading-tight text-cq-title lg:text-[28px]">
 								{feature.title}
 							</h3>
 							<p className="font-grenze text-[15px] font-medium leading-[1.3] text-cq-muted lg:max-w-[286px] lg:text-lg lg:leading-[1.35]">
