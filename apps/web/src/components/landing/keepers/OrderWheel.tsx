@@ -205,7 +205,7 @@ export default function OrderWheel() {
 					})}
 			</div>
 
-			{/* Tri Nguyen: Featured member between the ‹ › buttons, then the position dots and the hint. */}
+			{/* Tri Nguyen: Featured member between the ‹ › buttons, then the hint with the position count. */}
 			<div className="mx-auto mt-2 flex max-w-[620px] items-start justify-between gap-3 px-4 lg:mt-2.5 lg:justify-center lg:gap-16">
 				<WheelArrow
 					label={KEEPERS_COPY.prev}
@@ -235,25 +235,11 @@ export default function OrderWheel() {
 				/>
 			</div>
 
-			<div aria-hidden className="mt-5 flex justify-center gap-1.5">
-				{WHEEL_MEMBERS.map((member, index) => (
-					<span
-						key={member.id}
-						className={cn(
-							"h-2 rounded-full motion-safe:transition-all motion-safe:duration-300",
-							index === featuredIndex
-								? "w-6 bg-cq-plum"
-								: "w-2 bg-[#E2CC9C]",
-						)}
-					/>
-				))}
-			</div>
-			<p className="mt-2.5 px-5 text-center font-grenze text-[13px] italic text-cq-muted lg:text-[15px]">
+			<p className="mt-5 px-5 text-center font-grenze text-[13px] italic text-cq-muted lg:text-[15px]">
 				<span className="lg:hidden">{KEEPERS_COPY.hintMobile}</span>
 				<span className="hidden lg:inline">
 					{KEEPERS_COPY.hintDesktop}
-				</span>
-				{" · "}
+				</span>{" "}
 				{KEEPERS_COPY.position(featuredIndex + 1, COUNT)}
 			</p>
 			{/* Tri Nguyen: Read out once the wheel settles, not on every frame of a drag. */}
