@@ -24,7 +24,7 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 | Footer with the castle on the lake                 | `StoryFooter.tsx`                                                              |
 | Night sky stars, constellation, crescent moon      | `NightStars.tsx` (placement math `placeSkyStars` in `sparkle-math.ts`)         |
 | Inked night valley sky (organizers, landing)       | `NightValley.tsx`                                                              |
-| Rose corners around the Tracks book                | `landing/TracksSection.tsx` (`VINES`)                                          |
+| Rose vines around the Tracks book                  | `landing/TracksSection.tsx` (`VINES`)                                          |
 
 ## Routing
 
