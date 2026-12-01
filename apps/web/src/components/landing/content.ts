@@ -88,8 +88,6 @@ export type Track = {
 
 export const TRACKS_COPY = {
 	title: "The Book of Tracks",
-	subtitle:
-		"Turn the pages to explore each path. Drag a corner, tap a ribbon, or use the arrows.",
 	subtitleMobile: "Swipe the page, or tap a tab to jump.",
 	// Tri Nguyen: Labels on the book pages. They are shown in capitals by CSS.
 	tabsLabel: "Tracks",
