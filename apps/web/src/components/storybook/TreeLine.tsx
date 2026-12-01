@@ -6,6 +6,11 @@ import { SCENERY_ART } from "./assets";
 const ART = {
 	left: { src: SCENERY_ART.treesLeft, ratio: "448 / 541" },
 	right: { src: SCENERY_ART.treesRight, ratio: "426 / 422" },
+	oak: { src: SCENERY_ART.treesOak, ratio: "528 / 560" },
+	firs: { src: SCENERY_ART.treesFirs, ratio: "441 / 560" },
+	birches: { src: SCENERY_ART.treesBirches, ratio: "560 / 553" },
+	// Tri Nguyen: Low bushes and saplings, for gaps where a tall tree would cover the content above.
+	hedge: { src: SCENERY_ART.treesHedge, ratio: "760 / 308" },
 } as const;
 
 // Tri Nguyen: One tree cluster. x is the left edge in % of the stage (below 0 or past 100 reaches into the desktop bleed), w the width in cqw on desktop (2.2x on phones), y the lift in % of the line's height.
@@ -23,7 +28,7 @@ type TreeLineProps = {
 	className?: string;
 };
 
-// Tri Nguyen: A line of hand-inked trees along the bottom of a section, built from the two tree clusters, mirrored and resized. List back trees first so the front ones draw over them.
+// Tri Nguyen: A line of hand-inked trees along the bottom of a section, built from six tree clusters (two mixed groups, an oak, firs, birches, and a low hedge), mirrored and resized. List back trees first so the front ones draw over them.
 // The bottom fades into parchment so the line never ends in a hard edge. Decorative only.
 export default function TreeLine({ trees, className }: TreeLineProps) {
 	return (

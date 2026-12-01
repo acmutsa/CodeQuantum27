@@ -25,6 +25,11 @@ export const DRAGON_ART = {
 export const SCENERY_ART = {
 	treesLeft: `${ART_DIR}/trees-left.webp`,
 	treesRight: `${ART_DIR}/trees-right.webp`,
+	// Tri Nguyen: Extra tree clusters for the tree lines, generated with Figma AI (nodes 320:2 to 320:5) in the style of trees-left/right, white keyed out.
+	treesOak: `${ART_DIR}/trees-oak.webp`,
+	treesFirs: `${ART_DIR}/trees-firs.webp`,
+	treesBirches: `${ART_DIR}/trees-birches.webp`,
+	treesHedge: `${ART_DIR}/trees-hedge.webp`,
 	driftCloudA: `${ART_DIR}/drift-cloud-1.webp`,
 	driftCloudB: `${ART_DIR}/drift-cloud-2.webp`,
 	duskValley: `${ART_DIR}/dusk-valley.webp`,

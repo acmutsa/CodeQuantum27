@@ -6,23 +6,41 @@ import { CTA_CLOUDS, HERO_COPY } from "./content";
 import Countdown from "./hero/Countdown";
 import CtaCloud from "./hero/CtaCloud";
 
-// Tri Nguyen: Tree line along the bottom of the hero. Thick at the sides, a few small trees in the middle so the CTA clouds stay clear.
+// Tri Nguyen: Tree line along the bottom of the hero, a mix of all six clusters so no two neighbors match. Thick and tall at the sides; the middle uses low hedges and small trees so the CTA clouds stay clear.
 const HERO_TREES: readonly Tree[] = [
+	{ art: "firs", x: -10, w: 10, y: 26, back: true },
 	{ art: "right", x: -14, w: 12, y: 18, flip: true, back: true },
+	{ art: "oak", x: 2, w: 9, y: 30, back: true },
 	{ art: "left", x: 6, w: 10, y: 22, back: true },
+	{ art: "birches", x: 18, w: 8, y: 20, back: true },
 	{ art: "right", x: 27, w: 6, y: 10, back: true },
+	{ art: "firs", x: 31, w: 5, y: 14, back: true },
 	{ art: "left", x: 36, w: 5, y: 6, flip: true, back: true },
+	{ art: "hedge", x: 40, w: 9, y: 4, back: true },
+	{ art: "hedge", x: 51, w: 9, y: 4, flip: true, back: true },
 	{ art: "right", x: 59, w: 5, y: 6, flip: true, back: true },
+	{ art: "firs", x: 64, w: 5, y: 14, flip: true, back: true },
 	{ art: "left", x: 68, w: 6, y: 10, back: true },
+	{ art: "birches", x: 74, w: 8, y: 20, flip: true, back: true },
 	{ art: "left", x: 84, w: 10, y: 22, flip: true, back: true },
+	{ art: "oak", x: 89, w: 9, y: 30, flip: true, back: true },
 	{ art: "right", x: 102, w: 12, y: 18, back: true },
+	{ art: "firs", x: 100, w: 10, y: 26, flip: true, back: true },
 	{ art: "left", x: -24, w: 14 },
+	{ art: "firs", x: -16, w: 11, y: 2 },
 	{ art: "left", x: -6, w: 15 },
 	{ art: "right", x: 7, w: 12, flip: true },
+	{ art: "hedge", x: 12, w: 12 },
 	{ art: "left", x: 16, w: 9, y: 4, flip: true },
+	{ art: "oak", x: 22, w: 7, y: 2 },
+	{ art: "hedge", x: 30, w: 10 },
+	{ art: "hedge", x: 60, w: 10, flip: true },
+	{ art: "oak", x: 71, w: 7, y: 2, flip: true },
 	{ art: "left", x: 75, w: 9, y: 4 },
+	{ art: "hedge", x: 77, w: 12, flip: true },
 	{ art: "right", x: 81, w: 12 },
 	{ art: "left", x: 91, w: 15, flip: true },
+	{ art: "firs", x: 98, w: 11, y: 2, flip: true },
 	{ art: "right", x: 110, w: 14, flip: true },
 ];
 
