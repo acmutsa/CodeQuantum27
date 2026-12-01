@@ -17,7 +17,6 @@ export const HERO_COPY = {
 		label: "CodeQuantum 27 begins February 20, 2027.",
 		started: "The quest has begun!",
 	},
-	scrollHint: "Scroll to begin the tale ↓",
 	// Tri Nguyen: Caption shown under a cloud whose page is not built yet (href null).
 	comingSoon: "Coming soon",
 } as const;

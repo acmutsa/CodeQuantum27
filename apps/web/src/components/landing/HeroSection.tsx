@@ -6,7 +6,7 @@ import { CTA_CLOUDS, HERO_COPY } from "./content";
 import Countdown from "./hero/Countdown";
 import CtaCloud from "./hero/CtaCloud";
 
-// Tri Nguyen: Tree line along the bottom of the hero. Thick at the sides, a few small trees in the middle so the CTA clouds and the scroll hint stay clear.
+// Tri Nguyen: Tree line along the bottom of the hero. Thick at the sides, a few small trees in the middle so the CTA clouds stay clear.
 const HERO_TREES: readonly Tree[] = [
 	{ art: "right", x: -14, w: 12, y: 18, flip: true, back: true },
 	{ art: "left", x: 6, w: 10, y: 22, back: true },
@@ -151,9 +151,6 @@ export default function HeroSection() {
 			<div className="pointer-events-none relative z-10 -mt-6 h-[52cqw] lg:-mt-[140px] lg:h-[250px]">
 				<TreeLine trees={HERO_TREES} />
 			</div>
-			<p className="absolute inset-x-0 bottom-[48px] z-20 hidden text-center font-grenze text-lg italic text-cq-muted lg:block">
-				{HERO_COPY.scrollHint}
-			</p>
 		</section>
 	);
 }
