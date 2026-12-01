@@ -278,6 +278,8 @@ export const KEEPERS_COPY = {
 		`${name}, ${role}, ${guild}`,
 	cta: "Meet the whole order",
 	join: {
+		// Tri Nguyen: "Join the Order" stays hidden until this moment, 9:30 PM Central on event day (ShowAfter in KeepersSection.tsx).
+		opensAt: "2027-02-20T21:30:00-06:00",
 		title: "Join the Order",
 		text: "Want a pane of your own? Applications for next year’s Order open once CodeQuantum is over.",
 		button: "Opens after the event",

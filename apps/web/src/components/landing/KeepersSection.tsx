@@ -4,6 +4,7 @@ import NightStars, { Constellation } from "@/components/storybook/NightStars";
 import NightValley from "@/components/storybook/NightValley";
 import { ROUTES, SECTION_IDS } from "@/components/storybook/routes";
 import ScrollButton from "@/components/storybook/ScrollButton";
+import ShowAfter from "@/components/storybook/ShowAfter";
 import { KEEPERS_COPY } from "./content";
 import GoldDivider from "./keepers/GoldDivider";
 import JoinTheOrder from "./keepers/JoinTheOrder";
@@ -13,7 +14,7 @@ import OrderWheel from "./keepers/OrderWheel";
 const HEADING_ID = "keepers-heading";
 
 // Tri Nguyen: Chapter V, Figma "Organizers · Keepers of the Cathedral" (desktop 183:332, mobile 184:336), now under the /organizers night sky instead of the cathedral.
-// The six lead windows, the turning Order wheel, a link to /organizers, and the locked "Join the Order" seat.
+// The six lead windows, the turning Order wheel, a link to /organizers, and the locked "Join the Order" seat, which stays hidden until after the event.
 export default function KeepersSection() {
 	return (
 		<section
@@ -77,9 +78,12 @@ export default function KeepersSection() {
 				</ScrollButton>
 			</Reveal>
 
-			<div className="mt-16 lg:mt-[70px]">
-				<JoinTheOrder />
-			</div>
+			{/* Tri Nguyen: Hidden until KEEPERS_COPY.join.opensAt (after the event). */}
+			<ShowAfter at={KEEPERS_COPY.join.opensAt}>
+				<div className="mt-16 lg:mt-[70px]">
+					<JoinTheOrder />
+				</div>
+			</ShowAfter>
 		</section>
 	);
 }
