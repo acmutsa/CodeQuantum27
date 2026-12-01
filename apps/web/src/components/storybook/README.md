@@ -39,23 +39,24 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 
 Where each button goes:
 
-| Button                                 | Goes to                                                                                                                            |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Nav: About, Patrons, FAQ               | `/#about`, `/#patrons`, `/#faq` (anchors on the landing page, smooth scroll)                                                       |
-| Nav: Schedule                          | `/schedule`                                                                                                                        |
-| Nav: Discord                           | Discord invite from `config` (new tab)                                                                                             |
-| Nav: Apply now                         | `/register`. Hackers who already registered see "Dashboard" (`/dash`) instead                                                      |
-| Hero cloud: Apply                      | `/register`                                                                                                                        |
-| Hero clouds: Mentor, Judges, Volunteer | Placeholder ("Coming soon", not clickable). Set `href` in `CTA_CLOUDS` in `landing/content.ts` when the pages exist                |
-| Journey: View the full schedule        | `/schedule`                                                                                                                        |
-| Partners: Become a patron              | `/contact`                                                                                                                         |
-| Keepers: Meet the whole order          | `/organizers`                                                                                                                      |
-| Keepers: Join the Order                | Hidden until `KEEPERS_COPY.join.opensAt` (Feb 20, 2027, 9:30 PM CST) by `ShowAfter.tsx`, then shown with its button still disabled |
-| Organizers page: Back to the realm     | `/`                                                                                                                                |
-| Organizers page: Become an organizer   | Placeholder ("Coming soon")                                                                                                        |
-| LinkedIn coins                         | `https://www.linkedin.com/in/<handle>` (new tab)                                                                                   |
-| Footer: Resources                      | Register, FAQ (`/#faq`), Schedule, Code of Conduct (MLH), Contact (`/contact`), ACM UTSA (new tab)                                 |
-| Footer: Links and socials              | Open Source (CodeQuantum27 repo), Hacker Pass (`/pass`), X, Instagram, Facebook, GitHub, Discord, HackKit credit                   |
+| Button                                 | Goes to                                                                                                                                                                            |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nav: About, Patrons, FAQ               | `/#about`, `/#patrons`, `/#faq` (anchors on the landing page, smooth scroll)                                                                                                       |
+| Nav: Schedule                          | `/schedule`                                                                                                                                                                        |
+| Nav: Discord                           | Discord invite from `config` (new tab)                                                                                                                                             |
+| Nav: Apply now                         | `/register`. Hackers who already registered see "Dashboard" (`/dash`) instead                                                                                                      |
+| Hero cloud: Apply                      | `/register`                                                                                                                                                                        |
+| Hero clouds: Mentor, Judges, Volunteer | Placeholder ("Coming soon", not clickable). Set `href` in `CTA_CLOUDS` in `landing/content.ts` when the pages exist                                                                |
+| Journey: View the full schedule        | `/schedule`                                                                                                                                                                        |
+| Partners: Become a patron              | `/contact`                                                                                                                                                                         |
+| Keepers: Meet the whole order          | `/organizers`                                                                                                                                                                      |
+| Keepers: Join the Order                | Hidden until `ORDER_OPENS_AT` in `order.ts` (Feb 20, 2027, 9:30 PM CST) by `ShowAfter.tsx`, then shown with its button still disabled                                              |
+| /organizers: Take a seat in the Order  | Hidden until the same `ORDER_OPENS_AT` (`ShowAfter` in `organizers/OrganizersPage.tsx`), then "Become an organizer" stays a "Coming soon" placeholder until `CTA_COPY.href` is set |
+| Organizers page: Back to the realm     | `/`                                                                                                                                                                                |
+| Organizers page: Become an organizer   | Placeholder ("Coming soon")                                                                                                                                                        |
+| LinkedIn coins                         | `https://www.linkedin.com/in/<handle>` (new tab)                                                                                                                                   |
+| Footer: Resources                      | Register, FAQ (`/#faq`), Schedule, Code of Conduct (MLH), Contact (`/contact`), ACM UTSA (new tab)                                                                                 |
+| Footer: Links and socials              | Open Source (CodeQuantum27 repo), Hacker Pass (`/pass`), X, Instagram, Facebook, GitHub, Discord, HackKit credit                                                                   |
 
 Notes:
 

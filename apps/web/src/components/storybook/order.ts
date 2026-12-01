@@ -2,6 +2,9 @@
 // Every name, role, and LinkedIn handle below is a PLACEHOLDER copied from Figma. Replace them with the real team before launch.
 // Photos: drop a square or portrait image in /public/img/organizers and set `photo` to its path (for example "/img/organizers/avery-lin.webp"). While `photo` is null a stained glass placeholder is shown.
 
+// Tri Nguyen: When the "join the Order" calls appear (landing Keepers "Join the Order" and the /organizers "Take a seat in the Order"): 9:30 PM Central on event day. Both are wrapped in ShowAfter.
+export const ORDER_OPENS_AT = "2027-02-20T21:30:00-06:00";
+
 export type GuildId = "tech" | "design" | "prFinance" | "logistics";
 
 // Tri Nguyen: Glass colors from Figma. "crown" is the plum of the directors' windows.

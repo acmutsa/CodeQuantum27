@@ -5,6 +5,7 @@ import NightValley from "@/components/storybook/NightValley";
 import { ROUTES, SECTION_IDS } from "@/components/storybook/routes";
 import ScrollButton from "@/components/storybook/ScrollButton";
 import ShowAfter from "@/components/storybook/ShowAfter";
+import { ORDER_OPENS_AT } from "@/components/storybook/order";
 import { KEEPERS_COPY } from "./content";
 import GoldDivider from "./keepers/GoldDivider";
 import JoinTheOrder from "./keepers/JoinTheOrder";
@@ -78,8 +79,8 @@ export default function KeepersSection() {
 				</ScrollButton>
 			</Reveal>
 
-			{/* Tri Nguyen: Hidden until KEEPERS_COPY.join.opensAt (after the event). */}
-			<ShowAfter at={KEEPERS_COPY.join.opensAt}>
+			{/* Tri Nguyen: Hidden until ORDER_OPENS_AT (after the event). */}
+			<ShowAfter at={ORDER_OPENS_AT}>
 				<div className="mt-16 lg:mt-[70px]">
 					<JoinTheOrder />
 				</div>
