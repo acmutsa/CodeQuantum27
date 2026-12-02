@@ -8,11 +8,20 @@ import { RSVP_COPY } from "./content";
 const BUTTON =
 	"min-h-11 rounded-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:opacity-50";
 
+// Tri Nguyen: After a cancel the lock card replaces the QR, so wait for its "RSVP now" link (RsvpLock.tsx) and focus it. Gives up after ~2 s (full/closed show no link).
+function focusRsvpNow(tries = 20) {
+	const link = document.getElementById("rsvp-now");
+	if (link) link.focus();
+	else if (tries > 0) setTimeout(() => focusRsvpNow(tries - 1), 100);
+}
+
 // Tri Nguyen: Quiet "cancel my RSVP" under the QR buttons on /pass, only before check-in (app/pass/(tabs)/page.tsx decides).
 // Confirms inline, then calls setMyRsvp (actions/rsvp.ts); its revalidate re-renders /pass with the QR locked again.
 export default function RsvpCancel() {
 	const [asking, setAsking] = useState(false);
-	const { execute, isPending, result } = useAction(setMyRsvp);
+	const { execute, isPending, result } = useAction(setMyRsvp, {
+		onSuccess: () => focusRsvpNow(),
+	});
 
 	if (!asking)
 		return (

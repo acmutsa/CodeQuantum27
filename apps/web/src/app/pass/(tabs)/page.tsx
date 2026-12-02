@@ -55,7 +55,7 @@ export default async function Page({
 					qrPayload={qrPayload}
 					quests={pass.quests}
 					notice={
-						!going && (
+						rsvp.state === "open" && (
 							<p className="self-start rounded-full bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] px-4 py-2 text-sm font-semibold text-[var(--accent)]">
 								{RSVP_COPY.banner}
 							</p>
@@ -83,10 +83,11 @@ export default async function Page({
 				<WelcomeSheet
 					order={hackerClass.order}
 					crest={hackerClass.crest}
-					rsvped={going}
+					rsvp={rsvp.state}
 				/>
 			)}
-			{searchParams.rsvp === "1" && (
+			{/* Tri Nguyen: Welcome wins when both are in the URL, so only one sheet opens. */}
+			{searchParams.rsvp === "1" && searchParams.welcome !== "1" && (
 				<RsvpSheet info={rsvp} firstName={hacker.firstName} />
 			)}
 		</>

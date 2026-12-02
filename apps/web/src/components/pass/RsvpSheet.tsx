@@ -5,7 +5,7 @@ import { useState } from "react";
 import { setMyRsvp } from "@/actions/rsvp";
 import { EXTERNAL_LINKS } from "@/components/storybook/routes";
 import SmartLink from "@/components/storybook/SmartLink";
-import { RSVP_COPY } from "./content";
+import { RSVP_COPY, RSVP_TITLE } from "./content";
 import type { RsvpInfo } from "./rsvp";
 import Sheet, { SHEET_BUTTON, SHEET_TITLE, useCloseSheet } from "./Sheet";
 
@@ -93,7 +93,9 @@ function RsvpForm({ info, firstName }: { info: RsvpInfo; firstName: string }) {
 					{label}
 				</label>
 			))}
-			<p className="text-[13px] italic text-cq-muted">{RSVP_COPY.hint}</p>
+			<p id="rsvp-hint" className="text-[13px] italic text-cq-muted">
+				{RSVP_COPY.hint}
+			</p>
 			{result.serverError && (
 				<p
 					role="alert"
@@ -104,6 +106,7 @@ function RsvpForm({ info, firstName }: { info: RsvpInfo; firstName: string }) {
 			)}
 			<button
 				type="button"
+				aria-describedby="rsvp-hint"
 				disabled={!ticked.every(Boolean) || isPending}
 				onClick={() => execute({ going: true })}
 				className={SHEET_BUTTON}
@@ -122,11 +125,7 @@ function RsvpMessage({ state }: { state: Exclude<RsvpInfo["state"], "open"> }) {
 	return (
 		<>
 			<h2 id="rsvp-title" className={SHEET_TITLE}>
-				{going
-					? RSVP_COPY.goingTitle
-					: state === "full"
-						? RSVP_COPY.fullTitle
-						: RSVP_COPY.closedTitle}
+				{going ? RSVP_COPY.goingTitle : RSVP_TITLE[state]}
 			</h2>
 			<p className="text-[15px] leading-snug text-cq-muted">
 				{going ? RSVP_COPY.goingBody : RSVP_COPY.walkIns}

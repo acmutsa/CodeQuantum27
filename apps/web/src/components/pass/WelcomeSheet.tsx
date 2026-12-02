@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ROUTES } from "@/components/storybook/routes";
 import { PASS_COPY, RSVP_COPY } from "./content";
+import type { RsvpState } from "./rsvp";
 import Sheet, { SHEET_BUTTON, SHEET_TITLE, useCloseSheet } from "./Sheet";
 
 // Tri Nguyen: One-time welcome on /pass?welcome=1, where RegisterForm sends new hackers (Figma Hackers "Flow / 2").
@@ -11,14 +12,16 @@ import Sheet, { SHEET_BUTTON, SHEET_TITLE, useCloseSheet } from "./Sheet";
 export default function WelcomeSheet({
 	order,
 	crest,
-	rsvped,
+	rsvp,
 }: {
 	order: string;
 	crest: string;
-	rsvped: boolean;
+	rsvp: RsvpState;
 }) {
 	const router = useRouter();
 	const close = useCloseSheet();
+	// Tri Nguyen: Only an open RSVP sends the hacker to the RSVP sheet; going, full and closed keep the normal button.
+	const askRsvp = rsvp === "open";
 
 	return (
 		<Sheet labelledBy="welcome-title">
@@ -30,19 +33,19 @@ export default function WelcomeSheet({
 				{PASS_COPY.welcomeTitle} {order}
 			</h2>
 			<p className="text-[15px] leading-snug text-cq-muted">
-				{rsvped ? PASS_COPY.welcomeBody : RSVP_COPY.welcomeLocked}
+				{askRsvp ? RSVP_COPY.welcomeLocked : PASS_COPY.welcomeBody}
 			</p>
 			<button
 				data-autofocus
 				type="button"
 				onClick={
-					rsvped
-						? close
-						: () => router.replace(ROUTES.passRsvp, { scroll: false })
+					askRsvp
+						? () => router.replace(ROUTES.passRsvp, { scroll: false })
+						: close
 				}
 				className={`mt-1 ${SHEET_BUTTON}`}
 			>
-				{rsvped ? PASS_COPY.welcomeButton : RSVP_COPY.rsvpNow}
+				{askRsvp ? RSVP_COPY.rsvpNow : PASS_COPY.welcomeButton}
 			</button>
 			<p className="text-[13px] italic text-cq-muted">{PASS_COPY.welcomeHint}</p>
 		</Sheet>

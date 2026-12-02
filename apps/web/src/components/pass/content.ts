@@ -68,6 +68,12 @@ export const PART_LABEL: Record<PartOfDay, string> = {
 	evening: "Evening",
 };
 
+// Tri Nguyen: Title for the full and closed states, shared by RsvpLock and RsvpSheet.
+export const RSVP_TITLE = {
+	full: "The venue is full",
+	closed: "RSVPs are closed",
+} as const;
+
 // Tri Nguyen: RSVP text (spec: docs/superpowers/specs/2026-12-02-pass-rsvp-design.md). Shown on the Pass tab, the ?rsvp=1 sheet and the phone menu.
 export const RSVP_COPY = {
 	banner: "You're registered! One step left: RSVP",
@@ -87,8 +93,8 @@ export const RSVP_COPY = {
 	goingBody:
 		"Your Hacker Pass is unlocked. Show its QR at the door on Feb 20 to check in and earn your first 100 points.",
 	goingButton: "See my QR",
-	fullTitle: "The venue is full",
-	closedTitle: "RSVPs are closed",
+	fullTitle: RSVP_TITLE.full,
+	closedTitle: RSVP_TITLE.closed,
 	walkIns: "Walk-ins are still welcome. Ask us anything on Discord.",
 	discord: "Open Discord",
 	backToPass: "Back to my pass",

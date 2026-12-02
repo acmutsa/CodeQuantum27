@@ -3,6 +3,11 @@
 import { useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useRef } from "react";
 import { ROUTES } from "@/components/storybook/routes";
+import { PASS_QR_ID } from "./PassQr";
+
+// Tri Nguyen: What Tab can land on inside a sheet.
+const FOCUSABLE =
+	'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 // Tri Nguyen: Shared looks for the sheets' Gothic title and full-width class-color button (needs --accent from the tabs layout).
 export const SHEET_TITLE =
@@ -21,6 +26,7 @@ export function useCloseSheet() {
 
 // Tri Nguyen: Sheet chrome shared by WelcomeSheet (?welcome=1) and RsvpSheet (?rsvp=1) on app/pass/(tabs)/page.tsx.
 // Bottom sheet on phones, centered card from lg. Closes on the backdrop or Escape, and focuses the child marked data-autofocus.
+// Tab and Shift+Tab stay inside the dialog; on close, focus goes back to what opened it (else the QR, else the page content).
 export default function Sheet({
 	labelledBy,
 	children,
@@ -32,12 +38,39 @@ export default function Sheet({
 	const dialog = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
+		const opener = document.activeElement;
 		dialog.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus();
 		const onKey = (event: KeyboardEvent) => {
 			if (event.key === "Escape") close();
+			if (event.key !== "Tab" || !dialog.current) return;
+			// Tri Nguyen: Wrap at the first and last focusable so keyboard focus cannot leave the aria-modal dialog.
+			const items = [
+				...dialog.current.querySelectorAll<HTMLElement>(FOCUSABLE),
+			];
+			const first = items[0];
+			const last = items[items.length - 1];
+			const active = document.activeElement;
+			if (!first || !last) return;
+			if (event.shiftKey && (active === first || !dialog.current.contains(active))) {
+				event.preventDefault();
+				last.focus();
+			} else if (!event.shiftKey && (active === last || !dialog.current.contains(active))) {
+				event.preventDefault();
+				first.focus();
+			}
 		};
 		window.addEventListener("keydown", onKey);
-		return () => window.removeEventListener("keydown", onKey);
+		return () => {
+			window.removeEventListener("keydown", onKey);
+			// Tri Nguyen: Opener if it is still on the page, else the QR (QuestScroll, PassQr.tsx), else the main content.
+			const main = document.querySelector<HTMLElement>("main");
+			main?.setAttribute("tabindex", "-1");
+			const target =
+				opener instanceof HTMLElement && document.contains(opener)
+					? opener
+					: (document.getElementById(PASS_QR_ID) ?? main);
+			target?.focus();
+		};
 	}, [close]);
 
 	return (

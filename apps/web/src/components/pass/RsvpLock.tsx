@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { EXTERNAL_LINKS, ROUTES } from "@/components/storybook/routes";
 import SmartLink from "@/components/storybook/SmartLink";
-import { RSVP_COPY } from "./content";
+import { RSVP_COPY, RSVP_TITLE } from "./content";
 import type { RsvpState } from "./rsvp";
 
 const ACTION =
@@ -28,17 +28,18 @@ export default function RsvpLock({ state }: { state: RsvpState }) {
 				<path d="M8 11V7a4 4 0 0 1 8 0v4" />
 			</svg>
 			<p className="text-[15px] font-bold leading-tight text-cq-ink">
-				{open
-					? RSVP_COPY.lockTitle
-					: state === "full"
-						? RSVP_COPY.fullTitle
-						: RSVP_COPY.closedTitle}
+				{open ? RSVP_COPY.lockTitle : RSVP_TITLE[state === "full" ? "full" : "closed"]}
 			</p>
 			<p className="text-[13px] leading-snug text-cq-muted">
 				{open ? RSVP_COPY.lockBody : RSVP_COPY.walkIns}
 			</p>
 			{open ? (
-				<Link href={ROUTES.passRsvp} scroll={false} className={ACTION}>
+				<Link
+					id="rsvp-now"
+					href={ROUTES.passRsvp}
+					scroll={false}
+					className={ACTION}
+				>
 					{RSVP_COPY.rsvpNow}
 				</Link>
 			) : (

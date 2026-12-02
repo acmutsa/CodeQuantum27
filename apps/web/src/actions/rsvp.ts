@@ -26,7 +26,11 @@ export const setMyRsvp = authenticatedAction
 			await db.update(userCommonData).set({ isRSVPed: false }).where(mine);
 		} else if (!hacker.isRSVPed) {
 			const { enabled, limit } = await getRsvpSettings();
-			if (!enabled) throw new Error(RSVP_COPY.closedTitle);
+			// Tri Nguyen: On a refusal, revalidate first so the sheet and lock card re-render as the closed/full message.
+			if (!enabled) {
+				revalidatePath(ROUTES.pass, "layout");
+				throw new Error(RSVP_COPY.closedTitle);
+			}
 			// Tri Nguyen: One statement counts and saves, so two hackers can't both take the last spot.
 			const result = await db
 				.update(userCommonData)
@@ -37,7 +41,10 @@ export const setMyRsvp = authenticatedAction
 						sql`(select count(*) from ${userCommonData} where ${userCommonData.isRSVPed} = 1) < ${limit}`,
 					),
 				);
-			if (result.rowsAffected === 0) throw new Error(RSVP_COPY.fullTitle);
+			if (result.rowsAffected === 0) {
+				revalidatePath(ROUTES.pass, "layout");
+				throw new Error(RSVP_COPY.fullTitle);
+			}
 		}
 
 		revalidatePath(ROUTES.pass, "layout");

@@ -86,7 +86,10 @@ export async function getRsvpSettings() {
 	);
 	return {
 		enabled: parseRedisBoolean(enabled, true),
-		limit: parseRedisNumber(limit as string | null, c.rsvpDefaultLimit),
+		limit: parseRedisNumber(
+			limit == null ? null : String(limit),
+			c.rsvpDefaultLimit,
+		),
 	};
 }
 
