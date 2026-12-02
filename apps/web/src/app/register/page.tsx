@@ -8,7 +8,7 @@ import Link from "next/link";
 import { redisMGet } from "@/lib/utils/server/redis";
 import { parseRedisBoolean } from "@/lib/utils/server/redis";
 import { Button } from "@/components/shadcn/ui/button";
-import { getUser } from "db/functions";
+import { getHacker } from "db/functions";
 import RegisterBackdrop from "@/components/registration/RegisterBackdrop";
 import { grenze, grenzeGotisch } from "@/components/schedule/sky/fonts";
 
@@ -19,9 +19,9 @@ export default async function Page() {
 	const user = await currentUser();
 	if (!user) return redirect("/sign-up");
 
-	const registration = await getUser(userId);
-	// Tri Nguyen: Already registered → straight to the Hacker Pass (no approval or RSVP step for CodeQuantum).
-	if (registration) return redirect("/pass");
+	const registration = await getHacker(userId);
+	// Tri Nguyen: Already registered (hackerData row, which /pass requires) → straight to the Hacker Pass (no approval or RSVP step for CodeQuantum).
+	if (registration?.hackerData) return redirect("/pass");
 
 	const [defaultRegistrationEnabled]: (string | null)[] = await redisMGet(
 		"config:registration:registrationEnabled",

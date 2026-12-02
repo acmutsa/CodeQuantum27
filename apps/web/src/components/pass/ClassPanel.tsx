@@ -43,7 +43,8 @@ export default function ClassPanel({
 			aria-labelledby="pass-class-title"
 			className="flex w-full min-w-0 max-w-[366px] flex-col gap-4 lg:max-w-[560px] lg:flex-1 lg:gap-5"
 		>
-			<div className="hidden lg:block">
+			{/* Tri Nguyen: sr-only on phones keeps the h1 for screen readers; visible from lg up. */}
+			<div className="sr-only lg:not-sr-only">
 				<p className="text-base font-semibold uppercase tracking-[0.18em] text-cq-plum">
 					{PASS_COPY.yourClass}
 				</p>

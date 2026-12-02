@@ -18,7 +18,10 @@ export const POINTS_BY_TYPE: Record<string, number> = {
 };
 
 export function pointsFor(type: string): number {
-	return POINTS_BY_TYPE[type] ?? POINTS_BY_TYPE.Other;
+	// Tri Nguyen: hasOwn so names like "constructor" can't read the object prototype.
+	return Object.hasOwn(POINTS_BY_TYPE, type)
+		? POINTS_BY_TYPE[type]
+		: POINTS_BY_TYPE.Other;
 }
 
 // Tri Nguyen: "+50", or "Meal" for meals (scanned so food is fair, worth no points).

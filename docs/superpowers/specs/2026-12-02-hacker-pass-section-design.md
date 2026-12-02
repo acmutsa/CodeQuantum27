@@ -15,7 +15,7 @@ Turn the existing tri-card pass (`/pass`) into a signed-in section with four tab
 | `/pass/leaderboard` | Ranks | Orders race (class totals), top 10 by @tag with class crest, your own row pinned |
 | `/pass/points` | Points | Every point earned and why, newest first, with the total |
 | `/dash`, `/dash/*` | — | Temporary (307) redirect to `/pass` in `next.config.mjs`, so it can be undone without browsers caching it |
-| `/register` | — | Already-registered users and the form's success go to `/pass?welcome=1` |
+| `/register` | — | The form's success goes to `/pass?welcome=1` (welcome sheet); already-registered visitors go to `/pass` (no welcome) |
 
 `app/pass/layout.tsx` runs the guards once for all tabs (signed out → `/sign-in`, not registered → `/register`), renders `StoryNav` and the tab bar (bottom bar on phones, row under the nav on desktop) and the page backdrop. Each tab is a server component page.
 

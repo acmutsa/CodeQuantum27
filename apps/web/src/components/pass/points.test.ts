@@ -38,6 +38,10 @@ describe("pointsFor / pointsLabel", () => {
 		expect(pointsFor("Meal")).toBe(0);
 		expect(pointsFor("Mystery")).toBe(25);
 	});
+	it("ignores object prototype names", () => {
+		expect(pointsFor("constructor")).toBe(25);
+		expect(pointsFor("toString")).toBe(25);
+	});
 	it("labels meals as Meal instead of +0", () => {
 		expect(pointsLabel("Meal")).toBe("Meal");
 		expect(pointsLabel("Workshop")).toBe("+50");
@@ -71,6 +75,17 @@ describe("summarizeHacker", () => {
 			"live",
 			"upcoming",
 		]);
+	});
+
+	it("treats start and end as live, just outside as upcoming or missed", () => {
+		const status = (now: Date) =>
+			summarizeHacker(all, [workshop], [], null, now).quests[0].status;
+		expect(status(workshop.startTime)).toBe("live");
+		expect(status(workshop.endTime)).toBe("live");
+		expect(status(new Date(workshop.endTime.getTime() + 1))).toBe("missed");
+		expect(status(new Date(workshop.startTime.getTime() - 1))).toBe(
+			"upcoming",
+		);
 	});
 
 	it("adds scans (even on hidden events) and check-in, newest first", () => {
@@ -195,5 +210,8 @@ describe("rankBoard", () => {
 describe("ordinal", () => {
 	it("spells the first three places", () => {
 		expect([1, 2, 3].map(ordinal)).toEqual(["1st", "2nd", "3rd"]);
+	});
+	it("falls back to th after the third place", () => {
+		expect(ordinal(4)).toBe("4th");
 	});
 });
