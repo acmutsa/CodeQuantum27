@@ -78,8 +78,8 @@ export type Track = {
 	subtitle: string;
 	blurb: string;
 	icon: string;
-	// Tri Nguyen: Glass color of the bookmark ribbon for this track (Figma "Bookmark · ...").
-	ribbon: string;
+	// Tri Nguyen: Top, middle, and bottom of this track's bookmark ribbon gradient, copied from Figma "Bookmark · ...".
+	ribbon: readonly [top: string, middle: string, bottom: string];
 	build: string[];
 	reward: string;
 	mentorHall: string;
@@ -120,7 +120,7 @@ export const TRACKS: Track[] = [
 		subtitle: "AI & Machine Learning",
 		blurb: "Teach machines to think, see, and speak. Train a model, build a chatbot with a soul, or make a camera that understands the room.",
 		icon: TRACK_ICON_ART.ai,
-		ribbon: "#68396B",
+		ribbon: ["#7F4683", "#68396B", "#4B294D"],
 		build: [
 			"A chatbot with a personality",
 			"An app that sees and describes",
@@ -137,7 +137,7 @@ export const TRACKS: Track[] = [
 		subtitle: "Web & Mobile",
 		blurb: "Map new worlds people can visit and use. Ship a site, an app, or a tool your friends will open every day.",
 		icon: TRACK_ICON_ART.map,
-		ribbon: "#2E5C6B",
+		ribbon: ["#387083", "#2E5C6B", "#21424D"],
 		build: [
 			"A web app that solves a campus problem",
 			"A mobile app with a delightful flow",
@@ -154,7 +154,7 @@ export const TRACKS: Track[] = [
 		subtitle: "Hardware & IoT",
 		blurb: "Wire, solder, and bring metal to life. Sensors, boards, and gadgets that move, blink, and react.",
 		icon: TRACK_ICON_ART.forge,
-		ribbon: "#B07F22",
+		ribbon: ["#D79B29", "#B07F22", "#7F5B18"],
 		build: [
 			"A smart gadget for your dorm",
 			"A sensor that tells a story",
@@ -171,7 +171,7 @@ export const TRACKS: Track[] = [
 		subtitle: "Games & Interactive",
 		blurb: "Build play, story, and wonder. Games, interactive tales, and toys that make people smile.",
 		icon: TRACK_ICON_ART.game,
-		ribbon: "#8C2E2E",
+		ribbon: ["#AB3838", "#8C2E2E", "#652121"],
 		build: [
 			"A tiny game with one great idea",
 			"An interactive story",
@@ -188,7 +188,7 @@ export const TRACKS: Track[] = [
 		subtitle: "Social Good",
 		blurb: "Make something that helps your village. Health, access, the planet, and the people around you.",
 		icon: TRACK_ICON_ART.health,
-		ribbon: "#2E5C3B",
+		ribbon: ["#387048", "#2E5C3B", "#21422A"],
 		build: [
 			"A tool for a local nonprofit",
 			"An app that makes care easier",
@@ -205,7 +205,7 @@ export const TRACKS: Track[] = [
 		subtitle: "Beginner Friendly",
 		blurb: "First quest? Start here, with a guide. Every hero starts as a squire.",
 		icon: TRACK_ICON_ART.squire,
-		ribbon: "#4F3B87",
+		ribbon: ["#6048A5", "#4F3B87", "#392A61"],
 		build: [
 			"Your very first website",
 			"A small game or quiz",

@@ -108,7 +108,7 @@ export default function MobileBook({
 									"drop-shadow-[0_0_6px_rgba(215,163,61,0.8)]",
 							)}
 						>
-							<RibbonShape color={t.ribbon} />
+							<RibbonShape shades={t.ribbon} />
 							<span
 								className={cn(
 									"relative size-[30px] shrink-0 overflow-hidden rounded-full border-[1.5px]",

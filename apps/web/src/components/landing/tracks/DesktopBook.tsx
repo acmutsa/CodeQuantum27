@@ -125,7 +125,7 @@ export default function DesktopBook({
 											: "motion-safe:hover:translate-x-[calc(6*var(--u))]",
 									)}
 								>
-									<RibbonShape color={t.ribbon} />
+									<RibbonShape shades={t.ribbon} />
 									<span
 										aria-hidden
 										className={cn(
