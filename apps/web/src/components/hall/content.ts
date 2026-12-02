@@ -11,9 +11,10 @@ export const HALL_ROUTES = {
 	// Tri Nguyen: Registration and RSVP switches (app/admin/toggles), needs MANAGE_NAVLINKS.
 	settings: "/admin/toggles",
 	site: ROUTES.home,
-	// Tri Nguyen: Scanner for one event (app/admin/scanner/[id]) and the users CSV (app/api/admin/export).
+	// Tri Nguyen: Scanner for one event (app/admin/scanner/[id]) and the hackers and attendance CSVs (app/api/admin/export).
 	scanEvent: (id: number) => `/admin/scanner/${id}`,
 	export: "/api/admin/export",
+	exportAttendance: "/api/admin/export/attendance",
 } as const;
 
 // Tri Nguyen: Every piece of static text in the Keeper's Hall (app/admin layout and home). Edit wording here instead of inside components.
@@ -68,7 +69,8 @@ export const HALL_COPY = {
 	liveCheckins: "Live check-ins",
 	livePill: "Live",
 	seeAll: "See all",
-	exportCsv: "Export CSV",
+	exportHackers: "Export hackers",
+	exportAttendance: "Export attendance",
 	noCheckins: "No check-ins yet. They show up here as passes are scanned.",
 	columns: ["Hacker", "Event", "Time", "Points"],
 	top: "Top questers",

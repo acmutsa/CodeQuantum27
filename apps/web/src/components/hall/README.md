@@ -38,7 +38,8 @@ Where each Hall button goes (all hrefs live in `HALL_ROUTES` / `HALL_LINKS` / `H
 | Keepers, Grant keeper access | `/admin/roles` |
 | Settings (sidebar, phone Quick actions) | `/admin/toggles` |
 | Scan for this event (live card) | `/admin/scanner/[id]` |
-| Export CSV | `/api/admin/export` |
+| Export hackers | `/api/admin/export` |
+| Export attendance | `/api/admin/export/attendance` |
 | Back to site, logo | `/` |
 | Sign out | Clerk sign out → `/` |
 | Not a Keeper: Back to my pass | `/pass` |
@@ -71,9 +72,10 @@ Active link: a nav link is marked current (`aria-current="page"`) on its own pat
 ## Exports
 
 - `/api/admin/export`: hackers CSV (admin + `VIEW_USERS`). No points; points are never stored, they are worked out from scans.
+- `/api/admin/export/attendance`: attendance CSV (one row per scan plus one per door check-in, times in the hackathon timezone; same auth, no points, no Clerk IDs).
 
 ## Phases left
 
-- Attendance CSV (`/api/admin/export/attendance`) and restyling the HackKit pages in the Hall look (plan `2026-12-02-admin-merge.md`, Tasks 2 and 3).
+- Restyling the HackKit pages in the Hall look (plan `2026-12-02-admin-merge.md`, Tasks 2 and 3).
 - Restyled scanner in the Hall (today Scan opens `/admin/check-in`).
 - Points ledger and awarding points.

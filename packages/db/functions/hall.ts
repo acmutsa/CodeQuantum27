@@ -1,4 +1,4 @@
-import { count, db, desc, eq, inArray, isNotNull } from "..";
+import { asc, count, db, desc, eq, inArray, isNotNull } from "..";
 import { events, scans, userCommonData, userHackerData } from "../schema";
 
 // Tri Nguyen: Read-only data for the Keeper's Hall, the admin home (apps/web/src/app/admin/page.tsx). Admin-only: it returns names and emails, so only call it behind the admin check.
@@ -77,4 +77,41 @@ export async function getHackerNames(ids: string[]) {
 			eq(userHackerData.clerkID, userCommonData.clerkID),
 		)
 		.where(inArray(userCommonData.clerkID, ids));
+}
+
+// Tri Nguyen: Every pass scan and every door check-in for the attendance CSV (app/api/admin/export/attendance), oldest first. Admin-only: names and emails. Shaped by lib/utils/server/attendance.ts.
+export async function getAttendance() {
+	const [scanRows, checkinRows] = await Promise.all([
+		db
+			.select({
+				at: scans.updatedAt,
+				firstName: userCommonData.firstName,
+				lastName: userCommonData.lastName,
+				email: userCommonData.email,
+				hackerTag: userCommonData.hackerTag,
+				event: events.title,
+				type: events.type,
+			})
+			.from(scans)
+			.innerJoin(userCommonData, eq(userCommonData.clerkID, scans.userID))
+			.innerJoin(userHackerData, eq(userHackerData.clerkID, scans.userID))
+			.innerJoin(events, eq(events.id, scans.eventID))
+			.orderBy(asc(scans.updatedAt)),
+		db
+			.select({
+				at: userCommonData.checkinTimestamp,
+				firstName: userCommonData.firstName,
+				lastName: userCommonData.lastName,
+				email: userCommonData.email,
+				hackerTag: userCommonData.hackerTag,
+			})
+			.from(userCommonData)
+			.innerJoin(
+				userHackerData,
+				eq(userHackerData.clerkID, userCommonData.clerkID),
+			)
+			.where(isNotNull(userCommonData.checkinTimestamp))
+			.orderBy(asc(userCommonData.checkinTimestamp)),
+	]);
+	return { scanRows, checkinRows };
 }

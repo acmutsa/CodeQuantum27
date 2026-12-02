@@ -25,7 +25,7 @@ export function HallCrest({ group }: { group: number }) {
 }
 
 // Tri Nguyen: Newest pass scans and door check-ins (summarizeHall in hall.ts, up to 8). Phones show 3; "See all" jumps to #checkins and
-// the CSS :target state (group-target) shows the rest without JS. Desktop shows the "Live check-ins" table with emails and the CSV export (app/api/admin/export).
+// the CSS :target state (group-target) shows the rest without JS. Desktop shows the "Live check-ins" table with emails and the two CSV exports (app/api/admin/export and /attendance).
 export default function RecentCheckins({
 	recent,
 	className = "",
@@ -57,13 +57,21 @@ export default function RecentCheckins({
 						{HALL_COPY.seeAll}
 					</a>
 				) : null}
-				<a
-					download
-					href={HALL_ROUTES.export}
-					className="hidden text-sm font-bold text-cq-gold hover:underline lg:inline"
-				>
-					{HALL_COPY.exportCsv}
-				</a>
+				<span className="hidden items-center gap-4 lg:flex">
+					{[
+						[HALL_ROUTES.export, HALL_COPY.exportHackers],
+						[HALL_ROUTES.exportAttendance, HALL_COPY.exportAttendance],
+					].map(([href, label]) => (
+						<a
+							key={href}
+							download
+							href={href}
+							className="text-sm font-bold text-cq-gold hover:underline"
+						>
+							{label}
+						</a>
+					))}
+				</span>
 			</div>
 
 			{recent.length === 0 ? (
