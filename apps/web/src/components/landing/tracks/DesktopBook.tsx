@@ -25,17 +25,12 @@ const COVER: Box = { x: 340, y: 0, w: 400, h: 574 };
 const CURL: Box = { x: 952, y: 486, w: 44, h: 44 };
 // Tri Nguyen: Ribbons are drawn 16% bigger than Figma (and spaced to match) so the tabs read well. RIBBON_UNIT scales everything inside them the same way.
 const RIBBON = 1.16;
-// Tri Nguyen: The cover's right edge in book-open.webp leans out about 0.073px per px down. Each ribbon shifts right by that slant so all six tuck under the cover by the same amount.
-const COVER_SLANT = 0.073;
-const ribbonBox = (i: number, active: boolean): Box => {
-	const dy = i * 70 * RIBBON;
-	return {
-		x: 1010 + dy * COVER_SLANT,
-		y: 60 + dy,
-		w: (active ? 246 : 222) * RIBBON,
-		h: 50 * RIBBON,
-	};
-};
+const ribbonBox = (i: number, active: boolean): Box => ({
+	x: 1010,
+	y: 60 + i * 70 * RIBBON,
+	w: (active ? 246 : 222) * RIBBON,
+	h: 50 * RIBBON,
+});
 const RIBBON_UNIT = {
 	"--u": `calc(100cqw / 1080 * ${RIBBON})`,
 } as CSSProperties;
