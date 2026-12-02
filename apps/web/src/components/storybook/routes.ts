@@ -13,6 +13,8 @@ export const ROUTES = {
 	passPoints: "/pass/points",
 	// Tri Nguyen: RSVP sheet over the Pass tab (RsvpSheet.tsx). /rsvp redirects here (next.config.mjs).
 	passRsvp: "/pass?rsvp=1",
+	// Tri Nguyen: Keeper's Hall, the admin home (app/hall). Sign-in only; app/hall/layout.tsx checks admin. Its tools are the HackKit /admin pages.
+	hall: "/hall",
 	contact: "/contact",
 	// Tri Nguyen: Section anchors on the landing page. The ids live on each <section> (see SECTION_IDS).
 	about: "/#about",

@@ -37,6 +37,7 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 | `/schedule`   | `app/schedule/page.tsx`   | `schedule/sky/SkySchedulePage.tsx` | yes                                                                                    |
 | `/register`   | `app/register/page.tsx`   | registration form                  | signed in only (sends visitors to `/sign-up` first, and registered hackers to `/pass`) |
 | `/rsvp`       | `next.config.mjs`         | redirect                           | 307 to `/pass?rsvp=1` (RSVP sheet on the Hacker Pass, see `components/pass/README.md`)  |
+| `/hall`       | `app/hall/page.tsx`       | Keeper's Hall (admin home)         | signed in only; admins only (others see "This hall is for Keepers"), see `components/hall/README.md` |
 
 Where each button goes:
 
@@ -45,7 +46,7 @@ Where each button goes:
 | Nav: About, Patrons, FAQ               | `/#about`, `/#patrons`, `/#faq` (anchors on the landing page, smooth scroll)                                                                                                       |
 | Nav: Schedule                          | `/schedule`                                                                                                                                                                        |
 | Nav: Discord                           | Discord invite from `config` (new tab)                                                                                                                                             |
-| Nav: Apply now                         | `/register`. Registered hackers see "Hacker Pass" (`/pass`) instead, and the phone menu adds a class card (Quest Log, Leaderboard) and Sign out. See `components/pass/README.md` for the pass routes                                                                                                      |
+| Nav: Apply now                         | `/register`. Registered hackers see "Hacker Pass" (`/pass`) instead, and the phone menu adds a class card (Quest Log, Leaderboard) and Sign out. Admins see "Keeper's Hall" (`/hall`); if they also registered, the class card adds a "My Hacker Pass" row. See `components/pass/README.md` for the pass routes                                                                                                      |
 | Hero cloud: Apply                      | `/register`                                                                                                                                                                        |
 | Hero clouds: Mentor, Judges, Volunteer | Placeholder ("Coming soon", not clickable). Set `href` in `CTA_CLOUDS` in `landing/content.ts` when the pages exist                                                                |
 | Journey: View the full schedule        | `/schedule`                                                                                                                                                                        |

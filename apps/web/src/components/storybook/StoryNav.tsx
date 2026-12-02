@@ -2,6 +2,7 @@ import c from "config";
 import Image from "next/image";
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
+import { getKeeper } from "@/components/hall/load";
 import { loadPass, loadRsvp } from "@/components/pass/load";
 import { POP, POP_GROUP } from "./pop";
 import { EXTERNAL_LINKS, ROUTES } from "./routes";
@@ -45,19 +46,29 @@ type StoryNavProps = {
 
 // Tri Nguyen: Storybook navbar for the landing, organizers, schedule, and register pages.
 // It sits at the top of the page and scrolls away with it (not sticky). relative keeps the phone menu panel anchored under the bar.
-// The button says "Apply now" (goes to /register, which sends signed out visitors to sign up first). Registered hackers see "Hacker Pass" (/pass) instead,
-// and their phone menu opens with a class card (loadPass, shared with the pass tabs, so a /pass page does not read the database twice).
+// The button has three cases:
+// - admins (keepers) see "Keeper's Hall" (/hall). If they also registered, the phone menu keeps their class card and adds a "My Hacker Pass" row.
+// - registered hackers see "Hacker Pass" (/pass), and their phone menu opens with a class card (loadPass, shared with the pass tabs, so a /pass page does not read the database twice).
+// - everyone else sees "Apply now" (/register, which sends signed out visitors to sign up first).
 export default async function StoryNav({
 	current,
 	tone = "day",
 }: StoryNavProps) {
 	const { userId } = await auth();
-	const pass = userId ? await loadPass(userId) : null;
+	// Tri Nguyen: Pass and admin check go out together. getKeeper (components/hall/load.ts) is cached, so /hall pages share its read.
+	const [pass, isKeeper] = userId
+		? await Promise.all([
+				loadPass(userId),
+				getKeeper(userId).then(({ keeper }) => !!keeper),
+			])
+		: [null, false];
 	// Tri Nguyen: Only hackers who haven't RSVP'd pay for the RSVP reads (load.ts loadRsvp); the menu note shows only while RSVPs are open.
 	const rsvp = pass && !pass.hacker.isRSVPed ? await loadRsvp(false) : null;
-	const cta = pass
-		? { label: "Hacker Pass", href: ROUTES.pass }
-		: { label: "Apply now", href: ROUTES.register };
+	const cta = isKeeper
+		? { label: "Keeper's Hall", href: ROUTES.hall }
+		: pass
+			? { label: "Hacker Pass", href: ROUTES.pass }
+			: { label: "Apply now", href: ROUTES.register };
 	// Tri Nguyen: Only these few fields go to the client menu, never the full hacker record.
 	const card = pass && {
 		crest: pass.hackerClass.crest,
@@ -67,6 +78,7 @@ export default async function StoryNav({
 		done: pass.done,
 		quests: pass.quests.length,
 		locked: rsvp?.state === "open",
+		passLink: isKeeper,
 	};
 
 	const colors = TONES[tone];

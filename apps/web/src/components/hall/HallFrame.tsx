@@ -1,0 +1,120 @@
+import { SignOutButton } from "@clerk/nextjs";
+import c from "config";
+import { LogOut, Shield } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { POP_GROUP } from "@/components/storybook/pop";
+import { ROUTES } from "@/components/storybook/routes";
+import { HALL_COPY } from "./content";
+import { HallBottomNav, HallSideNav } from "./HallNav";
+
+type HallFrameProps = {
+	// Tri Nguyen: Display strings only (built in app/hall/layout.tsx from the keeper's user row), never the Clerk ID.
+	name: string;
+	role: string;
+	photo: string | null;
+	children: ReactNode;
+};
+
+// Tri Nguyen: Crest + "CodeQuantum", back to the landing page (/). Same logo and hover as StoryNav.
+export function Wordmark({
+	light,
+	children,
+}: {
+	light?: boolean;
+	children?: ReactNode;
+}) {
+	return (
+		<Link
+			href={ROUTES.home}
+			className="group flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold"
+		>
+			<Image
+				src={c.icon.sm}
+				alt=""
+				width={36}
+				height={36}
+				className="size-8 transition-transform duration-200 ease-out motion-safe:group-hover:-rotate-6 lg:size-9"
+			/>
+			<span className="flex flex-col">
+				<span
+					className={`inline-block origin-bottom-left font-gotisch text-[22px] font-bold leading-tight ${POP_GROUP} ${light ? "text-[#FFFCF4]" : "text-cq-title"}`}
+				>
+					{c.hackathonName}
+				</span>
+				{children}
+			</span>
+		</Link>
+	);
+}
+
+// Tri Nguyen: Frame for every /hall page (Figma "Admin / Mobile — 1 Hall" and "Admin / Desktop — Hall").
+// Phones: top bar with the "Keeper" pill and a fixed bottom nav. Desktop (lg+): a 264px plum sidebar that stays in view, with the keeper card and Sign out (→ /) at the bottom.
+export default function HallFrame({
+	name,
+	role,
+	photo,
+	children,
+}: HallFrameProps) {
+	return (
+		<div className="lg:flex">
+			<aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col gap-8 overflow-y-auto bg-cq-ink px-4 pb-4 pt-7 lg:flex">
+				<div className="px-2">
+					<Wordmark light>
+						<span className="text-[11px] font-semibold tracking-[0.14em] text-cq-gold">
+							{HALL_COPY.hallLabel}
+						</span>
+					</Wordmark>
+				</div>
+				<HallSideNav />
+				{/* Tri Nguyen: Keeper card: photo (or first initial), name and role name from the roles table. */}
+				<div className="flex items-center gap-3 rounded-xl bg-[#FFFCF4]/5 p-3">
+					<span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-cq-gold bg-cq-plum font-bold text-[#FFFCF4]">
+						{name.charAt(0)}
+						{photo ? (
+							// eslint-disable-next-line @next/next/no-img-element -- Tri Nguyen: plain img like the pass avatar (QuestScroll.tsx); photos are Clerk image URLs.
+							<img
+								src={photo}
+								alt=""
+								className="absolute inset-0 size-full object-cover"
+							/>
+						) : null}
+					</span>
+					<span className="min-w-0 flex-1">
+						<span className="block truncate font-bold text-[#FFFCF4]">
+							{name}
+						</span>
+						<span className="block truncate text-[13px] text-cq-gold">
+							{role}
+						</span>
+					</span>
+					<SignOutButton redirectUrl={ROUTES.home}>
+						<button
+							type="button"
+							aria-label={HALL_COPY.signOut}
+							className="flex size-11 items-center justify-center rounded-lg text-[#F3E6CC] hover:bg-[#FFFCF4]/10 hover:text-cq-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold"
+						>
+							<LogOut aria-hidden className="size-5" />
+						</button>
+					</SignOutButton>
+				</div>
+			</aside>
+
+			<div className="min-w-0 flex-1">
+				<header className="flex h-16 items-center justify-between border-b border-[#D9C49A] bg-[#FBF5E6] px-4 lg:hidden">
+					<Wordmark />
+					<span className="flex items-center gap-1.5 rounded-full border-[1.5px] border-cq-gold bg-cq-ink px-3.5 py-1.5 text-[13px] font-semibold text-cq-gold">
+						<Shield aria-hidden className="size-3.5" />
+						{HALL_COPY.keeper}
+					</span>
+				</header>
+				<main className="relative mx-auto max-w-[1176px] px-4 pb-28 pt-6 lg:px-10 lg:pb-10 lg:pt-10">
+					{children}
+				</main>
+			</div>
+
+			<HallBottomNav />
+		</div>
+	);
+}

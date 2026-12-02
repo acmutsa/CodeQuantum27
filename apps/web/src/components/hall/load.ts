@@ -1,17 +1,36 @@
 import "server-only";
+import { auth } from "@clerk/nextjs/server";
 import c from "config";
 import {
 	getAllEvents,
 	getHackerNames,
 	getHallActivity,
 	getPointsBoard,
+	getUser,
 } from "db/functions";
+import { redirect } from "next/navigation";
 import { cache } from "react";
 import { rankBoard } from "@/components/pass/points";
 import { buildHackDay } from "@/components/schedule/sky/schedule-data";
+import { isUserAdmin } from "@/lib/utils/server/admin";
 import { type HallQuester, summarizeHall } from "./hall";
 
 const TOP_COUNT = 4;
+
+// Tri Nguyen: The signed-in account (user row with its role) and, only if that role has the ADMIN permission, the same row as keeper.
+// cache() lets app/hall/layout.tsx, app/hall/page.tsx and StoryNav share one read per request. user is null when the account never registered.
+export const getKeeper = cache(async (userId: string) => {
+	const user = (await getUser(userId)) ?? null;
+	return { user, keeper: user && isUserAdmin(user) ? user : null };
+});
+
+// Tri Nguyen: Guard for every /hall page. Signed out → /sign-in (middleware.ts normally catches this first).
+// keeper is null for non-admins: the layout then shows NotKeeper and pages render nothing, so hiding links is never the protection.
+export async function currentKeeper() {
+	const { userId } = await auth();
+	if (!userId) redirect("/sign-in");
+	return getKeeper(userId);
+}
 
 // Tri Nguyen: Everything the Keeper's Hall home (app/hall/page.tsx) shows, worked out on the server. Admin-only: call it after the admin check.
 // Same events as /schedule (buildHackDay) and the same points as the pass (rankBoard). Clerk IDs are only used here to look names up and never leave the server.

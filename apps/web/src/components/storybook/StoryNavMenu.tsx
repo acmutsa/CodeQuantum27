@@ -29,6 +29,8 @@ export type MenuCard = {
 	quests: number;
 	// Tri Nguyen: true while the hacker can RSVP but has not (QR locked on /pass); false once RSVPd or when RSVPs are full/closed.
 	locked: boolean;
+	// Tri Nguyen: true for admins who also registered: their nav button goes to /hall, so the card adds a "My Hacker Pass" row (→ /pass).
+	passLink: boolean;
 };
 
 // Tri Nguyen: Button and panel colors follow the bar (night only on /organizers).
@@ -127,6 +129,16 @@ export default function StoryNavMenu({ links, cta, tone, card }: StoryNavMenuPro
 							</div>
 						</div>
 						{[
+							...(card.passLink
+								? [
+										{
+											href: ROUTES.pass,
+											icon: "pass" as const,
+											label: "My Hacker Pass",
+											note: "Your card and check-in QR",
+										},
+									]
+								: []),
 							{
 								href: ROUTES.passQuests,
 								icon: "quests" as const,
