@@ -85,7 +85,7 @@ function Row({ row, isMe }: { row: BoardRow; isMe: boolean }) {
 	return (
 		<li
 			aria-current={isMe ? "true" : undefined}
-			className="flex items-center gap-3 border-t border-[#D3BC8E]/70 py-2.5 first:border-t-0 aria-[current=true]:-mx-2 aria-[current=true]:rounded-lg aria-[current=true]:bg-[var(--accent)]/10 aria-[current=true]:px-2"
+			className="flex items-center gap-3 border-t border-[#D3BC8E]/70 py-2.5 first:border-t-0 aria-[current=true]:-mx-2 aria-[current=true]:rounded-lg aria-[current=true]:bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] aria-[current=true]:px-2"
 		>
 			<span className="w-7 text-center font-bold tabular-nums text-cq-muted">{row.rank}</span>
 			<Image src={k.crest} alt={k.order} width={28} height={28} className="size-7 object-contain" />
