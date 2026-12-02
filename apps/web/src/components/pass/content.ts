@@ -44,6 +44,7 @@ export const PASS_COPY = {
 	welcomeButton: "See my pass",
 	welcomeHint: "Quests, the leaderboard and your points are in the tabs.",
 	signOut: "Sign out",
+	loading: "Loading your pass…",
 } as const;
 
 // Tri Nguyen: Words for each quest status (the icon alone is not enough for screen readers).

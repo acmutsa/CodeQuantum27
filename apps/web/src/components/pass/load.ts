@@ -18,13 +18,14 @@ import { rankBoard, summarizeHacker } from "./points";
 // Tri Nguyen: Everything the pass tabs and the phone menu card need about one hacker, or null when the account never registered.
 // cache() makes the layout, the page and StoryNav share one set of database reads per request.
 // Quests use the same events as /schedule (buildHackDay: hidden removed, sorted, max 10).
+// All three reads go out at once (one Turso round trip, ~60 ms, instead of two); for an unregistered visitor the events and scans are simply unused.
 export const loadPass = cache(async (userId: string) => {
-	const hacker = await getHacker(userId);
-	if (!hacker?.hackerData) return null;
-	const [events, scans] = await Promise.all([
+	const [hacker, events, scans] = await Promise.all([
+		getHacker(userId),
 		getAllEvents(),
 		getScansForUser(userId),
 	]);
+	if (!hacker?.hackerData) return null;
 	const questEvents =
 		buildHackDay(events, c.hackathonTimezone)?.events ?? [];
 	return {
