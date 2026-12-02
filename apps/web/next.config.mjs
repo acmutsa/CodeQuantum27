@@ -8,6 +8,11 @@ jiti("./src/env");
 const nextConfig = {
 	swcMinify: true,
 	transpilePackages: ["db"],
+	// Tri Nguyen: The old dashboard is replaced by the Hacker Pass tabs. 307 (not permanent) so it can be undone without browsers remembering it.
+	// app/dash is kept in the repo for now but is no longer reachable.
+	async redirects() {
+		return [{ source: "/dash/:path*", destination: "/pass", permanent: false }];
+	},
 	images: {
 		remotePatterns: [
 			{

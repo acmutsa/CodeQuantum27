@@ -247,7 +247,8 @@ export default function RegisterForm({
 						HACKER_REGISTRATION_RESUME_STORAGE_KEY,
 					);
 					setTimeout(() => {
-						router.push("/dash");
+						// Tri Nguyen: New hackers land on their pass with the one-time welcome sheet (components/pass/WelcomeSheet.tsx).
+						router.push("/pass?welcome=1");
 					}, 200);
 				} else {
 					setIsLoading(false);

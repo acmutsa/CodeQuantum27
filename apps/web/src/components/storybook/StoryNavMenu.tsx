@@ -2,6 +2,11 @@
 
 import { useEffect, useId, useState } from "react";
 import { usePathname } from "next/navigation";
+import { SignOutButton } from "@clerk/nextjs";
+import Image from "next/image";
+import Link from "next/link";
+import { PassIcon } from "@/components/pass/icons";
+import { ROUTES } from "./routes";
 import type { NavLink, NavTone } from "./StoryNav";
 import ScrollButton from "./ScrollButton";
 import SmartLink from "./SmartLink";
@@ -10,6 +15,17 @@ type StoryNavMenuProps = {
 	links: NavLink[];
 	cta: NavLink;
 	tone: NavTone;
+	card?: MenuCard | null;
+};
+
+// Tri Nguyen: Class card at the top of the menu for registered hackers (Figma Hackers "Flow / 3"). Built in StoryNav from loadPass.
+export type MenuCard = {
+	crest: string;
+	order: string;
+	name: string;
+	points: number;
+	done: number;
+	quests: number;
 };
 
 // Tri Nguyen: Button and panel colors follow the bar (night only on /organizers).
@@ -30,7 +46,8 @@ const TONES = {
 
 // Tri Nguyen: Phone menu (Figma mobile nav hamburger). Opens a panel under the bar, in the bar's tone.
 // It closes on Escape, on any link tap, and whenever the route changes so it never stays open on the next page.
-export default function StoryNavMenu({ links, cta, tone }: StoryNavMenuProps) {
+// Tapping the button only opens the menu; hackers leave the pass by tapping a regular link. Registered hackers also get the class card and Sign out.
+export default function StoryNavMenu({ links, cta, tone, card }: StoryNavMenuProps) {
 	const colors = TONES[tone];
 	const [isOpen, setIsOpen] = useState(false);
 	const panelId = useId();
@@ -82,6 +99,60 @@ export default function StoryNavMenu({ links, cta, tone }: StoryNavMenuProps) {
 				hidden={!isOpen}
 				className={`absolute inset-x-3 top-full mt-2 rounded-2xl border p-4 shadow-lg motion-safe:animate-cq-rise ${colors.panel}`}
 			>
+				{card && (
+					<div className="mb-3 flex flex-col gap-3 rounded-[14px] border-[1.5px] border-cq-gold bg-cq-ink p-3.5">
+						<div className="flex items-center gap-3">
+							<Image
+								src={card.crest}
+								alt=""
+								width={52}
+								height={52}
+								className="size-[52px] object-contain"
+							/>
+							<div className="min-w-0">
+								<p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-cq-gold">
+									Your class
+								</p>
+								<p className="font-gotisch text-[22px] font-bold leading-tight text-[#FFFCF4]">
+									{card.order}
+								</p>
+								<p className="text-[13px] text-cq-parchment/80">
+									{card.name} · {card.points} points
+								</p>
+							</div>
+						</div>
+						{[
+							{
+								href: ROUTES.passQuests,
+								icon: "quests" as const,
+								label: "Quest Log",
+								note: `${card.done} of ${card.quests} done`,
+							},
+							{
+								href: ROUTES.passLeaderboard,
+								icon: "leaderboard" as const,
+								label: "Leaderboard",
+								note: "See the Orders race",
+							},
+						].map((item) => (
+							<Link
+								key={item.href}
+								href={item.href}
+								onClick={() => setIsOpen(false)}
+								className="flex items-center gap-3 rounded-[10px] bg-[#FFFCF4]/10 px-3.5 py-3 text-[#FFFCF4] hover:bg-[#FFFCF4]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold"
+							>
+								<PassIcon name={item.icon} className="size-5 text-cq-gold" />
+								<span className="flex-1">
+									<span className="block font-bold">{item.label}</span>
+									<span className="block text-[13px] text-cq-parchment/75">
+										{item.note}
+									</span>
+								</span>
+								<span aria-hidden>›</span>
+							</Link>
+						))}
+					</div>
+				)}
 				<ul className="flex flex-col">
 					{links.map((link) => (
 						<li key={link.label} onClick={() => setIsOpen(false)}>
@@ -100,6 +171,16 @@ export default function StoryNavMenu({ links, cta, tone }: StoryNavMenuProps) {
 				>
 					<ScrollButton href={cta.href}>{cta.label}</ScrollButton>
 				</div>
+				{card && (
+					<SignOutButton redirectUrl={ROUTES.home}>
+						<button
+							type="button"
+							className={`mx-auto mt-3 block rounded-lg px-3 py-2 text-sm font-semibold ${colors.link}`}
+						>
+							Sign out
+						</button>
+					</SignOutButton>
+				)}
 			</nav>
 		</div>
 	);

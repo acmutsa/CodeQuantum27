@@ -2,7 +2,7 @@ import c from "config";
 import Image from "next/image";
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
-import { getUser } from "db/functions";
+import { loadPass } from "@/components/pass/load";
 import { EXTERNAL_LINKS, ROUTES } from "./routes";
 import ScrollButton from "./ScrollButton";
 import SmartLink from "./SmartLink";
@@ -44,16 +44,26 @@ type StoryNavProps = {
 
 // Tri Nguyen: Storybook navbar for the landing, organizers, schedule, and register pages.
 // It sits at the top of the page and scrolls away with it (not sticky). relative keeps the phone menu panel anchored under the bar.
-// The button says "Apply now" (goes to /register, which sends signed out visitors to sign up first). Hackers who already registered see "Dashboard" instead.
+// The button says "Apply now" (goes to /register, which sends signed out visitors to sign up first). Registered hackers see "Hacker Pass" (/pass) instead,
+// and their phone menu opens with a class card (loadPass, shared with the pass tabs, so a /pass page does not read the database twice).
 export default async function StoryNav({
 	current,
 	tone = "day",
 }: StoryNavProps) {
 	const { userId } = await auth();
-	const isRegistered = userId ? Boolean(await getUser(userId)) : false;
-	const cta = isRegistered
-		? { label: "Dashboard", href: "/dash" }
+	const pass = userId ? await loadPass(userId) : null;
+	const cta = pass
+		? { label: "Hacker Pass", href: ROUTES.pass }
 		: { label: "Apply now", href: ROUTES.register };
+	// Tri Nguyen: Only these few fields go to the client menu, never the full hacker record.
+	const card = pass && {
+		crest: pass.hackerClass.crest,
+		order: pass.hackerClass.order,
+		name: `${pass.hacker.firstName} ${pass.hacker.lastName}`,
+		points: pass.points,
+		done: pass.done,
+		quests: pass.quests.length,
+	};
 
 	const colors = TONES[tone];
 
@@ -107,7 +117,12 @@ export default async function StoryNav({
 					{cta.label}
 				</ScrollButton>
 
-				<StoryNavMenu links={NAV_LINKS} cta={cta} tone={tone} />
+				<StoryNavMenu
+					links={NAV_LINKS}
+					cta={cta}
+					tone={tone}
+					card={card}
+				/>
 			</div>
 		</header>
 	);

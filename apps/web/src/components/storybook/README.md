@@ -35,7 +35,7 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 | `/`           | `app/page.tsx`            | `landing/LandingPage.tsx`          | yes                                                                                    |
 | `/organizers` | `app/organizers/page.tsx` | `organizers/OrganizersPage.tsx`    | yes (added to `publicRoutes` in `packages/config/hackkit.config.ts`)                   |
 | `/schedule`   | `app/schedule/page.tsx`   | `schedule/sky/SkySchedulePage.tsx` | yes                                                                                    |
-| `/register`   | `app/register/page.tsx`   | registration form                  | signed in only (sends visitors to `/sign-up` first, and registered hackers to `/dash`) |
+| `/register`   | `app/register/page.tsx`   | registration form                  | signed in only (sends visitors to `/sign-up` first, and registered hackers to `/pass`) |
 
 Where each button goes:
 
@@ -44,7 +44,7 @@ Where each button goes:
 | Nav: About, Patrons, FAQ               | `/#about`, `/#patrons`, `/#faq` (anchors on the landing page, smooth scroll)                                                                                                       |
 | Nav: Schedule                          | `/schedule`                                                                                                                                                                        |
 | Nav: Discord                           | Discord invite from `config` (new tab)                                                                                                                                             |
-| Nav: Apply now                         | `/register`. Hackers who already registered see "Dashboard" (`/dash`) instead                                                                                                      |
+| Nav: Apply now                         | `/register`. Registered hackers see "Hacker Pass" (`/pass`) instead, and the phone menu adds a class card (Quest Log, Leaderboard) and Sign out. See `components/pass/README.md` for the pass routes                                                                                                      |
 | Hero cloud: Apply                      | `/register`                                                                                                                                                                        |
 | Hero clouds: Mentor, Judges, Volunteer | Placeholder ("Coming soon", not clickable). Set `href` in `CTA_CLOUDS` in `landing/content.ts` when the pages exist                                                                |
 | Journey: View the full schedule        | `/schedule`                                                                                                                                                                        |

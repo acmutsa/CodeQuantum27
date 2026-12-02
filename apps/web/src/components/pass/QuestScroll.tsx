@@ -4,7 +4,7 @@ import type { HackerClass } from "./classes";
 import { PASS_COPY } from "./content";
 import { PASS_QR_ID, PassQrCode, QrDialog } from "./PassQr";
 
-// Tri Nguyen: The fields of the signed-in hacker the card shows. Comes from getHacker in PassPage.tsx.
+// Tri Nguyen: The fields of the signed-in hacker the card shows. Comes from loadPass (components/pass/load.ts) via app/pass/(tabs)/page.tsx.
 export type PassHacker = {
 	firstName: string;
 	lastName: string;

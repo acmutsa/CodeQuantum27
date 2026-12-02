@@ -20,7 +20,8 @@ export default async function Page() {
 	if (!user) return redirect("/sign-up");
 
 	const registration = await getUser(userId);
-	if (registration) return redirect("/dash");
+	// Tri Nguyen: Already registered → straight to the Hacker Pass (no approval or RSVP step for CodeQuantum).
+	if (registration) return redirect("/pass");
 
 	const [defaultRegistrationEnabled]: (string | null)[] = await redisMGet(
 		"config:registration:registrationEnabled",
