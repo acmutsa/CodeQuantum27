@@ -104,9 +104,21 @@ export default function HallFrame({
 			<div className="min-w-0 flex-1">
 				<header className="flex h-16 items-center justify-between border-b border-[#D9C49A] bg-[#FBF5E6] px-4 lg:hidden">
 					<Wordmark />
-					<span className="flex items-center gap-1.5 rounded-full border-[1.5px] border-cq-gold bg-cq-ink px-3.5 py-1.5 text-[13px] font-semibold text-cq-gold">
-						<Shield aria-hidden className="size-3.5" />
-						{HALL_COPY.keeper}
+					<span className="flex items-center gap-2">
+						<span className="flex items-center gap-1.5 rounded-full border-[1.5px] border-cq-gold bg-cq-ink px-3.5 py-1.5 text-[13px] font-semibold text-cq-gold">
+							<Shield aria-hidden className="size-3.5" />
+							{HALL_COPY.keeper}
+						</span>
+						{/* Tri Nguyen: Phone sign out (the desktop one is in the sidebar). Clerk signs out, then goes to /. */}
+						<SignOutButton redirectUrl={ROUTES.home}>
+							<button
+								type="button"
+								aria-label={HALL_COPY.signOut}
+								className="flex size-11 items-center justify-center rounded-lg text-cq-title hover:text-cq-plum focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold"
+							>
+								<LogOut aria-hidden className="size-5" />
+							</button>
+						</SignOutButton>
 					</span>
 				</header>
 				<main className="relative mx-auto max-w-[1176px] px-4 pb-28 pt-6 lg:px-10 lg:pb-10 lg:pt-10">

@@ -40,6 +40,8 @@ export async function getHallActivity() {
 		db
 			.select({ eventID: scans.eventID, count: count() })
 			.from(scans)
+			// Tri Nguyen: Hackers only, so counts match the "of N hackers" total (staff scans are left out).
+			.innerJoin(userHackerData, eq(userHackerData.clerkID, scans.userID))
 			.groupBy(scans.eventID),
 	]);
 	return { recentScans, recentCheckins, scanCounts };

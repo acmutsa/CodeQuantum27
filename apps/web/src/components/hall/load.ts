@@ -68,6 +68,8 @@ export const loadHall = cache(async () => {
 	// Tri Nguyen: Top hackers, best first. positions is Clerk ID → row index in ranked.rows.
 	const topIds = Object.entries(ranked.positions)
 		.filter(([, index]) => index < TOP_COUNT)
+		// Tri Nguyen: Only hackers who scored, so the empty message shows before anyone has points.
+		.filter(([, index]) => ranked.rows[index].points > 0)
 		.sort((a, b) => a[1] - b[1])
 		.map(([id]) => id);
 	const names = new Map(

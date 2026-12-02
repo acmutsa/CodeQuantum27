@@ -58,6 +58,7 @@ const FEED_SIZE = 8;
 
 export function summarizeHall(input: HallInput, now: Date) {
 	const counts = new Map(input.scanCounts.map((c) => [c.eventID, c.count]));
+	// Tri Nguyen: Sorted here because this pure function does not trust the input order.
 	const events = [...input.questEvents].sort(
 		(a, b) => a.startTime.getTime() - b.startTime.getTime(),
 	);

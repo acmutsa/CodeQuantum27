@@ -4,6 +4,7 @@ import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
 import { getKeeper } from "@/components/hall/load";
 import { loadPass, loadRsvp } from "@/components/pass/load";
+import { isUserAdmin } from "@/lib/utils/server/admin";
 import { POP, POP_GROUP } from "./pop";
 import { EXTERNAL_LINKS, ROUTES } from "./routes";
 import ScrollButton from "./ScrollButton";
@@ -55,13 +56,13 @@ export default async function StoryNav({
 	tone = "day",
 }: StoryNavProps) {
 	const { userId } = await auth();
-	// Tri Nguyen: Pass and admin check go out together. getKeeper (components/hall/load.ts) is cached, so /hall pages share its read.
-	const [pass, isKeeper] = userId
-		? await Promise.all([
-				loadPass(userId),
-				getKeeper(userId).then(({ keeper }) => !!keeper),
-			])
-		: [null, false];
+	// Tri Nguyen: loadPass already reads the user row with its role, so admin status comes from it. Only an account with no pass falls back to getKeeper (cached, shared with /hall pages). Not run in parallel: both would read the same row.
+	const pass = userId ? await loadPass(userId) : null;
+	const isKeeper = pass
+		? isUserAdmin(pass.hacker)
+		: userId
+			? !!(await getKeeper(userId)).keeper
+			: false;
 	// Tri Nguyen: Only hackers who haven't RSVP'd pay for the RSVP reads (load.ts loadRsvp); the menu note shows only while RSVPs are open.
 	const rsvp = pass && !pass.hacker.isRSVPed ? await loadRsvp(false) : null;
 	const cta = isKeeper

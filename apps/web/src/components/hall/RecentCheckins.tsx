@@ -52,7 +52,7 @@ export default function RecentCheckins({
 				{recent.length > PHONE_ROWS ? (
 					<a
 						href="#checkins"
-						className="text-sm font-bold text-cq-gold group-target:hidden lg:hidden"
+						className="inline-flex min-h-11 items-center text-sm font-bold text-cq-gold group-target:hidden lg:hidden"
 					>
 						{HALL_COPY.seeAll}
 					</a>
@@ -111,9 +111,15 @@ export default function RecentCheckins({
 									</span>
 								</span>
 								<span className="hidden truncate text-cq-ink lg:block">
+									<span className="sr-only">
+										{HALL_COPY.columns[1]}:{" "}
+									</span>
 									{row.label}
 								</span>
 								<span className="hidden text-cq-muted lg:block">
+									<span className="sr-only">
+										{HALL_COPY.columns[2]}:{" "}
+									</span>
 									{time}
 								</span>
 								<span
@@ -123,6 +129,9 @@ export default function RecentCheckins({
 											: "font-bold text-cq-gold"
 									}
 								>
+									<span className="sr-only">
+										{HALL_COPY.columns[3]}:{" "}
+									</span>
 									{points}
 								</span>
 							</li>
