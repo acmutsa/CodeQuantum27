@@ -69,3 +69,8 @@ export function getHackerClass(group: number): HackerClass {
 			: 0;
 	return HACKER_CLASSES[index];
 }
+
+// Tri Nguyen: Looks a class up by its id (used by the leaderboard rows). Falls back to Knight like getHackerClass.
+export function classById(id: string): HackerClass {
+	return HACKER_CLASSES.find((k) => k.id === id) ?? HACKER_CLASSES[0];
+}
