@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { type ReactNode, Suspense } from "react";
 import { HALL_COPY } from "@/components/hall/content";
 import HallFrame from "@/components/hall/HallFrame";
+import LightBody from "@/components/hall/LightBody";
 import { currentKeeper } from "@/components/hall/load";
 import NotKeeper from "@/components/hall/NotKeeper";
 import { grenze, grenzeGotisch } from "@/components/schedule/sky/fonts";
@@ -35,6 +36,7 @@ export default async function AdminLayout({
 			{keeper ? (
 				<>
 					<ClientToast duration={2500} position="top-right" />
+					<LightBody />
 					<HallFrame
 						name={`${keeper.firstName} ${keeper.lastName}`}
 						role={keeper.role?.name ?? HALL_COPY.keeper}
