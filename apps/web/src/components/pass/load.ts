@@ -2,6 +2,7 @@ import "server-only";
 import { auth } from "@clerk/nextjs/server";
 import c from "config";
 import {
+	countRsvps,
 	getAllEvents,
 	getHacker,
 	getPointsBoard,
@@ -12,8 +13,14 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { buildHackDay } from "@/components/schedule/sky/schedule-data";
 import { ROUTES } from "@/components/storybook/routes";
+import {
+	parseRedisBoolean,
+	parseRedisNumber,
+	redisMGet,
+} from "@/lib/utils/server/redis";
 import { getHackerClass } from "./classes";
 import { rankBoard, summarizeHacker } from "./points";
+import { type RsvpInfo, rsvpState } from "./rsvp";
 
 // Tri Nguyen: Everything the pass tabs and the phone menu card need about one hacker, or null when the account never registered.
 // cache() makes the layout, the page and StoryNav share one set of database reads per request.
@@ -70,3 +77,25 @@ export const getBoard = unstable_cache(
 	["pass-board"],
 	{ revalidate: 30 },
 );
+
+// Tri Nguyen: RSVP on/off and the limit, set by organizers in /admin/toggles/registration (Redis). Same keys and defaults as that page.
+export async function getRsvpSettings() {
+	const [enabled, limit] = await redisMGet<string | boolean | null>(
+		"config:registration:allowRSVPs",
+		"config:registration:maxRSVPs",
+	);
+	return {
+		enabled: parseRedisBoolean(enabled, true),
+		limit: parseRedisNumber(limit as string | null, c.rsvpDefaultLimit),
+	};
+}
+
+// Tri Nguyen: RSVP state for the Pass tab only (app/pass/(tabs)/page.tsx), so other tabs skip these reads. An RSVP'd hacker needs no reads at all.
+export async function loadRsvp(rsvped: boolean): Promise<RsvpInfo> {
+	if (rsvped) return { state: "going", taken: 0, limit: 0 };
+	const [{ enabled, limit }, taken] = await Promise.all([
+		getRsvpSettings(),
+		countRsvps(),
+	]);
+	return { state: rsvpState({ rsvped, enabled, taken, limit }), taken, limit };
+}

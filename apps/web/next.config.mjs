@@ -11,7 +11,11 @@ const nextConfig = {
 	// Tri Nguyen: The old dashboard is replaced by the Hacker Pass tabs. 307 (not permanent) so it can be undone without browsers remembering it.
 	// app/dash is kept in the repo for now but is no longer reachable.
 	async redirects() {
-		return [{ source: "/dash/:path*", destination: "/pass", permanent: false }];
+		return [
+			{ source: "/dash/:path*", destination: "/pass", permanent: false },
+			// Tri Nguyen: The old HackKit RSVP page is gone; RSVP now opens as a sheet on the pass (components/pass RsvpSheet).
+			{ source: "/rsvp", destination: "/pass?rsvp=1", permanent: false },
+		];
 	},
 	images: {
 		remotePatterns: [

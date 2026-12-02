@@ -67,3 +67,39 @@ export const PART_LABEL: Record<PartOfDay, string> = {
 	afternoon: "Afternoon",
 	evening: "Evening",
 };
+
+// Tri Nguyen: RSVP text (spec: docs/superpowers/specs/2026-12-02-pass-rsvp-design.md). Shown on the Pass tab, the ?rsvp=1 sheet and the phone menu.
+export const RSVP_COPY = {
+	banner: "You're registered! One step left: RSVP",
+	lockTitle: "RSVP to get your QR",
+	lockBody: "Show it at the door on Feb 20 to check in. It takes 5 seconds.",
+	rsvpNow: "RSVP now",
+	sheetTitle: "One last step,",
+	spots: "Spots claimed",
+	spotsCount: "and counting",
+	deadline: "RSVP by Feb 18",
+	deadlineNote: "So we order enough food and swag",
+	checkAttend: "I can be there on Sat, Feb 20",
+	checkId: "I'll bring my student or photo ID",
+	hint: "Tick both boxes to confirm. Only RSVP if you're sure, spots are limited.",
+	confirm: "Confirm my RSVP",
+	goingTitle: "You're going!",
+	goingBody:
+		"Your Hacker Pass is unlocked. Show its QR at the door on Feb 20 to check in and earn your first 100 points.",
+	goingButton: "See my QR",
+	fullTitle: "The venue is full",
+	closedTitle: "RSVPs are closed",
+	walkIns: "Walk-ins are still welcome. Ask us anything on Discord.",
+	discord: "Open Discord",
+	cancelLink: "Plans changed? Cancel my RSVP",
+	cancelTitle: "Cancel your RSVP?",
+	cancelBody:
+		"Your QR locks again until you RSVP again. You can come back any time before the event.",
+	keep: "Keep my RSVP",
+	cancel: "Cancel RSVP",
+	menuLocked: "RSVP to unlock your QR",
+	welcomeLocked:
+		"Your Hacker Pass is ready. RSVP to unlock your check-in QR for Feb 20.",
+	errorNotRegistered: "Register first to RSVP.",
+	errorCheckedIn: "You're already checked in, so your RSVP can't be cancelled.",
+} as const;

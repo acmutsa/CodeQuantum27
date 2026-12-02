@@ -1,23 +1,45 @@
 "use server";
 
-import { authenticatedAction } from "@/lib/safe-action";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "db";
-import { eq } from "db/drizzle";
+import { and, eq, sql } from "db/drizzle";
+import { getHacker } from "db/functions";
 import { userCommonData } from "db/schema";
-import { getUser } from "db/functions";
-import { returnValidationErrors } from "next-safe-action";
+import { getRsvpSettings } from "@/components/pass/load";
+import { RSVP_COPY } from "@/components/pass/content";
+import { ROUTES } from "@/components/storybook/routes";
+import { authenticatedAction } from "@/lib/safe-action";
 
-export const rsvpMyself = authenticatedAction.action(
-	async ({ ctx: { userId } }) => {
-		const user = await getUser(userId);
-		if (!user)
-			returnValidationErrors(z.null(), { _errors: ["User not found"] });
+// Tri Nguyen: Confirm (going: true) or cancel (going: false) the signed-in hacker's own RSVP. Used by RsvpSheet and RsvpCancel on /pass.
+// Every rule is checked here, never only in the UI: registered, RSVPs open, the limit, and no cancelling after check-in.
+// Errors are thrown with plain messages; safe-action's handleServerError (lib/safe-action.ts) passes them to the sheet as serverError.
+export const setMyRsvp = authenticatedAction
+	.schema(z.object({ going: z.boolean() }))
+	.action(async ({ parsedInput: { going }, ctx: { userId } }) => {
+		const hacker = await getHacker(userId);
+		if (!hacker?.hackerData) throw new Error(RSVP_COPY.errorNotRegistered);
+		const mine = eq(userCommonData.clerkID, userId);
 
-		await db
-			.update(userCommonData)
-			.set({ isRSVPed: true })
-			.where(eq(userCommonData.clerkID, userId));
-		return { success: true };
-	},
-);
+		if (!going) {
+			if (hacker.checkinTimestamp) throw new Error(RSVP_COPY.errorCheckedIn);
+			await db.update(userCommonData).set({ isRSVPed: false }).where(mine);
+		} else if (!hacker.isRSVPed) {
+			const { enabled, limit } = await getRsvpSettings();
+			if (!enabled) throw new Error(RSVP_COPY.closedTitle);
+			// Tri Nguyen: One statement counts and saves, so two hackers can't both take the last spot.
+			const result = await db
+				.update(userCommonData)
+				.set({ isRSVPed: true })
+				.where(
+					and(
+						mine,
+						sql`(select count(*) from ${userCommonData} where ${userCommonData.isRSVPed} = 1) < ${limit}`,
+					),
+				);
+			if (result.rowsAffected === 0) throw new Error(RSVP_COPY.fullTitle);
+		}
+
+		revalidatePath(ROUTES.pass, "layout");
+		return { going };
+	});
