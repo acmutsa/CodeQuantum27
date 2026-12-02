@@ -94,7 +94,7 @@ export default function CreateRoleDialog({
 					<DialogHeader>
 						<DialogTitle>Create New Role</DialogTitle>
 					</DialogHeader>
-					<div className="grid grid-cols-2 gap-12">
+					<div className="grid gap-6 sm:grid-cols-2 sm:gap-12">
 						<div>
 							<div className="mb-4">
 								<Label htmlFor="name">Role Name</Label>

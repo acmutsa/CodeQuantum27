@@ -57,10 +57,12 @@ export function RegistrationToggles({
 
 	return (
 		<>
-			<div className="rounded-lg border-2 border-muted px-5 py-10">
-				<h2 className="pb-5 text-3xl font-semibold">Registration</h2>
+			<div className="rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4] p-5 lg:p-6">
+				<h2 className="pb-4 font-gotisch text-2xl font-bold text-cq-title">
+					Registration
+				</h2>
 				<div className="max-w-[500px]">
-					<div className="flex items-center border-y border-y-muted py-4">
+					<div className="flex items-center border-y border-y-cq-rope py-4">
 						<p className="text-sm font-bold">New Registrations</p>
 						<Switch
 							className="ml-auto"
@@ -79,10 +81,12 @@ export function RegistrationToggles({
 					</div>
 				</div>
 			</div>
-			<div className="mt-5 rounded-lg border-2 border-muted px-5 py-10">
-				<h2 className="pb-5 text-3xl font-semibold">RSVPs</h2>
+			<div className="mt-5 rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4] p-5 lg:p-6">
+				<h2 className="pb-4 font-gotisch text-2xl font-bold text-cq-title">
+					RSVPs
+				</h2>
 				<div className="max-w-[500px]">
-					<div className="flex items-center border-t border-t-muted py-4">
+					<div className="flex items-center border-t border-t-cq-rope py-4">
 						<p className="text-sm font-bold">Allow RSVPs</p>
 						<Switch
 							className="ml-auto"
@@ -95,7 +99,7 @@ export function RegistrationToggles({
 							}}
 						/>
 					</div>
-					<div className="flex items-center border-b border-t border-t-muted py-4">
+					<div className="flex items-center border-y border-y-cq-rope py-4">
 						<p className="mr-auto text-sm font-bold">RSVP Limit</p>
 						<UpdateItemWithConfirmation
 							defaultValue={SetRSVPLimitOptimisticData.statusSet}

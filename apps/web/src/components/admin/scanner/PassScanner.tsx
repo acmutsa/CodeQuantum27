@@ -96,9 +96,9 @@ export default function PassScanner({
 
 	return (
 		<>
-			<div className="flex h-dvh flex-col items-center justify-center pt-32">
-				<div className="flex w-screen flex-col items-center justify-center gap-5">
-					<div className="mx-auto aspect-square w-screen max-w-[500px] overflow-hidden">
+			<div className="flex flex-col items-center justify-center pt-2 lg:pt-6">
+				<div className="flex w-full flex-col items-center justify-center gap-5">
+					<div className="mx-auto aspect-square w-full max-w-[500px] overflow-hidden rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4]">
 						<Scanner
 							onScan={(result) => {
 								const params = new URLSearchParams(
@@ -125,14 +125,14 @@ export default function PassScanner({
 							onError={(error) => console.log(error)}
 							styles={{
 								container: {
-									width: "100vw",
+									width: "100%",
 									maxWidth: "500px",
 									margin: "0",
 								},
 							}}
 						/>
 					</div>
-					<div className="mx-auto flex w-screen max-w-[500px] justify-center gap-x-2 overflow-hidden">
+					<div className="mx-auto flex w-full max-w-[500px] justify-center gap-x-2 overflow-hidden">
 						<Link href={"/admin/events"}>
 							<Button>Return To Events</Button>
 						</Link>
