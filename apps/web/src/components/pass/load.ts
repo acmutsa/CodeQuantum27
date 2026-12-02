@@ -93,12 +93,13 @@ export async function getRsvpSettings() {
 	};
 }
 
-// Tri Nguyen: RSVP state for the Pass tab only (app/pass/(tabs)/page.tsx), so other tabs skip these reads. An RSVP'd hacker needs no reads at all.
-export async function loadRsvp(rsvped: boolean): Promise<RsvpInfo> {
+// Tri Nguyen: RSVP state for the Pass tab (app/pass/(tabs)/page.tsx) and the phone menu note (StoryNav). An RSVP'd hacker needs no reads at all.
+// cache() shares one Redis + one count read per request when both run on /pass.
+export const loadRsvp = cache(async (rsvped: boolean): Promise<RsvpInfo> => {
 	if (rsvped) return { state: "going", taken: 0, limit: 0 };
 	const [{ enabled, limit }, taken] = await Promise.all([
 		getRsvpSettings(),
 		countRsvps(),
 	]);
 	return { state: rsvpState({ rsvped, enabled, taken, limit }), taken, limit };
-}
+});

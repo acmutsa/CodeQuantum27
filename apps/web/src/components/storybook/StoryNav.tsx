@@ -2,7 +2,7 @@ import c from "config";
 import Image from "next/image";
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
-import { loadPass } from "@/components/pass/load";
+import { loadPass, loadRsvp } from "@/components/pass/load";
 import { POP, POP_GROUP } from "./pop";
 import { EXTERNAL_LINKS, ROUTES } from "./routes";
 import ScrollButton from "./ScrollButton";
@@ -53,6 +53,8 @@ export default async function StoryNav({
 }: StoryNavProps) {
 	const { userId } = await auth();
 	const pass = userId ? await loadPass(userId) : null;
+	// Tri Nguyen: Only hackers who haven't RSVP'd pay for the RSVP reads (load.ts loadRsvp); the menu note shows only while RSVPs are open.
+	const rsvp = pass && !pass.hacker.isRSVPed ? await loadRsvp(false) : null;
 	const cta = pass
 		? { label: "Hacker Pass", href: ROUTES.pass }
 		: { label: "Apply now", href: ROUTES.register };
@@ -64,7 +66,7 @@ export default async function StoryNav({
 		points: pass.points,
 		done: pass.done,
 		quests: pass.quests.length,
-		locked: !pass.hacker.isRSVPed,
+		locked: rsvp?.state === "open",
 	};
 
 	const colors = TONES[tone];

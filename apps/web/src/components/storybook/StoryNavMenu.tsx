@@ -27,7 +27,7 @@ export type MenuCard = {
 	points: number;
 	done: number;
 	quests: number;
-	// Tri Nguyen: true until the hacker RSVPs (QR locked on /pass).
+	// Tri Nguyen: true while the hacker can RSVP but has not (QR locked on /pass); false once RSVPd or when RSVPs are full/closed.
 	locked: boolean;
 };
 
