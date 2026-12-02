@@ -14,7 +14,7 @@ Turn the existing tri-card pass (`/pass`) into a signed-in section with four tab
 | `/pass/quests` | Quests | Every schedule event grouped Morning / Afternoon / Evening, filter chips (All, Workshops, Meals, Events) via `?type=` |
 | `/pass/leaderboard` | Ranks | Orders race (class totals), top 10 by @tag with class crest, your own row pinned |
 | `/pass/points` | Points | Every point earned and why, newest first, with the total |
-| `/dash`, `/dash/*` | — | Permanent redirect to `/pass` |
+| `/dash`, `/dash/*` | — | Temporary (307) redirect to `/pass` in `next.config.mjs`, so it can be undone without browsers caching it |
 | `/register` | — | Already-registered users and the form's success go to `/pass?welcome=1` |
 
 `app/pass/layout.tsx` runs the guards once for all tabs (signed out → `/sign-in`, not registered → `/register`), renders `StoryNav` and the tab bar (bottom bar on phones, row under the nav on desktop) and the page backdrop. Each tab is a server component page.
@@ -45,12 +45,13 @@ Points are computed on read, never stored:
 - Same events as `/schedule`: `buildHackDay(getAllEvents())` (hidden removed, sorted, max 10).
 - Each row: title, type label, time range, location, points label, status.
 - Status (pure function of now, event times, scan): **Done** (scanned), **Live now** (now within start–end, not scanned), **Missed** (ended, not scanned), **Upcoming**.
-- No events yet → existing placeholder quest log.
+- No events yet → an empty state ("Quests appear once the schedule is posted"). The old Figma placeholder rows are dropped: with statuses and points they would show quests the hacker never did.
 
 ## Leaderboard
 
 - New db function `getPointsBoard()` in `packages/db/functions`: one query for every registered hacker (`hackerTag`, `group`, `isSearchable`, `checkinTimestamp`) plus all scans with their event type. Ranking is done in `points.ts`.
 - Orders race: **total** points per class (Knight, Wizard, Archer by `hackerData.group`).
+- Hacker IDs never reach the browser: the cached board keeps a private `positions` map (Clerk ID → row index) used on the server to find the viewer's row; rendered rows carry only rank, @tag, class and points.
 - Top 10 by points (ties share a rank, ordered by @tag). Non-searchable hackers show as "Hidden hacker". Only @tag, class and points are exposed: no names, emails or IDs.
 - The viewer's own row is pinned under the list when outside the top 10.
 - The board is cached on the server for 30 seconds (shared by everyone) to keep Turso row reads low; a hacker's own points and quests on the other tabs stay live.
