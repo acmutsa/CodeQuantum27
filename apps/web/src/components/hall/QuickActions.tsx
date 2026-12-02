@@ -1,15 +1,8 @@
-import {
-	Calendar,
-	ChevronRight,
-	Keyboard,
-	Settings,
-	UserPlus,
-} from "lucide-react";
+import { Calendar, ChevronRight, Settings, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { HALL_ACTIONS, HALL_COPY } from "./content";
 
 const ICONS = {
-	keyboard: Keyboard,
 	userPlus: UserPlus,
 	calendar: Calendar,
 	settings: Settings,

@@ -121,7 +121,8 @@ export default function HallFrame({
 						</SignOutButton>
 					</span>
 				</header>
-				<main className="relative mx-auto max-w-[1176px] px-4 pb-28 pt-6 lg:px-10 lg:pb-10 lg:pt-10">
+				{/* Tri Nguyen: overflow-x-clip keeps wide HackKit tables (users, events) from stretching the page on phones. Their hidden sr-only labels are positioned against this relative main, so they escaped the table's own scroll box and widened the page to ~1000px, which made phones zoom out and push the bottom nav out of reach. clip (not hidden) keeps sticky headers working. */}
+				<main className="relative mx-auto max-w-[1176px] overflow-x-clip px-4 pb-28 pt-6 lg:px-10 lg:pb-10 lg:pt-10">
 					{children}
 				</main>
 			</div>

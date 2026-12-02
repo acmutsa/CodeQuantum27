@@ -4,7 +4,6 @@ import {
 	ArrowLeft,
 	Calendar,
 	House,
-	Keyboard,
 	type LucideIcon,
 	QrCode,
 	Settings,
@@ -26,7 +25,6 @@ import {
 const ICONS: Record<HallIcon, LucideIcon> = {
 	house: House,
 	qr: QrCode,
-	keyboard: Keyboard,
 	users: Users,
 	star: Star,
 	calendar: Calendar,
@@ -62,7 +60,6 @@ function SideItem({ link, current }: { link: HallLink; current: boolean }) {
 }
 
 // Tri Nguyen: Desktop sidebar links (HallFrame.tsx draws the rest of the sidebar). Client only to mark the active page from the URL.
-// Manual check-in and Hackers both open /admin/users, so both rows light up there.
 export function HallSideNav() {
 	const pathname = usePathname();
 	return (

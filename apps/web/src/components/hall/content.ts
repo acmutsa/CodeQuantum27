@@ -82,12 +82,6 @@ export const HALL_COPY = {
 // Tri Nguyen: Phone "Quick actions" list on /admin. QuickActions.tsx maps each icon name to a lucide icon. Award points comes in Phase 3.
 export const HALL_ACTIONS = [
 	{
-		label: "Manual check-in",
-		note: "Search by name, email or @handle",
-		href: HALL_ROUTES.users,
-		icon: "keyboard",
-	},
-	{
 		label: "Grant keeper access",
 		note: "Make a teammate an admin or volunteer",
 		href: HALL_ROUTES.roles,
@@ -111,7 +105,6 @@ export const HALL_ACTIONS = [
 export type HallIcon =
 	| "house"
 	| "qr"
-	| "keyboard"
 	| "users"
 	| "star"
 	| "calendar"
@@ -124,11 +117,6 @@ export type HallLink = { label: string; href: string; icon: HallIcon };
 const LINK = {
 	hall: { label: "Hall", href: HALL_ROUTES.hall, icon: "house" },
 	scan: { label: "Scan passes", href: HALL_ROUTES.scan, icon: "qr" },
-	manual: {
-		label: "Manual check-in",
-		href: HALL_ROUTES.users,
-		icon: "keyboard",
-	},
 	hackers: { label: "Hackers", href: HALL_ROUTES.users, icon: "users" },
 	points: { label: "Points", href: HALL_ROUTES.points, icon: "star" },
 	events: { label: "Events", href: HALL_ROUTES.events, icon: "calendar" },
@@ -140,12 +128,11 @@ const LINK = {
 	},
 } satisfies Record<string, HallLink>;
 
-// Tri Nguyen: Desktop sidebar (Figma "Admin / Desktop — Hall"): the tools, then the way back to the site.
+// Tri Nguyen: Desktop sidebar (Figma "Admin / Desktop — Hall"): the tools, then the way back to the site. No separate Manual check-in row: it was the same /admin/users page as Hackers.
 export const HALL_LINKS = {
 	sidebar: [
 		LINK.hall,
 		LINK.scan,
-		LINK.manual,
 		LINK.hackers,
 		LINK.points,
 		LINK.events,

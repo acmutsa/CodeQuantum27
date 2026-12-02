@@ -32,7 +32,7 @@ Where each Hall button goes (all hrefs live in `HALL_ROUTES` / `HALL_LINKS` / `H
 |---|---|
 | Hall | `/admin` |
 | Scan passes (sidebar), Scan (phone), Open scanner | `/admin/check-in` |
-| Manual check-in, Hackers, search box | `/admin/users` |
+| Hackers (search and check-in), search box | `/admin/users` |
 | Points | `/admin#top-questers` |
 | Events | `/admin/events` |
 | Keepers, Grant keeper access | `/admin/roles` |
