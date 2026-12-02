@@ -6,7 +6,11 @@ export const ROUTES = {
 	register: "/register",
 	schedule: "/schedule",
 	organizers: "/organizers",
+	// Tri Nguyen: Hacker Pass tabs (app/pass/(tabs)). Sign-in only: none of these are in publicRoutes.
 	pass: "/pass",
+	passQuests: "/pass/quests",
+	passLeaderboard: "/pass/leaderboard",
+	passPoints: "/pass/points",
 	contact: "/contact",
 	// Tri Nguyen: Section anchors on the landing page. The ids live on each <section> (see SECTION_IDS).
 	about: "/#about",
