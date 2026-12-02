@@ -36,6 +36,7 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 | `/organizers` | `app/organizers/page.tsx` | `organizers/OrganizersPage.tsx`    | yes (added to `publicRoutes` in `packages/config/hackkit.config.ts`)                   |
 | `/schedule`   | `app/schedule/page.tsx`   | `schedule/sky/SkySchedulePage.tsx` | yes                                                                                    |
 | `/register`   | `app/register/page.tsx`   | registration form                  | signed in only (sends visitors to `/sign-up` first, and registered hackers to `/pass`) |
+| `/rsvp`       | `next.config.mjs`         | redirect                           | 307 to `/pass?rsvp=1` (RSVP sheet on the Hacker Pass, see `components/pass/README.md`)  |
 
 Where each button goes:
 

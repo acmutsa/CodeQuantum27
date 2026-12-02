@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { SignOutButton } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
+import { RSVP_COPY } from "@/components/pass/content";
 import { PassIcon } from "@/components/pass/icons";
 import { ROUTES } from "./routes";
 import type { NavLink, NavTone } from "./StoryNav";
@@ -26,6 +27,8 @@ export type MenuCard = {
 	points: number;
 	done: number;
 	quests: number;
+	// Tri Nguyen: true until the hacker RSVPs (QR locked on /pass).
+	locked: boolean;
 };
 
 // Tri Nguyen: Button and panel colors follow the bar (night only on /organizers).
@@ -35,12 +38,14 @@ const TONES = {
 		panel: "border-[#D9C49A] bg-cq-parchment",
 		bars: "bg-cq-plum",
 		link: "text-cq-ink hover:bg-cq-sand",
+		note: "text-cq-muted",
 	},
 	night: {
 		button: "border-cq-gold/40 bg-cq-ink",
 		panel: "border-cq-gold/40 bg-cq-ink",
 		bars: "bg-cq-moon",
 		link: "text-cq-parchment hover:bg-cq-parchment/10",
+		note: "text-cq-parchment/75",
 	},
 } satisfies Record<NavTone, Record<string, string>>;
 
@@ -171,6 +176,11 @@ export default function StoryNavMenu({ links, cta, tone, card }: StoryNavMenuPro
 				>
 					<ScrollButton href={cta.href}>{cta.label}</ScrollButton>
 				</div>
+				{card?.locked && (
+					<p className={`mt-2 text-center text-sm ${colors.note}`}>
+						{RSVP_COPY.menuLocked}
+					</p>
+				)}
 				{card && (
 					<SignOutButton redirectUrl={ROUTES.home}>
 						<button

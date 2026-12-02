@@ -91,6 +91,7 @@ export const RSVP_COPY = {
 	closedTitle: "RSVPs are closed",
 	walkIns: "Walk-ins are still welcome. Ask us anything on Discord.",
 	discord: "Open Discord",
+	backToPass: "Back to my pass",
 	cancelLink: "Plans changed? Cancel my RSVP",
 	cancelTitle: "Cancel your RSVP?",
 	cancelBody:

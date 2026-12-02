@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ROUTES } from "@/components/storybook/routes";
 import type { HackerClass } from "./classes";
 import { PASS_COPY } from "./content";
@@ -17,15 +18,18 @@ export type PassStats = {
 
 type ClassPanelProps = {
 	hackerClass: HackerClass;
-	qrPayload: string;
+	// Tri Nguyen: null until the hacker RSVPs; then the QR buttons are hidden.
+	qrPayload: string | null;
 	quests: Quest[];
 	stats: PassStats;
+	// Tri Nguyen: notice sits above the stats (the RSVP banner), children under the QR buttons (RsvpCancel). Both from app/pass/(tabs)/page.tsx.
+	notice?: ReactNode;
+	children?: ReactNode;
 };
 
 const BUTTON =
 	"rounded-[10px] px-6 py-3.5 text-[17px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
-const CARD =
-	"rounded-2xl border-[1.5px] border-[#D3BC8E] bg-[#FBF5E6]/95";
+const CARD = "rounded-2xl border-[1.5px] border-[#D3BC8E] bg-[#FBF5E6]/95";
 
 // Tri Nguyen: Everything next to (desktop) or under (phones) the pass card on /pass: stats, the live or next event, a Quest Log preview and the QR buttons.
 // Figma Hackers page: "M1 My Pass" and "D1" frames. Quests come from load.ts (same events as /schedule + this hacker's scans).
@@ -34,6 +38,8 @@ export default function ClassPanel({
 	qrPayload,
 	quests,
 	stats,
+	notice,
+	children,
 }: ClassPanelProps) {
 	const live = quests.find((quest) => quest.status === "live");
 	const next = live ?? quests.find((quest) => quest.status === "upcoming");
@@ -52,6 +58,8 @@ export default function ClassPanel({
 					{hackerClass.order}
 				</h1>
 			</div>
+
+			{notice}
 
 			{/* Tri Nguyen: Stats row. Points are live; rank and the order place come from the 30 s leaderboard. */}
 			<dl className="grid grid-cols-3 gap-2.5 lg:gap-3">
@@ -98,7 +106,7 @@ export default function ClassPanel({
 								.join(" · ")}
 						</p>
 					</div>
-					{live && (
+					{live && qrPayload && (
 						<QrDialog payload={qrPayload}>
 							<button
 								type="button"
@@ -120,7 +128,8 @@ export default function ClassPanel({
 						href={ROUTES.passQuests}
 						className="text-sm font-medium text-cq-muted underline-offset-4 hover:text-cq-plum hover:underline"
 					>
-						{stats.done} of {quests.length} done · {PASS_COPY.seeAll}
+						{stats.done} of {quests.length} done ·{" "}
+						{PASS_COPY.seeAll}
 					</Link>
 				</div>
 				{quests.length ? (
@@ -130,20 +139,24 @@ export default function ClassPanel({
 				)}
 			</div>
 
-			{/* Tri Nguyen: Same QR dialog as tapping the card, plus a PNG download of the code for spotty Wi-Fi at the door. */}
-			<div className="flex flex-wrap gap-3">
-				<QrDialog payload={qrPayload}>
-					<button
-						type="button"
-						className={`${BUTTON} bg-[var(--accent)] text-[#FFFCF4] hover:brightness-110`}
-					>
-						{PASS_COPY.showQr}
-					</button>
-				</QrDialog>
-				<SavePassButton
-					className={`${BUTTON} border-[1.5px] border-[var(--accent)] bg-[#FBF5E6] text-[var(--accent)] hover:bg-white`}
-				/>
-			</div>
+			{/* Tri Nguyen: Same QR dialog as tapping the card, plus a PNG download of the code for spotty Wi-Fi at the door. Hidden until RSVP. */}
+			{qrPayload && (
+				<div className="flex flex-wrap gap-3">
+					<QrDialog payload={qrPayload}>
+						<button
+							type="button"
+							className={`${BUTTON} bg-[var(--accent)] text-[#FFFCF4] hover:brightness-110`}
+						>
+							{PASS_COPY.showQr}
+						</button>
+					</QrDialog>
+					<SavePassButton
+						className={`${BUTTON} border-[1.5px] border-[var(--accent)] bg-[#FBF5E6] text-[var(--accent)] hover:bg-white`}
+					/>
+				</div>
+			)}
+
+			{children}
 		</section>
 	);
 }

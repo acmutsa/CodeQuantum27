@@ -64,6 +64,7 @@ export default async function StoryNav({
 		points: pass.points,
 		done: pass.done,
 		quests: pass.quests.length,
+		locked: !pass.hacker.isRSVPed,
 	};
 
 	const colors = TONES[tone];

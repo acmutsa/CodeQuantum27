@@ -11,6 +11,8 @@ export const ROUTES = {
 	passQuests: "/pass/quests",
 	passLeaderboard: "/pass/leaderboard",
 	passPoints: "/pass/points",
+	// Tri Nguyen: RSVP sheet over the Pass tab (RsvpSheet.tsx). /rsvp redirects here (next.config.mjs).
+	passRsvp: "/pass?rsvp=1",
 	contact: "/contact",
 	// Tri Nguyen: Section anchors on the landing page. The ids live on each <section> (see SECTION_IDS).
 	about: "/#about",

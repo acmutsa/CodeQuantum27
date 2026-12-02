@@ -6,23 +6,41 @@ Login-only Hacker Pass, built from the Figma file "CodeQuantum 27 – Schedule",
 
 | Route | File | Shows |
 |---|---|---|
-| `/pass` | `app/pass/(tabs)/page.tsx` | Card with QR, stats, live/next event, Quest Log preview. `?welcome=1` adds the one-time welcome (from RegisterForm). |
+| `/pass` | `app/pass/(tabs)/page.tsx` | Card with QR (locked until RSVP), stats, live/next event, Quest Log preview. `?welcome=1` adds the one-time welcome (from RegisterForm), `?rsvp=1` the RSVP sheet. |
 | `/pass/quests` | `app/pass/(tabs)/quests/page.tsx` | Every schedule event by part of day, `?type=all\|workshop\|meal\|event` |
 | `/pass/leaderboard` | `app/pass/(tabs)/leaderboard/page.tsx` | Orders race (total points per class), top 10 by @tag, your row pinned |
 | `/pass/points` | `app/pass/(tabs)/points/page.tsx` | Every point and why |
 | `/dash`, `/dash/*` | `next.config.mjs` | 307 redirect to `/pass` |
+| `/rsvp` | `next.config.mjs` | 307 redirect to `/pass?rsvp=1` |
 
 All four share `app/pass/(tabs)/layout.tsx`: it runs `requirePass` (signed out → `/sign-in`, not registered → `/register`), draws `StoryNav`, the tab bar (`PassTabs.tsx`) and the backdrop. `middleware.ts` also keeps `/pass/*` sign-in only (not in `publicRoutes`). `app/pass/(tabs)/loading.tsx` shows a skeleton the moment a tab is clicked and lets Next prefetch each tab's shell; `loadPass` sends its three reads in one round trip.
 
-Flow: Apply now → `/register` → `/pass?welcome=1`. No approval, no RSVP. The nav button says "Hacker Pass" once registered, and the phone ☰ menu shows a class card with Quest Log and Leaderboard shortcuts plus Sign out (`StoryNav.tsx`, `StoryNavMenu.tsx`).
+Flow: Apply now → `/register` → `/pass?welcome=1` → RSVP (`/pass?rsvp=1`) to unlock the QR. No approval. The nav button says "Hacker Pass" once registered, and the phone ☰ menu shows a class card with Quest Log and Leaderboard shortcuts plus Sign out (`StoryNav.tsx`, `StoryNavMenu.tsx`).
 
 ## Where things live
 
 -   `load.ts` (server only): `loadPass` (hacker, class, quests, points; one read per request via `cache`), `requirePass` (the guard), `getBoard` (leaderboard, cached 30 s).
 -   `points.ts`: all point math, pure and unit tested (`points.test.ts`).
--   `QuestScroll.tsx` is the card, `ClassPanel.tsx` the panel next to it, `QuestList.tsx` the quest rows, `PassQr.tsx` the QR dialog and PNG download.
+-   `QuestScroll.tsx` is the card, `ClassPanel.tsx` the panel next to it, `QuestList.tsx` the quest rows, `PassQr.tsx` the QR dialog and PNG download. `Sheet.tsx` is the bottom sheet shared by `WelcomeSheet.tsx` and `RsvpSheet.tsx`.
 -   Class copy, colors and art are in `classes.ts`. Static text is in `content.ts`. Tab icons are in `icons.tsx`.
 -   Card art is in `apps/web/public/img/pass`. Peaks, clouds and dragons are shared from `apps/web/public/img/schedule`.
+
+## RSVP
+
+The pass works right after registering, but the check-in QR stays locked until the hacker RSVPs. Quests, Leaderboard and Points stay open. Spec: `docs/superpowers/specs/2026-12-02-pass-rsvp-design.md`.
+
+| State | When | Card (`RsvpLock.tsx`) | `?rsvp=1` sheet (`RsvpSheet.tsx`) |
+|---|---|---|---|
+| `going` | `userCommonData.isRSVPed` | QR as before, plus a quiet cancel link until check-in (`RsvpCancel.tsx`) | "You're going!" + See my QR |
+| `open` | not RSVP'd, RSVPs on, taken < limit | "RSVP to get your QR" + RSVP now | Spots bar, two checkboxes, Confirm |
+| `full` | taken ≥ limit | "The venue is full" + Discord for walk-ins | same message |
+| `closed` | RSVPs turned off | "RSVPs are closed" + Discord for walk-ins | same message |
+
+-   `rsvp.ts` picks the state (pure, `rsvp.test.ts`); `load.ts` `loadRsvp` reads it for the Pass tab only. A banner sits above the stats and the phone ☰ menu says "RSVP to unlock your QR" while locked. The welcome sheet's button opens `?rsvp=1` when not RSVP'd yet.
+-   Server rules (`actions/rsvp.ts` `setMyRsvp`): signed in and registered; no cancelling after check-in; confirming is refused when RSVPs are off, and the limit check and the save are one `UPDATE … WHERE (count) < limit`, so the last spot can't be taken twice. It revalidates `/pass`.
+-   The server only creates the QR payload when the state is `going`; a locked pass never sends a QR to the browser (card, Show QR and Save pass are all hidden).
+-   Admin toggles: `/admin/toggles/registration` turns RSVPs on or off and sets the limit (Redis `config:registration:allowRSVPs` / `maxRSVPs`, default `rsvpDefaultLimit` in `packages/config/hackkit.config.ts`). The admin home counts RSVPs.
+-   Door: if a hacker somehow reaches check-in without an RSVP, the check-in scanner (`components/admin/scanner/CheckinScanner.tsx`) shows "Is not RSVP'd" with a "Check In Anyways" button.
 
 ## Points (nothing stored)
 
