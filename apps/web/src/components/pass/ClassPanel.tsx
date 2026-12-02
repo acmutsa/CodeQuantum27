@@ -45,9 +45,6 @@ export default function ClassPanel({
 		>
 			{/* Tri Nguyen: sr-only on phones keeps the h1 for screen readers; visible from lg up. */}
 			<div className="sr-only lg:not-sr-only">
-				<p className="text-base font-semibold uppercase tracking-[0.18em] text-cq-plum">
-					{PASS_COPY.yourClass}
-				</p>
 				<h1
 					id="pass-class-title"
 					className="font-gotisch text-[clamp(52px,5vw,72px)] font-bold leading-none text-cq-ink"

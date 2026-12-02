@@ -9,7 +9,6 @@ export const PASS_COPY = {
 	qrHint: "Tap the code to enlarge · turn brightness up",
 	eventDate: "Sat · Feb 20, 2027",
 	location: "UTSA Main Campus",
-	yourClass: "Your Class",
 	questLog: "Quest Log",
 	showQr: "Show QR full screen",
 	showQrShort: "Show QR",
