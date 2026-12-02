@@ -53,6 +53,8 @@ Points are computed on read, never stored:
 - Orders race: **total** points per class (Knight, Wizard, Archer by `hackerData.group`).
 - Top 10 by points (ties share a rank, ordered by @tag). Non-searchable hackers show as "Hidden hacker". Only @tag, class and points are exposed: no names, emails or IDs.
 - The viewer's own row is pinned under the list when outside the top 10.
+- The board is cached on the server for 30 seconds (shared by everyone) to keep Turso row reads low; a hacker's own points and quests on the other tabs stay live.
+- Expected size: about 200 hackers, at most ~2,000 scan rows, so one board read is ~2,200 rows.
 
 ## Units
 
