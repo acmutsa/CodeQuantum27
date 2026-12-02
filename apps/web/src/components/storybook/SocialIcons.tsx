@@ -51,7 +51,7 @@ const SOCIALS = [
 	{ key: "discord", label: "Discord", href: EXTERNAL_LINKS.discord },
 ] as const;
 
-// Tri Nguyen: A row of round parchment coins with a gold rim, the same coin look as LinkedInCoin but with the plum glyph on parchment so it reads as a button.
+// Tri Nguyen: A row of round parchment coins with a gold rim, the same coin look as LinkedInCoin but with the plum glyph on parchment so it reads as a button. Hover or keyboard focus lifts, grows and glows the coin like the nav words (pop.ts).
 // Tri Nguyen: The gold rim is a plain linear-gradient, not from-/to- utilities, so browser extensions that redefine the Tailwind gradient vars cannot blank it (see storybook README).
 // Hover lifts the coin a little and adds a gold glow. The lift only runs when the visitor has not asked for reduced motion.
 export default function SocialIcons({ className }: { className?: string }) {
@@ -66,7 +66,7 @@ export default function SocialIcons({ className }: { className?: string }) {
 					>
 						<span
 							aria-hidden
-							className="flex size-11 items-center justify-center rounded-full border-[1.5px] border-[#5A3A22] bg-[linear-gradient(to_bottom,#F7D473,#C78F2B)] p-[3px] transition-[box-shadow] duration-200 group-hover:shadow-[0_0_14px_rgba(215,163,61,0.75)] motion-safe:transition-[box-shadow,transform] motion-safe:group-hover:-translate-y-0.5 lg:size-12"
+							className="flex size-11 items-center justify-center rounded-full border-[1.5px] border-[#5A3A22] bg-[linear-gradient(to_bottom,#F7D473,#C78F2B)] p-[3px] transition-[box-shadow] duration-200 group-hover:shadow-[0_0_14px_rgba(215,163,61,0.75)] motion-safe:transition-[box-shadow,transform] group-focus-visible:shadow-[0_0_14px_rgba(215,163,61,0.75)] motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:scale-110 lg:size-12"
 						>
 							<span className="flex size-full items-center justify-center rounded-full bg-cq-parchment text-cq-plum group-hover:text-cq-title">
 								<svg

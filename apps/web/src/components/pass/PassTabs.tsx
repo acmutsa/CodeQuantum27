@@ -3,6 +3,7 @@
 import { SignOutButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { POP, POP_GROUP } from "@/components/storybook/pop";
 import { ROUTES } from "@/components/storybook/routes";
 import { PASS_COPY } from "./content";
 import { PassIcon, type PassIconName } from "./icons";
@@ -32,20 +33,26 @@ export default function PassTabs() {
 						key={tab.href}
 						href={tab.href}
 						aria-current={pathname === tab.href ? "page" : undefined}
-						className="flex items-center gap-2 border-b-[3px] border-transparent px-[18px] pb-3 pt-2.5 text-[17px] font-medium text-cq-muted hover:text-cq-plum aria-[current=page]:border-[var(--accent)] aria-[current=page]:font-bold aria-[current=page]:text-[var(--accent)]"
+						className="group border-b-[3px] border-transparent px-[18px] pb-3 pt-2.5 text-[17px] font-medium text-cq-muted hover:text-cq-plum focus-visible:outline-none aria-[current=page]:border-[var(--accent)] aria-[current=page]:font-bold aria-[current=page]:text-[var(--accent)]"
 					>
-						<PassIcon name={tab.icon} className="size-[18px]" />
-						{tab.label}
+						{/* Tri Nguyen: Only the label pops (pop.ts), so the active underline stays on the row line. */}
+						<span className={`flex origin-bottom items-center gap-2 rounded-sm group-focus-visible:ring-2 group-focus-visible:ring-cq-gold ${POP_GROUP}`}>
+							<PassIcon name={tab.icon} className="size-[18px]" />
+							{tab.label}
+						</span>
 					</Link>
 				))}
-				<SignOutButton redirectUrl={ROUTES.home}>
-					<button
-						type="button"
-						className="absolute right-12 top-1/2 -translate-y-1/2 text-sm font-semibold text-cq-muted hover:text-cq-plum"
-					>
-						{PASS_COPY.signOut}
-					</button>
-				</SignOutButton>
+				{/* Tri Nguyen: The wrapper holds the position so the button's own transform is free for the pop. */}
+				<div className="absolute right-12 top-1/2 -translate-y-1/2">
+					<SignOutButton redirectUrl={ROUTES.home}>
+						<button
+							type="button"
+							className={`origin-bottom rounded-sm text-sm font-semibold text-cq-muted hover:text-cq-plum focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold ${POP}`}
+						>
+							{PASS_COPY.signOut}
+						</button>
+					</SignOutButton>
+				</div>
 			</nav>
 
 			<nav
@@ -60,8 +67,10 @@ export default function PassTabs() {
 						className="group flex min-h-11 flex-col items-center gap-0.5 text-xs font-medium text-[#A7866A] aria-[current=page]:font-bold aria-[current=page]:text-[var(--accent)]"
 					>
 						<span className="h-[3px] w-[26px] rounded-full group-aria-[current=page]:bg-[var(--accent)]" />
-						<PassIcon name={tab.icon} />
-						{tab.short}
+						<span className={`flex origin-bottom flex-col items-center gap-0.5 ${POP_GROUP}`}>
+							<PassIcon name={tab.icon} />
+							{tab.short}
+						</span>
 					</Link>
 				))}
 			</nav>

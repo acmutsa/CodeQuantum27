@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
 import { loadPass } from "@/components/pass/load";
+import { POP, POP_GROUP } from "./pop";
 import { EXTERNAL_LINKS, ROUTES } from "./routes";
 import ScrollButton from "./ScrollButton";
 import SmartLink from "./SmartLink";
@@ -85,7 +86,7 @@ export default async function StoryNav({
 						className="size-8 transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:-rotate-6 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:-rotate-6 lg:size-9"
 					/>
 					<span
-						className={`inline-block origin-bottom-left font-gotisch text-[22px] font-bold transition-[transform,color,text-shadow] duration-200 ease-out group-hover:[text-shadow:0_2px_0_rgba(215,163,61,0.4),0_0_12px_rgba(215,163,61,0.3)] group-focus-visible:[text-shadow:0_2px_0_rgba(215,163,61,0.4),0_0_12px_rgba(215,163,61,0.3)] motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:scale-110 lg:text-[26px] ${colors.word}`}
+						className={`inline-block origin-bottom-left font-gotisch text-[22px] font-bold ${POP_GROUP} lg:text-[26px] ${colors.word}`}
 					>
 						{c.hackathonName}
 					</span>
@@ -102,7 +103,7 @@ export default async function StoryNav({
 							ariaCurrent={
 								current === link.href ? "page" : undefined
 							}
-							className={`inline-block origin-bottom rounded-sm font-grenze text-[19px] font-medium transition-[transform,color,text-shadow] duration-200 ease-out hover:[text-shadow:0_2px_0_rgba(215,163,61,0.4),0_0_12px_rgba(215,163,61,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold focus-visible:[text-shadow:0_2px_0_rgba(215,163,61,0.4),0_0_12px_rgba(215,163,61,0.3)] aria-[current=page]:font-semibold motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-110 motion-safe:focus-visible:-translate-y-0.5 motion-safe:focus-visible:scale-110 ${colors.link}`}
+							className={`inline-block origin-bottom rounded-sm font-grenze text-[19px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold aria-[current=page]:font-semibold ${POP} ${colors.link}`}
 						>
 							{link.label}
 						</SmartLink>

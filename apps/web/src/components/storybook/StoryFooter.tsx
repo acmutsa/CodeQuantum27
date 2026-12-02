@@ -5,6 +5,7 @@ import { NIGHT_ART, SHARED_ART } from "./assets";
 import CloudBank from "./CloudBank";
 import NightStars from "./NightStars";
 import { EXTERNAL_LINKS, ROUTES } from "./routes";
+import { POP } from "./pop";
 import SmartLink from "./SmartLink";
 import SocialIcons from "./SocialIcons";
 
@@ -36,8 +37,8 @@ const FADE_IN = {
 	WebkitMaskImage: "linear-gradient(to bottom, transparent, black 22%)",
 };
 
-const LINK_CLASS =
-	"rounded-sm underline-offset-4 hover:text-cq-title hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cq-parchment";
+// Tri Nguyen: Footer links pop like the nav (pop.ts), growing from their left edge so the columns stay lined up.
+const LINK_CLASS = `inline-block origin-left rounded-sm underline-offset-4 hover:text-cq-title hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cq-parchment ${POP}`;
 
 // Tri Nguyen: Last chapter of the storybook pages. Crest and name, two link groups and the social coins on parchment, then the credit and copyright lines, then the castle on the lake as a short strip along the bottom.
 // Desktop: inside a Screen the footer is the closing page of the book. It fills the screen (--cq-screen-h from Screen), the castle strip keeps the same size it has at the end of /schedule, and the text is centered in the space above it.
