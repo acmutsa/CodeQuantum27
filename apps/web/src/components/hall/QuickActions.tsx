@@ -1,8 +1,19 @@
-import { Calendar, ChevronRight, Keyboard, UserPlus } from "lucide-react";
+import {
+	Calendar,
+	ChevronRight,
+	Keyboard,
+	Settings,
+	UserPlus,
+} from "lucide-react";
 import Link from "next/link";
 import { HALL_ACTIONS, HALL_COPY } from "./content";
 
-const ICONS = { keyboard: Keyboard, userPlus: UserPlus, calendar: Calendar };
+const ICONS = {
+	keyboard: Keyboard,
+	userPlus: UserPlus,
+	calendar: Calendar,
+	settings: Settings,
+};
 
 // Tri Nguyen: Phone-only shortcuts to the HackKit admin pages (HALL_ACTIONS in content.ts). Desktop has the same links in the sidebar.
 export default function QuickActions({

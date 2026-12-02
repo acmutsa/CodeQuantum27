@@ -1,26 +1,28 @@
 import { ROUTES } from "@/components/storybook/routes";
 
-// Tri Nguyen: Where the Hall sends keepers. Every tool is the existing HackKit admin page (app/admin), which the Hall only links to.
+// Tri Nguyen: Where the Hall sends keepers. The home is /admin (app/admin/page.tsx); every tool is an existing HackKit page under app/admin, shown inside the Hall frame.
 export const HALL_ROUTES = {
-	hall: ROUTES.hall,
-	points: `${ROUTES.hall}#top-questers`,
+	hall: ROUTES.admin,
+	points: `${ROUTES.admin}#top-questers`,
 	scan: "/admin/check-in",
 	users: "/admin/users",
 	events: "/admin/events",
 	roles: "/admin/roles",
-	classic: "/admin",
+	// Tri Nguyen: Registration and RSVP switches (app/admin/toggles), needs MANAGE_NAVLINKS.
+	settings: "/admin/toggles",
 	site: ROUTES.home,
 	// Tri Nguyen: Scanner for one event (app/admin/scanner/[id]) and the users CSV (app/api/admin/export).
 	scanEvent: (id: number) => `/admin/scanner/${id}`,
 	export: "/api/admin/export",
 } as const;
 
-// Tri Nguyen: Every piece of static text in the Keeper's Hall (app/hall). Edit wording here instead of inside components.
+// Tri Nguyen: Every piece of static text in the Keeper's Hall (app/admin layout and home). Edit wording here instead of inside components.
 export const HALL_COPY = {
 	pageTitle: "Keeper's Hall",
 	hallLabel: "KEEPER'S HALL",
 	keeper: "Keeper",
 	signOut: "Sign out",
+	loading: "Loading…",
 	sidebarNav: "Keeper's Hall",
 	notKeeper: {
 		title: "This hall is for Keepers",
@@ -33,7 +35,7 @@ export const HALL_COPY = {
 		switchAccount: "Switch account",
 	},
 	welcome: (firstName: string) => `Welcome back, ${firstName}`,
-	// Tri Nguyen: Home page sections (app/hall/page.tsx), in page order.
+	// Tri Nguyen: Home page sections (app/admin/page.tsx), in page order.
 	kicker: "Sat · Feb 20, 2027 · Quest day",
 	search: "Search hackers by name or email",
 	openScanner: "Open scanner",
@@ -49,6 +51,9 @@ export const HALL_COPY = {
 		noneBody: "Every quest on the schedule has ended.",
 	},
 	stats: {
+		registered: "Registered",
+		registeredNote: "hackers signed up",
+		rsvped: "RSVP'd",
 		checkedIn: "Checked in",
 		ofHackers: (n: number) => `of ${n} hackers`,
 		points: "Points given",
@@ -72,7 +77,7 @@ export const HALL_COPY = {
 	topRank: "First place",
 };
 
-// Tri Nguyen: Phone "Quick actions" list on /hall. QuickActions.tsx maps each icon name to a lucide icon. Award points comes in Phase 3.
+// Tri Nguyen: Phone "Quick actions" list on /admin. QuickActions.tsx maps each icon name to a lucide icon. Award points comes in Phase 3.
 export const HALL_ACTIONS = [
 	{
 		label: "Manual check-in",
@@ -92,6 +97,12 @@ export const HALL_ACTIONS = [
 		href: HALL_ROUTES.events,
 		icon: "calendar",
 	},
+	{
+		label: "Settings",
+		note: "Registration and RSVP switches",
+		href: HALL_ROUTES.settings,
+		icon: "settings",
+	},
 ] as const;
 
 // Tri Nguyen: lucide-react icon per link. HallNav.tsx maps each name to its icon component.
@@ -103,7 +114,7 @@ export type HallIcon =
 	| "star"
 	| "calendar"
 	| "shield"
-	| "admin"
+	| "settings"
 	| "back";
 
 export type HallLink = { label: string; href: string; icon: HallIcon };
@@ -120,9 +131,14 @@ const LINK = {
 	points: { label: "Points", href: HALL_ROUTES.points, icon: "star" },
 	events: { label: "Events", href: HALL_ROUTES.events, icon: "calendar" },
 	keepers: { label: "Keepers", href: HALL_ROUTES.roles, icon: "shield" },
+	settings: {
+		label: "Settings",
+		href: HALL_ROUTES.settings,
+		icon: "settings",
+	},
 } satisfies Record<string, HallLink>;
 
-// Tri Nguyen: Desktop sidebar (Figma "Admin / Desktop — Hall"): the tools, then the two ways out.
+// Tri Nguyen: Desktop sidebar (Figma "Admin / Desktop — Hall"): the tools, then the way back to the site.
 export const HALL_LINKS = {
 	sidebar: [
 		LINK.hall,
@@ -132,9 +148,9 @@ export const HALL_LINKS = {
 		LINK.points,
 		LINK.events,
 		LINK.keepers,
+		LINK.settings,
 	],
 	sidebarOut: [
-		{ label: "Classic admin", href: HALL_ROUTES.classic, icon: "admin" },
 		{ label: "Back to site", href: HALL_ROUTES.site, icon: "back" },
 	],
 	// Tri Nguyen: Phone bottom nav (Figma "Admin / Mobile — 1 Hall"). The middle one is the raised gold Scan button.

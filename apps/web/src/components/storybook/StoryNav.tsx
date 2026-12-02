@@ -48,7 +48,7 @@ type StoryNavProps = {
 // Tri Nguyen: Storybook navbar for the landing, organizers, schedule, and register pages.
 // It sits at the top of the page and scrolls away with it (not sticky). relative keeps the phone menu panel anchored under the bar.
 // The button has three cases:
-// - admins (keepers) see "Keeper's Hall" (/hall). If they also registered, the phone menu keeps their class card and adds a "My Hacker Pass" row.
+// - admins (keepers) see "Keeper's Hall" (/admin). If they also registered, the phone menu keeps their class card and adds a "My Hacker Pass" row.
 // - registered hackers see "Hacker Pass" (/pass), and their phone menu opens with a class card (loadPass, shared with the pass tabs, so a /pass page does not read the database twice).
 // - everyone else sees "Apply now" (/register, which sends signed out visitors to sign up first).
 export default async function StoryNav({
@@ -56,7 +56,7 @@ export default async function StoryNav({
 	tone = "day",
 }: StoryNavProps) {
 	const { userId } = await auth();
-	// Tri Nguyen: loadPass already reads the user row with its role, so admin status comes from it. Only an account with no pass falls back to getKeeper (cached, shared with /hall pages). Not run in parallel: both would read the same row.
+	// Tri Nguyen: loadPass already reads the user row with its role, so admin status comes from it. Only an account with no pass falls back to getKeeper (cached, shared with the /admin layout). Not run in parallel: both would read the same row.
 	const pass = userId ? await loadPass(userId) : null;
 	const isKeeper = pass
 		? isUserAdmin(pass.hacker)
@@ -66,7 +66,7 @@ export default async function StoryNav({
 	// Tri Nguyen: Only hackers who haven't RSVP'd pay for the RSVP reads (load.ts loadRsvp); the menu note shows only while RSVPs are open.
 	const rsvp = pass && !pass.hacker.isRSVPed ? await loadRsvp(false) : null;
 	const cta = isKeeper
-		? { label: "Keeper's Hall", href: ROUTES.hall }
+		? { label: "Keeper's Hall", href: ROUTES.admin }
 		: pass
 			? { label: "Hacker Pass", href: ROUTES.pass }
 			: { label: "Apply now", href: ROUTES.register };

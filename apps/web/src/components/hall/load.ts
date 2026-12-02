@@ -18,13 +18,13 @@ import { type HallQuester, summarizeHall } from "./hall";
 const TOP_COUNT = 4;
 
 // Tri Nguyen: The signed-in account (user row with its role) and, only if that role has the ADMIN permission, the same row as keeper.
-// cache() lets app/hall/layout.tsx, app/hall/page.tsx and StoryNav share one read per request. user is null when the account never registered.
+// cache() lets app/admin/layout.tsx, app/admin/page.tsx and StoryNav share one read per request. user is null when the account never registered.
 export const getKeeper = cache(async (userId: string) => {
 	const user = (await getUser(userId)) ?? null;
 	return { user, keeper: user && isUserAdmin(user) ? user : null };
 });
 
-// Tri Nguyen: Guard for every /hall page. Signed out → /sign-in (middleware.ts normally catches this first).
+// Tri Nguyen: Guard for every /admin page (app/admin/layout.tsx). Signed out → /sign-in (middleware.ts normally catches this first).
 // keeper is null for non-admins: the layout then shows NotKeeper and pages render nothing, so hiding links is never the protection.
 export async function currentKeeper() {
 	const { userId } = await auth();
@@ -32,7 +32,7 @@ export async function currentKeeper() {
 	return getKeeper(userId);
 }
 
-// Tri Nguyen: Everything the Keeper's Hall home (app/hall/page.tsx) shows, worked out on the server. Admin-only: call it after the admin check.
+// Tri Nguyen: Everything the Keeper's Hall home (app/admin/page.tsx) shows, worked out on the server. Admin-only: call it after the admin check.
 // Same events as /schedule (buildHackDay) and the same points as the pass (rankBoard). Clerk IDs are only used here to look names up and never leave the server.
 export const loadHall = cache(async () => {
 	const [events, activity, board] = await Promise.all([
@@ -58,6 +58,7 @@ export const loadHall = cache(async () => {
 			scanCounts: activity.scanCounts,
 			checkedIn: board.hackers.filter((h) => h.checkinTimestamp).length,
 			hackers: board.hackers.length,
+			rsvped: activity.rsvped,
 			pointsGiven: ranked.rows.reduce((sum, row) => sum + row.points, 0),
 			recentScans: activity.recentScans,
 			recentCheckins: activity.recentCheckins,

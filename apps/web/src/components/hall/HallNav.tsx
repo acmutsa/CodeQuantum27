@@ -5,9 +5,9 @@ import {
 	Calendar,
 	House,
 	Keyboard,
-	LayoutDashboard,
 	type LucideIcon,
 	QrCode,
+	Settings,
 	Shield,
 	Star,
 	Users,
@@ -15,7 +15,13 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { POP_GROUP } from "@/components/storybook/pop";
-import { HALL_COPY, HALL_LINKS, type HallIcon, type HallLink } from "./content";
+import {
+	HALL_COPY,
+	HALL_LINKS,
+	HALL_ROUTES,
+	type HallIcon,
+	type HallLink,
+} from "./content";
 
 const ICONS: Record<HallIcon, LucideIcon> = {
 	house: House,
@@ -25,9 +31,18 @@ const ICONS: Record<HallIcon, LucideIcon> = {
 	star: Star,
 	calendar: Calendar,
 	shield: Shield,
-	admin: LayoutDashboard,
+	settings: Settings,
 	back: ArrowLeft,
 };
+
+// Tri Nguyen: A link is current on its own page and the pages under it (/admin/users/[slug] marks Hackers).
+// The Hall link (/admin) only matches exactly, so it is not lit on every tool page. The Points anchor (/admin#top-questers) never matches a path.
+function isCurrent(pathname: string, href: string) {
+	return (
+		pathname === href ||
+		(href !== HALL_ROUTES.hall && pathname.startsWith(`${href}/`))
+	);
+}
 
 // Tri Nguyen: One sidebar row (desktop). Only the label pops (pop.ts) so the active background stays put.
 function SideItem({ link, current }: { link: HallLink; current: boolean }) {
@@ -47,7 +62,7 @@ function SideItem({ link, current }: { link: HallLink; current: boolean }) {
 }
 
 // Tri Nguyen: Desktop sidebar links (HallFrame.tsx draws the rest of the sidebar). Client only to mark the active page from the URL.
-// Several links share /admin/users and the Points link is an anchor on /hall, so only an exact path match is marked current.
+// Manual check-in and Hackers both open /admin/users, so both rows light up there.
 export function HallSideNav() {
 	const pathname = usePathname();
 	return (
@@ -59,7 +74,7 @@ export function HallSideNav() {
 				<SideItem
 					key={link.label}
 					link={link}
-					current={pathname === link.href}
+					current={isCurrent(pathname, link.href)}
 				/>
 			))}
 			<div className="mt-4 flex flex-col gap-1 border-t border-[#FFFCF4]/10 pt-4">
@@ -87,7 +102,7 @@ export function HallBottomNav() {
 						key={link.label}
 						href={link.href}
 						aria-current={
-							pathname === link.href ? "page" : undefined
+							isCurrent(pathname, link.href) ? "page" : undefined
 						}
 						className="group flex min-h-11 flex-col items-center gap-0.5 text-xs font-medium text-[#A7866A] focus-visible:outline-none aria-[current=page]:font-bold aria-[current=page]:text-cq-ink"
 					>

@@ -1,4 +1,4 @@
-// Tri Nguyen: Pure numbers for the Keeper's Hall home (app/hall/page.tsx). The database reads live in packages/db/functions/hall.ts and components/hall/load.ts; this file only does the math so it can be tested.
+// Tri Nguyen: Pure numbers for the Keeper's Hall home (app/admin/page.tsx). The database reads live in packages/db/functions/hall.ts and components/hall/load.ts; this file only does the math so it can be tested.
 
 export type HallEvent = {
 	id: number;
@@ -16,9 +16,11 @@ export type HallLive = {
 	checkedIn: number;
 } | null;
 
+// Tri Nguyen: hackers is every registered hacker (the Registered card), rsvped those who RSVP'd.
 export type HallStats = {
 	checkedIn: number;
 	hackers: number;
+	rsvped: number;
 	pointsGiven: number;
 	workshopsDone: number;
 	workshops: number;
@@ -49,6 +51,7 @@ type HallInput = {
 	scanCounts: { eventID: number; count: number }[];
 	checkedIn: number;
 	hackers: number;
+	rsvped: number;
 	pointsGiven: number;
 	recentScans: (Person & { at: Date; event: string; type: string })[];
 	recentCheckins: (Person & { at: Date | null })[];
@@ -80,6 +83,7 @@ export function summarizeHall(input: HallInput, now: Date) {
 	const stats: HallStats = {
 		checkedIn: input.checkedIn,
 		hackers: input.hackers,
+		rsvped: input.rsvped,
 		pointsGiven: input.pointsGiven,
 		workshopsDone: workshops.filter((e) => e.endTime < now).length,
 		workshops: workshops.length,

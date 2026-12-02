@@ -30,6 +30,7 @@ const base = {
 	],
 	checkedIn: 120,
 	hackers: 200,
+	rsvped: 150,
 	pointsGiven: 5000,
 	recentScans: [],
 	recentCheckins: [],
@@ -63,6 +64,7 @@ describe("summarizeHall", () => {
 		expect(stats).toEqual({
 			checkedIn: 120,
 			hackers: 200,
+			rsvped: 150,
 			pointsGiven: 5000,
 			workshopsDone: 1,
 			workshops: 2,

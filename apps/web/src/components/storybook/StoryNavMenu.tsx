@@ -29,7 +29,7 @@ export type MenuCard = {
 	quests: number;
 	// Tri Nguyen: true while the hacker can RSVP but has not (QR locked on /pass); false once RSVPd or when RSVPs are full/closed.
 	locked: boolean;
-	// Tri Nguyen: true for admins who also registered: their nav button goes to /hall, so the card adds a "My Hacker Pass" row (→ /pass).
+	// Tri Nguyen: true for admins who also registered: their nav button goes to /admin, so the card adds a "My Hacker Pass" row (→ /pass).
 	passLink: boolean;
 };
 

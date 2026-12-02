@@ -8,7 +8,7 @@ import { Wordmark } from "./HallFrame";
 const BUTTON =
 	"flex min-h-[52px] w-full items-center justify-center rounded-[14px] border-[1.5px] border-cq-ink font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cq-parchment";
 
-// Tri Nguyen: "This hall is for Keepers" (Figma "Admin / Mobile — 11 Not a Keeper"). app/hall/layout.tsx shows it to signed-in accounts without the ADMIN permission.
+// Tri Nguyen: "This hall is for Keepers" (Figma "Admin / Mobile — 11 Not a Keeper"). app/admin/layout.tsx shows it to signed-in accounts without the ADMIN permission.
 // "Back to my pass" goes to /pass (which itself sends unregistered accounts to /register); "Switch account" signs out to /sign-in.
 export default function NotKeeper({ email }: { email?: string }) {
 	const copy = HALL_COPY.notKeeper;

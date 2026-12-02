@@ -10,7 +10,7 @@ import { HALL_COPY } from "./content";
 import { HallBottomNav, HallSideNav } from "./HallNav";
 
 type HallFrameProps = {
-	// Tri Nguyen: Display strings only (built in app/hall/layout.tsx from the keeper's user row), never the Clerk ID.
+	// Tri Nguyen: Display strings only (built in app/admin/layout.tsx from the keeper's user row), never the Clerk ID.
 	name: string;
 	role: string;
 	photo: string | null;
@@ -49,7 +49,7 @@ export function Wordmark({
 	);
 }
 
-// Tri Nguyen: Frame for every /hall page (Figma "Admin / Mobile — 1 Hall" and "Admin / Desktop — Hall").
+// Tri Nguyen: Frame for every /admin page (the Hall home and every HackKit admin tool) (Figma "Admin / Mobile — 1 Hall" and "Admin / Desktop — Hall").
 // Phones: top bar with the "Keeper" pill and a fixed bottom nav. Desktop (lg+): a 264px plum sidebar that stays in view, with the keeper card and Sign out (→ /) at the bottom.
 export default function HallFrame({
 	name,

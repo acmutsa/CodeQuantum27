@@ -1,7 +1,9 @@
 import {
 	CalendarDays,
 	type LucideIcon,
+	MailCheck,
 	Star,
+	UserCheck,
 	Users,
 	Utensils,
 } from "lucide-react";
@@ -10,7 +12,7 @@ import type { HallStats as Stats } from "./hall";
 
 const COPY = HALL_COPY.stats;
 
-// Tri Nguyen: One stat card. bar is a 0–100 share drawn as the green progress line (only the Checked in card has one).
+// Tri Nguyen: One stat card. bar is a 0–100 share drawn as the green progress line (RSVP'd and Checked in have one).
 function Stat({
 	icon: Icon,
 	label,
@@ -46,7 +48,7 @@ function Stat({
 	);
 }
 
-// Tri Nguyen: The four numbers at the top of /hall, from summarizeHall (hall.ts). 2×2 on phones, one row on desktop.
+// Tri Nguyen: The six numbers at the top of /admin, from summarizeHall (hall.ts). Two per row on phones, three on laptops, one row on wide screens.
 export default function HallStats({
 	stats,
 	className = "",
@@ -55,20 +57,31 @@ export default function HallStats({
 	className?: string;
 }) {
 	const n = (value: number) => value.toLocaleString("en-US");
+	const share = (value: number) =>
+		stats.hackers > 0 ? Math.min(100, (value / stats.hackers) * 100) : 0;
 	return (
 		<div
-			className={`grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5 ${className}`}
+			className={`grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-5 xl:grid-cols-6 ${className}`}
 		>
 			<Stat
 				icon={Users}
+				label={COPY.registered}
+				value={n(stats.hackers)}
+				note={COPY.registeredNote}
+			/>
+			<Stat
+				icon={MailCheck}
+				label={COPY.rsvped}
+				value={n(stats.rsvped)}
+				note={COPY.ofHackers(stats.hackers)}
+				bar={share(stats.rsvped)}
+			/>
+			<Stat
+				icon={UserCheck}
 				label={COPY.checkedIn}
 				value={n(stats.checkedIn)}
 				note={COPY.ofHackers(stats.hackers)}
-				bar={
-					stats.hackers > 0
-						? Math.min(100, (stats.checkedIn / stats.hackers) * 100)
-						: 0
-				}
+				bar={share(stats.checkedIn)}
 			/>
 			<Stat
 				icon={Star}

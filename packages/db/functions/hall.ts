@@ -1,10 +1,10 @@
 import { count, db, desc, eq, inArray, isNotNull } from "..";
 import { events, scans, userCommonData, userHackerData } from "../schema";
 
-// Tri Nguyen: Read-only data for the Keeper's Hall (apps/web/src/app/hall). Admin-only: it returns names and emails, so only call it behind the admin check.
-// Three small queries go out at once: the latest scans, the latest door check-ins and the scan count per event. Shaped by apps/web/src/components/hall/hall.ts (summarizeHall).
+// Tri Nguyen: Read-only data for the Keeper's Hall, the admin home (apps/web/src/app/admin/page.tsx). Admin-only: it returns names and emails, so only call it behind the admin check.
+// Four small queries go out at once: the latest scans, the latest door check-ins, the scan count per event and how many hackers RSVP'd. Shaped by apps/web/src/components/hall/hall.ts (summarizeHall).
 export async function getHallActivity() {
-	const [recentScans, recentCheckins, scanCounts] = await Promise.all([
+	const [recentScans, recentCheckins, scanCounts, rsvp] = await Promise.all([
 		db
 			.select({
 				at: scans.updatedAt,
@@ -43,8 +43,22 @@ export async function getHallActivity() {
 			// Tri Nguyen: Hackers only, so counts match the "of N hackers" total (staff scans are left out).
 			.innerJoin(userHackerData, eq(userHackerData.clerkID, scans.userID))
 			.groupBy(scans.eventID),
+		// Tri Nguyen: Hackers with is_rsvped set (the RSVP sheet on /pass), for the RSVP'd stat card.
+		db
+			.select({ count: count() })
+			.from(userCommonData)
+			.innerJoin(
+				userHackerData,
+				eq(userHackerData.clerkID, userCommonData.clerkID),
+			)
+			.where(eq(userCommonData.isRSVPed, true)),
 	]);
-	return { recentScans, recentCheckins, scanCounts };
+	return {
+		recentScans,
+		recentCheckins,
+		scanCounts,
+		rsvped: rsvp[0]?.count ?? 0,
+	};
 }
 
 // Tri Nguyen: Names for the few hackers on the Hall leaderboard (components/hall/load.ts looks them up by Clerk ID). Admin-only, like getHallActivity.
