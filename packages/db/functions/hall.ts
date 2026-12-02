@@ -1,0 +1,64 @@
+import { count, db, desc, eq, inArray, isNotNull } from "..";
+import { events, scans, userCommonData, userHackerData } from "../schema";
+
+// Tri Nguyen: Read-only data for the Keeper's Hall (apps/web/src/app/hall). Admin-only: it returns names and emails, so only call it behind the admin check.
+// Three small queries go out at once: the latest scans, the latest door check-ins and the scan count per event. Shaped by apps/web/src/components/hall/hall.ts (summarizeHall).
+export async function getHallActivity() {
+	const [recentScans, recentCheckins, scanCounts] = await Promise.all([
+		db
+			.select({
+				at: scans.updatedAt,
+				firstName: userCommonData.firstName,
+				lastName: userCommonData.lastName,
+				email: userCommonData.email,
+				group: userHackerData.group,
+				event: events.title,
+				type: events.type,
+			})
+			.from(scans)
+			.innerJoin(userCommonData, eq(userCommonData.clerkID, scans.userID))
+			.innerJoin(userHackerData, eq(userHackerData.clerkID, scans.userID))
+			.innerJoin(events, eq(events.id, scans.eventID))
+			.orderBy(desc(scans.updatedAt))
+			.limit(8),
+		db
+			.select({
+				at: userCommonData.checkinTimestamp,
+				firstName: userCommonData.firstName,
+				lastName: userCommonData.lastName,
+				email: userCommonData.email,
+				group: userHackerData.group,
+			})
+			.from(userCommonData)
+			.innerJoin(
+				userHackerData,
+				eq(userHackerData.clerkID, userCommonData.clerkID),
+			)
+			.where(isNotNull(userCommonData.checkinTimestamp))
+			.orderBy(desc(userCommonData.checkinTimestamp))
+			.limit(8),
+		db
+			.select({ eventID: scans.eventID, count: count() })
+			.from(scans)
+			.groupBy(scans.eventID),
+	]);
+	return { recentScans, recentCheckins, scanCounts };
+}
+
+// Tri Nguyen: Names for the few hackers on the Hall leaderboard (components/hall/load.ts looks them up by Clerk ID). Admin-only, like getHallActivity.
+export async function getHackerNames(ids: string[]) {
+	if (ids.length === 0) return [];
+	return db
+		.select({
+			clerkID: userCommonData.clerkID,
+			firstName: userCommonData.firstName,
+			lastName: userCommonData.lastName,
+			group: userHackerData.group,
+		})
+		.from(userCommonData)
+		.innerJoin(
+			userHackerData,
+			eq(userHackerData.clerkID, userCommonData.clerkID),
+		)
+		.where(inArray(userCommonData.clerkID, ids));
+}
