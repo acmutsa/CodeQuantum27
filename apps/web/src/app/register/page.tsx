@@ -2,12 +2,13 @@ import c from "config";
 import RegisterForm from "@/components/registration/RegisterForm";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-import Navbar from "@/components/shared/Navbar";
+import StoryNav from "@/components/storybook/StoryNav";
+import { ROUTES } from "@/components/storybook/routes";
 import Link from "next/link";
 import { redisMGet } from "@/lib/utils/server/redis";
 import { parseRedisBoolean } from "@/lib/utils/server/redis";
 import { Button } from "@/components/shadcn/ui/button";
-import { getUser } from "db/functions";
+import { getHacker } from "db/functions";
 import RegisterBackdrop from "@/components/registration/RegisterBackdrop";
 import { grenze, grenzeGotisch } from "@/components/schedule/sky/fonts";
 
@@ -18,8 +19,9 @@ export default async function Page() {
 	const user = await currentUser();
 	if (!user) return redirect("/sign-up");
 
-	const registration = await getUser(userId);
-	if (registration) return redirect("/dash");
+	const registration = await getHacker(userId);
+	// Tri Nguyen: Already registered (hackerData row, which /pass requires) → straight to the Hacker Pass (no approval or RSVP step for CodeQuantum).
+	if (registration?.hackerData) return redirect("/pass");
 
 	const [defaultRegistrationEnabled]: (string | null)[] = await redisMGet(
 		"config:registration:registrationEnabled",
@@ -27,12 +29,13 @@ export default async function Page() {
 
 	if (parseRedisBoolean(defaultRegistrationEnabled, true) === true) {
 		return (
-			<>
-				<Navbar />
+			<div
+				className={`${grenze.variable} ${grenzeGotisch.variable} cq-light bg-cq-parchment font-grenze text-cq-ink motion-safe:animate-cq-page-in`}
+			>
+				{/* Tri Nguyen: Storybook nav, so "Apply now" on the landing page lands on a page with the same look. */}
+				<StoryNav current={ROUTES.register} />
 				{/* Tri Nguyen: cq-light keeps the parchment theme here even when the site is in dark mode (see globals.css). Fonts and art match the schedule page. */}
-				<main
-					className={`${grenze.variable} ${grenzeGotisch.variable} cq-light relative overflow-x-hidden bg-cq-parchment font-grenze text-cq-ink`}
-				>
+				<main className="relative overflow-x-hidden">
 					<RegisterBackdrop />
 					<div className="relative mx-auto min-h-screen max-w-5xl px-5 pb-40 pt-[14vh]">
 						<h1 className="font-gotisch text-6xl font-bold leading-none text-cq-title motion-safe:animate-cq-rise md:text-8xl">
@@ -62,7 +65,7 @@ export default async function Page() {
 						</div>
 					</div>
 				</main>
-			</>
+			</div>
 		);
 	}
 

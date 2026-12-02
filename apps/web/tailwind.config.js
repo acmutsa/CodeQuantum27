@@ -78,6 +78,8 @@ module.exports = {
 					muted: "#6E5270",
 					gold: "#D7A33D",
 					parchment: "#F6ECD6",
+					night: "#8F75A3",
+					moon: "#F6E3A8",
 					sand: "#EBDDBF",
 					path: "#FFFDF3",
 					rope: "#E2CC9C",
@@ -125,6 +127,24 @@ module.exports = {
 					from: { opacity: "0", transform: "translateY(24px)" },
 					to: { opacity: "1", transform: "translateY(0)" },
 				},
+				// Tri Nguyen: One letter being inked onto the page: fades in from a small blur while it rises and straightens (InkText).
+				"cq-ink": {
+					from: {
+						opacity: "0",
+						filter: "blur(4px)",
+						transform: "translateY(0.12em) rotate(-6deg)",
+					},
+					to: {
+						opacity: "1",
+						filter: "blur(0)",
+						transform: "translateY(0) rotate(0deg)",
+					},
+				},
+				// Tri Nguyen: Soft fade when a storybook page first loads, so moving between /, /organizers, /schedule, and /register never pops.
+				"cq-page-in": {
+					from: { opacity: "0" },
+					to: { opacity: "1" },
+				},
 				// Tri Nguyen: Sword click. Raises the tip a little, chops down fast, then snaps straight back, like an attack in a game.
 				"cq-sword-swing": {
 					"0%, 100%": { transform: "rotate(0deg)" },
@@ -153,6 +173,11 @@ module.exports = {
 						transform: "scale(1.4) rotate(45deg)",
 					},
 				},
+				// Tri Nguyen: Gold sparkles beside the magic roads gently brighten and grow, then settle back.
+				"cq-twinkle": {
+					"0%, 100%": { opacity: "0.55", transform: "scale(0.85)" },
+					"50%": { opacity: "1", transform: "scale(1.1)" },
+				},
 			},
 			animation: {
 				"accordion-down": "accordion-down 0.2s ease-out",
@@ -162,11 +187,15 @@ module.exports = {
 				"cq-drift": "cq-drift 18s ease-in-out infinite",
 				"cq-bob": "cq-bob 6s ease-in-out infinite",
 				"cq-rise": "cq-rise 0.8s ease-out both",
+				"cq-rise-quick": "cq-rise 0.4s ease-out both",
+				"cq-ink": "cq-ink 350ms cubic-bezier(0.2, 0.7, 0.3, 1) both",
+				"cq-page-in": "cq-page-in 0.45s ease-out both",
 				"cq-sword-swing":
 					"cq-sword-swing 170ms cubic-bezier(0.2, 0.9, 0.3, 1)",
 				"cq-staff-cast": "cq-staff-cast 180ms ease-out",
 				"cq-slash": "cq-slash 140ms steps(4, end) forwards",
 				"cq-spark": "cq-spark 320ms ease-out forwards",
+				"cq-twinkle": "cq-twinkle 2.4s ease-in-out infinite",
 			},
 			fontFamily: {
 				oswald: ["var(--font-oswald)"],

@@ -1,8 +1,10 @@
 export default async function Page() {
 	return (
-		<div className="min-h-[250px] w-full space-y-3 rounded-lg border-2 border-border p-5">
-			<h2 className="text-3xl font-semibold">Toggles</h2>
-			<p className="text-sm">
+		<div className="min-h-[250px] w-full space-y-3 rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4] p-5 lg:p-6">
+			<h2 className="font-gotisch text-[32px] font-bold leading-tight text-cq-ink lg:text-[40px]">
+				Toggles
+			</h2>
+			<p className="text-sm text-cq-muted">
 				Toggles allow you to control various dynamic options on the
 				website. If you don't see an option here, chances are it can be
 				changed in the <code>hackkit.config.ts</code> file or via

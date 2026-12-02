@@ -1,192 +1,71 @@
-import { Overview } from "@/components/admin/landing/Overview";
-import {
-	Card,
-	CardHeader,
-	CardContent,
-	CardTitle,
-	CardDescription,
-} from "@/components/shadcn/ui/card";
-import { Users, UserCheck, User2, TimerReset, MailCheck } from "lucide-react";
-import type { User } from "db/types";
-import c from "config";
-import { getAllUsers } from "db/functions";
+import { QrCode, Search } from "lucide-react";
 import Link from "next/link";
-import { formatInTimeZone } from "date-fns-tz";
-import { getClientTimeZone } from "@/lib/utils/client/shared";
-import { getCurrentUser } from "@/lib/utils/server/user";
+import { HALL_COPY, HALL_ROUTES } from "@/components/hall/content";
+import HallStats from "@/components/hall/HallStats";
+import LiveEventCard from "@/components/hall/LiveEventCard";
+import { currentKeeper, loadHall } from "@/components/hall/load";
+import QuickActions from "@/components/hall/QuickActions";
+import RecentCheckins from "@/components/hall/RecentCheckins";
+import TopQuesters from "@/components/hall/TopQuesters";
 
+// Tri Nguyen: /admin, the Keeper's Hall home (Figma "Admin / Mobile — 1 Hall" and "Admin / Desktop — Hall"). Data comes from loadHall (components/hall/load.ts).
+// Pages render alongside the layout, so the page re-checks admin itself (cached getKeeper, no extra read) before loading anything, and shows nothing to non-admins.
 export default async function Page() {
-	const adminUser = await getCurrentUser();
-
-	const allUsers = (await getAllUsers()) ?? [];
-
-	const {
-		rsvpCount,
-		checkinCount,
-		recentSignupCount,
-		recentRegisteredUsers,
-	} = getRecentRegistrationData(allUsers);
-
-	const timezone = getClientTimeZone(c.hackathonTimezone);
+	const { keeper } = await currentKeeper();
+	if (!keeper) return null;
+	const { live, stats, recent, top } = await loadHall();
 
 	return (
-		<div className="mx-auto h-16 w-full max-w-7xl">
-			<div className="w-full px-2">
-				<h2 className="text-xl font-bold">Welcome,</h2>
-				<h1 className="text-5xl font-black text-hackathon">
-					{adminUser.firstName}
-				</h1>
+		<>
+			<header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+				<div>
+					<p className="text-sm italic text-cq-muted">
+						{HALL_COPY.kicker}
+					</p>
+					<h1 className="mt-1 font-gotisch text-[32px] font-bold leading-tight text-cq-ink lg:text-[44px]">
+						{HALL_COPY.welcome(keeper.firstName)}
+					</h1>
+				</div>
+				<div className="hidden items-center gap-3 lg:flex">
+					{/* Tri Nguyen: app/admin/users/page.tsx reads no search param (its table filters on the client), so this is a link styled as a search box, not a form. */}
+					<Link
+						href={HALL_ROUTES.users}
+						className="flex h-12 w-80 items-center gap-3 rounded-xl border border-cq-rope bg-[#FFFCF4] px-4 text-sm text-cq-muted hover:border-cq-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold"
+					>
+						<Search aria-hidden className="size-5" />
+						{HALL_COPY.search}
+					</Link>
+					<Link
+						href={HALL_ROUTES.scan}
+						className="flex h-12 items-center gap-2 rounded-xl bg-cq-gold px-5 font-bold text-cq-ink hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-ink"
+					>
+						<QrCode aria-hidden className="size-5" />
+						{HALL_COPY.openScanner}
+					</Link>
+				</div>
+			</header>
+
+			{/* Tri Nguyen: Phones stack the sections in spec order. Desktop places them on a grid: stats across the top, the check-ins table on the left, the live event card and Top questers on the right. */}
+			<div className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-5">
+				<LiveEventCard
+					live={live}
+					hackers={stats.hackers}
+					className="lg:col-start-2 lg:row-start-2"
+				/>
+				<HallStats
+					stats={stats}
+					className="lg:col-span-2 lg:row-start-1"
+				/>
+				<QuickActions className="lg:hidden" />
+				<RecentCheckins
+					recent={recent}
+					className="lg:col-start-1 lg:row-span-2 lg:row-start-2"
+				/>
+				<TopQuesters
+					top={top}
+					className="lg:col-start-2 lg:row-start-3"
+				/>
 			</div>
-			<div className="grid grid-cols-4 gap-x-2 pt-10">
-				<Card>
-					<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-						<CardTitle className="text-sm font-medium">
-							Registrations
-						</CardTitle>
-						<User2 />
-					</CardHeader>
-					<CardContent>
-						<div className="text-2xl font-bold">
-							{allUsers.length}
-						</div>
-					</CardContent>
-				</Card>
-				<Card>
-					<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-						<CardTitle className="text-sm font-medium">
-							Teams
-						</CardTitle>
-						<Users />
-					</CardHeader>
-					<CardContent>
-						<div className="text-2xl font-bold">{0}</div>
-					</CardContent>
-				</Card>
-				<Card>
-					<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-						<CardTitle className="text-sm font-medium">
-							RSVPs
-						</CardTitle>
-						<MailCheck />
-					</CardHeader>
-					<CardContent>
-						<div className="text-2xl font-bold">{rsvpCount}</div>
-					</CardContent>
-				</Card>
-				<Card>
-					<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-						<CardTitle className="text-sm font-medium">
-							Check-ins
-						</CardTitle>
-						<UserCheck />
-					</CardHeader>
-					<CardContent>
-						<div className="text-2xl font-bold">{checkinCount}</div>
-					</CardContent>
-				</Card>
-			</div>
-			<div className="grid grid-cols-3 gap-x-2 py-2">
-				<Card className="col-span-2">
-					<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-						<div>
-							<CardTitle className="text-md font-bold">
-								Registrations
-							</CardTitle>{" "}
-							<CardDescription>
-								{Object.values(recentSignupCount).reduce(
-									(a, b) => a + b,
-									0,
-								)}{" "}
-								new registrations have occurred in the past 7
-								days.
-							</CardDescription>
-						</div>
-						<User2 />
-					</CardHeader>
-					<CardContent>
-						<Overview rawData={recentSignupCount} />
-					</CardContent>
-				</Card>
-				<Card>
-					<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-						<div>
-							<CardTitle className="text-md font-bold">
-								Recent Registrations
-							</CardTitle>{" "}
-						</div>
-						<TimerReset />
-					</CardHeader>
-					<CardContent>
-						<div className="flex flex-col space-y-2">
-							{recentRegisteredUsers.map((user) => (
-								<div
-									key={user.clerkID}
-									className="flex items-center justify-between"
-								>
-									<Link
-										href={`/admin/users/${user.clerkID}`}
-										className="hover:underline"
-									>
-										{user.firstName} {user.lastName}
-									</Link>
-									<span className="text-sm text-gray-500">
-										{formatInTimeZone(
-											user.signupTime,
-											timezone,
-											"MMMM dd h:mm a",
-										)}
-									</span>
-								</div>
-							))}
-						</div>
-					</CardContent>
-				</Card>
-			</div>
-		</div>
+		</>
 	);
-}
-
-function getRecentRegistrationData(users: User[]) {
-	type DateNumberMap = { [key: string]: number };
-
-	let rsvpCount = 0;
-	let checkinCount = 0;
-
-	const recentRegisteredUsers: User[] = [];
-	let recentRegisteredUsersCount = 0;
-	let recentSignupCount: DateNumberMap = {};
-
-	for (let i = 0; i < 7; i++) {
-		// Create a new date object for each day
-		const date = new Date();
-		date.setDate(date.getDate() - i);
-
-		// Format the date as YYYY-MM-DD
-		const dateString = date.toISOString().split("T")[0];
-
-		// Assign a default value, e.g., 0
-		recentSignupCount[dateString] = 0;
-	}
-
-	for (const user of users) {
-		if (user.isRSVPed) rsvpCount++;
-		if (user.checkinTimestamp) checkinCount++;
-
-		const stamp = user.signupTime.toISOString().split("T")[0];
-
-		if (recentSignupCount[stamp] != undefined) {
-			if (recentRegisteredUsersCount < 10) {
-				recentRegisteredUsers.push(user);
-				recentRegisteredUsersCount++;
-			}
-			recentSignupCount[stamp]++;
-		}
-	}
-
-	return {
-		rsvpCount,
-		checkinCount,
-		recentSignupCount,
-		recentRegisteredUsers,
-	};
 }

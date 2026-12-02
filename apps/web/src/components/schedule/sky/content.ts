@@ -5,6 +5,4 @@ export const SCHEDULE_COPY = {
 	dayTitle: "Hack Day",
 	dayLabel: "February 20th · Time TBD CST",
 	emptyState: "The schedule is still being written. Check back soon!",
-	footerCopyright: "© 2026 CodeQuantum · ACM UTSA",
-	footerQuestion: "Questions? Reach us on Discord",
 } as const;

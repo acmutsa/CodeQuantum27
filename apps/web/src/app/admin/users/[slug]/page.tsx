@@ -36,7 +36,9 @@ export default async function Page({ params }: { params: { slug: string } }) {
 	const subject = await getHacker(params.slug);
 
 	if (!subject) {
-		return <p className="text-center font-bold">User Not Found</p>;
+		return (
+			<p className="text-center font-bold text-cq-ink">User Not Found</p>
+		);
 	}
 
 	const roles = await db.query.roles.findMany({
@@ -50,24 +52,24 @@ export default async function Page({ params }: { params: { slug: string } }) {
 	return (
 		<main className="mx-auto max-w-5xl">
 			{!!banInstance && (
-				<div className="absolute left-0 top-28 w-screen bg-destructive p-2 text-center">
+				<div className="mb-5 rounded-2xl bg-destructive p-3 text-center text-destructive-foreground">
 					<strong>
 						This user has been suspended, reason for suspension:{" "}
 					</strong>
 					{banInstance.reason}
 				</div>
 			)}
-			<div className="mb-5 grid w-full grid-cols-3">
+			<div className="mb-5 flex w-full flex-wrap items-center justify-between gap-4">
 				<div className="flex items-center">
 					<div>
-						<h2 className="flex items-center gap-x-2 text-3xl font-bold tracking-tight">
+						<h2 className="flex items-center gap-x-2 font-gotisch text-[32px] font-bold leading-tight text-cq-ink lg:text-[40px]">
 							<Info />
 							User Info
 						</h2>
 						{/* <p className="text-sm text-muted-foreground">{users.length} Total Users</p> */}
 					</div>
 				</div>
-				<div className="col-span-2 hidden items-center justify-end gap-2 md:flex">
+				<div className="hidden flex-wrap items-center justify-end gap-2 md:flex">
 					<Link href={`/@${subject.hackerTag}`} target="_blank">
 						<Button variant={"outline"}>Hacker Profile</Button>
 					</Link>
@@ -117,7 +119,7 @@ export default async function Page({ params }: { params: { slug: string } }) {
 						/>
 					)}
 				</div>
-				<div className="col-span-2 flex items-center justify-end pr-4 md:hidden">
+				<div className="flex items-center justify-end md:hidden">
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
 							<Button variant={"outline"}>Admin Actions</Button>
@@ -172,8 +174,8 @@ export default async function Page({ params }: { params: { slug: string } }) {
 					</DropdownMenu>
 				</div>
 			</div>
-			<div className="mt-20 grid min-h-[500px] w-full grid-cols-3">
-				<div className="flex h-full w-full max-w-[250px] flex-col items-center">
+			<div className="mt-8 grid w-full gap-6 md:grid-cols-3 lg:mt-12">
+				<div className="mx-auto flex h-full w-full max-w-[250px] flex-col items-center">
 					<div className="relative aspect-square h-min w-full overflow-hidden rounded-full">
 						<Image
 							className="object-cover object-center"
@@ -182,10 +184,10 @@ export default async function Page({ params }: { params: { slug: string } }) {
 							alt={`Profile Photo for ${subject.firstName} ${subject.lastName}`}
 						/>
 					</div>
-					<h1 className="mt-4 text-3xl font-semibold">
+					<h1 className="mt-4 text-center font-gotisch text-3xl font-bold text-cq-ink">
 						{subject.firstName} {subject.lastName}
 					</h1>
-					<h2 className="font-mono text-muted-foreground">
+					<h2 className="font-mono text-cq-muted">
 						@{subject.hackerTag}
 					</h2>
 					{/* <p className="mt-5 text-sm">{team.bio}</p> */}
@@ -206,7 +208,7 @@ export default async function Page({ params }: { params: { slug: string } }) {
 						)}
 					</div>
 				</div>
-				<div className="col-span-2 overflow-x-hidden">
+				<div className="min-w-0 overflow-x-hidden rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4] p-5 md:col-span-2 lg:p-6">
 					<PersonalInfo user={subject} />
 					<ProfileInfo user={subject} />
 					<AccountInfo user={subject} />

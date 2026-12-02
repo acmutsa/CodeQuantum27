@@ -8,8 +8,8 @@ export default async function Page() {
 	const nav = await getAllNavItems();
 	return (
 		<div className="w-full">
-			<div className="flex items-center justify-start">
-				<h2 className="text-3xl font-bold tracking-tight">
+			<div className="flex flex-wrap items-center justify-start gap-4">
+				<h2 className="font-gotisch text-[32px] font-bold leading-tight text-cq-ink lg:text-[40px]">
 					Navbar Items
 				</h2>
 				<div className="ml-auto">

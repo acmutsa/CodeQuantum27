@@ -37,7 +37,8 @@ export default function RootLayout({
 	const theme = cookies().get("hk_theme")?.value || defaultTheme;
 	return (
 		<ClerkProvider>
-			<html lang="en">
+			{/* Tri Nguyen: suppressHydrationWarning only covers <html>'s own attributes. The storybook pages set zoom variables on it before React loads (storybook/screen/ScreenScroll.tsx). */}
+			<html lang="en" suppressHydrationWarning>
 				<body className={theme === "dark" ? "dark" : ""}>
 					{/* Tri Nguyen: Sword cursor on every page (schedule, hacker pass, dashboard). Switch weapon to "staff" for the magic staff. Touch screens keep the normal cursor. */}
 					<ThemedCursor weapon="sword" />

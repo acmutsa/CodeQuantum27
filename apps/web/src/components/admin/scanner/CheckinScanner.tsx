@@ -127,9 +127,9 @@ export default function CheckinScanner({
 
 	return (
 		<>
-			<div className="flex h-full flex-col items-center justify-center pt-32">
+			<div className="flex h-full flex-col items-center justify-center pt-2 lg:pt-6">
 				<div className="flex w-full flex-col items-center justify-center gap-5">
-					<div className="mx-auto aspect-square w-full max-w-[500px] overflow-hidden">
+					<div className="mx-auto aspect-square w-full max-w-[500px] overflow-hidden rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4]">
 						<Scanner
 							onScan={(result) => {
 								const params = new URLSearchParams(
@@ -189,7 +189,8 @@ export default function CheckinScanner({
 							<DrawerHeader>
 								<DrawerTitle
 									className={clsx("mx-auto", {
-										"text-red-500": !hasRSVP || checkedIn,
+										"text-destructive":
+											!hasRSVP || checkedIn,
 									})}
 								>
 									{drawerTitle}

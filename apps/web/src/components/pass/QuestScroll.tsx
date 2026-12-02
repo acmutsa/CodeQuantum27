@@ -3,8 +3,10 @@ import type { CSSProperties } from "react";
 import type { HackerClass } from "./classes";
 import { PASS_COPY } from "./content";
 import { PASS_QR_ID, PassQrCode, QrDialog } from "./PassQr";
+import RsvpLock from "./RsvpLock";
+import type { RsvpState } from "./rsvp";
 
-// Tri Nguyen: The fields of the signed-in hacker the card shows. Comes from getHacker in PassPage.tsx.
+// Tri Nguyen: The fields of the signed-in hacker the card shows. Comes from loadPass (components/pass/load.ts) via app/pass/(tabs)/page.tsx.
 export type PassHacker = {
 	firstName: string;
 	lastName: string;
@@ -15,7 +17,9 @@ export type PassHacker = {
 type QuestScrollProps = {
 	hacker: PassHacker;
 	hackerClass: HackerClass;
-	qrPayload: string;
+	// Tri Nguyen: null until the hacker RSVPs; the lock card (RsvpLock.tsx) shows instead, by rsvp state.
+	qrPayload: string | null;
+	rsvp: RsvpState;
 };
 
 // Tri Nguyen: The hacker pass card, a quest scroll from Figma (Cards page, "Hacker Card" Class=*, Crest=Simple).
@@ -24,6 +28,7 @@ export default function QuestScroll({
 	hacker,
 	hackerClass,
 	qrPayload,
+	rsvp,
 }: QuestScrollProps) {
 	const { accent, tint } = hackerClass;
 	const fullName = `${hacker.firstName} ${hacker.lastName}`;
@@ -139,22 +144,30 @@ export default function QuestScroll({
 					</svg>
 				</div>
 
-				{/* Tri Nguyen: QR stub. Tapping the code opens it full screen (PassQr.tsx). */}
+				{/* Tri Nguyen: QR stub. Tapping the code opens it full screen (PassQr.tsx). Locked until RSVP. */}
 				<div className="flex w-full flex-col items-center gap-2.5 pb-[18px] pt-1 text-center">
-					<QrDialog payload={qrPayload}>
-						<button
-							type="button"
-							id={PASS_QR_ID}
-							aria-label={PASS_COPY.showQr}
-							className="aspect-square w-full max-w-[216px] rounded-[14px] border-2 border-[var(--accent)] bg-white p-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-						>
-							<PassQrCode payload={qrPayload} />
-						</button>
-					</QrDialog>
-					<p className="text-[15px] font-semibold text-cq-ink">
-						{PASS_COPY.qrCaption}
-					</p>
-					<p className="text-sm text-cq-muted">{PASS_COPY.qrHint}</p>
+					{qrPayload ? (
+						<>
+							<QrDialog payload={qrPayload}>
+								<button
+									type="button"
+									id={PASS_QR_ID}
+									aria-label={PASS_COPY.showQr}
+									className="aspect-square w-full max-w-[216px] rounded-[14px] border-2 border-[var(--accent)] bg-white p-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+								>
+									<PassQrCode payload={qrPayload} />
+								</button>
+							</QrDialog>
+							<p className="text-[15px] font-semibold text-cq-ink">
+								{PASS_COPY.qrCaption}
+							</p>
+							<p className="text-sm text-cq-muted">
+								{PASS_COPY.qrHint}
+							</p>
+						</>
+					) : (
+						<RsvpLock state={rsvp} />
+					)}
 				</div>
 
 				{/* Tri Nguyen: Event date and place. The wax seal sits to the right on the bottom roll. */}

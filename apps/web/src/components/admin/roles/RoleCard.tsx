@@ -93,7 +93,7 @@ export default function RoleCard({
 	return (
 		<AccordionItem
 			value={String(role.id)}
-			className={`p-4 ${canEditRole ? "" : "opacity-40"}`}
+			className={`p-4 last:border-b-0 ${canEditRole ? "" : "opacity-40"}`}
 		>
 			<AccordionTrigger asChild>
 				<div className="flex w-full items-center gap-x-3">
@@ -138,9 +138,11 @@ export default function RoleCard({
 				</div>
 			</AccordionTrigger>
 			<AccordionContent>
-				<div className="grid grid-cols-[1.5fr_0.5fr_0.5fr] gap-12">
+				<div className="grid gap-6 md:grid-cols-[1.5fr_0.5fr_0.5fr] md:gap-12">
 					<div>
-						<h4 className="font-semibold">Permissions</h4>
+						<h4 className="font-semibold text-cq-title">
+							Permissions
+						</h4>
 						<div className="mt-2 space-y-2">
 							{permissionEntries.map((p) => (
 								<div
@@ -169,7 +171,9 @@ export default function RoleCard({
 						</div>
 					</div>
 					<div>
-						<h4 className="font-semibold">Appearance</h4>
+						<h4 className="font-semibold text-cq-title">
+							Appearance
+						</h4>
 						<div className="mt-2 flex flex-col gap-y-2">
 							<div className="flex items-center gap-x-2">
 								<label className="text-sm">Color</label>

@@ -17,15 +17,19 @@ Events come from the admin events page (`/admin/events`). Hidden events are filt
 
 ## Castle finale
 
-`FinaleTransition.tsx` is the castle and lake landscape at the bottom of the page, matching Figma v4. The path runs behind the mountains and ends at the castle. That spacing is set by `FINALE_SPACE` and `PATH_END_LIFT` in `sky-layout.ts`.
+`FinaleTransition.tsx` is the castle and lake landscape at the bottom of the page, matching Figma v4. The path runs behind the mountains and ends at the castle. That spacing is set by `FINALE_SPACE` and `PATH_END_LIFT` in `sky-layout.ts`. Its last strip of foreground rocks fades (CSS mask) into the footer below.
+
+## Footer
+
+The page uses the same `StoryFooter` as the landing page (crest, link groups, social coins, credits) with `landscape={false}`, because this page already ends on the finale castle where the road stops.
 
 ## Animations
 
-Hero copy rises in, dragons float, clouds bob and fade in on scroll, the path draws itself as you scroll, finishing at the castle when you reach the bottom. Everything respects "reduce motion" in the operating system settings.
+Hero copy rises in, dragons float, clouds bob and fade in on scroll, the path draws itself as you scroll, finishing at the castle when you reach the bottom. The path (`WindingPath.tsx`) has no dots on it at the events, only the gold swirls beside it. Everything respects "reduce motion" in the operating system settings.
 
 ## MLH badge
 
-`<MLHBadge />` renders right after `<Navbar />`. Keep every z-index on this page at `z-20` or lower so the badge stays on top.
+`<MLHBadge />` renders right after `<StoryNav />`. Keep every z-index on this page at `z-20` or lower so the badge stays on top.
 
 ## Cursor
 
@@ -33,7 +37,7 @@ Hero copy rises in, dragons float, clouds bob and fade in on scroll, the path dr
 
 ## Routing
 
-`apps/web/src/app/schedule/page.tsx` renders `<SkySchedulePage />` (keep `export const revalidate = 60`). The landing page hero has a placeholder "Schedule" button that links to `/schedule` until the full site routing is done.
+`apps/web/src/app/schedule/page.tsx` renders `<SkySchedulePage />` (keep `export const revalidate = 60`). The page uses the storybook nav (`components/storybook/StoryNav.tsx`, a plain top bar that scrolls away with the page, so nothing here needs an offset for it), and the landing page links here from the nav and the "View the full schedule" button. The full routing table is in `components/storybook/README.md`.
 
 ## Tests
 

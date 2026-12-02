@@ -16,8 +16,9 @@ export default async function Layout({ children }: ToggleLayoutProps) {
 		return notFound();
 
 	return (
-		<div className="mx-auto grid w-full max-w-5xl grid-cols-5 gap-x-3">
-			<div className="min-h-screen">
+		<div className="mx-auto grid w-full max-w-5xl gap-4 md:grid-cols-5 md:gap-x-3">
+			{/* Tri Nguyen: Settings sub-nav: a scrolling row on phones, a side column from md up. */}
+			<div className="flex gap-1 overflow-x-auto rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4] p-1 md:block md:self-start">
 				<ToggleItem name="Toggles" path="/admin/toggles" />
 				<ToggleItem name="Landing Page" path="/admin/toggles/landing" />
 
@@ -31,7 +32,7 @@ export default async function Layout({ children }: ToggleLayoutProps) {
 					/>
 				</Restricted>
 			</div>
-			<div className="col-span-4">{children}</div>
+			<div className="min-w-0 md:col-span-4">{children}</div>
 		</div>
 	);
 }

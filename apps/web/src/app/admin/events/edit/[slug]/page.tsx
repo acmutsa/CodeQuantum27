@@ -30,11 +30,11 @@ export default async function EditEventPage({
 	return (
 		<div className="mx-auto max-w-3xl">
 			<div className="grid grid-cols-2">
-				<h1 className="text-3xl font-bold tracking-tight">
+				<h1 className="font-gotisch text-[32px] font-bold leading-tight text-cq-ink lg:text-[40px]">
 					Edit Event
 				</h1>
 			</div>
-			<div className="mt-2 rounded-xl border border-muted p-5">
+			<div className="mt-4 rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4] p-4 lg:p-6">
 				<EditEventForm {...event} />
 			</div>
 		</div>

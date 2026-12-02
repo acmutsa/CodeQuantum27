@@ -1,3 +1,3 @@
 export default function Page() {
-	return <p>Coming soon</p>;
+	return <p className="text-cq-muted">Coming soon</p>;
 }

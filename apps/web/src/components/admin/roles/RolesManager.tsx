@@ -128,7 +128,10 @@ export default function RolesManager({
 					/>
 				</Restricted>
 			</div>
-			<Accordion type="multiple" className="w-full">
+			<Accordion
+				type="multiple"
+				className="w-full overflow-hidden rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4]"
+			>
 				{roles.map((r, i) => (
 					<RoleCard
 						key={r.id}
@@ -142,7 +145,8 @@ export default function RolesManager({
 				))}
 			</Accordion>
 
-			<div className="fixed bottom-0 right-0 m-8">
+			{/* Tri Nguyen: Sits above the phone bottom nav (components/hall/HallNav.tsx); lg+ has no bottom nav. */}
+			<div className="fixed bottom-24 right-4 z-40 lg:bottom-8 lg:right-8">
 				{dirty ? <Button onClick={saveAll}>Save Changes</Button> : null}
 			</div>
 		</div>
