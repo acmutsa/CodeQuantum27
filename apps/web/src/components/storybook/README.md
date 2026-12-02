@@ -144,5 +144,6 @@ Checked in Chrome at 1024 x 768 (with a classic 15px scrollbar), 1280 x 720, 147
 -   No sideways scroll: `document.documentElement.scrollWidth` equals `clientWidth`.
 -   Each `.cq-screen[data-fit="screen"]` has `data-fits="true"` on a 1440 x 900 window.
 -   Mouse wheel, Page Down, Space, and the nav links (`/#about`, `/#faq` ...) each land on the start of a screen flush with the window top, also when the link is opened in a fresh tab. Scrolling back to the top shows the nav and the hero together.
+-   The address follows the screen in view (`SnapSwitch.tsx`, `followScreens`): `/#about`, `/#tracks` ... `/#faq`, plain `/` on the hero, unchanged on the footer. It uses `history.replaceState`, so Back is not filled with sections. A refresh reopens the section you were on, and a copied link points at it. Landing page only (snapping pages). /organizers, /schedule and the other pages keep the browser's normal refresh.
 -   `/organizers` never gets `html.cq-snap` and never dims, the header guild banners land their card flush with the window top, and End shows the whole night footer with none of the "Become an organizer" button.
 -   The phone layout looks the same as before.
