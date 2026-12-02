@@ -29,8 +29,10 @@ export default function RibbonShape({ color }: { color: string }) {
 					background: `${SHADE}, ${color}`,
 				}}
 			>
+				{/* Tri Nguyen: Stitch line centers sit 10% in from the ribbon's outer edge to meet the tail stitch (y 4 and 36 of 40).
+				    Percentages here are of the box inside the 2px border, so 10% - 2.1px = (10% of full height) - 2px border - 0.5px half line. */}
 				<span
-					className="absolute inset-y-[10%] left-[4px] right-0 border-y border-l border-dashed"
+					className="absolute inset-y-[calc(10%-2.1px)] left-[4px] right-0 border-y border-l border-dashed"
 					style={{ borderColor: STITCH }}
 				/>
 			</span>
