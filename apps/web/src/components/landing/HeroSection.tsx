@@ -126,7 +126,7 @@ export default function HeroSection() {
 						height={HERO_TITLE_ART.height}
 						priority
 						unoptimized
-						className="mx-auto h-auto w-[4.7em] max-w-full motion-safe:animate-cq-ink"
+						className="mx-auto h-auto w-[4.7em] motion-safe:animate-cq-ink"
 					/>
 				</h1>
 				<div
