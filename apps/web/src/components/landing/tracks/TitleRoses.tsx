@@ -2,9 +2,6 @@ import Image from "next/image";
 import { SCENERY_ART } from "@/components/storybook/assets";
 import Sparkle from "@/components/storybook/Sparkle";
 
-// Tri Nguyen: Spots where the stem passes in front of a letter ("k" and "T"), as CSS inset() boxes of the garland. Everywhere else it runs behind the title.
-const WEAVE = ["inset(36% 52% 31% 43%)", "inset(32% 38% 35% 57%)"] as const;
-
 // Tri Nguyen: Gold sparkles around the title: left and top in % of the title box, size in px (Figma "Rose Wrap" frame).
 const STARS = [
 	[10, -52, 20],
@@ -16,7 +13,7 @@ const STARS = [
 	[100, 118, 17],
 ] as const;
 
-function Garland({ clip }: { clip?: string }) {
+function Garland() {
 	return (
 		<Image
 			src={SCENERY_ART.roseGarland}
@@ -25,7 +22,6 @@ function Garland({ clip }: { clip?: string }) {
 			height={354}
 			sizes="(min-width: 1024px) 1120px, 420px"
 			className="cq-garland absolute left-1/2 top-1/2 h-auto w-[112%] max-w-none -translate-x-1/2 -translate-y-1/2 lg:w-[204%]"
-			style={{ clipPath: clip }}
 		/>
 	);
 }
@@ -36,14 +32,10 @@ function Garland({ clip }: { clip?: string }) {
 export default function TitleRoses() {
 	return (
 		<span aria-hidden className="pointer-events-none">
+			{/* Tri Nguyen: The whole garland stays behind the title so no letter is covered. */}
 			<span className="absolute inset-0 -z-10">
 				<Garland />
 			</span>
-			{WEAVE.map((clip) => (
-				<span key={clip} className="absolute inset-0 z-10">
-					<Garland clip={clip} />
-				</span>
-			))}
 			<span className="cq-title-stars absolute inset-0 z-10">
 				{/* Tri Nguyen: The twinkle animates transform, so centering (and the smaller phone size) lives on a wrapper. */}
 				{STARS.map(([left, top, size]) => (
