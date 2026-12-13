@@ -252,12 +252,12 @@ export const JOURNEY_COPY = {
 } as const;
 
 export const PATRONS_COPY = {
-	title: "Our Partners",
+	title: "Our Sponsors",
 	subtitle: "The noble houses who make the realm possible.",
 	// Tri Nguyen: Empty crest slots until sponsors are confirmed. Add sponsor logos in PatronsSection when they are.
 	slots: 8,
 	slotLabel: "Your crest here",
-	cta: "Become a patron",
+	cta: "Become a sponsor",
 } as const;
 
 export const KEEPERS_COPY = {

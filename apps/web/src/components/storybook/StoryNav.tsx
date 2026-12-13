@@ -33,7 +33,7 @@ const TONES = {
 export const NAV_LINKS: NavLink[] = [
 	{ label: "About", href: ROUTES.about },
 	{ label: "Schedule", href: ROUTES.schedule },
-	{ label: "Patrons", href: ROUTES.patrons },
+	{ label: "Sponsors", href: ROUTES.patrons },
 	{ label: "FAQ", href: ROUTES.faq },
 	{ label: "Discord", href: EXTERNAL_LINKS.discord },
 ];

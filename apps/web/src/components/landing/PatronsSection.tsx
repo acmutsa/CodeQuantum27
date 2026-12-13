@@ -10,7 +10,7 @@ const HEADING_ID = "patrons-title";
 const SAND_BAND =
 	"bg-[linear-gradient(180deg,#F6ECD6_0%,#EDDBB8_25%,#EDDBB8_80%,#F6ECD6_100%)]";
 
-// Tri Nguyen: Our Partners (Figma 182:406 desktop, 182:611 mobile). A pennant garland strung across the top, a warm sand band, and empty crest plates until sponsors are confirmed.
+// Tri Nguyen: Our Sponsors (Figma calls it "Our Partners") (Figma 182:406 desktop, 182:611 mobile). A pennant garland strung across the top, a warm sand band, and empty crest plates until sponsors are confirmed.
 // Desktop: the section is at least one screen tall (--cq-screen-h from Screen) with the plates centered under the garland, so the sand band fills the screen.
 export default function PatronsSection() {
 	return (
