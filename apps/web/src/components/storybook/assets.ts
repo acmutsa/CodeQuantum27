@@ -22,6 +22,13 @@ export const DRAGON_ART = {
 	plum: DRAGONS.plum,
 } as const;
 
+// Tri Nguyen: Lettered "CodeQuantum" title, traced from the designer's Code_Quantum3x.png into one purple (cq-title) path on a transparent background, 3px bolder than the original.
+export const HERO_TITLE_ART = {
+	src: `${ART_DIR}/codequantum-title.svg`,
+	width: 3606,
+	height: 864,
+} as const;
+
 export const SCENERY_ART = {
 	treesLeft: `${ART_DIR}/trees-left.webp`,
 	treesRight: `${ART_DIR}/trees-right.webp`,

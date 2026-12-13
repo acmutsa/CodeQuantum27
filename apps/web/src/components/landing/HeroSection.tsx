@@ -1,6 +1,9 @@
 import Image from "next/image";
-import { DRAGON_ART, SHARED_ART } from "@/components/storybook/assets";
-import InkText from "@/components/storybook/InkText";
+import {
+	DRAGON_ART,
+	HERO_TITLE_ART,
+	SHARED_ART,
+} from "@/components/storybook/assets";
 import TreeLine, { type Tree } from "@/components/storybook/TreeLine";
 import { CTA_CLOUDS, HERO_COPY } from "./content";
 import Countdown from "./hero/Countdown";
@@ -111,12 +114,20 @@ export default function HeroSection() {
 
 			{/* Tri Nguyen: On phones the top padding also covers the space the old "ACM UTSA Presents" line used. Desktop spacing is tighter than Figma so the whole hero fits one screen (about 830px on the 1440 stage). */}
 			<div className="relative z-10 flex flex-col items-center px-4 pt-[103px] text-center lg:pt-[60px]">
-				{/* Tri Nguyen: The title inks in letter by letter on load (about 0.7s), and the countdown fades up while the last letters land. */}
+				{/* Tri Nguyen: Lettered title art (HERO_TITLE_ART). Its width is in em, so the h1's font sizes still set how big it is. It inks in on load with the same blur-and-rise as InkText. */}
 				<h1
 					id="hero-title"
 					className="font-gotisch text-[60px] font-bold leading-none text-cq-title sm:text-[96px] lg:text-[clamp(120px,11.7cqw,168px)]"
 				>
-					<InkText text={HERO_COPY.title} play="load" />
+					<Image
+						src={HERO_TITLE_ART.src}
+						alt={HERO_COPY.title}
+						width={HERO_TITLE_ART.width}
+						height={HERO_TITLE_ART.height}
+						priority
+						unoptimized
+						className="mx-auto h-auto w-[4.7em] max-w-full motion-safe:animate-cq-ink"
+					/>
 				</h1>
 				<div
 					className="mt-8 motion-safe:animate-cq-rise-quick lg:mt-7"
