@@ -94,7 +94,6 @@ export default function HeroSection() {
 					src={STORY_DRAGON.up}
 					alt=""
 					fill
-					priority
 					sizes="(min-width: 1024px) 27vw, 230px"
 					className="object-contain"
 				/>

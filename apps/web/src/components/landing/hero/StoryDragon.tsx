@@ -44,6 +44,7 @@ export default function StoryDragon() {
 		let index = 0;
 		let nextMs = FLY_IN_MS;
 		let landing = 0;
+		const inBand = new Set<Element>();
 		const place = (ms: number) =>
 			setStop(
 				dragonStop(
@@ -59,9 +60,17 @@ export default function StoryDragon() {
 		// Tri Nguyen: Same middle band as Screen's data-active, so the dragon moves exactly when the page treats a new screen as current.
 		const view = new IntersectionObserver(
 			(entries) => {
-				const hit = entries.find((entry) => entry.isIntersecting);
-				if (!hit) return;
-				index = screens.indexOf(hit.target as HTMLElement);
+				// Tri Nguyen: Track every screen in the band, so when the reader backs out of a screen the dragon returns to the one still in the middle.
+				for (const entry of entries)
+					inBand[entry.isIntersecting ? "add" : "delete"](
+						entry.target,
+					);
+				const hit =
+					entries.find((entry) => entry.isIntersecting)?.target ??
+					inBand.values().next().value;
+				const next = screens.indexOf(hit as HTMLElement);
+				if (next < 0 || (next === index && nextMs === FLY_MS)) return;
+				index = next;
 				const ms = nextMs;
 				nextMs = FLY_MS;
 				setFlying(true);
