@@ -178,6 +178,16 @@ module.exports = {
 					"0%, 100%": { opacity: "0.55", transform: "scale(0.85)" },
 					"50%": { opacity: "1", transform: "scale(1.1)" },
 				},
+				// Tri Nguyen: Landing dragon flap (StoryDragon.tsx). Each pose image is visible for the first quarter of the loop; its negative animation-delay picks which quarter.
+				"cq-flap": {
+					"0%": { opacity: "1" },
+					"25%, 100%": { opacity: "0" },
+				},
+				// Tri Nguyen: Landing dragon bob while it hovers: dips 8px on the downstroke, in time with cq-flap.
+				"cq-hover": {
+					"0%, 100%": { transform: "translateY(0)" },
+					"50%": { transform: "translateY(8px)" },
+				},
 			},
 			animation: {
 				"accordion-down": "accordion-down 0.2s ease-out",
@@ -196,6 +206,8 @@ module.exports = {
 				"cq-slash": "cq-slash 140ms steps(4, end) forwards",
 				"cq-spark": "cq-spark 320ms ease-out forwards",
 				"cq-twinkle": "cq-twinkle 2.4s ease-in-out infinite",
+				"cq-flap": "cq-flap 0.6s step-end infinite",
+				"cq-hover": "cq-hover 0.6s ease-in-out infinite",
 			},
 			fontFamily: {
 				oswald: ["var(--font-oswald)"],

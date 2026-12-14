@@ -19,6 +19,7 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 | Cloud bank between sections (gold, dark at night)    | `CloudBank.tsx`                                                                                                                                    |
 | Tree line along a section bottom (hero, FAQ)         | `TreeLine.tsx`                                                                                                                                     |
 | Hero countdown to event day                          | `../landing/hero/Countdown.tsx`, target and copy in `HERO_COPY.countdown` (`../landing/content.ts`), math in `../landing/hero/countdown-math.ts`   |
+| Landing dragon (fly-in, follows the reader, flap loop) | `../landing/hero/StoryDragon.tsx`, rest spots in `../landing/hero/dragon-math.ts`, art `STORY_DRAGON` in `assets.ts`, motion `cq-flap` / `cq-hover` in `tailwind.config.js` |
 | Small gold star (dividers, tier labels, wheel)       | `GoldStar.tsx`                                                                                                                                     |
 | Stained glass photo frame                            | `Portrait.tsx`                                                                                                                                     |
 | Top nav (desktop links, phone menu)                  | `StoryNav.tsx`, `StoryNavMenu.tsx`                                                                                                                 |
