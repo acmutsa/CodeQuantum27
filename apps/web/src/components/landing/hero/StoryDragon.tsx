@@ -33,7 +33,8 @@ export default function StoryDragon() {
 	const [flying, setFlying] = useState(true);
 
 	useEffect(() => {
-		const title = document.querySelector<HTMLElement>("#hero-title img");
+		// Tri Nguyen: Measure the h1, not the title image: the image is still mid ink-in (rotated, shifted) on load, while the h1 is never transformed and hugs the image.
+		const title = document.querySelector<HTMLElement>("#hero-title");
 		const screens = Array.from(
 			document.querySelectorAll<HTMLElement>(".cq-screen"),
 		);
