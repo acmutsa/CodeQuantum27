@@ -9,6 +9,7 @@ import { EXTERNAL_LINKS, SECTION_IDS } from "@/components/storybook/routes";
 import SmartLink from "@/components/storybook/SmartLink";
 import TreeLine, { type Tree } from "@/components/storybook/TreeLine";
 import { FAQ_COPY } from "./content";
+import PageDragon from "./PageDragon";
 
 const HEADING_ID = "faq-title";
 
@@ -118,6 +119,13 @@ export default function FaqSection() {
 				</div>
 				<TreeLine trees={VILLAGE_TREES} />
 			</div>
+			{/* Tri Nguyen: Curious dragon right of the questions (desktop). */}
+			<PageDragon
+				pose="curious"
+				from="right"
+				sizes="230px"
+				className="hidden aspect-[457/394] w-[230px] lg:left-[1180px] lg:top-[200px] lg:block"
+			/>
 		</section>
 	);
 }

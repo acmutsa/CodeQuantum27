@@ -5,6 +5,7 @@ import ChapterHeading from "@/components/storybook/ChapterHeading";
 import { ROUTES, SECTION_IDS } from "@/components/storybook/routes";
 import ScrollButton from "@/components/storybook/ScrollButton";
 import { PATRONS_COPY } from "./content";
+import PageDragon from "./PageDragon";
 
 const HEADING_ID = "patrons-title";
 const SAND_BAND =
@@ -63,6 +64,14 @@ export default function PatronsSection() {
 					{PATRONS_COPY.cta}
 				</ScrollButton>
 			</div>
+			{/* Tri Nguyen: Dragon with a pennant, just below the left end banner and left of the crests (desktop). Mirrored so it faces the page. */}
+			<PageDragon
+				pose="pennant"
+				from="left"
+				flip
+				sizes="185px"
+				className="hidden aspect-[362/327] w-[185px] lg:left-[10px] lg:top-[320px] lg:block"
+			/>
 		</section>
 	);
 }

@@ -5,6 +5,7 @@ import ChapterHeading from "@/components/storybook/ChapterHeading";
 import CloudBank from "@/components/storybook/CloudBank";
 import { SECTION_IDS } from "@/components/storybook/routes";
 import { ABOUT_COPY } from "./content";
+import PageDragon from "./PageDragon";
 
 // Tri Nguyen: Chapter I (Figma "About · A Quest Awaits", desktop 182:281, mobile 182:481).
 // One scroll serves both layouts: phones get a vertical scroll (rolls on top and bottom, one column), desktop unrolls it sideways (rolls left and right, tale | divider | perks).
@@ -64,6 +65,13 @@ export default function AboutSection() {
 			</Reveal>
 
 			<CloudBank withTrees className="lg:h-[16cqw]" />
+			{/* Tri Nguyen: Dragon with a quill, above the left scroll roll (desktop). */}
+			<PageDragon
+				pose="quill"
+				from="left"
+				sizes="220px"
+				className="hidden aspect-[436/278] w-[220px] lg:left-[120px] lg:top-0 lg:block"
+			/>
 		</section>
 	);
 }

@@ -3,6 +3,7 @@ import ChapterHeading from "@/components/storybook/ChapterHeading";
 import { SCENERY_ART } from "@/components/storybook/assets";
 import { SECTION_IDS } from "@/components/storybook/routes";
 import { TRACKS_COPY } from "./content";
+import PageDragon from "./PageDragon";
 import TitleRoses from "./tracks/TitleRoses";
 import TracksBook from "./tracks/TracksBook";
 
@@ -89,6 +90,13 @@ export default function TracksSection() {
 			<div className="relative z-20">
 				<TracksBook />
 			</div>
+			{/* Tri Nguyen: Dragon reading a book, in the margin left of the book (desktop). */}
+			<PageDragon
+				pose="book"
+				from="left"
+				sizes="190px"
+				className="hidden aspect-[374/326] w-[190px] lg:left-[20px] lg:top-[380px] lg:block"
+			/>
 		</section>
 	);
 }

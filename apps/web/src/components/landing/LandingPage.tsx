@@ -10,6 +10,7 @@ import FaqSection from "./FaqSection";
 import HeroSection from "./HeroSection";
 import JourneySection from "./JourneySection";
 import KeepersSection from "./KeepersSection";
+import PageDragon from "./PageDragon";
 import PatronsSection from "./PatronsSection";
 import TracksSection from "./TracksSection";
 
@@ -48,7 +49,16 @@ export default function LandingPage() {
 				</Screen>
 			</main>
 			<Screen>
-				<StoryFooter />
+				{/* Tri Nguyen: StoryFooter is shared, so the landing page adds its own dragon around it: waving goodbye over the lake, right of the castle (desktop). */}
+				<div className="relative">
+					<StoryFooter />
+					<PageDragon
+						pose="goodbye"
+						from="right"
+						sizes="160px"
+						className="hidden aspect-[297/192] w-[160px] lg:left-[940px] lg:top-[470px] lg:block"
+					/>
+				</div>
 			</Screen>
 		</div>
 	);

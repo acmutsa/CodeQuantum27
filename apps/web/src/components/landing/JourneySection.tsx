@@ -6,6 +6,7 @@ import ChapterHeading from "@/components/storybook/ChapterHeading";
 import { ROUTES, SECTION_IDS } from "@/components/storybook/routes";
 import ScrollButton from "@/components/storybook/ScrollButton";
 import { JOURNEY_COPY } from "./content";
+import PageDragon from "./PageDragon";
 import JourneyRoad from "./journey/JourneyRoad";
 import { STOP_PLACEMENTS } from "./journey/layout";
 
@@ -74,6 +75,14 @@ export default function JourneySection() {
 					{JOURNEY_COPY.cta}
 				</ScrollButton>
 			</div>
+			{/* Tri Nguyen: Dragon banking in past the title, right of it (desktop). Mirrored so it flies toward the page. */}
+			<PageDragon
+				pose="bank"
+				from="right"
+				flip
+				sizes="300px"
+				className="hidden aspect-[491/271] w-[300px] lg:left-[1030px] lg:top-[10px] lg:block"
+			/>
 		</section>
 	);
 }

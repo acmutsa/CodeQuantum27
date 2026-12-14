@@ -7,6 +7,7 @@ import ScrollButton from "@/components/storybook/ScrollButton";
 import ShowAfter from "@/components/storybook/ShowAfter";
 import { ORDER_OPENS_AT } from "@/components/storybook/order";
 import { KEEPERS_COPY } from "./content";
+import PageDragon from "./PageDragon";
 import GoldDivider from "./keepers/GoldDivider";
 import JoinTheOrder from "./keepers/JoinTheOrder";
 import LeadWindows from "./keepers/LeadWindows";
@@ -85,6 +86,13 @@ export default function KeepersSection() {
 					<JoinTheOrder />
 				</div>
 			</ShowAfter>
+			{/* Tri Nguyen: Dragon with a lantern in the night sky, right of the title (desktop). */}
+			<PageDragon
+				pose="lantern"
+				from="right"
+				sizes="210px"
+				className="hidden aspect-[427/304] w-[210px] lg:left-[1180px] lg:top-[175px] lg:block"
+			/>
 		</section>
 	);
 }
