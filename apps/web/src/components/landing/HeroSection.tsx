@@ -88,14 +88,14 @@ export default function HeroSection() {
 			{/* Tri Nguyen: Still dragon for phones and reduced motion, left of the title on desktop and right on phones. Desktop with motion gets the flying StoryDragon instead. */}
 			<div
 				aria-hidden
-				className="absolute right-[-3%] top-[296px] aspect-[480/440] w-[64%] max-w-[340px] motion-safe:animate-cq-float lg:left-[1.4%] lg:right-auto lg:top-[201px] lg:w-[27%] lg:max-w-none lg:motion-safe:hidden"
+				className="pointer-events-none absolute right-[-3%] top-[296px] aspect-[480/440] w-[64%] max-w-[230px] motion-safe:animate-cq-float lg:left-[1.4%] lg:right-auto lg:top-[201px] lg:w-[27%] lg:max-w-none lg:motion-safe:hidden"
 			>
 				<Image
 					src={STORY_DRAGON.up}
 					alt=""
 					fill
 					priority
-					sizes="(min-width: 1024px) 27vw, 340px"
+					sizes="(min-width: 1024px) 27vw, 230px"
 					className="object-contain"
 				/>
 			</div>
