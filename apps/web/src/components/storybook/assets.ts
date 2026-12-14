@@ -1,25 +1,13 @@
-import {
-	DRAGONS,
-	FINALE_LANDSCAPE,
-	HERO_ART,
-} from "@/components/schedule/sky/assets";
+import { FINALE_LANDSCAPE, HERO_ART } from "@/components/schedule/sky/assets";
 
 // Tri Nguyen: Every image the storybook landing (/) and organizers (/organizers) pages use. Swapping art is a one line change here.
-// Tri Nguyen: New art lives in /public/img/landing as WebP exported from the Figma file "CodeQuantum 27 – Schedule". Shared art (castle, cloud bank, dragons, finale) is reused from the schedule page.
+// Tri Nguyen: New art lives in /public/img/landing as WebP exported from the Figma file "CodeQuantum 27 – Schedule". Shared art (castle, cloud bank, finale) is reused from the schedule page.
 const ART_DIR = "/img/landing";
 
 export const SHARED_ART = {
 	castle: HERO_ART.castle,
 	cloudBank: HERO_ART.cloudBank,
 	finale: FINALE_LANDSCAPE,
-} as const;
-
-export const DRAGON_ART = {
-	hero: `${ART_DIR}/dragon-hero.webp`,
-	gold: DRAGONS.gold,
-	ice: DRAGONS.ice,
-	chestnut: DRAGONS.chestnut,
-	plum: DRAGONS.plum,
 } as const;
 
 // Tri Nguyen: Lettered "CodeQuantum" title, traced from the designer's Code_Quantum3x.png into one purple (cq-title) path on a transparent background, 3px bolder than the original.

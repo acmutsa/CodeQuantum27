@@ -3,7 +3,7 @@
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import Image from "next/image";
 import { Accordion, AccordionItem } from "@/components/shadcn/ui/accordion";
-import { DRAGON_ART, SCENERY_ART } from "@/components/storybook/assets";
+import { SCENERY_ART } from "@/components/storybook/assets";
 import ChapterHeading from "@/components/storybook/ChapterHeading";
 import { EXTERNAL_LINKS, SECTION_IDS } from "@/components/storybook/routes";
 import SmartLink from "@/components/storybook/SmartLink";
@@ -47,19 +47,6 @@ export default function FaqSection() {
 			className="relative overflow-x-clip bg-cq-parchment pt-10 lg:pt-[80px]"
 		>
 			<div className="relative mx-auto max-w-[1440px]">
-				{/* Tri Nguyen: Gold dragon perched beside the title. Desktop only, where the 1440 stage leaves room for it next to the long title. */}
-				<div
-					aria-hidden
-					className="pointer-events-none absolute right-[6.25%] top-[10px] hidden aspect-[180/98] w-[180px] opacity-80 motion-safe:animate-cq-float-slow lg:block"
-				>
-					<Image
-						src={DRAGON_ART.gold}
-						alt=""
-						fill
-						sizes="180px"
-						className="object-contain"
-					/>
-				</div>
 				<ChapterHeading
 					id={HEADING_ID}
 					title={FAQ_COPY.title}

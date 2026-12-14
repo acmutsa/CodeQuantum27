@@ -1,8 +1,8 @@
 import Image from "next/image";
 import {
-	DRAGON_ART,
 	HERO_TITLE_ART,
 	SHARED_ART,
+	STORY_DRAGON,
 } from "@/components/storybook/assets";
 import TreeLine, { type Tree } from "@/components/storybook/TreeLine";
 import { CTA_CLOUDS, HERO_COPY } from "./content";
@@ -54,7 +54,7 @@ const fadeOut = (from: string) => ({
 });
 
 // Tri Nguyen: Top of the landing page (Figma "Hero", desktop 182:247, mobile 182:452). Starts right under StoryNav, which scrolls away with the page.
-// Castle art with a parchment wash, the title, two dragons, the four CTA clouds, then a line of trees.
+// Castle art with a parchment wash, the title, a still dragon for phones, the four CTA clouds, then a line of trees.
 // Keep every z-index at z-30 or below so the nav (z-40) and the MLH badge (z-50) stay on top.
 export default function HeroSection() {
 	return (
@@ -85,29 +85,17 @@ export default function HeroSection() {
 				className="absolute left-1/2 top-[40px] h-[260px] w-full -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(246,236,214,0.85),rgba(246,236,214,0))] lg:top-[27px] lg:h-[340px] lg:w-[920px]"
 			/>
 
-			{/* Tri Nguyen: Hero dragon on the left (desktop) or right (phone), and the small gold dragon far away on the other side. */}
+			{/* Tri Nguyen: Still dragon for phones and reduced motion, left of the title on desktop and right on phones. Desktop with motion gets the flying StoryDragon instead. */}
 			<div
 				aria-hidden
-				className="absolute right-[-3%] top-[296px] aspect-[800/503] w-[64%] max-w-[340px] motion-safe:animate-cq-float lg:left-[1.4%] lg:right-auto lg:top-[201px] lg:w-[27%] lg:max-w-none"
+				className="absolute right-[-3%] top-[296px] aspect-[480/440] w-[64%] max-w-[340px] motion-safe:animate-cq-float lg:left-[1.4%] lg:right-auto lg:top-[201px] lg:w-[27%] lg:max-w-none lg:motion-safe:hidden"
 			>
 				<Image
-					src={DRAGON_ART.hero}
+					src={STORY_DRAGON.up}
 					alt=""
 					fill
 					priority
 					sizes="(min-width: 1024px) 27vw, 340px"
-					className="object-contain"
-				/>
-			</div>
-			<div
-				aria-hidden
-				className="absolute left-[4.6%] top-[320px] aspect-[748/404] w-[28%] max-w-[150px] opacity-[0.85] motion-safe:animate-cq-float-slow lg:left-[77%] lg:top-[207px] lg:w-[13.2%] lg:max-w-none"
-			>
-				<Image
-					src={DRAGON_ART.gold}
-					alt=""
-					fill
-					sizes="(min-width: 1024px) 14vw, 150px"
 					className="object-contain"
 				/>
 			</div>

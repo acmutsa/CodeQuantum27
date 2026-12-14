@@ -1,10 +1,6 @@
 import Image from "next/image";
 import Reveal from "@/components/schedule/sky/Reveal";
-import {
-	DRAGON_ART,
-	SCENERY_ART,
-	SCROLL_ART,
-} from "@/components/storybook/assets";
+import { SCENERY_ART, SCROLL_ART } from "@/components/storybook/assets";
 import ChapterHeading from "@/components/storybook/ChapterHeading";
 import CloudBank from "@/components/storybook/CloudBank";
 import { SECTION_IDS } from "@/components/storybook/routes";
@@ -65,20 +61,6 @@ export default function AboutSection() {
 					className="aspect-[732/177] w-full lg:hidden"
 					sizes="480px"
 				/>
-
-				{/* Tri Nguyen: Chestnut dragon perched on the top right of the scroll (the top roll on phones, the right roll on desktop). */}
-				<div
-					aria-hidden
-					className="absolute right-[-0.6%] top-0 z-[2] aspect-[744/536] w-[31.4%] -translate-y-[51%] lg:right-[-1.7%] lg:w-[19.5%] lg:-translate-y-[71%]"
-				>
-					<Image
-						src={DRAGON_ART.chestnut}
-						alt=""
-						fill
-						sizes="(min-width: 1024px) 230px, 150px"
-						className="object-contain"
-					/>
-				</div>
 			</Reveal>
 
 			<CloudBank withTrees className="lg:h-[16cqw]" />
@@ -178,19 +160,10 @@ function ScrollContent() {
 	);
 }
 
-// Tri Nguyen: Background art around the heading: ice dragon top left, two drifting clouds. Phones use the small Figma mobile positions.
+// Tri Nguyen: Background art around the heading: two drifting clouds. Phones use the small Figma mobile positions.
 function Decorations() {
 	return (
 		<div aria-hidden className="pointer-events-none">
-			<div className="absolute left-3 top-3 aspect-[676/536] w-[84px] opacity-90 motion-safe:animate-cq-float-slow lg:left-[10.4%] lg:top-[20px] lg:w-[13.9%]">
-				<Image
-					src={DRAGON_ART.ice}
-					alt=""
-					fill
-					sizes="(min-width: 1024px) 14vw, 84px"
-					className="object-contain"
-				/>
-			</div>
 			<div className="absolute left-[69%] top-20 aspect-[440/213] w-[110px] opacity-80 motion-safe:animate-cq-drift lg:left-[79.9%] lg:top-0 lg:w-[15.3%]">
 				<Image
 					src={SCENERY_ART.driftCloudA}

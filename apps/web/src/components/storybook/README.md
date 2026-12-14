@@ -130,7 +130,7 @@ Rules for section code:
 
 ## Motion
 
-Pages fade in (`animate-cq-page-in`), sections rise in with `Reveal`, clouds bob, dragons float, and nav anchors scroll smoothly. All of it uses `motion-safe:` so "reduce motion" in the operating system turns it off.
+Pages fade in (`animate-cq-page-in`), sections rise in with `Reveal`, clouds bob, the landing dragon flies in and follows the reader (`StoryDragon.tsx`), and nav anchors scroll smoothly. All of it uses `motion-safe:` so "reduce motion" in the operating system turns it off.
 
 -   Hover pop (`pop.ts`, `POP` / `POP_GROUP`): the wordmark and nav links (`StoryNav.tsx`), every footer link (`StoryFooter.tsx`), the footer social coins (`SocialIcons.tsx`), and the Hacker Pass tabs and Sign out (`components/pass/PassTabs.tsx`) lift, grow a little, and get a soft gold glow on hover or keyboard focus. With reduced motion only the color and glow change. New links should use these constants instead of copying the classes.
 -   Text ink-in (`InkText.tsx`): every `ChapterHeading` title writes itself in letter by letter (`animate-cq-ink`, 350ms per letter, 35ms apart, whole stagger capped at 450ms) and plays once when 30% visible. The hero title is lettered art (`HERO_TITLE_ART` in `assets.ts`) that inks in as a whole on load with the same `animate-cq-ink`, with the countdown fading up at 400ms (`animate-cq-rise-quick`). Screen readers read an sr-only copy (the hero uses the image's alt text), and without JS the text stays visible.

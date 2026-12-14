@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import Reveal from "@/components/schedule/sky/Reveal";
-import { DRAGON_ART, SCENERY_ART } from "@/components/storybook/assets";
+import { SCENERY_ART } from "@/components/storybook/assets";
 import ChapterHeading from "@/components/storybook/ChapterHeading";
 import { ROUTES, SECTION_IDS } from "@/components/storybook/routes";
 import ScrollButton from "@/components/storybook/ScrollButton";
@@ -139,7 +139,7 @@ function JourneyStop({ stop, index }: { stop: Stop; index: number }) {
 	);
 }
 
-// Tri Nguyen: Floating art around the road. Only the plum dragon shows on phones (top right, as in Figma mobile).
+// Tri Nguyen: Drifting clouds around the road (desktop only).
 function StageDecorations() {
 	return (
 		<div aria-hidden className="pointer-events-none">
@@ -158,24 +158,6 @@ function StageDecorations() {
 					alt=""
 					fill
 					sizes="15vw"
-					className="object-contain"
-				/>
-			</div>
-			<div className="absolute right-[10px] top-[-14px] z-10 aspect-[240/143] w-[110px] motion-safe:animate-cq-float lg:left-[64.58%] lg:right-auto lg:top-0 lg:w-[16.67%]">
-				<Image
-					src={DRAGON_ART.plum}
-					alt=""
-					fill
-					sizes="(min-width: 1024px) 17vw, 110px"
-					className="object-contain"
-				/>
-			</div>
-			<div className="absolute left-[73.61%] top-[77.8%] hidden aspect-[150/81] w-[10.42%] opacity-80 motion-safe:animate-cq-float-slow lg:block">
-				<Image
-					src={DRAGON_ART.gold}
-					alt=""
-					fill
-					sizes="11vw"
 					className="object-contain"
 				/>
 			</div>
