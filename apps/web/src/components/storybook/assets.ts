@@ -17,12 +17,19 @@ export const HERO_TITLE_ART = {
 	height: 864,
 } as const;
 
-// Tri Nguyen: The landing page dragon (landing/hero/StoryDragon.tsx). Storybook restyle drawn with ChatGPT from the page art, color smoothed by hand. Every pose sits on the same 480x440 canvas, lined up on the body, so swapping poses only moves the wings.
+// Tri Nguyen: The landing page dragons (landing/PageDragon.tsx). Storybook restyle drawn with ChatGPT from the page art, color matched and smoothed by hand.
+// up, mid and down are the hero's flap frames: they share one 480x440 canvas lined up on the body, so swapping them only moves the wings. The rest are one pose per section.
 export const STORY_DRAGON = {
-	glide: `${ART_DIR}/dragon/glide.webp`,
 	up: `${ART_DIR}/dragon/up.webp`,
 	mid: `${ART_DIR}/dragon/mid.webp`,
 	down: `${ART_DIR}/dragon/down.webp`,
+	quill: `${ART_DIR}/dragon/quill.webp`,
+	book: `${ART_DIR}/dragon/book.webp`,
+	bank: `${ART_DIR}/dragon/bank.webp`,
+	pennant: `${ART_DIR}/dragon/pennant.webp`,
+	lantern: `${ART_DIR}/dragon/lantern.webp`,
+	curious: `${ART_DIR}/dragon/curious.webp`,
+	goodbye: `${ART_DIR}/dragon/goodbye.webp`,
 } as const;
 
 export const SCENERY_ART = {

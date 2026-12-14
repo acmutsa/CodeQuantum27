@@ -1,10 +1,7 @@
 import Image from "next/image";
-import {
-	HERO_TITLE_ART,
-	SHARED_ART,
-	STORY_DRAGON,
-} from "@/components/storybook/assets";
+import { HERO_TITLE_ART, SHARED_ART } from "@/components/storybook/assets";
 import TreeLine, { type Tree } from "@/components/storybook/TreeLine";
+import PageDragon from "./PageDragon";
 import { CTA_CLOUDS, HERO_COPY } from "./content";
 import Countdown from "./hero/Countdown";
 import CtaCloud from "./hero/CtaCloud";
@@ -54,7 +51,7 @@ const fadeOut = (from: string) => ({
 });
 
 // Tri Nguyen: Top of the landing page (Figma "Hero", desktop 182:247, mobile 182:452). Starts right under StoryNav, which scrolls away with the page.
-// Castle art with a parchment wash, the title, a still dragon for phones, the four CTA clouds, then a line of trees.
+// Castle art with a parchment wash, the title, the flapping dragon, the four CTA clouds, then a line of trees.
 // Keep every z-index at z-30 or below so the nav (z-40) and the MLH badge (z-50) stay on top.
 export default function HeroSection() {
 	return (
@@ -85,19 +82,13 @@ export default function HeroSection() {
 				className="absolute left-1/2 top-[40px] h-[260px] w-full -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(246,236,214,0.85),rgba(246,236,214,0))] lg:top-[27px] lg:h-[340px] lg:w-[920px]"
 			/>
 
-			{/* Tri Nguyen: Still dragon for phones and reduced motion, left of the title on desktop and right on phones. Desktop with motion gets the flying StoryDragon instead. */}
-			<div
-				aria-hidden
-				className="pointer-events-none absolute right-[-3%] top-[296px] aspect-[480/440] w-[64%] max-w-[230px] motion-safe:animate-cq-float lg:left-[1.4%] lg:right-auto lg:top-[201px] lg:w-[27%] lg:max-w-none lg:motion-safe:hidden"
-			>
-				<Image
-					src={STORY_DRAGON.up}
-					alt=""
-					fill
-					sizes="(min-width: 1024px) 27vw, 230px"
-					className="object-contain"
-				/>
-			</div>
+			{/* Tri Nguyen: Hero dragon, flapping. Rises from the castle on load to the left of the title on desktop, right under the countdown on phones. */}
+			<PageDragon
+				pose="flap"
+				from="castle"
+				sizes="(min-width: 1024px) 348px, 230px"
+				className="right-[-3%] top-[296px] aspect-[480/440] w-[64%] max-w-[230px] lg:left-[12px] lg:right-auto lg:top-[50px] lg:w-[348px] lg:max-w-none"
+			/>
 
 			{/* Tri Nguyen: On phones the top padding also covers the space the old "ACM UTSA Presents" line used. Desktop spacing is tighter than Figma so the whole hero fits one screen (about 830px on the 1440 stage). */}
 			<div className="relative z-10 flex flex-col items-center px-4 pt-[103px] text-center lg:pt-[60px]">

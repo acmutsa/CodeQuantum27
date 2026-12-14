@@ -19,7 +19,7 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 | Cloud bank between sections (gold, dark at night)    | `CloudBank.tsx`                                                                                                                                    |
 | Tree line along a section bottom (hero, FAQ)         | `TreeLine.tsx`                                                                                                                                     |
 | Hero countdown to event day                          | `../landing/hero/Countdown.tsx`, target and copy in `HERO_COPY.countdown` (`../landing/content.ts`), math in `../landing/hero/countdown-math.ts`   |
-| Landing dragon (fly-in, follows the reader, flap loop) | `../landing/hero/StoryDragon.tsx`, rest spots in `../landing/hero/dragon-math.ts` (add `data-dragon-rest` to art in a section to make it hover just below it, as the Sponsors banners do), art `STORY_DRAGON` in `assets.ts`, motion `cq-flap` / `cq-hover` in `tailwind.config.js` |
+| Landing dragons (one per section, fly in once, hero flaps) | `../landing/PageDragon.tsx` (placed in each section file and in `LandingPage.tsx` for the footer), art `STORY_DRAGON` in `assets.ts`, motion `cq-fly-in` / `cq-flap` / `cq-float` in `tailwind.config.js`, play once via `schedule/sky/Reveal.tsx` |
 | Small gold star (dividers, tier labels, wheel)       | `GoldStar.tsx`                                                                                                                                     |
 | Stained glass photo frame                            | `Portrait.tsx`                                                                                                                                     |
 | Top nav (desktop links, phone menu)                  | `StoryNav.tsx`, `StoryNavMenu.tsx`                                                                                                                 |
@@ -130,7 +130,7 @@ Rules for section code:
 
 ## Motion
 
-Pages fade in (`animate-cq-page-in`), sections rise in with `Reveal`, clouds bob, the landing dragon flies in and follows the reader (`StoryDragon.tsx`), and nav anchors scroll smoothly. All of it uses `motion-safe:` so "reduce motion" in the operating system turns it off.
+Pages fade in (`animate-cq-page-in`), sections rise in with `Reveal`, clouds bob, each landing section's dragon flies into its spot once (`PageDragon.tsx`), and nav anchors scroll smoothly. All of it uses `motion-safe:` so "reduce motion" in the operating system turns it off.
 
 -   Hover pop (`pop.ts`, `POP` / `POP_GROUP`): the wordmark and nav links (`StoryNav.tsx`), every footer link (`StoryFooter.tsx`), the footer social coins (`SocialIcons.tsx`), and the Hacker Pass tabs and Sign out (`components/pass/PassTabs.tsx`) lift, grow a little, and get a soft gold glow on hover or keyboard focus. With reduced motion only the color and glow change. New links should use these constants instead of copying the classes.
 -   Text ink-in (`InkText.tsx`): every `ChapterHeading` title writes itself in letter by letter (`animate-cq-ink`, 350ms per letter, 35ms apart, whole stagger capped at 450ms) and plays once when 30% visible. The hero title is lettered art (`HERO_TITLE_ART` in `assets.ts`) that inks in as a whole on load with the same `animate-cq-ink`, with the countdown fading up at 400ms (`animate-cq-rise-quick`). Screen readers read an sr-only copy (the hero uses the image's alt text), and without JS the text stays visible.

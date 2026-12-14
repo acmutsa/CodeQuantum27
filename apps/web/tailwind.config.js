@@ -178,15 +178,24 @@ module.exports = {
 					"0%, 100%": { opacity: "0.55", transform: "scale(0.85)" },
 					"50%": { opacity: "1", transform: "scale(1.1)" },
 				},
-				// Tri Nguyen: Landing dragon flap (StoryDragon.tsx). Each pose image is visible for the first quarter of the loop; its negative animation-delay picks which quarter.
+				// Tri Nguyen: Landing dragon flap (PageDragon.tsx). Each pose image is visible for the first quarter of the loop; its negative animation-delay picks which quarter.
 				"cq-flap": {
 					"0%": { opacity: "1" },
 					"25%, 100%": { opacity: "0" },
 				},
-				// Tri Nguyen: Landing dragon bob while it hovers: dips 8px on the downstroke, in time with cq-flap.
-				"cq-hover": {
-					"0%, 100%": { transform: "translateY(0)" },
-					"50%": { transform: "translateY(8px)" },
+				// Tri Nguyen: Landing dragon fly-in (PageDragon.tsx). Starts small and off to the side at (--cq-fly-x, --cq-fly-y), swoops up past its spot, then settles. PageDragon sets the variables per edge.
+				"cq-fly-in": {
+					"0%": {
+						opacity: "0",
+						transform:
+							"translate(var(--cq-fly-x), var(--cq-fly-y)) scale(var(--cq-fly-s, 0.4))",
+					},
+					"25%": { opacity: "1" },
+					"60%": {
+						transform:
+							"translate(calc(var(--cq-fly-x) * 0.3), -3cqw) scale(0.85)",
+					},
+					"100%": { opacity: "1", transform: "none" },
 				},
 			},
 			animation: {
@@ -207,7 +216,7 @@ module.exports = {
 				"cq-spark": "cq-spark 320ms ease-out forwards",
 				"cq-twinkle": "cq-twinkle 2.4s ease-in-out infinite",
 				"cq-flap": "cq-flap 0.6s step-end infinite",
-				"cq-hover": "cq-hover 0.6s ease-in-out infinite",
+				"cq-fly-in": "cq-fly-in var(--cq-fly-t, 0.9s) ease-out both",
 			},
 			fontFamily: {
 				oswald: ["var(--font-oswald)"],
