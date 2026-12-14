@@ -16,7 +16,7 @@ const FLAP = [
 const FROM = {
 	left: { "--cq-fly-x": "-30cqw", "--cq-fly-y": "10cqw" },
 	right: { "--cq-fly-x": "30cqw", "--cq-fly-y": "10cqw" },
-	// Tri Nguyen: Hero only: rises tiny from the castle in the middle of the hero art, over 2s.
+	// Tri Nguyen: Hero only: rises tiny from the castle in the middle of the hero art, over 2s. Measured from the desktop spot; on phones it reads as a fly-in from the right.
 	castle: {
 		"--cq-fly-x": "37cqw",
 		"--cq-fly-y": "19cqw",
@@ -77,7 +77,7 @@ export default function PageDragon({
 							style={
 								pose === "flap"
 									? {
-											animationDelay: `${i && (i - 4) * 150}ms`,
+											animationDelay: `${i === 0 ? 0 : (i - 4) * 150}ms`,
 										}
 									: undefined
 							}

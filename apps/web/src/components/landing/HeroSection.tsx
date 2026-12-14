@@ -82,7 +82,7 @@ export default function HeroSection() {
 				className="absolute left-1/2 top-[40px] h-[260px] w-full -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(246,236,214,0.85),rgba(246,236,214,0))] lg:top-[27px] lg:h-[340px] lg:w-[920px]"
 			/>
 
-			{/* Tri Nguyen: Hero dragon, flapping. Rises from the castle on load to the left of the title on desktop, right under the countdown on phones. */}
+			{/* Tri Nguyen: Hero dragon, flapping. On desktop it rises from the castle on load to the left of the title. On phones it sits right under the countdown and the same offset brings it in from the right edge. */}
 			<PageDragon
 				pose="flap"
 				from="castle"
