@@ -18,7 +18,7 @@ export type DragonStop = {
 
 type TitleBox = { left: number; top: number; width: number };
 
-// Tri Nguyen: Screen 0 (hero): hovering off the top-left of the title (Figma "Live fly-in · 5"), placed where the title sits with the page at the top.
+// Tri Nguyen: Screen 0 (hero): hovering off the left of the title (Figma "Live fly-in · 5"), placed where the title sits with the page at the top. Its top sits level with the title so even the wings-up pose never covers the "C".
 // Later screens: a little smaller, near the top of the window, right margin on odd screens and left margin on even ones, mirrored on the left so it faces the page.
 // restBelow (window px from the screen's top to the bottom of art marked data-dragon-rest, e.g. the Sponsors banners) drops it just under that art instead.
 export function dragonStop(
@@ -34,7 +34,7 @@ export function dragonStop(
 		const scale = 1.45 * zoom;
 		return {
 			x: title.left - 0.9 * DRAGON_BOX.width * scale,
-			y: title.top + scrollY - 70 * zoom,
+			y: title.top + scrollY - 10 * zoom,
 			scale,
 			flip: false,
 			ms,
