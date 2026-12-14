@@ -37,6 +37,14 @@ describe("dragonStop", () => {
 		expect(left.x).toBe(30);
 	});
 
+	it("hovers just below marked art instead of near the top", () => {
+		const plain = dragonStop(4, TITLE, 0, 1440, 700);
+		const under = dragonStop(4, TITLE, 0, 1440, 700, 300);
+		expect(under.y).toBeGreaterThan(300);
+		expect(under.y).toBeGreaterThan(plain.y);
+		expect(under.x).toBe(plain.x);
+	});
+
 	it("scales with the page zoom", () => {
 		const full = dragonStop(3, TITLE, 0, 1440, 700);
 		const half = dragonStop(

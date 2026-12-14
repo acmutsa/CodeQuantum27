@@ -24,9 +24,10 @@ export default function PatronsSection() {
 				aria-hidden
 				className={`absolute -inset-x-[20cqw] inset-y-0 -z-10 hidden lg:block ${SAND_BAND}`}
 			/>
-			{/* Tri Nguyen: Pennant garland. Wider than the screen on phones so the end banners hang off the edges, as in Figma mobile. */}
+			{/* Tri Nguyen: Pennant garland. Wider than the screen on phones so the end banners hang off the edges, as in Figma mobile. data-dragon-rest makes the landing dragon (StoryDragon.tsx) hover just below the banners here. */}
 			<div
 				aria-hidden
+				data-dragon-rest
 				className="pointer-events-none absolute left-1/2 top-[-10px] aspect-[1899/409] w-[130%] -translate-x-1/2 lg:w-[104.2%]"
 			>
 				<Image

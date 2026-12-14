@@ -45,6 +45,14 @@ export default function StoryDragon() {
 		let nextMs = FLY_IN_MS;
 		let landing = 0;
 		const inBand = new Set<Element>();
+		// Tri Nguyen: A screen can mark art the dragon should hover under (data-dragon-rest). Measured from the screen's top, so the result is the same mid-scroll as once the screen snaps into place.
+		const restBelow = (screen: HTMLElement) => {
+			const art = screen.querySelector("[data-dragon-rest]");
+			return art
+				? art.getBoundingClientRect().bottom -
+						screen.getBoundingClientRect().top
+				: undefined;
+		};
 		const place = (ms: number) =>
 			setStop(
 				dragonStop(
@@ -53,6 +61,7 @@ export default function StoryDragon() {
 					window.scrollY,
 					document.documentElement.clientWidth,
 					ms,
+					restBelow(screens[index]),
 				),
 			);
 		setStop(castleStart(window.innerWidth, window.innerHeight));
