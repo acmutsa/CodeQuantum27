@@ -13,7 +13,7 @@ Storybook themed schedule page built from the Figma file "CodeQuantum 27 – Sch
 
 ## Events
 
-Events come from the admin events page (`/admin/events`). Hidden events are filtered out on the server. CodeQuantum is one day, so visible events are shown under a single "Hack Day" heading (`buildHackDay` in `schedule-data.ts`). Like Figma v4, the page shows at most 10 events, one per cloud shape (`MAX_HACK_DAY_EVENTS`). Events after the 10th by start time are not shown, so keep the schedule to 10 events or raise that number.
+Events come from the admin events page (`/admin/events`). Hidden events are filtered out on the server. CodeQuantum is one day, so visible events are shown under a single "Hack Day" heading (`buildHackDay` in `schedule-data.ts`). The page shows at most 10 events (`MAX_HACK_DAY_EVENTS`). The cards cycle through six cloud shapes (`CLOUD_VARIANTS` in `assets.ts`) drawn to match the landing hero's CTA clouds. Events after the 10th by start time are not shown, so keep the schedule to 10 events or raise that number.
 
 ## Castle finale
 

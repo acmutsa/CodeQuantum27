@@ -21,7 +21,7 @@ const PEAKS = {
 
 export const FINALE_LANDSCAPE = `${ART_DIR}/finale-landscape.png`;
 
-// Tri Nguyen: Cloud art behind one event card. x, y, width, height are pixels inside a 560 x 246 card, copied from Figma.
+// Tri Nguyen: Cloud art behind one event card. x, y, width, height are pixels inside the 560 x 246 card (CARD_WIDTH x CARD_HEIGHT).
 export type CloudVariant = {
 	src: string;
 	x: number;
@@ -30,24 +30,14 @@ export type CloudVariant = {
 	height: number;
 };
 
-// Tri Nguyen: One cloud shape per card, in order. The page caps at 10 events (MAX_HACK_DAY_EVENTS), so each shape is used once.
+// Tri Nguyen: Cloud shapes behind the event cards, drawn in the style of the landing hero's four CTA clouds but blank, so the card text sits on them. EventCloud cycles through them in order (index % 6). Each box keeps its art's own aspect ratio.
 export const CLOUD_VARIANTS: CloudVariant[] = [
-	{ src: `${ART_DIR}/cloud-01.png`, x: -31, y: -27, width: 500, height: 247 },
-	{ src: `${ART_DIR}/cloud-02.png`, x: -32, y: -15, width: 495, height: 237 },
-	{ src: `${ART_DIR}/cloud-03.png`, x: -86, y: -14, width: 507, height: 238 },
-	{ src: `${ART_DIR}/cloud-04.png`, x: -30, y: -38, width: 513, height: 254 },
-	{
-		src: `${ART_DIR}/cloud-05.png`,
-		x: -102,
-		y: -26,
-		width: 512,
-		height: 248,
-	},
-	{ src: `${ART_DIR}/cloud-06.png`, x: -27, y: -34, width: 558, height: 258 },
-	{ src: `${ART_DIR}/cloud-07.png`, x: -19, y: -26, width: 521, height: 250 },
-	{ src: `${ART_DIR}/cloud-08.png`, x: -55, y: -75, width: 676, height: 327 },
-	{ src: `${ART_DIR}/cloud-09.png`, x: -14, y: -37, width: 513, height: 254 },
-	{ src: `${ART_DIR}/cloud-10.png`, x: -29, y: -63, width: 586, height: 290 },
+	{ src: `${ART_DIR}/cloud-1.webp`, x: -35, y: -6, width: 540, height: 246 },
+	{ src: `${ART_DIR}/cloud-2.webp`, x: -35, y: 2, width: 540, height: 231 },
+	{ src: `${ART_DIR}/cloud-3.webp`, x: -35, y: 8, width: 540, height: 217 },
+	{ src: `${ART_DIR}/cloud-4.webp`, x: -35, y: 10, width: 540, height: 215 },
+	{ src: `${ART_DIR}/cloud-5.webp`, x: -35, y: 2, width: 540, height: 229 },
+	{ src: `${ART_DIR}/cloud-6.webp`, x: -35, y: 11, width: 540, height: 212 },
 ];
 
 // Tri Nguyen: A background picture in the sky section. left, top, and width are Figma pixels on a 1440 frame.
