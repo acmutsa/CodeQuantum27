@@ -42,7 +42,7 @@ export default function ScheduleHero() {
 				pose="lantern"
 				from="right"
 				sizes="(min-width: 768px) 20vw, 0px"
-				className="right-[4%] top-[40px] z-20 hidden aspect-[427/304] w-[20%] max-w-[300px] md:block"
+				className="right-[10%] top-[40px] z-20 hidden aspect-[427/304] w-[20%] max-w-[300px] md:block"
 			/>
 
 			{/* Tri Nguyen: Soft glow behind the title, same radial fade as Figma. */}

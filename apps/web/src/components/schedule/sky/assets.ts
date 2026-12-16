@@ -32,12 +32,12 @@ export type CloudVariant = {
 
 // Tri Nguyen: Cloud shapes behind the event cards, drawn in the style of the landing hero's four CTA clouds but blank, so the card text sits on them. EventCloud cycles through them in order (index % 6). Each box keeps its art's own aspect ratio.
 export const CLOUD_VARIANTS: CloudVariant[] = [
-	{ src: `${ART_DIR}/cloud-1.webp`, x: -35, y: -6, width: 540, height: 246 },
-	{ src: `${ART_DIR}/cloud-2.webp`, x: -35, y: 2, width: 540, height: 231 },
-	{ src: `${ART_DIR}/cloud-3.webp`, x: -35, y: 8, width: 540, height: 217 },
-	{ src: `${ART_DIR}/cloud-4.webp`, x: -35, y: 10, width: 540, height: 215 },
-	{ src: `${ART_DIR}/cloud-5.webp`, x: -35, y: 2, width: 540, height: 229 },
-	{ src: `${ART_DIR}/cloud-6.webp`, x: -35, y: 11, width: 540, height: 212 },
+	{ src: `${ART_DIR}/cloud-1.webp`, x: -60, y: -20, width: 600, height: 273 },
+	{ src: `${ART_DIR}/cloud-2.webp`, x: -60, y: -11, width: 600, height: 256 },
+	{ src: `${ART_DIR}/cloud-3.webp`, x: -60, y: -4, width: 600, height: 241 },
+	{ src: `${ART_DIR}/cloud-4.webp`, x: -60, y: -2, width: 600, height: 239 },
+	{ src: `${ART_DIR}/cloud-5.webp`, x: -60, y: -10, width: 600, height: 254 },
+	{ src: `${ART_DIR}/cloud-6.webp`, x: -60, y: -1, width: 600, height: 236 },
 ];
 
 // Tri Nguyen: A background picture in the sky section. left, top, and width are Figma pixels on a 1440 frame.
