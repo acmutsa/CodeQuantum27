@@ -38,7 +38,8 @@ export default function LandingPage() {
 				<Screen>
 					<JourneySection />
 				</Screen>
-				<Screen>
+				{/* Tri Nguyen: flow, because the four sponsor tiers make this section taller than one screen. */}
+				<Screen fit="flow">
 					<PatronsSection />
 				</Screen>
 				<Screen fit="flow">

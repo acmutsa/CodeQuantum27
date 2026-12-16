@@ -254,9 +254,14 @@ export const JOURNEY_COPY = {
 export const PATRONS_COPY = {
 	title: "Our Sponsors",
 	subtitle: "The noble houses who make the realm possible.",
-	// Tri Nguyen: Empty crest slots until sponsors are confirmed. Add sponsor logos in PatronsSection when they are.
-	slots: 8,
-	slotLabel: "Your crest here",
+	// Tri Nguyen: Sponsor tiers, biggest first. Each tier is one row of framed paintings (frame look per tier in PatronsSection). The paintings stay empty until sponsors are confirmed.
+	tiers: [
+		{ id: "diamond", name: "Diamond", slots: 1 },
+		{ id: "platinum", name: "Platinum", slots: 2 },
+		{ id: "gold", name: "Gold", slots: 3 },
+		{ id: "silver", name: "Silver", slots: 4 },
+	],
+	slotLabel: "Your painting here",
 	cta: "Become a sponsor",
 } as const;
 
