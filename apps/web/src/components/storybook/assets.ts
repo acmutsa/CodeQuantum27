@@ -10,11 +10,11 @@ export const SHARED_ART = {
 	finale: FINALE_LANDSCAPE,
 } as const;
 
-// Tri Nguyen: Lettered "CodeQuantum" title, traced from the designer's Code_Quantum3x.png into one purple (cq-title) path on a transparent background, 3px bolder than the original.
+// Tri Nguyen: Lettered "CodeQuantum" title, traced from the designer's Code_Quantum3x.png into one purple (cq-title) path on a transparent background, 3px bolder than the original. It has a gold (cq-gold) outline drawn behind the letters, and the viewBox is padded 8 units on each side so the outline is not clipped.
 export const HERO_TITLE_ART = {
 	src: `${ART_DIR}/codequantum-title.svg`,
-	width: 3606,
-	height: 864,
+	width: 3622,
+	height: 880,
 } as const;
 
 // Tri Nguyen: The landing page dragons (landing/PageDragon.tsx). Storybook restyle drawn with ChatGPT from the page art, color matched and smoothed by hand.
