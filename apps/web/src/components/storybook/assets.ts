@@ -49,6 +49,35 @@ export const SCENERY_ART = {
 	roseGarland: `${ART_DIR}/rose-garland.webp`,
 } as const;
 
+// Tri Nguyen: Sponsor painting frames, one per tier (landing/PatronsSection.tsx), drawn with ChatGPT in the pennant garland's ink style (Figma "Sponsors · concept v5"). Each is 720 wide with a transparent background and an empty opening.
+// open is that opening as % of the art (left, top, width, height), so the logo canvas can sit right behind it. Remeasure it if a frame is redrawn.
+export const SPONSOR_FRAMES = {
+	diamond: {
+		src: `${ART_DIR}/sponsors/frame-diamond.webp`,
+		width: 720,
+		height: 537,
+		open: [8.9, 27.3, 81.7, 57],
+	},
+	platinum: {
+		src: `${ART_DIR}/sponsors/frame-platinum.webp`,
+		width: 720,
+		height: 540,
+		open: [8.3, 25.1, 83.3, 60.2],
+	},
+	gold: {
+		src: `${ART_DIR}/sponsors/frame-gold.webp`,
+		width: 720,
+		height: 530,
+		open: [8.1, 25.4, 83.6, 62.6],
+	},
+	silver: {
+		src: `${ART_DIR}/sponsors/frame-silver.webp`,
+		width: 720,
+		height: 470,
+		open: [7.7, 14.5, 84.4, 71.9],
+	},
+} as const;
+
 // Tri Nguyen: Night recolors of the day art (darker, cooler, plum) made to match the Figma "Ultimate" mockup for /organizers.
 // castle-night-v2 has only its sky shifted to the Crown valley sky tone so the header does not read as a separate box. The new name skips cached copies of the old file.
 export const NIGHT_ART = {

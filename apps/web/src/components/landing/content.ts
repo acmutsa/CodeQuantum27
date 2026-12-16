@@ -254,7 +254,7 @@ export const JOURNEY_COPY = {
 export const PATRONS_COPY = {
 	title: "Our Sponsors",
 	subtitle: "The noble houses who make the realm possible.",
-	// Tri Nguyen: Sponsor tiers, biggest first. Each tier is one row of framed paintings (frame look per tier in PatronsSection). The paintings stay empty until sponsors are confirmed.
+	// Tri Nguyen: Sponsor tiers, biggest first. Each tier is one row of framed paintings (frame art in storybook/assets.ts SPONSOR_FRAMES, layout in PatronsSection). slots is how many paintings the row shows; it wraps onto more lines as it grows. The paintings stay empty until sponsors are confirmed.
 	tiers: [
 		{ id: "diamond", name: "Diamond", slots: 1 },
 		{ id: "platinum", name: "Platinum", slots: 2 },
