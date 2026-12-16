@@ -7,10 +7,10 @@ export const HERO_ART = {
 	windSwirls: `${ART_DIR}/wind-swirls.svg`,
 } as const;
 
+// Tri Nguyen: The schedule's old floating dragons. The schedule now uses landing/PageDragon, but the Hacker Pass classes (pass/classes.ts) still use these three.
 export const DRAGONS = {
 	plum: `${ART_DIR}/dragon-plum.png`,
 	gold: `${ART_DIR}/dragon-gold.png`,
-	ice: `${ART_DIR}/dragon-ice.png`,
 	chestnut: `${ART_DIR}/dragon-chestnut.png`,
 } as const;
 

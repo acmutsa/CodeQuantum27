@@ -7,7 +7,7 @@ export type ScheduleDay = {
 	events: EventType[];
 };
 
-// Tri Nguyen: Figma v4 has 10 event clouds, one for each cloud shape in assets.ts, so the page shows at most 10 events.
+// Tri Nguyen: Figma v4 has 10 event clouds, so the page shows at most 10 events. The cards cycle through the cloud shapes in assets.ts (CLOUD_VARIANTS).
 export const MAX_HACK_DAY_EVENTS = 10;
 
 // Tri Nguyen: CodeQuantum is a single hack day, so visible events go into one day. Hidden events are removed, the rest are sorted by start time, and only the first 10 are kept.
