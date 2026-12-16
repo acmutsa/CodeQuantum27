@@ -36,7 +36,7 @@ type PageDragonProps = {
 	flip?: boolean;
 };
 
-// Tri Nguyen: A decorative landing page dragon (Figma page "Dragon · per-page fly-out (concept v2)"). Each section places one, absolute, inside its root element.
+// Tri Nguyen: A decorative storybook dragon, used on the landing page and the schedule page (Figma page "Dragon · per-page fly-out (concept v2)"). Each section places one, absolute, inside its root element.
 // The first time it scrolls into view it flies into its spot (Reveal), then stays there bobbing. One per section, each in its own pose, reads as one dragon travelling down the page.
 // With reduced motion it just sits in its spot, still (wings up for the flap).
 export default function PageDragon({

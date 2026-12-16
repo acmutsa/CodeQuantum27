@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { DRAGONS, HERO_ART } from "./assets";
+import PageDragon from "@/components/landing/PageDragon";
+import { HERO_ART } from "./assets";
 import { SCHEDULE_COPY } from "./content";
 
-// Tri Nguyen: Top of the page. Castle art, two floating dragons, the title copy, and the cloud bank that blends into the schedule.
+// Tri Nguyen: Top of the page. Castle art, the lantern dragon, the title copy, and the cloud bank that blends into the schedule.
 // Tri Nguyen: Keep every z-index at z-20 or below so the MLH badge (z-50) always stays on top.
 export default function ScheduleHero() {
 	return (
@@ -36,30 +37,13 @@ export default function ScheduleHero() {
 				className="absolute inset-0 bg-gradient-to-b from-cq-parchment/5 via-cq-parchment/20 to-cq-parchment/55"
 			/>
 
-			<div
-				aria-hidden
-				className="absolute right-[4%] top-[56px] hidden aspect-[330/197] w-[18%] opacity-[0.92] motion-safe:animate-cq-float md:block"
-			>
-				<Image
-					src={DRAGONS.plum}
-					alt=""
-					fill
-					sizes="18vw"
-					className="object-contain"
-				/>
-			</div>
-			<div
-				aria-hidden
-				className="absolute left-[11%] top-[120px] hidden aspect-[230/124] w-[12.5%] opacity-[0.85] motion-safe:animate-cq-float-slow md:block"
-			>
-				<Image
-					src={DRAGONS.gold}
-					alt=""
-					fill
-					sizes="13vw"
-					className="object-contain"
-				/>
-			</div>
+			{/* Tri Nguyen: The schedule's own dragon (same PageDragon as the landing page): it flies in from the right once and hovers right of the title, lantern lighting the way. */}
+			<PageDragon
+				pose="lantern"
+				from="right"
+				sizes="(min-width: 768px) 20vw, 0px"
+				className="right-[4%] top-[40px] z-20 hidden aspect-[427/304] w-[20%] max-w-[300px] md:block"
+			/>
 
 			{/* Tri Nguyen: Soft glow behind the title, same radial fade as Figma. */}
 			<div

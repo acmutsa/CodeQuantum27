@@ -25,7 +25,7 @@ The page uses the same `StoryFooter` as the landing page (crest, link groups, so
 
 ## Animations
 
-Hero copy rises in, dragons float, clouds bob and fade in on scroll, the path draws itself as you scroll, finishing at the castle when you reach the bottom. The path (`WindingPath.tsx`) has no dots on it at the events, only the gold swirls beside it. Everything respects "reduce motion" in the operating system settings.
+Hero copy rises in, two dragons (the landing page's `PageDragon`: lantern in the hero, book beside the first cards) fly in once and then hover, clouds bob and fade in on scroll, the path draws itself as you scroll, finishing at the castle when you reach the bottom. The path (`WindingPath.tsx`) has no dots on it at the events, only the gold swirls beside it. Everything respects "reduce motion" in the operating system settings.
 
 ## MLH badge
 

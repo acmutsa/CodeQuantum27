@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import PageDragon from "@/components/landing/PageDragon";
 import type { EventType } from "@/lib/types/events";
 import { PATH_START_CLOUD } from "./assets";
 import EventCloud from "./EventCloud";
@@ -27,6 +28,13 @@ export default function SkyTimeline({ events, timezone }: SkyTimelineProps) {
 				}
 			>
 				<SkyDecorations sectionHeight={layout.height} />
+				{/* Tri Nguyen: Second schedule dragon, reading the day's plan in the right margin beside the first cards. Large screens only, like the other sky art. */}
+				<PageDragon
+					pose="book"
+					from="right"
+					sizes="200px"
+					className="right-[1%] top-[250px] z-20 hidden aspect-[374/326] w-[200px] lg:block"
+				/>
 				<WindingPath layout={layout} />
 				{/* Tri Nguyen: Small cloud over the start of the path, like Figma, so the road drifts out of the sky instead of starting in mid air. It is centered 12px left of the path because the drift animation moves it 24px right. */}
 				<div
