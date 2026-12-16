@@ -56,7 +56,7 @@ export const SPONSOR_FRAMES = {
 		src: `${ART_DIR}/sponsors/frame-diamond.webp`,
 		width: 720,
 		height: 537,
-		open: [8.9, 27.3, 81.7, 57],
+		open: [8.9, 26.1, 81.7, 58],
 	},
 	platinum: {
 		src: `${ART_DIR}/sponsors/frame-platinum.webp`,

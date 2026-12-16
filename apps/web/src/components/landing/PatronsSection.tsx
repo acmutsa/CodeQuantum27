@@ -109,7 +109,7 @@ export default function PatronsSection() {
 		<section
 			id={SECTION_IDS.patrons}
 			aria-labelledby={HEADING_ID}
-			className={`relative isolate overflow-x-clip pb-10 pt-[150px] lg:flex lg:min-h-[var(--cq-screen-h)] lg:flex-col lg:justify-center lg:overflow-x-visible lg:bg-none lg:pt-[260px] ${SAND_BAND}`}
+			className={`relative isolate overflow-x-clip pb-10 pt-[150px] lg:overflow-x-visible lg:bg-none lg:pt-[260px] ${SAND_BAND}`}
 		>
 			{/* Tri Nguyen: Desktop draws the sand band on a layer 20cqw wider than the stage on each side, so it still fills the window when a short window shrinks the stage. */}
 			<div
@@ -143,14 +143,19 @@ export default function PatronsSection() {
 					const rule = cn("h-px w-12 lg:w-[150px]", style.rule);
 					return (
 						<div key={tier.id}>
-							<h3 className="flex items-center justify-center gap-3 font-gotisch text-[26px] font-bold text-cq-title lg:gap-3.5 lg:text-[34px]">
+							<h3
+								id={`patrons-${tier.id}`}
+								className="flex items-center justify-center gap-3 font-gotisch text-[26px] font-bold text-cq-title lg:gap-3.5 lg:text-[34px]"
+							>
 								<span aria-hidden className={rule} />
 								<span aria-hidden className={style.mark} />
 								{tier.name}
 								<span aria-hidden className={style.mark} />
 								<span aria-hidden className={rule} />
 							</h3>
+							{/* Tri Nguyen: Named by its row title, so screen readers hear "Gold, list of 3" instead of a run of identical paintings. */}
 							<ul
+								aria-labelledby={`patrons-${tier.id}`}
 								className={cn(
 									"mt-4 flex flex-wrap justify-center gap-x-[4%] gap-y-5 lg:gap-y-7",
 									style.gap,
