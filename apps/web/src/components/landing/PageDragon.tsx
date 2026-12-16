@@ -12,7 +12,7 @@ const FLAP = [
 	STORY_DRAGON.mid,
 ] as const;
 
-// Tri Nguyen: Where the fly-in (cq-fly-in) starts, as an offset from the dragon's spot. cqw is 1% of the stage width, so it scales with the page.
+// Tri Nguyen: Where the fly-in (cq-fly-in) starts, as an offset from the dragon's spot. cqw is 1% of the landing stage width (on /schedule, which has no stage, 1% of the viewport), so it scales with the page.
 const FROM = {
 	left: { "--cq-fly-x": "-30cqw", "--cq-fly-y": "10cqw" },
 	right: { "--cq-fly-x": "30cqw", "--cq-fly-y": "10cqw" },

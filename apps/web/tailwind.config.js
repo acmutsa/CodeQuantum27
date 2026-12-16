@@ -183,7 +183,7 @@ module.exports = {
 					"0%": { opacity: "1" },
 					"25%, 100%": { opacity: "0" },
 				},
-				// Tri Nguyen: Landing dragon fly-in (PageDragon.tsx). Starts small and off to the side at (--cq-fly-x, --cq-fly-y), swoops up past its spot, then settles. PageDragon sets the variables per edge.
+				// Tri Nguyen: Storybook dragon fly-in on the landing and schedule pages (PageDragon.tsx). Starts small and off to the side at (--cq-fly-x, --cq-fly-y), swoops up past its spot, then settles. PageDragon sets the variables per edge.
 				"cq-fly-in": {
 					"0%": {
 						opacity: "0",
