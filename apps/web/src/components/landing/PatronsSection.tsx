@@ -16,7 +16,7 @@ const BLEED = 1;
 
 type TierId = (typeof PATRONS_COPY.tiers)[number]["id"];
 
-// Tri Nguyen: Per tier layout (Figma "Sponsors · concept v5"); the frame art itself is SPONSOR_FRAMES in storybook/assets.ts.
+// Tri Nguyen: Per tier layout (Figma "Sponsors · option B"); the frame art itself is SPONSOR_FRAMES in storybook/assets.ts.
 // width is phones first, then the 1440 desktop stage. A row wraps on its own when a tier outgrows one line: the 1180px list fits Diamond 2, Platinum 3, Gold 4, Silver 5 per line.
 // mark and rule draw the small gem and the lines beside the row title.
 const TIER_STYLE: Record<
@@ -102,7 +102,7 @@ function Painting({ tier }: { tier: TierId }) {
 	);
 }
 
-// Tri Nguyen: Our Sponsors (Figma calls it "Our Partners") (Figma 182:406 desktop, 182:611 mobile; painting gallery is "Sponsors · concept v5" on the "Dragon · per-page fly-out (concept v2)" page). A pennant garland strung across the top, a warm sand band, and a gallery of framed paintings, one row per sponsor tier (PATRONS_COPY.tiers).
+// Tri Nguyen: Our Sponsors (Figma calls it "Our Partners") (Figma 182:406 desktop, 182:611 mobile; painting gallery is "Sponsors · option B" on the "Dragon · per-page fly-out (concept v2)" page). A pennant garland strung across the top, a warm sand band, and a gallery of framed paintings, one row per sponsor tier (PATRONS_COPY.tiers).
 // Desktop: about two screens tall, so LandingPage wraps it in a flow Screen and it scrolls. Phones: the rows wrap two paintings across.
 export default function PatronsSection() {
 	return (

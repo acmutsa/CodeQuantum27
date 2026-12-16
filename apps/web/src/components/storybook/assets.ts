@@ -49,32 +49,32 @@ export const SCENERY_ART = {
 	roseGarland: `${ART_DIR}/rose-garland.webp`,
 } as const;
 
-// Tri Nguyen: Sponsor painting frames, one per tier (landing/PatronsSection.tsx), drawn with ChatGPT in the pennant garland's ink style (Figma "Sponsors · concept v5"). Each is 720 wide with a transparent background and an empty opening.
+// Tri Nguyen: Sponsor painting frames, one per tier (landing/PatronsSection.tsx), drawn with ChatGPT in the pennant garland's ink style, then given cartoon gems and flat two tone colouring (Figma "Sponsors · option B: same frames, cartoon colouring"). Each is 720 wide with a transparent background and an empty opening.
 // open is that opening as % of the art (left, top, width, height), so the logo canvas can sit right behind it. Remeasure it if a frame is redrawn.
 export const SPONSOR_FRAMES = {
 	diamond: {
 		src: `${ART_DIR}/sponsors/frame-diamond.webp`,
 		width: 720,
-		height: 537,
-		open: [8.9, 26.1, 81.7, 58],
+		height: 541,
+		open: [9.4, 28, 81.1, 55.7],
 	},
 	platinum: {
 		src: `${ART_DIR}/sponsors/frame-platinum.webp`,
 		width: 720,
-		height: 540,
-		open: [8.3, 25.1, 83.3, 60.2],
+		height: 541,
+		open: [8.8, 25.4, 82.4, 58.8],
 	},
 	gold: {
 		src: `${ART_DIR}/sponsors/frame-gold.webp`,
 		width: 720,
 		height: 530,
-		open: [8.1, 25.4, 83.6, 62.6],
+		open: [8.6, 25.6, 82.6, 61.6],
 	},
 	silver: {
 		src: `${ART_DIR}/sponsors/frame-silver.webp`,
 		width: 720,
-		height: 470,
-		open: [7.7, 14.5, 84.4, 71.9],
+		height: 451,
+		open: [8.1, 16.1, 83.7, 68.8],
 	},
 } as const;
 
