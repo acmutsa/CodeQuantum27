@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { HERO_TITLE_ART, SHARED_ART } from "@/components/storybook/assets";
+import { HERO_BACKDROP, HERO_TITLE_ART } from "@/components/storybook/assets";
 import TreeLine, { type Tree } from "@/components/storybook/TreeLine";
 import PageDragon from "./PageDragon";
 import { CTA_CLOUDS, HERO_COPY } from "./content";
@@ -51,8 +51,8 @@ const fadeOut = (from: string) => ({
 });
 
 // Tri Nguyen: Top of the landing page (Figma "Hero", desktop 182:247, mobile 182:452). Starts right under StoryNav, which scrolls away with the page.
-// Castle art with a parchment wash, the title, the flapping dragon, the four CTA clouds, then a line of trees.
-// Keep every z-index at z-30 or below so the nav (z-40) and the MLH badge (z-50) stay on top.
+// The storybook backdrop (HERO_BACKDROP) with a parchment wash, the title, the flapping dragon, the four CTA clouds, then a line of trees.
+// Keep every z-index at z-30 or below so the nav (z-40) and the MLH badge hanging from it stay on top.
 export default function HeroSection() {
 	return (
 		<section
@@ -67,7 +67,7 @@ export default function HeroSection() {
 				style={fadeOut("55%")}
 			>
 				<Image
-					src={SHARED_ART.castle}
+					src={HERO_BACKDROP}
 					alt=""
 					fill
 					priority
