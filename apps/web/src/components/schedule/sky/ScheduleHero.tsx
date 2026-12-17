@@ -58,12 +58,6 @@ export default function ScheduleHero() {
 				>
 					{SCHEDULE_COPY.title}
 				</h1>
-				<p
-					className="font-grenze text-lg font-medium text-cq-ink motion-safe:animate-cq-rise lg:text-xl"
-					style={{ animationDelay: "150ms" }}
-				>
-					{SCHEDULE_COPY.subtitle}
-				</p>
 			</div>
 
 			{/* Tri Nguyen: Like Figma, about a third of the cloud bank (7vw) overlaps the bottom of the hero so the puffs fully cover the art's edge. It keeps the art's own shape (2880 x 560) so the soft parchment fade at its bottom is never cut off. It is pulled 3% left to hide a grey sliver on the art's left edge, and its tail is masked out so it melts into the page. */}

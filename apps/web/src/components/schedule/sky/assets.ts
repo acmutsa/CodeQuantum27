@@ -14,9 +14,10 @@ export const DRAGONS = {
 	chestnut: `${ART_DIR}/dragon-chestnut.png`,
 } as const;
 
+// Tri Nguyen: Background mountains, denoised and tinted toward cq-night like FINALE_LANDSCAPE (v2 so no cached copy of the old files lingers).
 const PEAKS = {
-	a: `${ART_DIR}/peaks-a.png`,
-	b: `${ART_DIR}/peaks-b.png`,
+	a: `${ART_DIR}/peaks-a-v2.webp`,
+	b: `${ART_DIR}/peaks-b-v2.webp`,
 } as const;
 
 // Tri Nguyen: The footer castle landscape (schedule finale and landing StoryFooter): the original drawing, denoised and recolored onto the site palette (lavender mountains and water toward cq-night, foliage to the design sage, plaster to parchment). v2 so no cached copy of the old file lingers.
