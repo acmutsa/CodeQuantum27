@@ -267,22 +267,16 @@ export const PATRONS_COPY = {
 } as const;
 
 export const KEEPERS_COPY = {
-	title: "The Keepers of the Order",
-	subtitle:
-		"The organizers behind CodeQuantum. Our leads keep the windows, and the rest of the Order turns the wheel.",
+	title: "Organizers",
 	leadsDivider: "The Crown & the Guild Leads",
 	orderDivider: "The Order",
-	hintDesktop: "Drag or use the arrows to turn the wheel",
-	hintMobile: "Swipe to turn the wheel",
 	// Tri Nguyen: Wheel controls and the screen reader line read out each time the wheel stops on someone.
 	wheelLabel:
 		"The Order wheel. Use the left and right arrow keys to turn it.",
 	prev: "Turn the wheel left",
 	next: "Turn the wheel right",
-	position: (current: number, total: number) => `${current} of ${total}`,
 	announce: (name: string, role: string, guild: string) =>
 		`${name}, ${role}, ${guild}`,
-	cta: "Meet the whole order",
 	join: {
 		title: "Join the Order",
 		text: "Want a pane of your own? Applications for next year’s Order open once CodeQuantum is over.",

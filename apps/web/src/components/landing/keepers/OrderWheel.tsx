@@ -26,7 +26,7 @@ import {
 
 const COUNT = WHEEL_MEMBERS.length;
 const STEP = 360 / COUNT;
-// Tri Nguyen: Figma opens on Pip Rivera ("4 of 12").
+// Tri Nguyen: Figma opens on Pip Rivera (index 3).
 const START_INDEX = 3;
 // Tri Nguyen: A press that moves less than this is a tap (brings the pane to the front), more is a drag.
 const DRAG_THRESHOLD = 6;
@@ -67,8 +67,7 @@ export default function OrderWheel() {
 	}, []);
 
 	const geometry = wheelGeometry(width ?? 1020);
-	const featuredIndex = nearestIndex(rotation, COUNT);
-	const featured = WHEEL_MEMBERS[featuredIndex];
+	const featured = WHEEL_MEMBERS[nearestIndex(rotation, COUNT)];
 
 	const turn = (steps: number) =>
 		setRotation((current) => snapRotation(current, COUNT) + steps * STEP);
@@ -205,7 +204,7 @@ export default function OrderWheel() {
 					})}
 			</div>
 
-			{/* Tri Nguyen: Featured member between the ‹ › buttons, then the hint with the position count. */}
+			{/* Tri Nguyen: Featured member between the ‹ › buttons. */}
 			<div className="mx-auto mt-2 flex max-w-[620px] items-start justify-between gap-3 px-4 lg:mt-2.5 lg:justify-center lg:gap-16">
 				<WheelArrow
 					label={KEEPERS_COPY.prev}
@@ -235,13 +234,6 @@ export default function OrderWheel() {
 				/>
 			</div>
 
-			<p className="mt-5 px-5 text-center font-grenze text-[13px] italic text-cq-muted lg:text-[15px]">
-				<span className="lg:hidden">{KEEPERS_COPY.hintMobile}</span>
-				<span className="hidden lg:inline">
-					{KEEPERS_COPY.hintDesktop}
-				</span>{" "}
-				{KEEPERS_COPY.position(featuredIndex + 1, COUNT)}
-			</p>
 			{/* Tri Nguyen: Read out once the wheel settles, not on every frame of a drag. */}
 			<p className="sr-only" aria-live="polite">
 				{dragging

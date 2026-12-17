@@ -1,9 +1,7 @@
-import Reveal from "@/components/schedule/sky/Reveal";
 import ChapterHeading from "@/components/storybook/ChapterHeading";
 import NightStars, { Constellation } from "@/components/storybook/NightStars";
 import NightValley from "@/components/storybook/NightValley";
-import { ROUTES, SECTION_IDS } from "@/components/storybook/routes";
-import ScrollButton from "@/components/storybook/ScrollButton";
+import { SECTION_IDS } from "@/components/storybook/routes";
 import ShowAfter from "@/components/storybook/ShowAfter";
 import { ORDER_OPENS_AT } from "@/components/storybook/order";
 import { KEEPERS_COPY } from "./content";
@@ -15,8 +13,8 @@ import OrderWheel from "./keepers/OrderWheel";
 
 const HEADING_ID = "keepers-heading";
 
-// Tri Nguyen: Chapter V, Figma "Organizers · Keepers of the Cathedral" (desktop 183:332, mobile 184:336), now under the /organizers night sky instead of the cathedral.
-// The six lead windows, the turning Order wheel, a link to /organizers, and the locked "Join the Order" seat, which stays hidden until after the event.
+// Tri Nguyen: Chapter V, Figma "Organizers · Keepers of the Cathedral" (desktop 183:332, mobile 184:336), drawn under an inked night sky instead of the cathedral.
+// The six lead windows, the turning Order wheel, and the locked "Join the Order" seat, which stays hidden until after the event. /organizers redirects here (next.config.mjs).
 export default function KeepersSection() {
 	return (
 		<section
@@ -24,7 +22,7 @@ export default function KeepersSection() {
 			aria-labelledby={HEADING_ID}
 			className="relative overflow-x-clip bg-cq-parchment pb-24 pt-16 lg:overflow-x-visible lg:pb-[120px] lg:pt-[90px]"
 		>
-			{/* Tri Nguyen: The title and the lead windows sit under the same inked night sky as the /organizers Crown. The sky melts in from the parchment above and back out before the Order wheel, which stays on parchment.
+			{/* Tri Nguyen: The title and the lead windows sit under an inked night sky. The sky melts in from the parchment above and back out before the Order wheel, which stays on parchment.
 				No parchment glow behind the text, so the valley stays visible; the text on the sky is moonlit gold instead (night).
 				The fades are short and the sky runs past the plaques, so the gold text never sits on the light fade. */}
 			<div className="relative">
@@ -52,7 +50,6 @@ export default function KeepersSection() {
 				<ChapterHeading
 					id={HEADING_ID}
 					title={KEEPERS_COPY.title}
-					subtitle={KEEPERS_COPY.subtitle}
 					night
 				/>
 
@@ -73,12 +70,6 @@ export default function KeepersSection() {
 			<div className="mt-6 lg:mt-10">
 				<OrderWheel />
 			</div>
-
-			<Reveal className="relative z-10 mt-7 flex justify-center px-5 lg:mt-8">
-				<ScrollButton href={ROUTES.organizers} size="lg">
-					{KEEPERS_COPY.cta}
-				</ScrollButton>
-			</Reveal>
 
 			{/* Tri Nguyen: Hidden until ORDER_OPENS_AT (after the event). */}
 			<ShowAfter at={ORDER_OPENS_AT}>

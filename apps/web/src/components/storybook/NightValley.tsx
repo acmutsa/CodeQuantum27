@@ -11,7 +11,7 @@ const SIZES = "(min-width: 1024px) 100vw, 960px";
 const STAGE = "absolute inset-y-0 left-0 w-full lg:left-[20cqw] lg:w-[100cqw]";
 const MIRROR = "absolute inset-y-0 hidden w-[100cqw] -scale-x-100 lg:block";
 
-// Tri Nguyen: The inked night dusk valley, shared by the /organizers Crown and the landing Keepers so the night sky lives in one place.
+// Tri Nguyen: The inked night dusk valley, behind the landing Keepers chapter.
 // Desktop: the art is stage wide so the far hills and river both show, and mirrored copies fill the 20cqw past each side, which only shows when a short window shrinks the stage. Mirroring keeps the seams invisible.
 // Place the layer with className (it is absolute). fades span the full bleed so they have no side edges; children (stars, constellations) sit on the stage on top.
 export default function NightValley({

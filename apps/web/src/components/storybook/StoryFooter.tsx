@@ -1,9 +1,6 @@
 import c from "config";
 import Image from "next/image";
-import { cn } from "@/lib/utils/client/cn";
-import { NIGHT_ART, SHARED_ART } from "./assets";
-import CloudBank from "./CloudBank";
-import NightStars from "./NightStars";
+import { SHARED_ART } from "./assets";
 import { EXTERNAL_LINKS, ROUTES } from "./routes";
 import { POP } from "./pop";
 import SmartLink from "./SmartLink";
@@ -31,7 +28,7 @@ const LINK_GROUPS = [
 	},
 ] as const;
 
-// Tri Nguyen: The day finale has open sky at the top, so it fades in from the parchment.
+// Tri Nguyen: The finale has open sky at the top, so it fades in from the parchment.
 const FADE_IN = {
 	maskImage: "linear-gradient(to bottom, transparent, black 22%)",
 	WebkitMaskImage: "linear-gradient(to bottom, transparent, black 22%)",
@@ -44,23 +41,15 @@ const LINK_CLASS = `inline-block origin-left rounded-sm underline-offset-4 hover
 // Desktop: inside a Screen the footer is the closing page of the book. It fills the screen (--cq-screen-h from Screen), the castle strip keeps the same size it has at the end of /schedule, and the text is centered in the space above it.
 // Without a Screen (the var is unset) the min height falls back to auto, so it reads as a normal footer.
 // Phone: everything stacks in the middle, with the two link groups side by side.
-// Tri Nguyen: night keeps the parchment text area and swaps in the night castle, a few stars and a warm glow in the castle windows (no moon, the header already has one). Only /organizers uses it, the landing page keeps the day footer.
 // Tri Nguyen: landscape={false} drops the castle strip for a page that already ends on the castle: /schedule, where the magic road runs into its own finale castle right above the footer.
 export default function StoryFooter({
-	night = false,
 	landscape = true,
 }: {
-	night?: boolean;
 	landscape?: boolean;
 }) {
 	return (
 		<footer className="relative overflow-hidden bg-cq-parchment lg:flex lg:min-h-[var(--cq-screen-h,auto)] lg:flex-col lg:overflow-visible">
-			<div
-				className={cn(
-					"relative z-10 flex flex-col items-center gap-9 px-5 pb-6 pt-12 lg:flex-auto lg:justify-center lg:gap-12 lg:px-[120px] lg:pb-6 lg:pt-20",
-					night && "pb-12 lg:pb-[112px]",
-				)}
-			>
+			<div className="relative z-10 flex flex-col items-center gap-9 px-5 pb-6 pt-12 lg:flex-auto lg:justify-center lg:gap-12 lg:px-[120px] lg:pb-6 lg:pt-20">
 				<div className="flex w-full max-w-[1100px] flex-col items-center gap-9 lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-20 lg:gap-y-8">
 					<div className="flex items-center gap-3 lg:col-start-1 lg:row-start-1 lg:gap-5">
 						{/* Tri Nguyen: The crest is a square plum badge, so it stays square with no rounding. */}
@@ -132,57 +121,22 @@ export default function StoryFooter({
 				</div>
 			</div>
 
-			{/* Tri Nguyen: The castle strip is 411px tall on the 1440 stage, like the /schedule finale, and does not grow. On desktop the art reaches 20cqw past each side so it meets the window edges when the screen shrinks to fit a short window.
-			The night peaks and castle flag nearly touch the top of the art, so the night strip is not faded in: its own sky meets the parchment at a thin ink line. It is anchored to the top so a wide bleed trims foreground trees, not the peaks. */}
+			{/* Tri Nguyen: The castle strip is 411px tall on the 1440 stage, like the /schedule finale, and does not grow. On desktop the art reaches 20cqw past each side so it meets the window edges when the screen shrinks to fit a short window. */}
 			{landscape && (
 				<div className="relative aspect-[1440/411] min-h-[150px] w-full shrink-0 lg:min-h-0">
 					<div
 						aria-hidden
-						className={cn(
-							"absolute inset-0 lg:inset-x-[-20cqw]",
-							night && "border-t-2 border-cq-ink",
-						)}
+						className="absolute inset-0 lg:inset-x-[-20cqw]"
 					>
 						<Image
-							src={night ? NIGHT_ART.finale : SHARED_ART.finale}
+							src={SHARED_ART.finale}
 							alt=""
 							fill
 							sizes="100vw"
-							className={cn(
-								"object-cover",
-								night ? "object-top" : "object-bottom",
-							)}
-							style={night ? undefined : FADE_IN}
+							className="object-cover object-bottom"
+							style={FADE_IN}
 						/>
-						{night && (
-							<>
-								{/* Tri Nguyen: Soft gold light over the castle windows (the castle sits about 57% across the desktop strip). */}
-								<div className="absolute left-[57%] top-[46%] h-[44%] w-[34%] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(246,200,92,0.45),rgba(246,200,92,0.18)_55%,rgba(246,200,92,0))]" />
-								{/* Tri Nguyen: Stars stay in the sky band of the strip, above the castle line and well clear of the footer text. */}
-								<NightStars
-									count={8}
-									seed={7}
-									maxSize={22}
-									className="inset-x-[20cqw] top-[24%] hidden h-[30%] lg:block"
-								/>
-								<NightStars
-									count={5}
-									seed={7}
-									maxSize={16}
-									phoneShare={1}
-									className="inset-x-0 top-[26%] h-[26%] lg:hidden"
-								/>
-							</>
-						)}
 					</div>
-					{/* Tri Nguyen: Night only: a dark cloud band floating on the strip's inked top edge. Moving it down 53% puts the edge at 47% of the band, just inside its solid part (as high as it can go, to lift the lower clouds off the castle flag), so no inked line shows between the clouds; the band rises into the room the text area leaves (pb-12, lg:pb-[112px]).
-				Desktop: the band slides 60cqw right so the shallow dip where two mirrored copies meet lands over the castle (about 58cqw), keeping the flag clear of the lower clouds. */}
-					{night && (
-						<CloudBank
-							night
-							className="bottom-full translate-y-[53%] lg:translate-x-[60cqw] lg:translate-y-[53%]"
-						/>
-					)}
 				</div>
 			)}
 		</footer>

@@ -2,15 +2,14 @@
 
 import { useEffect } from "react";
 
-// Tri Nguyen: Turns on one-screen-at-a-time snapping (html.cq-snap in globals.css) while this page is open, and off again when you navigate away, so /schedule and /register keep normal scrolling.
-// snap={false} (/organizers, one continuous page) skips the snapping and only keeps the re-align below.
+// Tri Nguyen: Turns on one-screen-at-a-time snapping (html.cq-snap in globals.css) while the landing page is open, and off again when you navigate away, so /schedule and /register keep normal scrolling.
 // It also re-aligns a #hash link (like /#faq) once every Screen has set its exact zoom: the browser jumps to the anchor before that, and the screens above can still change height.
-// Snapping pages (the landing page) never keep a #hash: links scroll to their section with the address left at /, and a refresh always starts back at the hero (see keepAddressClean).
-export default function SnapSwitch({ snap }: { snap: boolean }) {
+// The landing page never keeps a #hash: links scroll to their section with the address left at /, and a refresh always starts back at the hero (see keepAddressClean).
+export default function SnapSwitch() {
 	useEffect(() => {
 		const html = document.documentElement;
-		if (snap) html.classList.add("cq-snap");
-		const release = snap ? keepAddressClean() : undefined;
+		html.classList.add("cq-snap");
+		const release = keepAddressClean();
 
 		// Tri Nguyen: Two frames: Screen effects run, then their new zoom is laid out.
 		let frame = requestAnimationFrame(() => {
@@ -23,16 +22,16 @@ export default function SnapSwitch({ snap }: { snap: boolean }) {
 						behavior: "instant",
 					});
 				// Tri Nguyen: Arrived from another page through /#faq: now that we are there, drop the hash so a refresh goes to the top.
-				if (snap && location.hash) setHash("");
+				if (location.hash) setHash("");
 			});
 		});
 
 		return () => {
 			cancelAnimationFrame(frame);
-			release?.();
+			release();
 			html.classList.remove("cq-snap");
 		};
-	}, [snap]);
+	}, []);
 
 	return null;
 }

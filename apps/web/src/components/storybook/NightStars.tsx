@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils/client/cn";
 import { placeSkyStars, sparklePointsAttr } from "./sparkle-math";
 
-// Tri Nguyen: Night sky pieces for /organizers (Figma "Ultimate" mockup): hand-inked gold stars, a constellation, and the crescent moon. All decorative.
+// Tri Nguyen: Night sky pieces for the landing Keepers chapter (Figma "Ultimate" mockup): hand-inked gold stars and a constellation. All decorative.
 const INK = "#5A3A22";
 const GLOW = "[filter:drop-shadow(0_0_4px_rgba(242,199,92,0.75))]";
 const OUTER = sparklePointsAttr(8);
@@ -54,8 +54,6 @@ type NightStarsProps = {
 	count: number;
 	seed: number;
 	className?: string;
-	// Tri Nguyen: Night is bright over the dark sky, day is softer over parchment.
-	tone?: "night" | "day";
 	// Tri Nguyen: Share of the width kept empty in the middle (for titles), 0 to 1.
 	clear?: number;
 	// Tri Nguyen: Biggest star in px, lower it for narrow layers so no star pokes out.
@@ -69,7 +67,6 @@ export default function NightStars({
 	count,
 	seed,
 	className,
-	tone = "night",
 	clear = 0,
 	maxSize = 34,
 	phoneShare = 0.6,
@@ -88,7 +85,7 @@ export default function NightStars({
 			aria-hidden
 			className={cn(
 				"pointer-events-none absolute",
-				tone === "night" ? "opacity-95" : "opacity-[0.55]",
+				"opacity-95",
 				className,
 			)}
 		>
@@ -170,29 +167,6 @@ export function Constellation({
 			{CONSTELLATION.map(([x, y], i) => (
 				<InkStar key={i} x={x} y={y} size={i % 2 ? 10 : 14} />
 			))}
-		</svg>
-	);
-}
-
-// Tri Nguyen: Gold crescent moon with an ink outline and a soft gold glow. Size and place it with className.
-export function Moon({ className }: { className?: string }) {
-	return (
-		<svg
-			aria-hidden
-			viewBox="0 0 64 64"
-			className={cn(
-				"pointer-events-none absolute [filter:drop-shadow(0_0_14px_rgba(241,213,138,0.7))]",
-				className,
-			)}
-		>
-			<path
-				d="M40 7.3A26 26 0 1 0 55.6 43A21 21 0 0 1 40 7.3Z"
-				fill="#F1D58A"
-				stroke={INK}
-				strokeWidth={1.5}
-				strokeLinejoin="round"
-				vectorEffect="non-scaling-stroke"
-			/>
 		</svg>
 	);
 }

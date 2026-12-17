@@ -143,8 +143,6 @@ const discordVerificationStatus = [
 const publicRoutes = [
 	"/",
 	/^\/schedule(\/.*)?$/,
-	// Tri Nguyen: "Meet the whole order" page, open to everyone like the landing page.
-	"/organizers",
 	/^\/@/,
 	/^\/user\//,
 	"/404",

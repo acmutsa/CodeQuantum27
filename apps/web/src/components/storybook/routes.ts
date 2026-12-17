@@ -5,7 +5,6 @@ export const ROUTES = {
 	home: "/",
 	register: "/register",
 	schedule: "/schedule",
-	organizers: "/organizers",
 	// Tri Nguyen: Hacker Pass tabs (app/pass/(tabs)). Sign-in only: none of these are in publicRoutes.
 	pass: "/pass",
 	passQuests: "/pass/quests",

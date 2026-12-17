@@ -8,14 +8,13 @@ import Link from "next/link";
 import { RSVP_COPY } from "@/components/pass/content";
 import { PassIcon } from "@/components/pass/icons";
 import { ROUTES } from "./routes";
-import type { NavLink, NavTone } from "./StoryNav";
+import type { NavLink } from "./StoryNav";
 import ScrollButton from "./ScrollButton";
 import SmartLink from "./SmartLink";
 
 type StoryNavMenuProps = {
 	links: NavLink[];
 	cta: NavLink;
-	tone: NavTone;
 	card?: MenuCard | null;
 };
 
@@ -33,29 +32,10 @@ export type MenuCard = {
 	passLink: boolean;
 };
 
-// Tri Nguyen: Button and panel colors follow the bar (night only on /organizers).
-const TONES = {
-	day: {
-		button: "border-[#D9C49A] bg-[#FBF1DC]",
-		panel: "border-[#D9C49A] bg-cq-parchment",
-		bars: "bg-cq-plum",
-		link: "text-cq-ink hover:bg-cq-sand",
-		note: "text-cq-muted",
-	},
-	night: {
-		button: "border-cq-gold/40 bg-cq-ink",
-		panel: "border-cq-gold/40 bg-cq-ink",
-		bars: "bg-cq-moon",
-		link: "text-cq-parchment hover:bg-cq-parchment/10",
-		note: "text-cq-parchment/75",
-	},
-} satisfies Record<NavTone, Record<string, string>>;
-
-// Tri Nguyen: Phone menu (Figma mobile nav hamburger). Opens a panel under the bar, in the bar's tone.
+// Tri Nguyen: Phone menu (Figma mobile nav hamburger). Opens a panel under the bar, on the parchment, like the bar.
 // It closes on Escape, on any link tap, and whenever the route changes so it never stays open on the next page.
 // Tapping the button only opens the menu; hackers leave the pass by tapping a regular link. Registered hackers also get the class card and Sign out.
-export default function StoryNavMenu({ links, cta, tone, card }: StoryNavMenuProps) {
-	const colors = TONES[tone];
+export default function StoryNavMenu({ links, cta, card }: StoryNavMenuProps) {
 	const [isOpen, setIsOpen] = useState(false);
 	const panelId = useId();
 	const pathname = usePathname();
@@ -79,13 +59,13 @@ export default function StoryNavMenu({ links, cta, tone, card }: StoryNavMenuPro
 				aria-controls={panelId}
 				aria-label={isOpen ? "Close menu" : "Open menu"}
 				onClick={() => setIsOpen((open) => !open)}
-				className={`flex size-11 flex-col items-center justify-center gap-[5px] rounded-xl border shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold ${colors.button}`}
+				className="flex size-11 flex-col items-center justify-center gap-[5px] rounded-xl border border-[#D9C49A] bg-[#FBF1DC] shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold"
 			>
 				{[0, 1, 2].map((bar) => (
 					<span
 						key={bar}
 						aria-hidden
-						className={`h-[2.5px] w-5 rounded-full transition-transform duration-200 ${colors.bars}`}
+						className="h-[2.5px] w-5 rounded-full bg-cq-plum transition-transform duration-200"
 						style={
 							isOpen
 								? {
@@ -104,7 +84,7 @@ export default function StoryNavMenu({ links, cta, tone, card }: StoryNavMenuPro
 				id={panelId}
 				aria-label="Main"
 				hidden={!isOpen}
-				className={`absolute inset-x-3 top-full mt-2 rounded-2xl border p-4 shadow-lg motion-safe:animate-cq-rise ${colors.panel}`}
+				className="absolute inset-x-3 top-full mt-2 rounded-2xl border border-[#D9C49A] bg-cq-parchment p-4 shadow-lg motion-safe:animate-cq-rise"
 			>
 				{card && (
 					<div className="mb-3 flex flex-col gap-3 rounded-[14px] border-[1.5px] border-cq-gold bg-cq-ink p-3.5">
@@ -158,9 +138,14 @@ export default function StoryNavMenu({ links, cta, tone, card }: StoryNavMenuPro
 								onClick={() => setIsOpen(false)}
 								className="flex items-center gap-3 rounded-[10px] bg-[#FFFCF4]/10 px-3.5 py-3 text-[#FFFCF4] hover:bg-[#FFFCF4]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold"
 							>
-								<PassIcon name={item.icon} className="size-5 text-cq-gold" />
+								<PassIcon
+									name={item.icon}
+									className="size-5 text-cq-gold"
+								/>
 								<span className="flex-1">
-									<span className="block font-bold">{item.label}</span>
+									<span className="block font-bold">
+										{item.label}
+									</span>
 									<span className="block text-[13px] text-cq-parchment/75">
 										{item.note}
 									</span>
@@ -175,7 +160,7 @@ export default function StoryNavMenu({ links, cta, tone, card }: StoryNavMenuPro
 						<li key={link.label} onClick={() => setIsOpen(false)}>
 							<SmartLink
 								href={link.href}
-								className={`block rounded-lg px-3 py-3 font-grenze text-lg font-medium ${colors.link}`}
+								className="block rounded-lg px-3 py-3 font-grenze text-lg font-medium text-cq-ink hover:bg-cq-sand"
 							>
 								{link.label}
 							</SmartLink>
@@ -189,7 +174,7 @@ export default function StoryNavMenu({ links, cta, tone, card }: StoryNavMenuPro
 					<ScrollButton href={cta.href}>{cta.label}</ScrollButton>
 				</div>
 				{card?.locked && (
-					<p className={`mt-2 text-center text-sm ${colors.note}`}>
+					<p className="mt-2 text-center text-sm text-cq-muted">
 						{RSVP_COPY.menuLocked}
 					</p>
 				)}
@@ -197,7 +182,7 @@ export default function StoryNavMenu({ links, cta, tone, card }: StoryNavMenuPro
 					<SignOutButton redirectUrl={ROUTES.home}>
 						<button
 							type="button"
-							className={`mx-auto mt-3 block rounded-lg px-3 py-2 text-sm font-semibold ${colors.link}`}
+							className="mx-auto mt-3 block rounded-lg px-3 py-2 text-sm font-semibold text-cq-ink hover:bg-cq-sand"
 						>
 							Sign out
 						</button>

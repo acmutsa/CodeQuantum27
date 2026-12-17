@@ -1,7 +1,7 @@
 import { FINALE_LANDSCAPE, HERO_ART } from "@/components/schedule/sky/assets";
 import type { Glass } from "./order";
 
-// Tri Nguyen: Every image the storybook landing (/) and organizers (/organizers) pages use. Swapping art is a one line change here.
+// Tri Nguyen: Every image the storybook landing page (/) uses. Swapping art is a one line change here.
 // Tri Nguyen: New art lives in /public/img/landing as WebP exported from the Figma file "CodeQuantum 27 – Schedule". Shared art (castle, cloud bank, finale) is reused from the schedule page.
 const ART_DIR = "/img/landing";
 
@@ -109,15 +109,9 @@ export const PORTRAIT_ART = {
 	},
 } as const;
 
-// Tri Nguyen: Night recolors of the day art (darker, cooler, plum) made to match the Figma "Ultimate" mockup for /organizers.
-// castle-night-v2 has only its sky shifted to the Crown valley sky tone so the header does not read as a separate box. The new name skips cached copies of the old file.
+// Tri Nguyen: Night recolor of the day dusk valley (darker, cooler, plum), made to match the Figma "Ultimate" mockup. It is the sky behind the landing Keepers chapter.
 export const NIGHT_ART = {
-	castle: `${ART_DIR}/castle-night-v2.webp`,
 	duskValley: `${ART_DIR}/dusk-valley-night.webp`,
-	finale: `${ART_DIR}/finale-night.webp`,
-	// Tri Nguyen: Whole round clouds from the landing page (drift-cloud-1/2, journey-cloud-1/2/3) in two staggered rows, night tinted, 2400x300. Round on every edge, solid between 45% and 67% of its height.
-	// The end clouds are centered on the strip ends so CloudBank's mirrored copies complete them. CloudBank night draws it over the /organizers seams.
-	cloudBank: `${ART_DIR}/cloud-round-night.webp`,
 } as const;
 
 // Tri Nguyen: The four hero clouds. Apply, Mentor, and Volunteer have their lettering painted in. Judges has its curved lettering rendered from Figma into the same image, with a capital uncial G so it reads clearly.
@@ -161,11 +155,4 @@ export const TRACK_ICON_ART = {
 	game: `${ART_DIR}/track-game.webp`,
 	health: `${ART_DIR}/track-health.webp`,
 	squire: `${ART_DIR}/track-squire.webp`,
-} as const;
-
-export const GUILD_BANNER_ART = {
-	tech: `${ART_DIR}/banner-tech.webp`,
-	design: `${ART_DIR}/banner-design.webp`,
-	prFinance: `${ART_DIR}/banner-pr-finance.webp`,
-	logistics: `${ART_DIR}/banner-logistics.webp`,
 } as const;

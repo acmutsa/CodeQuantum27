@@ -1,11 +1,9 @@
-// Tri Nguyen: The organizers ("the Order"), shared by the landing page section and the /organizers page.
+// Tri Nguyen: The organizers ("the Order"), used by the landing Keepers section.
 // Every name, role, and LinkedIn handle below is a PLACEHOLDER copied from Figma. Replace them with the real team before launch.
 // Photos: drop a square or portrait image in /public/img/organizers and set `photo` to its path (for example "/img/organizers/avery-lin.webp"). While `photo` is null a stained glass placeholder is shown.
 
-// Tri Nguyen: When the "join the Order" calls appear (landing Keepers "Join the Order" and the /organizers "Take a seat in the Order"): 9:30 PM Central on event day. Both are wrapped in ShowAfter.
+// Tri Nguyen: When the "join the Order" calls appear (landing Keepers "Join the Order"): 9:30 PM Central on event day. It is wrapped in ShowAfter.
 export const ORDER_OPENS_AT = "2027-02-20T21:30:00-06:00";
-
-export type GuildId = "tech" | "design" | "prFinance" | "logistics";
 
 // Tri Nguyen: Glass colors from Figma. "crown" is the plum of the directors' windows.
 export const GLASS_COLORS = {
@@ -30,10 +28,7 @@ export type Organizer = {
 };
 
 export type Guild = {
-	id: GuildId;
 	label: string;
-	name: string;
-	blurb: string;
 	lead: Organizer;
 	members: Organizer[];
 };
@@ -56,25 +51,16 @@ const person = (
 	photo: null,
 });
 
-// Tri Nguyen: Tier I on the organizers page. `title` is the storybook title shown above the name.
+// Tri Nguyen: The two directors, shown in the middle of the landing windows.
 export const DIRECTORS = [
-	{
-		title: "High Wizard",
-		...person("Avery Lin", "Director", "crown", "averylin"),
-	},
-	{
-		title: "Grand Steward",
-		...person("Rowan Hale", "Co-Director", "gold", "rowanhale"),
-	},
+	person("Avery Lin", "Director", "crown", "averylin"),
+	person("Rowan Hale", "Co-Director", "gold", "rowanhale"),
 ];
 
-// Tri Nguyen: Tier II. Exactly four guilds: Tech, Design & Media, PR & Finance, Logistics.
+// Tri Nguyen: Exactly four guilds: Tech, Design & Media, PR & Finance, Logistics.
 export const GUILDS: Guild[] = [
 	{
-		id: "tech",
 		label: "Tech",
-		name: "The Artificers",
-		blurb: "Build the site, the hacker pass, check-in and the judging tools.",
 		lead: person("Sage Moreno", "Tech Lead", "tech", "sagemoreno"),
 		members: [
 			person("Finn Gallagher", "Backend", "tech"),
@@ -83,10 +69,7 @@ export const GUILDS: Guild[] = [
 		],
 	},
 	{
-		id: "design",
 		label: "Design & Media",
-		name: "The Illuminators",
-		blurb: "Draw the art, design every page, and capture the day in photo and video.",
 		lead: person(
 			"Jules Okafor",
 			"Design & Media Lead",
@@ -100,10 +83,7 @@ export const GUILDS: Guild[] = [
 		],
 	},
 	{
-		id: "prFinance",
 		label: "PR & Finance",
-		name: "The Heralds",
-		blurb: "Bring in sponsors, keep the treasury, and spread the word.",
 		lead: person(
 			"Mei Tanaka",
 			"PR & Finance Lead",
@@ -118,10 +98,7 @@ export const GUILDS: Guild[] = [
 		],
 	},
 	{
-		id: "logistics",
 		label: "Logistics",
-		name: "The Quartermasters",
-		blurb: "Venue, food, swag, safety and the schedule of the day.",
 		lead: person("Nia Brooks", "Logistics Lead", "logistics", "niabrooks"),
 		members: [
 			person("Kai Nakoa", "Venue", "logistics"),

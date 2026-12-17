@@ -17,6 +17,8 @@ const nextConfig = {
 			{ source: "/rsvp", destination: "/pass?rsvp=1", permanent: false },
 			// Tri Nguyen: The Keeper's Hall moved to /admin (app/admin). :path* also matches bare /hall.
 			{ source: "/hall/:path*", destination: "/admin", permanent: false },
+			// Tri Nguyen: The /organizers page is gone; old shared links land on the landing Organizers section (SECTION_IDS.keepers in components/storybook/routes.ts).
+			{ source: "/organizers", destination: "/#keepers", permanent: false },
 		];
 	},
 	images: {
