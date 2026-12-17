@@ -20,8 +20,8 @@ const PEAKS = {
 	b: `${ART_DIR}/peaks-b-v2.webp`,
 } as const;
 
-// Tri Nguyen: The footer castle landscape (schedule finale and landing StoryFooter): the original drawing, denoised and recolored onto the site palette (lavender mountains and water toward cq-night, foliage to the design sage, plaster to parchment). v2 so no cached copy of the old file lingers.
-export const FINALE_LANDSCAPE = `${ART_DIR}/finale-landscape-v2.webp`;
+// Tri Nguyen: The footer castle landscape (schedule finale and landing StoryFooter): the original drawing, denoised, then color matched to the hero backdrop (HERO_BACKDROP) family by family in Lab: warm peach paper, lavender lake and mountains, olive sage trees. v3 so no cached copy of an older file lingers.
+export const FINALE_LANDSCAPE = `${ART_DIR}/finale-landscape-v3.webp`;
 
 // Tri Nguyen: Cloud art behind one event card. x, y, width, height are pixels inside the 560 x 246 card (CARD_WIDTH x CARD_HEIGHT).
 export type CloudVariant = {

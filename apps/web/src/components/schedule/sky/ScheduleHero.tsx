@@ -32,10 +32,10 @@ export default function ScheduleHero() {
 					className="object-cover object-[center_75%]"
 				/>
 			</div>
-			{/* Tri Nguyen: Light parchment fade toward the cloud bank; the backdrop is calm enough that the title needs no heavier wash. */}
+			{/* Tri Nguyen: Parchment wash like the landing hero (a quarter parchment over the art), a little stronger toward the cloud bank. */}
 			<div
 				aria-hidden
-				className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-cq-parchment/40"
+				className="absolute inset-0 bg-gradient-to-b from-cq-parchment/25 via-cq-parchment/25 to-cq-parchment/45"
 			/>
 
 			{/* Tri Nguyen: The schedule's own dragon (same PageDragon as the landing page): it flies in from the right once and hovers right of the title, lantern lighting the way. */}
@@ -46,10 +46,10 @@ export default function ScheduleHero() {
 				className="right-[10%] top-[40px] z-20 hidden aspect-[427/304] w-[20%] max-w-[300px] md:block"
 			/>
 
-			{/* Tri Nguyen: Soft glow behind the title, same radial fade as Figma. */}
+			{/* Tri Nguyen: Soft glow behind the title, the same strength and width as the landing hero glow. */}
 			<div
 				aria-hidden
-				className="absolute left-1/2 top-[110px] h-[250px] w-[660px] max-w-full -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(246,236,214,0.75),rgba(246,236,214,0))]"
+				className="absolute left-1/2 top-[80px] h-[300px] w-[920px] max-w-full -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(246,236,214,0.85),rgba(246,236,214,0))]"
 			/>
 
 			<div className="relative z-10 flex flex-col items-center gap-3 px-4 pt-[100px] text-center lg:pt-[120px]">
