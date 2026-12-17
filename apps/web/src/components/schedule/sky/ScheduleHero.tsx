@@ -1,9 +1,10 @@
 import Image from "next/image";
 import PageDragon from "@/components/landing/PageDragon";
+import { HERO_BACKDROP } from "@/components/storybook/assets";
 import { HERO_ART } from "./assets";
 import { SCHEDULE_COPY } from "./content";
 
-// Tri Nguyen: Top of the page. Castle art, the lantern dragon, the title copy, and the cloud bank that blends into the schedule.
+// Tri Nguyen: Top of the page. The landing hero's storybook backdrop (HERO_BACKDROP), the lantern dragon, the title copy, and the cloud bank that blends into the schedule.
 // Tri Nguyen: Keep every z-index at z-20 or below so the nav and its MLH badge (z-40) always stay on top.
 export default function ScheduleHero() {
 	return (
@@ -11,7 +12,7 @@ export default function ScheduleHero() {
 			aria-labelledby="schedule-title"
 			className="relative h-[380px] lg:h-[440px]"
 		>
-			{/* Tri Nguyen: The art fades out at the bottom so its edge never shows as a hard line between the cloud puffs. */}
+			{/* Tri Nguyen: The art fades out at the bottom so its edge never shows as a hard line between the cloud puffs. object-[center_75%] keeps the lake and castle above the cloud bank on wide windows. */}
 			<div
 				aria-hidden
 				className="absolute inset-0"
@@ -23,18 +24,18 @@ export default function ScheduleHero() {
 				}}
 			>
 				<Image
-					src={HERO_ART.castle}
+					src={HERO_BACKDROP}
 					alt=""
 					fill
 					priority
 					sizes="100vw"
-					className="object-cover"
+					className="object-cover object-[center_75%]"
 				/>
 			</div>
-			{/* Tri Nguyen: Parchment fade so the copy stays readable on top of the busy art. */}
+			{/* Tri Nguyen: Light parchment fade toward the cloud bank; the backdrop is calm enough that the title needs no heavier wash. */}
 			<div
 				aria-hidden
-				className="absolute inset-0 bg-gradient-to-b from-cq-parchment/5 via-cq-parchment/20 to-cq-parchment/55"
+				className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-cq-parchment/40"
 			/>
 
 			{/* Tri Nguyen: The schedule's own dragon (same PageDragon as the landing page): it flies in from the right once and hovers right of the title, lantern lighting the way. */}

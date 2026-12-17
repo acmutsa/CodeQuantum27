@@ -34,7 +34,7 @@ export const STORY_DRAGON = {
 } as const;
 
 // Tri Nguyen: Landing hero backdrop behind the CodeQuantum title (landing/HeroSection.tsx), 1774 x 887. Drawn with ChatGPT from the site's own art: a simple storybook scene in parchment, lavender, sage and plum, with an empty sky and lake in the middle for the title, countdown and Apply cloud, and the castle off to the right.
-// /schedule and /register still use the older sepia castle (SHARED_ART.castle).
+// The /schedule hero uses it too; /register still uses the older sepia castle (SHARED_ART.castle).
 export const HERO_BACKDROP = `${ART_DIR}/hero-backdrop.webp`;
 
 export const SCENERY_ART = {
