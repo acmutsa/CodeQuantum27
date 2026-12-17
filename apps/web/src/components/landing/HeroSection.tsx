@@ -59,11 +59,12 @@ export default function HeroSection() {
 			aria-labelledby="hero-title"
 			className="relative overflow-x-clip lg:overflow-x-visible"
 		>
-			{/* Tri Nguyen: Figma draws the castle from the very top of the frame, under the nav, so it is pulled up by the nav height and clipped. Phones keep it 1040px wide and centered like Figma.
-			The art itself fades out at the bottom (mask), so it melts into the parchment on any screen width instead of ending in a hard line. On desktop its sides fade too, so a stage narrower than the window shows no hard edge. */}
+			{/* Tri Nguyen: The backdrop starts at the very top of the frame, under the nav, so it is pulled up by the nav height and clipped. Phones keep it 1040px wide and centered like Figma.
+			On desktop it is widened by the stage gutter (--cq-gutter, set by Screen) on both sides, so it reaches the window edges even when the 1440 stage is narrower than the window. object-[center_70%] keeps the lake and castle in view as wider windows crop more of the sky.
+			The art fades out at the bottom (mask), so it melts into the parchment instead of ending in a hard line. */}
 			<div
 				aria-hidden
-				className="absolute left-1/2 top-[-60px] h-[460px] w-[max(100%,1040px)] -translate-x-1/2 overflow-hidden lg:top-[-72px] lg:h-[640px] lg:w-full"
+				className="absolute left-1/2 top-[-60px] h-[460px] w-[max(100%,1040px)] -translate-x-1/2 overflow-hidden lg:top-[-72px] lg:h-[640px] lg:w-[calc(100%+var(--cq-gutter)*2)]"
 				style={fadeOut("55%")}
 			>
 				<Image
@@ -72,9 +73,9 @@ export default function HeroSection() {
 					fill
 					priority
 					sizes="(min-width: 1024px) 100vw, 1040px"
-					className="object-cover"
+					className="object-cover object-[center_70%]"
 				/>
-				<div className="absolute inset-0 bg-cq-parchment/25 lg:bg-[linear-gradient(to_right,theme(colors.cq.parchment),transparent_6%,transparent_94%,theme(colors.cq.parchment))]" />
+				<div className="absolute inset-0 bg-cq-parchment/25 lg:bg-transparent" />
 			</div>
 			{/* Tri Nguyen: Soft glow behind the title, same radial fade as Figma. */}
 			<div
