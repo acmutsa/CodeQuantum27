@@ -115,7 +115,7 @@ export const GUILDS: Guild[] = [
 	},
 ];
 
-// Tri Nguyen: Landing page windows, left to right: Tech and Design leads, the two directors in the middle (bigger), then the PR & Finance and Logistics leads.
+// Tri Nguyen: Landing page windows, left to right: Tech and Design leads, the two directors in the middle, then the PR & Finance and Logistics leads.
 export const LANDING_WINDOWS = [
 	...GUILDS[0].leads,
 	...GUILDS[1].leads,

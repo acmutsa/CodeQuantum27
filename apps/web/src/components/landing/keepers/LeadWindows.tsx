@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils/client/cn";
 
 const DIRECTOR_IDS = new Set(DIRECTORS.map((director) => director.id));
 
-// Tri Nguyen: The seven stained glass windows (LANDING_WINDOWS). Desktop: one row (leads, the two bigger directors in the middle, leads).
+// Tri Nguyen: The seven stained glass windows (LANDING_WINDOWS). Desktop: one row (leads, the two directors in the middle, leads), all the same size.
 // Phones: directors on top (CSS order moves them first), then the five leads two per row, the last one centered on its own row.
 export default function LeadWindows() {
 	return (
@@ -26,10 +26,7 @@ export default function LeadWindows() {
 						)}
 					>
 						<Reveal delayMs={index * 80}>
-							<LeadWindow
-								person={person}
-								isDirector={isDirector}
-							/>
+							<LeadWindow person={person} />
 						</Reveal>
 					</li>
 				);
@@ -38,30 +35,20 @@ export default function LeadWindows() {
 	);
 }
 
-// Tri Nguyen: Portrait is drawn at its Figma desktop width (196 or 156) and scaled with --s, so the frame stays crisp and every breakpoint is one CSS variable.
-// Phones: 140 and 118 wide. Desktop: Figma size, since the 1440 stage has room for all seven.
-function LeadWindow({
-	person,
-	isDirector,
-}: {
-	person: Organizer;
-	isDirector: boolean;
-}) {
-	const width = isDirector ? 196 : 156;
-	const height = Math.round((width * 312) / 196);
+// Tri Nguyen: Every window, directors included, is drawn at the Figma lead size so the row reads as one even set. Figma draws the window 196 x 312; leads use it 156 wide.
+const WINDOW_WIDTH = 156;
+const WINDOW_HEIGHT = Math.round((WINDOW_WIDTH * 312) / 196);
 
+// Tri Nguyen: Portrait is drawn at WINDOW_WIDTH and scaled with --s, so the frame stays crisp and every breakpoint is one CSS variable.
+// Phones: 118 wide. Desktop: full size, since the 1440 stage has room for all seven.
+function LeadWindow({ person }: { person: Organizer }) {
 	return (
 		<figure className="flex flex-col items-center">
 			<div
-				className={cn(
-					"relative",
-					isDirector
-						? "[--s:0.714] lg:[--s:1]"
-						: "[--s:0.756] lg:[--s:1]",
-				)}
+				className="relative [--s:0.756] lg:[--s:1]"
 				style={{
-					width: `calc(${width}px * var(--s))`,
-					height: `calc(${height}px * var(--s))`,
+					width: `calc(${WINDOW_WIDTH}px * var(--s))`,
+					height: `calc(${WINDOW_HEIGHT}px * var(--s))`,
 				}}
 			>
 				<div
@@ -73,7 +60,7 @@ function LeadWindow({
 						photo={person.photo}
 						glass={person.glass}
 						shape="window"
-						size={width}
+						size={WINDOW_WIDTH}
 					/>
 				</div>
 			</div>
