@@ -1,4 +1,5 @@
 import { FINALE_LANDSCAPE, HERO_ART } from "@/components/schedule/sky/assets";
+import type { Glass } from "./order";
 
 // Tri Nguyen: Every image the storybook landing (/) and organizers (/organizers) pages use. Swapping art is a one line change here.
 // Tri Nguyen: New art lives in /public/img/landing as WebP exported from the Figma file "CodeQuantum 27 – Schedule". Shared art (castle, cloud bank, finale) is reused from the schedule page.
@@ -75,6 +76,36 @@ export const SPONSOR_FRAMES = {
 		width: 720,
 		height: 451,
 		open: [8.1, 16.1, 83.7, 68.8],
+	},
+} as const;
+
+// Tri Nguyen: Organizer portrait frames (storybook/Portrait.tsx): the lead windows' castle window and the Order wheel's round rose window, drawn with ChatGPT in the site's ink style (Figma "Keepers · concept: storybook stained glass windows + rose window panes").
+// One file per glass color. open is the empty middle as % of the art (left, top, width, height), so the photo can sit right behind it. Remeasure it if the art is redrawn.
+const portraitArt = (shape: "window" | "pane") => {
+	const glass = (color: string) =>
+		`${ART_DIR}/keepers/${shape}-${color}.webp`;
+	return {
+		crown: glass("purple"),
+		gold: glass("gold"),
+		tech: glass("blue"),
+		design: glass("green"),
+		prFinance: glass("purple"),
+		logistics: glass("gold"),
+	} satisfies Record<Glass, string>;
+};
+
+export const PORTRAIT_ART = {
+	window: {
+		src: portraitArt("window"),
+		width: 480,
+		height: 713,
+		open: [18.2, 16.7, 61.8, 68.5],
+	},
+	pane: {
+		src: portraitArt("pane"),
+		width: 360,
+		height: 376,
+		open: [16.7, 20.6, 65.8, 62.1],
 	},
 } as const;
 
