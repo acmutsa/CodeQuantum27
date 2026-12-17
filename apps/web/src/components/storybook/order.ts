@@ -1,6 +1,7 @@
 // Tri Nguyen: The organizers ("the Order"), used by the landing Keepers section.
-// Every name, role, and LinkedIn handle below is a PLACEHOLDER copied from Figma. Replace them with the real team before launch.
-// Photos: drop a square or portrait image in /public/img/organizers and set `photo` to its path (for example "/img/organizers/avery-lin.webp"). While `photo` is null a stained glass placeholder is shown.
+// Names, teams and headshots come from the team's "CodeQuantum 2027 Photoshoot" Google Drive folder (one folder per team, one per person, "<First> Headshot.jpg").
+// Photos live in /public/img/organizers/<id>.webp: 560px square WebP crops around the face with all metadata stripped. Add a new person by dropping their photo there under their id.
+// LinkedIn handles and members' individual roles are not in the Drive folder yet. Fill them in here when the team sends them; null hides the LinkedIn coin.
 
 // Tri Nguyen: When the "join the Order" calls appear (landing Keepers "Join the Order"): 9:30 PM Central on event day. It is wrapped in ShowAfter.
 export const ORDER_OPENS_AT = "2027-02-20T21:30:00-06:00";
@@ -24,12 +25,13 @@ export type Organizer = {
 	glass: Glass;
 	// Tri Nguyen: Only the LinkedIn handle (the part after linkedin.com/in/). The full URL is built by linkedInUrl().
 	linkedIn: string | null;
+	// Tri Nguyen: null shows the stained glass silhouette (Portrait), for someone whose headshot is not in yet.
 	photo: string | null;
 };
 
 export type Guild = {
 	label: string;
-	lead: Organizer;
+	leads: Organizer[];
 	members: Organizer[];
 };
 
@@ -37,84 +39,89 @@ export function linkedInUrl(handle: string) {
 	return `https://www.linkedin.com/in/${encodeURIComponent(handle)}`;
 }
 
+// Tri Nguyen: id is the name as a slug ("Tri Nguyen" -> "tri-nguyen") and also the photo's file name.
 const person = (
 	name: string,
 	role: string,
 	glass: Glass,
 	linkedIn: string | null = null,
-): Organizer => ({
-	id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-	name,
-	role,
-	glass,
-	linkedIn,
-	photo: null,
-});
+): Organizer => {
+	const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+	return {
+		id,
+		name,
+		role,
+		glass,
+		linkedIn,
+		photo: `/img/organizers/${id}.webp`,
+	};
+};
+
+// Tri Nguyen: Members show "Organizer" as their role; the wheel prints their team on the line below.
+const members = (glass: Glass, names: string[]) =>
+	names.map((name) => person(name, "Organizer", glass));
 
 // Tri Nguyen: The two directors, shown in the middle of the landing windows.
 export const DIRECTORS = [
-	person("Avery Lin", "Director", "crown", "averylin"),
-	person("Rowan Hale", "Co-Director", "gold", "rowanhale"),
+	person("Marcopolo Agostadero", "Director", "crown"),
+	person("Anam Sultana", "Co-Director", "gold"),
 ];
 
-// Tri Nguyen: Exactly four guilds: Tech, Design & Media, PR & Finance, Logistics.
+// Tri Nguyen: Exactly four guilds: Tech, Design & Media, PR & Finance, Logistics. PR & Finance has two leads.
 export const GUILDS: Guild[] = [
 	{
 		label: "Tech",
-		lead: person("Sage Moreno", "Tech Lead", "tech", "sagemoreno"),
-		members: [
-			person("Finn Gallagher", "Backend", "tech"),
-			person("Daniel Cho", "Frontend", "tech"),
-			person("Leo Park", "Infrastructure", "tech"),
-		],
+		leads: [person("Tri Nguyen", "Tech Lead", "tech")],
+		members: members("tech", [
+			"Mary Korolova",
+			"Martin Llano",
+			"Haritha Sadhish Kumar",
+			"Basil Khan",
+		]),
 	},
 	{
 		label: "Design & Media",
-		lead: person(
-			"Jules Okafor",
-			"Design & Media Lead",
-			"design",
-			"julesokafor",
-		),
-		members: [
-			person("Pip Rivera", "Illustration", "design", "piprivera"),
-			person("Elsa Lindqvist", "UI / UX", "design"),
-			person("Mateo Silva", "Photo & Video", "design"),
-		],
+		leads: [person("Savanah Schaefer", "Design & Media Lead", "design")],
+		members: members("design", [
+			"Sanjana Sathish",
+			"Devika Nair",
+			"Carlington Miller",
+			"Aminah Robinson",
+			"Alanis Stewart",
+		]),
 	},
 	{
 		label: "PR & Finance",
-		lead: person(
-			"Mei Tanaka",
-			"PR & Finance Lead",
-			"prFinance",
-			"meitanaka",
-		),
-		members: [
-			person("Amira Haddad", "Sponsorships", "prFinance"),
-			person("Marcus Bell", "Finance", "prFinance"),
-			person("Kit Andersson", "Socials", "prFinance"),
-			person("Imani Ward", "Outreach", "prFinance"),
+		leads: [
+			person("Layla Mendiola", "PR & Finance Lead", "prFinance"),
+			person("Elisa Moran", "PR & Finance Lead", "prFinance"),
 		],
+		members: members("prFinance", [
+			"Victoria Rivas",
+			"Paula Com",
+			"Francisco Espinoza",
+		]),
 	},
 	{
 		label: "Logistics",
-		lead: person("Nia Brooks", "Logistics Lead", "logistics", "niabrooks"),
-		members: [
-			person("Kai Nakoa", "Venue", "logistics"),
-			person("Zara Mensah", "Food & Swag", "logistics"),
-		],
+		leads: [person("Josie Sauceda", "Logistics Lead", "logistics")],
+		members: members("logistics", [
+			"Shaun Philippe Hernandez",
+			"Ryzen Wagas",
+			"Roman Garanzuay",
+			"Dominic Milone",
+			"Aylin Garcia",
+		]),
 	},
 ];
 
-// Tri Nguyen: Landing page windows, left to right like Figma: two leads, the two directors in the middle (bigger), then two leads.
+// Tri Nguyen: Landing page windows, left to right: Tech and Design leads, the two directors in the middle (bigger), then the PR & Finance and Logistics leads.
 export const LANDING_WINDOWS = [
-	GUILDS[0].lead,
-	GUILDS[1].lead,
-	DIRECTORS[0],
-	DIRECTORS[1],
-	GUILDS[2].lead,
-	GUILDS[3].lead,
+	...GUILDS[0].leads,
+	...GUILDS[1].leads,
+	...DIRECTORS,
+	...GUILDS[2].leads,
+	...GUILDS[3].leads,
 ];
 
 // Tri Nguyen: Everyone who is not a director or a lead turns on the landing page wheel. `guild` is shown under the featured name.

@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils/client/cn";
 
 const DIRECTOR_IDS = new Set(DIRECTORS.map((director) => director.id));
 
-// Tri Nguyen: The six stained glass windows. Desktop: one row (leads, the two bigger directors in the middle, leads).
-// Phones: directors on top, then the four leads in a 2 x 2 grid (CSS order moves the directors first).
+// Tri Nguyen: The seven stained glass windows (LANDING_WINDOWS). Desktop: one row (leads, the two bigger directors in the middle, leads).
+// Phones: directors on top (CSS order moves them first), then the five leads two per row, the last one centered on its own row.
 export default function LeadWindows() {
 	return (
 		<ul className="relative z-10 mx-auto grid w-fit grid-cols-2 justify-items-center gap-x-8 gap-y-12 px-5 lg:flex lg:items-end lg:gap-[34px]">
@@ -22,6 +22,7 @@ export default function LeadWindows() {
 						key={person.id}
 						className={cn(
 							isDirector && "order-first lg:order-none",
+							"last:odd:col-span-2 lg:last:odd:col-span-1",
 						)}
 					>
 						<Reveal delayMs={index * 80}>
@@ -38,7 +39,7 @@ export default function LeadWindows() {
 }
 
 // Tri Nguyen: Portrait is drawn at its Figma desktop width (196 or 156) and scaled with --s, so the frame stays crisp and every breakpoint is one CSS variable.
-// Phones: 140 and 118 wide. Desktop: Figma size, since the 1440 stage always has room for all six.
+// Phones: 140 and 118 wide. Desktop: Figma size, since the 1440 stage has room for all seven.
 function LeadWindow({
 	person,
 	isDirector,
@@ -76,11 +77,12 @@ function LeadWindow({
 					/>
 				</div>
 			</div>
-			{/* Tri Nguyen: Plaque under the sill. A little wider than the window, like Figma. Moonlit gold because the windows sit on the night sky. */}
+			{/* Tri Nguyen: Plaque under the sill. A little wider than the window, like Figma. Moonlit gold because the windows sit on the night sky.
+				Names wrap below lg so a long one ("Marcopolo Agostadero") never runs off a 320px phone; desktop always has room for one line. */}
 			<figcaption className="-mx-5 mt-4 flex flex-col items-center gap-0.5 text-center">
 				<span
 					className={cn(
-						"whitespace-nowrap font-gotisch text-[21px] font-bold leading-tight lg:text-2xl",
+						"text-balance font-gotisch text-[21px] font-bold leading-tight lg:whitespace-nowrap lg:text-2xl",
 						MOONLIT_TEXT,
 					)}
 				>

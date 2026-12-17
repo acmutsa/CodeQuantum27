@@ -69,7 +69,7 @@ The landing Keepers chapter sits under a night sky (Figma "Ultimate" mockup), in
 
 -   Art: `NIGHT_ART.duskValley` in `assets.ts` (`dusk-valley-night.webp`), a night recolor of the day dusk valley. The sky lavender is `cq-night` (`#8F75A3`), moonlit gold text `cq-moon` (`#F6E3A8`), both in `tailwind.config.js`.
 -   `NightValley.tsx`: the `NIGHT_ART.duskValley` layer, stage wide with mirrored copies in the desktop bleed. Place it with `className`; `fades` are full-bleed overlays drawn over the art, `children` (stars, constellations) sit on the stage on top.
--   `landing/KeepersSection.tsx` (`/#keepers`): `NightValley` behind the title and the six lead windows only, melting in from parchment at the top and back to parchment before "The Order", with `NightStars` and two `Constellation`s. No parchment glow behind the text, so the valley reads clearly: the title, "The Crown & the Guild Leads" label and the plaque names and roles are moonlit gold (`MOONLIT_TEXT` in `NightValley.tsx`, `cq-moon` with a soft gold glow and a thin dark shadow), switched on with `night` on `ChapterHeading` and the keepers `GoldDivider`. The top and bottom parchment fades are short and the sky runs past the plaques, so no gold text sits on a light fade. The Order wheel and "Join the Order" stay on parchment. The rest of `/` stays day.
+-   `landing/KeepersSection.tsx` (`/#keepers`): `NightValley` behind the title and the seven lead windows only, melting in from parchment at the top and back to parchment before "The Order", with `NightStars` and two `Constellation`s. No parchment glow behind the text, so the valley reads clearly: the title, "The Crown & the Guild Leads" label and the plaque names and roles are moonlit gold (`MOONLIT_TEXT` in `NightValley.tsx`, `cq-moon` with a soft gold glow and a thin dark shadow), switched on with `night` on `ChapterHeading` and the keepers `GoldDivider`. The top and bottom parchment fades are short and the sky runs past the plaques, so no gold text sits on a light fade. The Order wheel and "Join the Order" stay on parchment. The rest of `/` stays day.
 -   `StoryFooter` takes `landscape` (default true). `/schedule` passes `false`: its magic road already ends at its own finale castle right above the footer, so the footer drops its castle strip and shows only the parchment text area.
 -   `NightStars` props: `count` (big stars, dots are added at 60% of that), `seed` (same seed, same sky on server and client), `clear` (share of the width kept empty in the middle), `maxSize` (biggest star in px), `phoneShare` (share of the stars phones keep, default 0.6; pass 1 on layers that are already `lg:hidden`), `className` (places the absolute layer).
 -   No fade or wash goes over mountains: text on the art reads by colour (`MOONLIT_TEXT`), and the only fades are short ones over empty sky or ground (Keepers top and bottom).
@@ -77,7 +77,9 @@ The landing Keepers chapter sits under a night sky (Figma "Ultimate" mockup), in
 
 ## Organizer photos
 
-Names, roles, and LinkedIn handles in `order.ts` are placeholders from Figma. To add a real photo, put the image in `public/img/organizers/` and set that person's `photo` to its path. Until then `Portrait` draws a silhouette inside the stained glass frame.
+The team in `order.ts` comes from the "CodeQuantum 2027 Photoshoot" Google Drive folder (a folder per team, a folder per person, each with a `<First> Headshot.jpg`). Each headshot is cropped to a 560px square around the face, saved as WebP with all metadata stripped, and stored as `public/img/organizers/<id>.webp`, where `id` is the person's name as a slug (`person()` in `order.ts` builds the path). To add someone, add them to `order.ts` and drop their photo in under their id. A `photo` of null makes `Portrait` draw a silhouette inside the stained glass frame.
+
+Members show "Organizer" as their role and LinkedIn handles are empty until the team sends them; fill both in `order.ts`.
 
 ## Top nav
 

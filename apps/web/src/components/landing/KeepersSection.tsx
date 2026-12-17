@@ -14,7 +14,7 @@ import OrderWheel from "./keepers/OrderWheel";
 const HEADING_ID = "keepers-heading";
 
 // Tri Nguyen: Chapter V, Figma "Organizers · Keepers of the Cathedral" (desktop 183:332, mobile 184:336), drawn under an inked night sky instead of the cathedral.
-// The six lead windows, the turning Order wheel, and the locked "Join the Order" seat, which stays hidden until after the event. /organizers redirects here (next.config.mjs).
+// The seven lead windows, the turning Order wheel, and the locked "Join the Order" seat, which stays hidden until after the event. /organizers redirects here (next.config.mjs).
 export default function KeepersSection() {
 	return (
 		<section

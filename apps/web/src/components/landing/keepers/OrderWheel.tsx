@@ -26,7 +26,7 @@ import {
 
 const COUNT = WHEEL_MEMBERS.length;
 const STEP = 360 / COUNT;
-// Tri Nguyen: Figma opens on Pip Rivera (index 3).
+// Tri Nguyen: Opens on the fourth member, like Figma, so panes fill both sides of the front one.
 const START_INDEX = 3;
 // Tri Nguyen: A press that moves less than this is a tap (brings the pane to the front), more is a drag.
 const DRAG_THRESHOLD = 6;
