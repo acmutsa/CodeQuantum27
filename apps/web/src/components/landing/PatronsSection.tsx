@@ -93,7 +93,7 @@ function Painting({ tier }: { tier: TierId }) {
 	);
 }
 
-// Tri Nguyen: Our Sponsors (Figma calls it "Our Partners") (Figma 182:406 desktop, 182:611 mobile; painting gallery is "Sponsors · option B" on the "Dragon · per-page fly-out (concept v2)" page). A pennant garland strung across the top, a warm sand band, and a gallery of framed paintings, one row per sponsor tier (PATRONS_COPY.tiers).
+// Tri Nguyen: Sponsors (Figma calls it "Our Partners") (Figma 182:406 desktop, 182:611 mobile; painting gallery is "Sponsors · option B" on the "Dragon · per-page fly-out (concept v2)" page). A pennant garland strung across the top, a warm sand band, and a gallery of framed paintings, one row per sponsor tier (PATRONS_COPY.tiers).
 // Desktop: about two screens tall, so LandingPage wraps it in a flow Screen and it scrolls. Phones: the rows wrap two paintings across.
 export default function PatronsSection() {
 	return (
@@ -124,7 +124,6 @@ export default function PatronsSection() {
 			<ChapterHeading
 				id={HEADING_ID}
 				title={PATRONS_COPY.title}
-				subtitle={PATRONS_COPY.subtitle}
 			/>
 
 			{/* Tri Nguyen: One row per tier, biggest first. To add a sponsor, raise its tier's slots in content.ts; the row wraps by itself. */}

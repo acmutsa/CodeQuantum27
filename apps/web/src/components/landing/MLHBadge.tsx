@@ -14,7 +14,7 @@ export default function MLHBadge({ className }: { className?: string }) {
 			href={`https://mlh.io/na?utm_source=na-hackathon&utm_medium=TrustBadge&utm_campaign=${SEASON}-season&utm_content=gray`}
 			target="_blank"
 			rel="noopener noreferrer"
-			className={cn("block w-[56px] lg:w-[76px]", className)}
+			className={cn("block w-[72px] lg:w-[100px]", className)}
 		>
 			<Image
 				src={`/img/mlh/mlh-trust-badge-${SEASON}-plum.svg`}
