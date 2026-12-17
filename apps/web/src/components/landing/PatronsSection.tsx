@@ -13,12 +13,13 @@ const SAND_BAND =
 	"bg-[linear-gradient(180deg,#F6ECD6_0%,#EDDBB8_25%,#EDDBB8_80%,#F6ECD6_100%)]";
 // Tri Nguyen: The canvas reaches this many % past the frame's opening on each side, so no gap shows at the frame's inner edge.
 const BLEED = 1;
+// Tri Nguyen: Gap between paintings popping in along one row.
+const POP_STAGGER_MS = 120;
 
 type TierId = (typeof PATRONS_COPY.tiers)[number]["id"];
 
 // Tri Nguyen: Per tier layout (Figma "Sponsors · option B"); the frame art itself is SPONSOR_FRAMES in storybook/assets.ts.
 // width is phones first, then the 1440 desktop stage. A row wraps on its own when a tier outgrows one line: the 1180px list fits Diamond 2, Platinum 3, Gold 4, Silver 5 per line.
-// mark and rule draw the small gem and the lines beside the row title.
 const TIER_STYLE: Record<
 	TierId,
 	{
@@ -26,8 +27,6 @@ const TIER_STYLE: Record<
 		sizes: string;
 		gap: string;
 		text: string;
-		rule: string;
-		mark: string;
 	}
 > = {
 	diamond: {
@@ -35,32 +34,24 @@ const TIER_STYLE: Record<
 		sizes: "(min-width: 1024px) 400px, 80vw",
 		gap: "lg:gap-x-14",
 		text: "text-xl lg:text-2xl",
-		rule: "bg-[#6E9DB4]",
-		mark: "size-3.5 rotate-45 border border-white bg-[linear-gradient(135deg,#FFFFFF,#BFE3F2,#7FB3CC)] shadow-[0_0_8px_#9CC6DA]",
 	},
 	platinum: {
 		width: "w-[46%] lg:w-[320px]",
 		sizes: "(min-width: 1024px) 320px, 46vw",
 		gap: "lg:gap-x-12",
 		text: "text-base lg:text-[21px]",
-		rule: "bg-[#8C8478]",
-		mark: "size-4 rounded-full border border-[#8C8478] bg-[radial-gradient(circle_at_35%_30%,#FFFFFF,#CFC8BC)]",
 	},
 	gold: {
 		width: "w-[46%] lg:w-[250px]",
 		sizes: "(min-width: 1024px) 250px, 46vw",
 		gap: "lg:gap-x-10",
 		text: "text-sm lg:text-lg",
-		rule: "bg-[#8A5E1A]",
-		mark: "size-4 bg-[linear-gradient(135deg,#FFF1C2,#B9862C,#6B4510)] [clip-path:polygon(50%_0,61%_35%,98%_35%,68%_57%,79%_91%,50%_70%,21%_91%,32%_57%,2%_35%,39%_35%)]",
 	},
 	silver: {
 		width: "w-[46%] lg:w-[190px]",
 		sizes: "(min-width: 1024px) 190px, 46vw",
 		gap: "lg:gap-x-8",
 		text: "text-sm lg:text-[15px]",
-		rule: "bg-[#74767B]",
-		mark: "size-3 rounded-full border border-[#74767B] bg-[linear-gradient(135deg,#F4F4F2,#C9CACC,#8E9095)]",
 	},
 };
 
@@ -140,39 +131,29 @@ export default function PatronsSection() {
 			<div className="relative z-10 mx-auto mt-8 flex w-full max-w-[1180px] flex-col gap-8 px-6 lg:gap-10">
 				{PATRONS_COPY.tiers.map((tier) => {
 					const style = TIER_STYLE[tier.id];
-					const rule = cn("h-px w-12 lg:w-[150px]", style.rule);
 					return (
-						<div key={tier.id}>
-							<h3
-								id={`patrons-${tier.id}`}
-								className="flex items-center justify-center gap-3 font-gotisch text-[26px] font-bold text-cq-title lg:gap-3.5 lg:text-[34px]"
-							>
-								<span aria-hidden className={rule} />
-								<span aria-hidden className={style.mark} />
-								{tier.name}
-								<span aria-hidden className={style.mark} />
-								<span aria-hidden className={rule} />
-							</h3>
-							{/* Tri Nguyen: Named by its row title, so screen readers hear "Gold, list of 3" instead of a run of identical paintings. */}
-							<ul
-								aria-labelledby={`patrons-${tier.id}`}
-								className={cn(
-									"mt-4 flex flex-wrap justify-center gap-x-[4%] gap-y-5 lg:gap-y-7",
-									style.gap,
-								)}
-							>
-								{Array.from(
-									{ length: tier.slots },
-									(_, index) => (
-										<li key={index} className={style.width}>
-											<Reveal delayMs={index * 80}>
-												<Painting tier={tier.id} />
-											</Reveal>
-										</li>
-									),
-								)}
-							</ul>
-						</div>
+						// Tri Nguyen: The rows have no visible title (the frames show the tier), so each list carries its tier name for screen readers, e.g. "Gold sponsors, list of 3".
+						<ul
+							key={tier.id}
+							aria-label={`${tier.name} sponsors`}
+							className={cn(
+								"flex flex-wrap justify-center gap-x-[4%] gap-y-5 lg:gap-y-7",
+								style.gap,
+							)}
+						>
+							{Array.from({ length: tier.slots }, (_, index) => (
+								<li key={index} className={style.width}>
+									{/* Tri Nguyen: Each painting pops in when it scrolls into view, one after another along the row. */}
+									<Reveal
+										delayMs={index * POP_STAGGER_MS}
+										animation="motion-safe:animate-cq-pop-in"
+										className="origin-[50%_70%]"
+									>
+										<Painting tier={tier.id} />
+									</Reveal>
+								</li>
+							))}
+						</ul>
 					);
 				})}
 			</div>

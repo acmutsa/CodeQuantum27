@@ -197,6 +197,24 @@ module.exports = {
 					},
 					"100%": { opacity: "1", transform: "none" },
 				},
+				// Tri Nguyen: Sponsor paintings popping in (landing/PatronsSection.tsx), like the HackTX sponsor pillows. Drops in small and tilted, overshoots its size, then settles. Pair it with an origin near the bottom so it lands on its base.
+				"cq-pop-in": {
+					"0%": {
+						opacity: "0",
+						transform:
+							"translateY(-2.5rem) scale(0.15) rotate(-7deg)",
+					},
+					"20%": { opacity: "1" },
+					"58%": {
+						transform:
+							"translateY(0.3rem) scale(1.12) rotate(2deg)",
+					},
+					"78%": {
+						transform:
+							"translateY(-0.12rem) scale(0.96) rotate(-1deg)",
+					},
+					"100%": { opacity: "1", transform: "none" },
+				},
 			},
 			animation: {
 				"accordion-down": "accordion-down 0.2s ease-out",
@@ -217,6 +235,8 @@ module.exports = {
 				"cq-twinkle": "cq-twinkle 2.4s ease-in-out infinite",
 				"cq-flap": "cq-flap 0.6s step-end infinite",
 				"cq-fly-in": "cq-fly-in var(--cq-fly-t, 0.9s) ease-out both",
+				"cq-pop-in":
+					"cq-pop-in 0.56s cubic-bezier(0.2, 0.85, 0.3, 1.25) both",
 			},
 			fontFamily: {
 				oswald: ["var(--font-oswald)"],
