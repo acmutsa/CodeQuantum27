@@ -34,19 +34,20 @@ export const STORY_DRAGON = {
 } as const;
 
 export const SCENERY_ART = {
-	treesLeft: `${ART_DIR}/trees-left.webp`,
-	treesRight: `${ART_DIR}/trees-right.webp`,
+	// Tri Nguyen: The trees and the village are the original drawings, denoised and recolored onto the site palette like the pennants (v2 files): roofs to cq-plum, foliage to the design sage (#8FAB6E), lit windows to cq-gold, plaster to parchment.
+	treesLeft: `${ART_DIR}/trees-left-v2.webp`,
+	treesRight: `${ART_DIR}/trees-right-v2.webp`,
 	// Tri Nguyen: Extra tree clusters for the tree lines, generated with Figma AI (nodes 320:2 to 320:5) in the style of trees-left/right, white keyed out.
-	treesOak: `${ART_DIR}/trees-oak.webp`,
-	treesFirs: `${ART_DIR}/trees-firs.webp`,
-	treesBirches: `${ART_DIR}/trees-birches.webp`,
-	treesHedge: `${ART_DIR}/trees-hedge.webp`,
+	treesOak: `${ART_DIR}/trees-oak-v2.webp`,
+	treesFirs: `${ART_DIR}/trees-firs-v2.webp`,
+	treesBirches: `${ART_DIR}/trees-birches-v2.webp`,
+	treesHedge: `${ART_DIR}/trees-hedge-v2.webp`,
 	driftCloudA: `${ART_DIR}/drift-cloud-1.webp`,
 	driftCloudB: `${ART_DIR}/drift-cloud-2.webp`,
 	duskValley: `${ART_DIR}/dusk-valley.webp`,
 	// Tri Nguyen: The Sponsors pennant garland, denoised and recolored onto the site palette (cq-plum, cq-gold, parchment cream); the drawing is unchanged. The v2 name skips cached copies of the old file.
 	pennants: `${ART_DIR}/pennants-v2.webp`,
-	village: `${ART_DIR}/village.webp`,
+	village: `${ART_DIR}/village-v2.webp`,
 	roseVines: [1, 2, 3, 4].map((n) => `${ART_DIR}/rose-vine-${n}.webp`),
 	roseGarland: `${ART_DIR}/rose-garland.webp`,
 } as const;
