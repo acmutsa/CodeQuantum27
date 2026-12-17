@@ -266,7 +266,7 @@ export const PATRONS_COPY = {
 } as const;
 
 export const KEEPERS_COPY = {
-	title: "Organizers",
+	title: "The Team",
 	leadsDivider: "Leads",
 	orderDivider: "Organizers",
 	// Tri Nguyen: Wheel controls and the screen reader line read out each time the wheel stops on someone.
