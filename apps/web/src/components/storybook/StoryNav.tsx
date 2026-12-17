@@ -2,6 +2,7 @@ import c from "config";
 import Image from "next/image";
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
+import MLHBadge from "@/components/landing/MLHBadge";
 import { getKeeper } from "@/components/hall/load";
 import { loadPass, loadRsvp } from "@/components/pass/load";
 import { isUserAdmin } from "@/lib/utils/server/admin";
@@ -32,6 +33,8 @@ export const NAV_LINKS: NavLink[] = [
 type StoryNavProps = {
 	// Tri Nguyen: Route of the current page, used to mark its link with aria-current.
 	current?: string;
+	// Tri Nguyen: Hang the MLH trust badge under the button (landing and schedule pages).
+	mlhBadge?: boolean;
 };
 
 // Tri Nguyen: Storybook navbar for the landing, schedule, and register pages.
@@ -40,7 +43,10 @@ type StoryNavProps = {
 // - admins (keepers) see "Keeper's Hall" (/admin). If they also registered, the phone menu keeps their class card and adds a "My Hacker Pass" row.
 // - registered hackers see "Hacker Pass" (/pass), and their phone menu opens with a class card (loadPass, shared with the pass tabs, so a /pass page does not read the database twice).
 // - everyone else sees "Apply now" (/register, which sends signed out visitors to sign up first).
-export default async function StoryNav({ current }: StoryNavProps) {
+export default async function StoryNav({
+	current,
+	mlhBadge = false,
+}: StoryNavProps) {
 	const { userId } = await auth();
 	// Tri Nguyen: loadPass already reads the user row with its role, so admin status comes from it. Only an account with no pass falls back to getKeeper (cached, shared with the /admin layout). Not run in parallel: both would read the same row.
 	const pass = userId ? await loadPass(userId) : null;
@@ -108,15 +114,21 @@ export default async function StoryNav({ current }: StoryNavProps) {
 					))}
 				</nav>
 
-				<ScrollButton
-					href={cta.href}
-					ariaCurrent={current === cta.href ? "page" : undefined}
-					className="hidden lg:inline-flex"
-				>
-					{cta.label}
-				</ScrollButton>
+				{/* Tri Nguyen: The button (desktop) or the menu button (phones) fills the bar's height, so the MLH badge hangs from the bar's bottom edge, centered under it. The header is z-40, above every page section. */}
+				<div className="relative flex items-center self-stretch">
+					<ScrollButton
+						href={cta.href}
+						ariaCurrent={current === cta.href ? "page" : undefined}
+						className="hidden lg:inline-flex"
+					>
+						{cta.label}
+					</ScrollButton>
 
-				<StoryNavMenu links={NAV_LINKS} cta={cta} card={card} />
+					<StoryNavMenu links={NAV_LINKS} cta={cta} card={card} />
+					{mlhBadge && (
+						<MLHBadge className="absolute left-1/2 top-full -translate-x-1/2" />
+					)}
+				</div>
 			</div>
 		</header>
 	);

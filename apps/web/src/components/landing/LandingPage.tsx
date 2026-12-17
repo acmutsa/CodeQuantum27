@@ -1,4 +1,3 @@
-import MLHBadge from "@/components/landing/MLHBadge";
 import { grenze, grenzeGotisch } from "@/components/schedule/sky/fonts";
 import StoryFooter from "@/components/storybook/StoryFooter";
 import StoryNav from "@/components/storybook/StoryNav";
@@ -21,9 +20,8 @@ export default function LandingPage() {
 		<div
 			className={`${grenze.variable} ${grenzeGotisch.variable} w-full overflow-x-clip bg-cq-parchment font-grenze text-cq-ink motion-safe:animate-cq-page-in`}
 		>
-			<StoryNav current={ROUTES.home} />
-			{/* Tri Nguyen: Official MLH trust badge, required on the site. Keep every z-index on this page below the badge (z-50). */}
-			<MLHBadge />
+			{/* Tri Nguyen: The nav carries the official MLH trust badge, which MLH requires on the site. */}
+			<StoryNav current={ROUTES.home} mlhBadge />
 			<ScreenScroll />
 			<main>
 				<Screen belowNav>

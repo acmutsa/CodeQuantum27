@@ -29,7 +29,7 @@ Hero copy rises in, two dragons (the landing page's `PageDragon`: lantern in the
 
 ## MLH badge
 
-`<MLHBadge />` renders right after `<StoryNav />`. Keep every z-index on this page at `z-20` or lower so the badge stays on top.
+`<StoryNav mlhBadge />` hangs the MLH 2027 trust badge (`landing/MLHBadge.tsx`) under the nav button. The header is `z-40`, so keep every z-index on this page below that.
 
 ## Cursor
 

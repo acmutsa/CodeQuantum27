@@ -1,6 +1,5 @@
 import c from "config";
 import { getAllEvents } from "db/functions";
-import MLHBadge from "@/components/landing/MLHBadge";
 import { SCHEDULE_COPY } from "./content";
 import DayHeader from "./DayHeader";
 import { grenze, grenzeGotisch } from "./fonts";
@@ -24,9 +23,7 @@ export default async function SkySchedulePage() {
 			className={`${grenze.variable} ${grenzeGotisch.variable} w-full overflow-x-clip bg-cq-parchment font-grenze text-cq-ink motion-safe:animate-cq-page-in`}
 		>
 			{/* Tri Nguyen: Same storybook nav as the landing page, so visitors can move between them. */}
-			<StoryNav current={ROUTES.schedule} />
-			{/* Tri Nguyen: MLH season badge goes right after the navbar, same as the landing page. Nothing on this page goes above z-20 so it stays on top. */}
-			<MLHBadge />
+			<StoryNav current={ROUTES.schedule} mlhBadge />
 
 			<main>
 				<ScheduleHero />

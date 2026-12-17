@@ -4,7 +4,7 @@ import { HERO_ART } from "./assets";
 import { SCHEDULE_COPY } from "./content";
 
 // Tri Nguyen: Top of the page. Castle art, the lantern dragon, the title copy, and the cloud bank that blends into the schedule.
-// Tri Nguyen: Keep every z-index at z-20 or below so the MLH badge (z-50) always stays on top.
+// Tri Nguyen: Keep every z-index at z-20 or below so the nav and its MLH badge (z-40) always stay on top.
 export default function ScheduleHero() {
 	return (
 		<section

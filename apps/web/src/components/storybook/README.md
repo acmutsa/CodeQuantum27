@@ -89,7 +89,7 @@ The bar is the parchment bar on every page; its colors are the `BAR`, `WORD` and
 
 ## MLH badge
 
-The official `MLHBadge` (from `components/landing/MLHBadge.tsx`) renders right after the nav, as MLH requires. Keep z-indexes on these pages at `z-30` or below (nav is `z-40`, badge is `z-50`).
+The official MLH 2027 trust badge (`components/landing/MLHBadge.tsx`) hangs from the nav, centered under the Apply button (`<StoryNav mlhBadge />` on the landing and schedule pages), as MLH requires. Keep z-indexes on these pages at `z-30` or below (the nav and its badge are `z-40`).
 
 ## Desktop screens (landing snaps)
 
