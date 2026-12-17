@@ -267,8 +267,8 @@ export const PATRONS_COPY = {
 
 export const KEEPERS_COPY = {
 	title: "Organizers",
-	leadsDivider: "The Crown & the Guild Leads",
-	orderDivider: "The Order",
+	leadsDivider: "Leads",
+	orderDivider: "Organizers",
 	// Tri Nguyen: Wheel controls and the screen reader line read out each time the wheel stops on someone.
 	wheelLabel:
 		"The Order wheel. Use the left and right arrow keys to turn it.",
