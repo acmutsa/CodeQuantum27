@@ -159,6 +159,7 @@ export default function OrderWheel() {
 							geometry.spread,
 							geometry.frontSize,
 							geometry.compact,
+							COUNT,
 						);
 						// Tri Nguyen: Gold glow ring fades in as a pane reaches the front.
 						const glow = clamp(1 - Math.abs(angle) / 20, 0, 1);

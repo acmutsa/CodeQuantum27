@@ -3,6 +3,7 @@ import {
 	angleForIndex,
 	nearestIndex,
 	normalizeAngle,
+	type PaneLayout,
 	paneLayout,
 	relativeAngle,
 	rotationToIndex,
@@ -95,6 +96,26 @@ describe("paneLayout", () => {
 			previous = pane;
 		}
 		expect(paneLayout(180, 430, 160).opacity).toBe(0);
+	});
+
+	it("keeps neighbors one stop apart however many members share the wheel", () => {
+		const expectSameSpot = (a: PaneLayout, b: PaneLayout) => {
+			for (const key of ["x", "y", "scale", "opacity"] as const) {
+				expect(a[key]).toBeCloseTo(b[key]);
+			}
+		};
+		for (const count of [12, 17, 24]) {
+			const step = 360 / count;
+			expectSameSpot(
+				paneLayout(step, 430, 160, 0, count),
+				paneLayout(30, 430, 160),
+			);
+			expectSameSpot(
+				paneLayout(2 * step, 430, 160, 0, count),
+				paneLayout(60, 430, 160),
+			);
+			expect(paneLayout(180, 430, 160, 0, count).opacity).toBe(0);
+		}
 	});
 
 	it("uses the tighter phone sizes when compact", () => {

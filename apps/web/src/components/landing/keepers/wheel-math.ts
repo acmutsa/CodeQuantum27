@@ -38,17 +38,18 @@ export function snapRotation(rotation: number, count: number) {
 
 // Tri Nguyen: Look of a pane at 0°, 30°, 60° ... 180° from the front, read off Figma (desktop front pane 160px, then 124, 98, 76).
 // x is a fraction of the wheel's half spread, y a fraction of the front pane size (negative = higher), scale relative to the front pane.
-// The back half (120° to 180°) is not in Figma. Those panes keep climbing toward the middle and fade out so the turn reads as a ring.
+// The back half (120° to 180°) is not in Figma. Those panes keep climbing toward the middle fully transparent, so they never peek out behind the side panes; they fade in as the wheel turns them past 90°.
 const STOPS = [
 	{ x: 0, y: 0, scaleDesktop: 1, scaleMobile: 1, opacity: 1 },
 	{ x: 0.43, y: -0.21, scaleDesktop: 0.775, scaleMobile: 0.68, opacity: 0.9 },
 	{ x: 0.75, y: -0.36, scaleDesktop: 0.61, scaleMobile: 0.485, opacity: 0.7 },
 	{ x: 1, y: -0.46, scaleDesktop: 0.475, scaleMobile: 0.335, opacity: 0.45 },
-	{ x: 0.8, y: -0.52, scaleDesktop: 0.4, scaleMobile: 0.29, opacity: 0.2 },
-	{ x: 0.45, y: -0.55, scaleDesktop: 0.35, scaleMobile: 0.26, opacity: 0.08 },
+	{ x: 0.8, y: -0.52, scaleDesktop: 0.4, scaleMobile: 0.29, opacity: 0 },
+	{ x: 0.45, y: -0.55, scaleDesktop: 0.35, scaleMobile: 0.26, opacity: 0 },
 	{ x: 0, y: -0.56, scaleDesktop: 0.33, scaleMobile: 0.25, opacity: 0 },
 ];
-const STOP_DEGREES = 30;
+// Tri Nguyen: Figma's wheel has 12 members, so one stop is one member (30°).
+const FIGMA_COUNT = 12;
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const clamp = (value: number, min: number, max: number) =>
@@ -64,16 +65,19 @@ export type PaneLayout = {
 };
 
 // Tri Nguyen: Where a pane sits for a given angle from the front.
-// `spread` is the px distance from center to the side panes (90°), `frontSize` the front pane size in px,
-// `compact` blends from the desktop sizes (0) to the tighter phone sizes (1).
+// `spread` is the px distance from center to the side panes (3 stops out), `frontSize` the front pane size in px,
+// `compact` blends from the desktop sizes (0) to the tighter phone sizes (1), `count` is how many members share the wheel.
+// Spacing is per member, not per degree: each neighbor sits exactly one stop further out, so a bigger team never packs panes into each other.
+// Members past the last stop wait, hidden, behind the ring until the wheel turns them forward.
 export function paneLayout(
 	angle: number,
 	spread: number,
 	frontSize: number,
 	compact = 0,
+	count = FIGMA_COUNT,
 ): PaneLayout {
 	const a = Math.abs(normalizeAngle(angle));
-	const position = a / STOP_DEGREES;
+	const position = Math.min(a / (360 / count), STOPS.length - 1);
 	const i = Math.min(Math.floor(position), STOPS.length - 2);
 	const t = position - i;
 	const from = STOPS[i];
