@@ -44,7 +44,8 @@ export const SCENERY_ART = {
 	driftCloudA: `${ART_DIR}/drift-cloud-1.webp`,
 	driftCloudB: `${ART_DIR}/drift-cloud-2.webp`,
 	duskValley: `${ART_DIR}/dusk-valley.webp`,
-	pennants: `${ART_DIR}/pennants.webp`,
+	// Tri Nguyen: The Sponsors pennant garland, denoised and recolored onto the site palette (cq-plum, cq-gold, parchment cream); the drawing is unchanged. The v2 name skips cached copies of the old file.
+	pennants: `${ART_DIR}/pennants-v2.webp`,
 	village: `${ART_DIR}/village.webp`,
 	roseVines: [1, 2, 3, 4].map((n) => `${ART_DIR}/rose-vine-${n}.webp`),
 	roseGarland: `${ART_DIR}/rose-garland.webp`,
