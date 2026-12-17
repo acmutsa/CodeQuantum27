@@ -1,6 +1,6 @@
+import { CLOUD_VARIANTS } from "@/components/schedule/sky/assets";
 import {
 	CTA_CLOUD_ART,
-	JOURNEY_CLOUD_ART,
 	SCROLL_ART,
 	TRACK_ICON_ART,
 } from "@/components/storybook/assets";
@@ -222,6 +222,7 @@ export const JOURNEY_COPY = {
 	subtitle:
 		"From the opening horn to the final feast. Exact times are still being inked.",
 	cta: "View the full schedule",
+	// Tri Nguyen: The preview uses the first three /schedule event clouds (schedule/sky/assets.ts CLOUD_VARIANTS), so it matches the full schedule.
 	stops: [
 		{
 			numeral: "I",
@@ -230,7 +231,7 @@ export const JOURNEY_COPY = {
 			text: "Gather at the castle gates for the opening horn.",
 			// Tri Nguyen: Shorter line for the narrow phone cloud (Figma mobile).
 			textShort: "Gather at the castle gates",
-			cloud: JOURNEY_CLOUD_ART[0],
+			cloud: CLOUD_VARIANTS[0].src,
 		},
 		{
 			numeral: "II",
@@ -238,7 +239,7 @@ export const JOURNEY_COPY = {
 			title: "Workshops",
 			text: "Learn new spells from mentors between hacking.",
 			textShort: "Learn new spells from mentors",
-			cloud: JOURNEY_CLOUD_ART[1],
+			cloud: CLOUD_VARIANTS[1].src,
 		},
 		{
 			numeral: "III",
@@ -246,7 +247,7 @@ export const JOURNEY_COPY = {
 			title: "Demos & Feast",
 			text: "Show your creation to the court and claim treasure.",
 			textShort: "Show your creation to the court",
-			cloud: JOURNEY_CLOUD_ART[2],
+			cloud: CLOUD_VARIANTS[2].src,
 		},
 	],
 } as const;

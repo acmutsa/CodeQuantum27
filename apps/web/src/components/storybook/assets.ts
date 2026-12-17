@@ -163,12 +163,6 @@ export const TRACK_ICON_ART = {
 	squire: `${ART_DIR}/track-squire.webp`,
 } as const;
 
-export const JOURNEY_CLOUD_ART = [
-	`${ART_DIR}/journey-cloud-1.webp`,
-	`${ART_DIR}/journey-cloud-2.webp`,
-	`${ART_DIR}/journey-cloud-3.webp`,
-] as const;
-
 export const GUILD_BANNER_ART = {
 	tech: `${ART_DIR}/banner-tech.webp`,
 	design: `${ART_DIR}/banner-design.webp`,
