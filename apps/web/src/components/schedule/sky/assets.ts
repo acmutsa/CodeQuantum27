@@ -53,9 +53,6 @@ export type Decoration = {
 	animationClass?: string;
 };
 
-// Tri Nguyen: Figma's "Deco Cloud 1". It sits over the top of the winding path so the road looks like it comes out of a cloud.
-export const PATH_START_CLOUD = `${ART_DIR}/deco-cloud-01.png`;
-
 export const SKY_DECORATIONS: Decoration[] = [
 	{ src: PEAKS.a, left: 0, top: 353, width: 580, height: 227, opacity: 0.9 },
 	{

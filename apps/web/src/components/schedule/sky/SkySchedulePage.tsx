@@ -47,7 +47,7 @@ export default async function SkySchedulePage() {
 				)}
 			</main>
 
-			{/* Tri Nguyen: Same footer as the landing page (crest, links, social coins, credits), minus its castle strip: the magic road already ends at this page's finale castle just above it. */}
+			{/* Tri Nguyen: Same footer as the landing page (crest, links, social coins, credits), minus its castle strip: the finale castle just above it already ends the page. */}
 			<StoryFooter landscape={false} />
 		</div>
 	);

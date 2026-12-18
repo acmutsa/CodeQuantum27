@@ -7,7 +7,7 @@ const FADE_OUT = {
 	WebkitMaskImage: "linear-gradient(to bottom, black 88%, transparent)",
 };
 
-// Tri Nguyen: Closes out the schedule with the castle and lake landscape, matching Figma v4. The winding path runs down behind it and ends at the castle.
+// Tri Nguyen: Closes out the schedule with the castle and lake landscape, matching Figma v4.
 export default function FinaleTransition() {
 	return (
 		<div

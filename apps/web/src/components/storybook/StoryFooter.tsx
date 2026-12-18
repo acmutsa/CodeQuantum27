@@ -45,7 +45,7 @@ const DUSK_LINK_CLASS = `${LINK_BASE} hover:text-cq-rolegold focus-visible:ring-
 // Without a Screen (the var is unset) the min height falls back to auto, so it reads as a normal footer.
 // Phone: everything stacks in the middle, with the two link groups side by side.
 // Tri Nguyen: dusk is the landing page's look (Figma "Footer (plain)", 481:279 desktop and 486:277 phone): cq-dusk-7 background, cream names and links, role gold headings, muted lilac credits. Only LandingPage passes it, so /schedule and /register keep the parchment footer.
-// Tri Nguyen: landscape={false} drops the castle strip for a page that already ends on the castle: /schedule, where the magic road runs into its own finale castle right above the footer.
+// Tri Nguyen: landscape={false} drops the castle strip for a page that already ends on the castle: /schedule, which has its own finale castle right above the footer.
 export default function StoryFooter({
 	landscape = true,
 	dusk = false,

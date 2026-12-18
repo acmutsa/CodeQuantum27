@@ -7,7 +7,7 @@ Storybook themed schedule page built from the Figma file "CodeQuantum 27 – Sch
 -   `SkySchedulePage.tsx` is the entry. It loads events on the server and builds the page.
 -   Change wording in `content.ts`, including the date line next to "Hack Day".
 -   Change or swap art in `assets.ts`. Images are in `apps/web/public/img/schedule`.
--   Change spacing of the cards and the path in `sky-layout.ts`.
+-   Change spacing of the cards in `sky-layout.ts`.
 -   Card time formatting and the 10 event limit are in `schedule-data.ts`.
 -   Colors and animations are the `cq` tokens in `apps/web/tailwind.config.js`.
 
@@ -17,15 +17,15 @@ Events come from the admin events page (`/admin/events`). Hidden events are filt
 
 ## Castle finale
 
-`FinaleTransition.tsx` is the castle and lake landscape at the bottom of the page, matching Figma v4. The path runs behind the mountains and ends at the castle. That spacing is set by `FINALE_SPACE` and `PATH_END_LIFT` in `sky-layout.ts`. Its last strip of foreground rocks fades (CSS mask) into the footer below.
+`FinaleTransition.tsx` is the castle and lake landscape at the bottom of the page, matching Figma v4. The room left for it below the last card is set by `FINALE_SPACE` in `sky-layout.ts`. Its last strip of foreground rocks fades (CSS mask) into the footer below.
 
 ## Footer
 
-The page uses the same `StoryFooter` as the landing page (crest, link groups, social coins, credits) with `landscape={false}`, because this page already ends on the finale castle where the road stops.
+The page uses the same `StoryFooter` as the landing page (crest, link groups, social coins, credits) with `landscape={false}`, because this page already ends on the finale castle where the clouds end.
 
 ## Animations
 
-Hero copy rises in, two dragons (the landing page's `PageDragon`: lantern in the hero, book beside the first cards) fly in once and then hover, clouds bob and fade in on scroll, the path draws itself as you scroll, finishing at the castle when you reach the bottom. The path (`WindingPath.tsx`) has no dots on it at the events, only the gold swirls beside it. Everything respects "reduce motion" in the operating system settings.
+Hero copy rises in, two dragons (the landing page's `PageDragon`: lantern in the hero, book beside the first cards) fly in once and then hover, clouds bob and fade in on scroll, and the page ends at the castle. There is no road between the clouds any more. Everything respects "reduce motion" in the operating system settings.
 
 ## MLH badge
 
