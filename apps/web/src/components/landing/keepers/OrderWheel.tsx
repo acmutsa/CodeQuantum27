@@ -131,7 +131,7 @@ export default function OrderWheel() {
 				// Tri Nguyen: A press that leaves before it counts as a drag is not captured yet, so its pointerup lands elsewhere. A captured drag never leaves.
 				onPointerLeave={endDrag}
 				className={cn(
-					"relative isolate mx-auto w-full max-w-[1440px] touch-pan-y select-none overflow-x-clip focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cq-gold",
+					"relative isolate mx-auto w-full max-w-[1440px] touch-pan-y select-none overflow-x-clip focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cq-rolegold",
 					dragging ? "cursor-grabbing" : "cursor-grab",
 				)}
 				style={{ height: geometry.height }}
@@ -206,21 +206,18 @@ export default function OrderWheel() {
 			</div>
 
 			{/* Tri Nguyen: Featured member between the ‹ › buttons. */}
-			<div className="mx-auto mt-2 flex max-w-[620px] items-start justify-between gap-3 px-4 lg:mt-2.5 lg:justify-center lg:gap-16">
+			<div className="mx-auto mt-2 flex max-w-[620px] items-start justify-between gap-3 px-4 lg:mt-[29px] lg:justify-center lg:gap-6">
 				<WheelArrow
 					label={KEEPERS_COPY.prev}
 					symbol="‹"
 					onClick={() => turn(-1)}
 				/>
-				<div className="flex min-w-0 flex-1 flex-col items-center gap-1 text-center lg:w-[360px] lg:flex-none">
-					<p className="font-gotisch text-[28px] font-bold leading-tight text-cq-title lg:text-[32px]">
+				<div className="flex min-w-0 flex-1 flex-col items-center gap-1 text-center lg:w-[252px] lg:flex-none">
+					<p className="font-grenze text-[22px] font-semibold leading-tight text-cq-cream lg:whitespace-nowrap lg:text-2xl">
 						{featured.name}
 					</p>
-					<p className="font-grenze text-base italic text-cq-muted lg:text-lg">
-						{featured.role}
-					</p>
-					<p className="font-grenze text-[15px] font-semibold tracking-[0.06em] text-cq-muted">
-						{featured.guild}
+					<p className="font-grenze text-sm text-cq-rolegold lg:text-lg">
+						{featured.role} · {featured.guild}
 					</p>
 					<LinkedInCoin
 						name={featured.name}
@@ -263,7 +260,7 @@ function WheelArrow({
 			type="button"
 			aria-label={label}
 			onClick={onClick}
-			className="mt-2 flex size-10 shrink-0 items-center justify-center rounded-full border-[2.5px] border-[#5A3A22] bg-[#FFF7E5] pb-1 font-grenze text-[26px] font-semibold leading-none text-cq-title shadow-[0_3px_0_rgba(90,58,34,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cq-parchment motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 lg:mt-5 lg:size-14 lg:text-[34px]"
+			className="mt-2 flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-cq-rolegold bg-cq-dusk-6 pb-1 font-grenze text-[25px] font-semibold leading-none text-cq-rolegold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-rolegold focus-visible:ring-offset-2 focus-visible:ring-offset-cq-dusk-5 motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 lg:mt-2 lg:size-12 lg:text-3xl"
 		>
 			<span aria-hidden>{symbol}</span>
 		</button>

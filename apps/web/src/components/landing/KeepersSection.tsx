@@ -1,73 +1,48 @@
+import Image from "next/image";
+import { KEEPERS_ART } from "@/components/storybook/assets";
 import ChapterHeading from "@/components/storybook/ChapterHeading";
-import NightStars, { Constellation } from "@/components/storybook/NightStars";
-import NightValley from "@/components/storybook/NightValley";
 import { SECTION_IDS } from "@/components/storybook/routes";
 import ShowAfter from "@/components/storybook/ShowAfter";
 import { ORDER_OPENS_AT } from "@/components/storybook/order";
 import { KEEPERS_COPY } from "./content";
 import PageDragon from "./PageDragon";
-import GoldDivider from "./keepers/GoldDivider";
+import FlourishLabel from "./keepers/FlourishLabel";
 import JoinTheOrder from "./keepers/JoinTheOrder";
 import LeadWindows from "./keepers/LeadWindows";
 import OrderWheel from "./keepers/OrderWheel";
 
 const HEADING_ID = "keepers-heading";
 
-// Tri Nguyen: Chapter V, Figma "Organizers · Keepers of the Cathedral" (desktop 183:332, mobile 184:336), drawn under an inked night sky instead of the cathedral.
+// Tri Nguyen: The Team on the dusk sky (Figma "The Team" Dusk v2, desktop 481:189, phones 486:188), plain dusk with hills and the castle along the bottom.
 // The seven lead windows, the turning Order wheel, and the locked "Join the Order" seat, which stays hidden until after the event. /organizers redirects here (next.config.mjs).
 export default function KeepersSection() {
 	return (
 		<section
 			id={SECTION_IDS.keepers}
 			aria-labelledby={HEADING_ID}
-			className="relative overflow-x-clip bg-cq-parchment pb-24 pt-16 lg:overflow-x-visible lg:pb-[120px] lg:pt-[90px]"
+			className="relative isolate overflow-x-clip bg-cq-dusk-5 pb-[221px] pt-8 lg:overflow-x-visible lg:pb-[220px] lg:pt-[79px]"
 		>
-			{/* Tri Nguyen: The title and the lead windows sit under an inked night sky. The sky melts in from the parchment above and back out before the Order wheel, which stays on parchment.
-				No parchment glow behind the text, so the valley stays visible; the text on the sky is moonlit gold instead (night).
-				The fades are short and the sky runs past the plaques, so the gold text never sits on the light fade. */}
-			<div className="relative">
-				<NightValley
-					className="inset-x-0 -bottom-[104px] -top-16 lg:-bottom-[128px] lg:-top-[90px]"
-					fades={
-						<>
-							<div className="absolute inset-x-0 top-0 h-16 bg-[linear-gradient(to_bottom,theme(colors.cq.parchment)_15%,transparent)] lg:h-[100px]" />
-							<div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_bottom,transparent,theme(colors.cq.parchment)_85%)] lg:h-[120px]" />
-						</>
-					}
-				>
-					<NightStars
-						count={10}
-						seed={27}
-						clear={0.6}
-						className="inset-x-3 top-[140px] h-[40%] lg:top-[200px]"
-					/>
-					<Constellation className="left-1 top-6 w-[80px] lg:left-[70px] lg:top-[110px] lg:w-[220px]" />
-					<Constellation
-						flip
-						className="right-1 top-6 w-[80px] lg:right-[70px] lg:top-[110px] lg:w-[220px]"
-					/>
-				</NightValley>
-				<ChapterHeading
-					id={HEADING_ID}
-					title={KEEPERS_COPY.title}
-					night
-				/>
+			<ChapterHeading
+				id={HEADING_ID}
+				title={KEEPERS_COPY.title}
+				dusk
+			/>
 
-				<GoldDivider
-					label={KEEPERS_COPY.leadsDivider}
-					className="mt-8 lg:mt-14"
-					night
-				/>
-				<div className="mt-12 lg:mt-[68px]">
-					<LeadWindows />
-				</div>
+			<FlourishLabel
+				label={KEEPERS_COPY.leadsDivider}
+				flourish="w-[115px] lg:w-[299px]"
+				className="-mt-[5px] lg:mt-[47px]"
+			/>
+			<div className="mt-[17px] lg:mt-[41px]">
+				<LeadWindows />
 			</div>
 
-			<GoldDivider
+			<FlourishLabel
 				label={KEEPERS_COPY.orderDivider}
-				className="mt-24 lg:mt-28"
+				flourish="w-[74px] lg:w-[299px]"
+				className="mt-[42px] lg:mt-[98px]"
 			/>
-			<div className="mt-6 lg:mt-10">
+			<div className="-mt-1 lg:mt-8">
 				<OrderWheel />
 			</div>
 
@@ -77,12 +52,36 @@ export default function KeepersSection() {
 					<JoinTheOrder />
 				</div>
 			</ShowAfter>
-			{/* Tri Nguyen: Dragon with a lantern in the night sky, right of the title (desktop). */}
+
+			{/* Tri Nguyen: Hills and the castle along the bottom (483:39 desktop, 486:244 phones: the same art, 910 wide and 260px off the left edge), then the ridge that leads into the next screen (483:40/41, 486:245/246). */}
+			<Image
+				src={KEEPERS_ART.scene}
+				alt=""
+				aria-hidden
+				width={2064}
+				height={342}
+				sizes="(min-width: 1024px) 100vw, 233vw"
+				className="pointer-events-none absolute bottom-8 left-[-66.67%] -z-10 h-auto w-[233.33%] max-w-none lg:bottom-14 lg:left-0 lg:w-full"
+			/>
+			<img
+				src={KEEPERS_ART.ridgeMobile}
+				alt=""
+				aria-hidden
+				className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[33.7px] w-full lg:hidden"
+			/>
+			<img
+				src={KEEPERS_ART.ridge}
+				alt=""
+				aria-hidden
+				className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-[120.5px] w-full lg:block"
+			/>
+
+			{/* Tri Nguyen: Dragon with a lantern, right of the title, at the Figma dragon spot (509:40 desktop, 509:41 phones). The art is centered in the Figma box (168 x 175, 58 x 60 on phones). */}
 			<PageDragon
 				pose="lantern"
 				from="right"
-				sizes="210px"
-				className="hidden aspect-[427/304] w-[210px] lg:left-[1180px] lg:top-[175px] lg:block"
+				sizes="170px"
+				className="left-[83.59%] top-[13px] aspect-[427/304] w-[14.87%] lg:left-[71.53%] lg:top-[113px] lg:w-[11.67%]"
 			/>
 		</section>
 	);

@@ -23,8 +23,6 @@ The build plan, Figma node ids, and the rules every section follows are in `docs
 | Stained glass photo frame                                  | `Portrait.tsx`                                                                                                                                                                                                                                                                                                         |
 | Top nav (desktop links, phone menu)                        | `StoryNav.tsx`, `StoryNavMenu.tsx`                                                                                                                                                                                                                                                                                     |
 | Footer with the castle on the lake                         | `StoryFooter.tsx`                                                                                                                                                                                                                                                                                                      |
-| Night sky stars and constellation (Keepers)                | `NightStars.tsx` (placement math `placeSkyStars` in `sparkle-math.ts`)                                                                                                                                                                                                                                                 |
-| Inked night valley sky (landing Keepers)                   | `NightValley.tsx`                                                                                                                                                                                                                                                                                                      |
 
 ## Routing
 
@@ -60,16 +58,11 @@ Notes:
 -   Outside links always open in a new tab with `rel="noopener noreferrer"`.
 -   `/contact` and `/pass` require sign in (they are not in `publicRoutes`).
 
-## Night sky (landing Keepers)
+## The Team (landing Keepers)
 
-The landing Keepers chapter sits under a night sky (Figma "Ultimate" mockup), in the same hand-inked style as the rest of the book.
+`landing/KeepersSection.tsx` (`/#keepers`) is plain dusk (`bg-cq-dusk-5`) with the hills and castle along the bottom (`KEEPERS_ART` in `assets.ts`), from Figma Dusk v2 (desktop 481:189, phones 486:188). "Leads" and "Organizers" sit between two flourishes (`landing/keepers/FlourishLabel.tsx`). The lead windows (`LeadWindows.tsx`) use the Figma window art and photo crops (150 x 223, the director 172 x 255); the Order wheel keeps its layout and animation (`wheel-math.ts`) and only its pane art changed.
 
--   Art: `NIGHT_ART.duskValley` in `assets.ts` (`dusk-valley-night.webp`), a night recolor of the day dusk valley. The sky lavender is `cq-night` (`#8F75A3`), moonlit gold text `cq-moon` (`#F6E3A8`), both in `tailwind.config.js`.
--   `NightValley.tsx`: the `NIGHT_ART.duskValley` layer, stage wide with mirrored copies in the desktop bleed. Place it with `className`; `fades` are full-bleed overlays drawn over the art, `children` (stars, constellations) sit on the stage on top.
--   `landing/KeepersSection.tsx` (`/#keepers`): `NightValley` behind the title and the seven lead windows only, melting in from parchment at the top and back to parchment before the "Organizers" divider, with `NightStars` and two `Constellation`s. No parchment glow behind the text, so the valley reads clearly: the title, "Leads" label and the plaque names and roles are moonlit gold (`MOONLIT_TEXT` in `NightValley.tsx`, `cq-moon` with a soft gold glow and a thin dark shadow), switched on with `night` on `ChapterHeading` and the keepers `GoldDivider`. The top and bottom parchment fades are short and the sky runs past the plaques, so no gold text sits on a light fade. The Order wheel and "Join the Order" stay on parchment. The rest of `/` stays day.
 -   `StoryFooter` takes `landscape` (default true). `/schedule` passes `false`: its magic road already ends at its own finale castle right above the footer, so the footer drops its castle strip and shows only the parchment text area.
--   `NightStars` props: `count` (big stars, dots are added at 60% of that), `seed` (same seed, same sky on server and client), `clear` (share of the width kept empty in the middle), `maxSize` (biggest star in px), `phoneShare` (share of the stars phones keep, default 0.6; pass 1 on layers that are already `lg:hidden`), `className` (places the absolute layer).
--   No fade or wash goes over mountains: text on the art reads by colour (`MOONLIT_TEXT`), and the only fades are short ones over empty sky or ground (Keepers top and bottom).
 -   Fades between the sky, the parchment and the tree lines are written as plain `bg-[linear-gradient(...theme(colors.cq.night)...)]`, not `from-cq-*`/`to-cq-*`. Some browser extensions inject Tailwind v4 `@property` rules that make Tailwind 3's gradient variables invalid, and those fades then render fully transparent (a hard seam). Plain gradients do not use those variables.
 
 ## Organizer photos

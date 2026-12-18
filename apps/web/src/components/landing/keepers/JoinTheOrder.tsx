@@ -10,10 +10,10 @@ export default function JoinTheOrder() {
 	return (
 		<Reveal className="relative z-10 mx-auto flex max-w-[640px] flex-col items-center gap-2.5 px-5 text-center">
 			<EmptyPane />
-			<h3 className="font-gotisch text-[38px] font-bold leading-tight text-cq-title lg:text-[46px]">
+			<h3 className="font-gotisch text-[38px] font-bold leading-tight text-cq-cream lg:text-[46px]">
 				{join.title}
 			</h3>
-			<p className="max-w-[560px] font-grenze text-[17px] font-medium leading-snug text-cq-muted lg:text-[19px]">
+			<p className="max-w-[560px] font-grenze text-[17px] font-medium leading-snug text-cq-cream/85 lg:text-[19px]">
 				{join.text}
 			</p>
 			<button
@@ -24,7 +24,7 @@ export default function JoinTheOrder() {
 				<LockIcon />
 				{join.button}
 			</button>
-			<p className="font-grenze text-sm italic text-[#B07F22]">
+			<p className="font-grenze text-sm italic text-cq-rolegold">
 				{join.caption}
 			</p>
 		</Reveal>

@@ -1,28 +1,24 @@
 import Reveal from "@/components/schedule/sky/Reveal";
-import {
-	DIRECTORS,
-	LANDING_WINDOWS,
-	type Organizer,
-} from "@/components/storybook/order";
-import { MOONLIT_TEXT } from "@/components/storybook/NightValley";
+import { LANDING_WINDOWS, type Organizer } from "@/components/storybook/order";
 import Portrait from "@/components/storybook/Portrait";
 import { cn } from "@/lib/utils/client/cn";
 
-const DIRECTOR_IDS = new Set(DIRECTORS.map((director) => director.id));
-
-// Tri Nguyen: The seven stained glass windows (LANDING_WINDOWS). Desktop: one row (leads, the two directors in the middle, leads), all the same size.
-// Phones: directors on top (CSS order moves them first), then the five leads two per row, the last one centered on its own row.
+// Tri Nguyen: The seven stained glass windows (LANDING_WINDOWS), Figma Dusk v2 481:189 (desktop) and 486:188 (phones). Desktop: one row, 182px between centers, the director dead center and drawn bigger than the leads (the co-director is lead sized).
+// Phones: the director on top alone (CSS order moves it first), then the six leads two per row.
 export default function LeadWindows() {
 	return (
-		<ul className="relative z-10 mx-auto grid w-fit grid-cols-2 justify-items-center gap-x-8 gap-y-12 px-5 lg:flex lg:items-end lg:gap-[34px]">
+		<ul className="relative z-10 mx-auto grid w-fit grid-cols-2 justify-items-center gap-y-8 lg:flex lg:items-start lg:gap-0">
 			{LANDING_WINDOWS.map((person, index) => {
-				const isDirector = DIRECTOR_IDS.has(person.id);
+				const isDirector = person.role === "Director";
 				return (
 					<li
 						key={person.id}
 						className={cn(
-							isDirector && "order-first lg:order-none",
-							"last:odd:col-span-2 lg:last:odd:col-span-1",
+							"w-[174px] lg:w-[182px]",
+							// Tri Nguyen: The director's window is 20px taller each side, so the leads sit 20px lower on desktop to share its middle line.
+							isDirector
+								? "order-first col-span-2 w-full lg:order-none lg:w-[182px]"
+								: "lg:mt-5",
 						)}
 					>
 						<Reveal delayMs={index * 80}>
@@ -35,20 +31,24 @@ export default function LeadWindows() {
 	);
 }
 
-// Tri Nguyen: Every window, directors included, is drawn at the Figma lead size so the row reads as one even set. Figma draws the window 196 x 312; leads use it 156 wide.
-const WINDOW_WIDTH = 156;
-const WINDOW_HEIGHT = Math.round((WINDOW_WIDTH * 312) / 196);
+// Tri Nguyen: Window widths from Figma: leads 150 (136 on phones), the director 172 (160 on phones). Portrait is drawn at the desktop width and scaled with --s, so the frame stays crisp and every breakpoint is one CSS variable.
+const LEAD_WIDTH = 150;
+const DIRECTOR_WIDTH = 172;
 
-// Tri Nguyen: Portrait is drawn at WINDOW_WIDTH and scaled with --s, so the frame stays crisp and every breakpoint is one CSS variable.
-// Phones: 118 wide. Desktop: full size, since the 1440 stage has room for all seven.
 function LeadWindow({ person }: { person: Organizer }) {
+	const isDirector = person.role === "Director";
+	const width = isDirector ? DIRECTOR_WIDTH : LEAD_WIDTH;
+	const height = Math.round((width * 669) / 450);
 	return (
 		<figure className="flex flex-col items-center">
 			<div
-				className="relative [--s:0.756] lg:[--s:1]"
+				className={cn(
+					"relative lg:[--s:1]",
+					isDirector ? "[--s:0.93]" : "[--s:0.907]",
+				)}
 				style={{
-					width: `calc(${WINDOW_WIDTH}px * var(--s))`,
-					height: `calc(${WINDOW_HEIGHT}px * var(--s))`,
+					width: `calc(${width}px * var(--s))`,
+					height: `calc(${height}px * var(--s))`,
 				}}
 			>
 				<div
@@ -60,27 +60,16 @@ function LeadWindow({ person }: { person: Organizer }) {
 						photo={person.photo}
 						glass={person.glass}
 						shape="window"
-						size={WINDOW_WIDTH}
+						size={width}
 					/>
 				</div>
 			</div>
-			{/* Tri Nguyen: Plaque under the sill. A little wider than the window, like Figma. Moonlit gold because the windows sit on the night sky.
-				Names wrap below lg so a long one ("Marcopolo Agostadero") never runs off a 320px phone; desktop always has room for one line. */}
-			<figcaption className="-mx-5 mt-4 flex flex-col items-center gap-0.5 text-center">
-				<span
-					className={cn(
-						"text-balance font-gotisch text-[21px] font-bold leading-tight lg:whitespace-nowrap lg:text-2xl",
-						MOONLIT_TEXT,
-					)}
-				>
+			{/* Tri Nguyen: Plaque under the sill: cream name, gold role, like Figma. Names wrap below lg so a long one ("Marcopolo Agostadero") never runs off a 320px phone; desktop always has room for one line. */}
+			<figcaption className="-mx-5 mt-2 flex flex-col items-center text-center lg:mt-3">
+				<span className="text-balance font-grenze text-[15px] font-semibold leading-snug text-cq-cream lg:whitespace-nowrap lg:text-lg">
 					{person.name}
 				</span>
-				<span
-					className={cn(
-						"whitespace-nowrap font-grenze text-sm italic lg:text-base",
-						MOONLIT_TEXT,
-					)}
-				>
+				<span className="whitespace-nowrap font-grenze text-xs leading-snug text-cq-rolegold lg:text-[15px]">
 					{person.role}
 				</span>
 			</figcaption>

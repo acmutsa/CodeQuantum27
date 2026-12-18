@@ -97,8 +97,8 @@ export const SPONSORS_ART = {
 	ridgeMobile: `${SPONSORS_DIR}/ridge-mobile.svg`,
 } as const;
 
-// Tri Nguyen: Organizer portrait frames (storybook/Portrait.tsx): the lead windows' castle window and the Order wheel's round rose window, drawn with ChatGPT in the site's ink style (Figma "Keepers · concept: storybook stained glass windows + rose window panes").
-// One file per glass color. open is the empty middle as % of the art (left, top, width, height), so the photo can sit right behind it. Remeasure it if the art is redrawn.
+// Tri Nguyen: Organizer portrait frames (storybook/Portrait.tsx) from Figma Dusk v2: the lead windows (481:199/203/207/211, 150 x 223, the director's 172 x 255) and the Order wheel's round panes (481:230..236), with transparent openings so the photo shows through. Their stand-in "Rectangle" fills are not art.
+// One file per glass color. width/height are the art's pixels; open is the empty middle as % of the art (left, top, width, height), so the photo can sit right behind it. For windows it is Figma's photo slot (18.2, 16.7, 61.8, 68.5) grown a little so the photo tucks under the frame. Remeasure it if the art is redrawn.
 const portraitArt = (shape: "window" | "pane") => {
 	const glass = (color: string) =>
 		`${ART_DIR}/keepers/${shape}-${color}.webp`;
@@ -115,21 +115,25 @@ const portraitArt = (shape: "window" | "pane") => {
 export const PORTRAIT_ART = {
 	window: {
 		src: portraitArt("window"),
-		width: 480,
-		height: 713,
-		open: [18.2, 16.7, 61.8, 68.5],
+		width: 450,
+		height: 669,
+		open: [17.4, 16, 64, 69.4],
 	},
 	pane: {
 		src: portraitArt("pane"),
-		width: 360,
-		height: 376,
-		open: [16.7, 20.6, 65.8, 62.1],
+		width: 440,
+		height: 460,
+		open: [17.2, 21.1, 65.6, 62.1],
 	},
 } as const;
 
-// Tri Nguyen: Night recolor of the day dusk valley (darker, cooler, plum), made to match the Figma "Ultimate" mockup. It is the sky behind the landing Keepers chapter.
-export const NIGHT_ART = {
-	duskValley: `${ART_DIR}/dusk-valley-night.webp`,
+// Tri Nguyen: The Team scenery (landing/KeepersSection.tsx, Figma Dusk v2 desktop 481:189, phones 486:188). flourish is "Flourish (left)" 492:31 (299 x 32.8, the right one is it mirrored), scene is the hills and castle "ridge" 483:39 / 486:244 (1440 x 239 on desktop, the same art 910 x 151 on phones), and each ridge is one SVG of the Figma "Ridge into next screen" fill plus its crest line (483:40/41 desktop, 486:245/246 phones).
+const KEEPERS_DIR = `${ART_DIR}/keepers`;
+export const KEEPERS_ART = {
+	flourish: `${KEEPERS_DIR}/flourish.webp`,
+	scene: `${KEEPERS_DIR}/scene.webp`,
+	ridge: `${KEEPERS_DIR}/ridge.svg`,
+	ridgeMobile: `${KEEPERS_DIR}/ridge-mobile.svg`,
 } as const;
 
 // Tri Nguyen: The four hero clouds. Apply, Mentor, and Volunteer have their lettering painted in. Judges has its curved lettering rendered from Figma into the same image, with a capital uncial G so it reads clearly.
