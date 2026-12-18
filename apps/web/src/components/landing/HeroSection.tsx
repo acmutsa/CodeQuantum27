@@ -60,7 +60,7 @@ export default function HeroSection() {
 			/>
 
 			<div className="relative z-10 flex flex-col items-center px-4 pt-10 text-center lg:pt-14">
-				{/* Tri Nguyen: Cream lettered title art (HERO_TITLE_ART, Figma 481:98 / 486:77). It inks in on load with the same blur-and-rise as InkText. 292px on phones (left at x30 like Figma, which keeps it clear of the MLH badge), half the stage on desktop (720 at 1440). */}
+				{/* Tri Nguyen: Cream lettered title art (HERO_TITLE_ART, Figma 481:98 / 486:77). It inks in on load with the same blur-and-rise as InkText. On phones it starts at x30 like Figma and is 292px wide, narrowed on screens under about 400px so it always ends 6px before the MLH badge (72px wide, hung 16px in from the right: 30 + 74 + 6 = 110), half the stage on desktop (720 at 1440). */}
 				<h1 id="hero-title" className="ml-3.5 self-start lg:ml-0 lg:self-center">
 					<Image
 						src={HERO_TITLE_ART.src}
@@ -69,7 +69,7 @@ export default function HeroSection() {
 						height={HERO_TITLE_ART.height}
 						priority
 						unoptimized
-						className="mx-auto h-auto w-[292px] motion-safe:animate-cq-ink lg:w-[min(50cqw,720px)]"
+						className="mx-auto h-auto w-[min(292px,calc(100vw-110px))] motion-safe:animate-cq-ink lg:w-[min(50cqw,720px)]"
 					/>
 				</h1>
 				<div
