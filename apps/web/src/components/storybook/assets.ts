@@ -37,6 +37,9 @@ export const STORY_DRAGON = {
 // The /schedule hero uses it too; /register still uses the older sepia castle (SHARED_ART.castle).
 export const HERO_BACKDROP = `${ART_DIR}/hero-backdrop.webp`;
 
+// Tri Nguyen: Gold flourish under dusk chapter headings (storybook/ChapterHeading.tsx). Figma "Divider (simple)", node 492:28 (340x25 desktop, 210x15 mobile in 516:161).
+export const HEADING_ART = { divider: `${ART_DIR}/heading-divider.webp` } as const;
+
 export const SCENERY_ART = {
 	// Tri Nguyen: The trees and the village are the original drawings, denoised and recolored onto the site palette like the pennants (v2 files): roofs to cq-plum, foliage to the design sage (#8FAB6E), lit windows to cq-gold, plaster to parchment.
 	treesLeft: `${ART_DIR}/trees-left-v2.webp`,

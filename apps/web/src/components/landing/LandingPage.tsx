@@ -18,7 +18,7 @@ import TracksSection from "./TracksSection";
 export default function LandingPage() {
 	return (
 		<div
-			className={`${grenze.variable} ${grenzeGotisch.variable} w-full overflow-x-clip bg-cq-parchment font-grenze text-cq-ink motion-safe:animate-cq-page-in`}
+			className={`${grenze.variable} ${grenzeGotisch.variable} w-full overflow-x-clip bg-cq-dusk-1 font-grenze text-cq-cream motion-safe:animate-cq-page-in`}
 		>
 			{/* Tri Nguyen: The nav carries the official MLH trust badge, which MLH requires on the site. */}
 			<StoryNav current={ROUTES.home} mlhBadge />

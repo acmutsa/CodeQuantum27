@@ -83,6 +83,16 @@ module.exports = {
 					sand: "#EBDDBF",
 					path: "#FFFDF3",
 					rope: "#E2CC9C",
+					// Tri Nguyen: Dusk palette from Figma "Landing · Dusk v2 · scenes" (481:29). One shade per section, lightest at the hero, darkest at the footer.
+					"dusk-1": "#8C89B3",
+					"dusk-2": "#7F7CAB",
+					"dusk-3": "#726FA2",
+					"dusk-4": "#67649A",
+					"dusk-5": "#5C5990",
+					"dusk-6": "#514E85",
+					"dusk-7": "#3E3A63",
+					cream: "#FBF1D8",
+					rolegold: "#F6C77B",
 				},
 			},
 			borderRadius: {
