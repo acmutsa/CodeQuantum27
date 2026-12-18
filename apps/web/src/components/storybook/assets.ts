@@ -11,11 +11,17 @@ export const SHARED_ART = {
 	finale: FINALE_LANDSCAPE,
 } as const;
 
-// Tri Nguyen: Lettered "CodeQuantum" title, traced from the designer's Code_Quantum3x.png into one purple (cq-title) path on a transparent background, 3px bolder than the original. It has a gold (cq-gold) outline drawn behind the letters, and the viewBox is padded 8 units on each side so the outline is not clipped.
+// Tri Nguyen: Cream "CodeQuantum" title with a dusk outline, exported from Figma "CodeQuantum title (cream)" (node 481:98, 720 x 174.931, viewBox 0 0 720 174.931).
 export const HERO_TITLE_ART = {
-	src: `${ART_DIR}/codequantum-title.svg`,
-	width: 3622,
-	height: 880,
+	src: `${ART_DIR}/codequantum-title-cream.svg`,
+	width: 720,
+	height: 175,
+} as const;
+
+// Tri Nguyen: Dusk hero art (landing/HeroSection.tsx), from Figma Hero 481:30. backdrop is "Backdrop (flat sky)" 481:31 (the sky, hills and castle, 2161 x 1215 drawn at 1601 x 900). hill is "Dusk hill edge" 481:32 plus "Hill crest line" 481:33 in one SVG (1440 x 126, stretches to any width).
+export const HERO_DUSK = {
+	backdrop: `${ART_DIR}/hero-dusk-backdrop.webp`,
+	hill: `${ART_DIR}/hero-dusk-hill.svg`,
 } as const;
 
 // Tri Nguyen: The landing page dragons (landing/PageDragon.tsx). Storybook restyle drawn with ChatGPT from the page art, color matched and smoothed by hand.
