@@ -89,12 +89,13 @@ export default function StoryNavMenu({ links, cta, card, dusk }: StoryNavMenuPro
 				))}
 			</button>
 
+			{/* Tri Nguyen: The panel hangs from the menu button's wrapper (StoryNav keeps it relative for the MLH badge), which is only as wide as the button. So it takes the window width minus 12px a side: the wrapper ends 16px from the right edge (the bar's px-4), and -right-1 moves it out to 12px. z-10 keeps it over the MLH badge. */}
 			<nav
 				id={panelId}
 				aria-label="Main"
 				hidden={!isOpen}
 				className={cn(
-					"absolute inset-x-3 top-full mt-2 rounded-2xl border border-[#D9C49A] bg-cq-parchment p-4 shadow-lg motion-safe:animate-cq-rise",
+					"absolute -right-1 top-full z-10 mt-2 w-[calc(100vw-1.5rem)] rounded-2xl border border-[#D9C49A] bg-cq-parchment p-4 shadow-lg motion-safe:animate-cq-rise",
 					dusk && "border-cq-dusk-7 bg-cq-dusk-7",
 				)}
 			>
