@@ -72,10 +72,10 @@ export default function TracksSection() {
 				}
 			/>
 
-			{/* Tri Nguyen: The board, centered, 370px wide on phones (10px from each edge, Figma top 186) and 1229px on desktop (top 244). Its legs run to the ground. */}
+			{/* Tri Nguyen: The board, centered: 333px wide on phones (90% of the Figma 370, top 206) and 1045px on desktop (85% of the Figma 1229, top 280). It sits low enough that its legs end inside the ground, where PlantedGround hides their feet. */}
 			<Reveal
 				animation={BOARD_DROP}
-				className="absolute inset-x-[10px] top-[186px] z-20 mx-auto max-w-[370px] lg:inset-x-auto lg:left-1/2 lg:top-[244px] lg:-ml-[614.5px] lg:w-[1229px] lg:max-w-none"
+				className="absolute inset-x-[10px] top-[206px] z-20 mx-auto max-w-[333px] lg:inset-x-auto lg:left-1/2 lg:top-[280px] lg:-ml-[522.5px] lg:w-[1045px] lg:max-w-none"
 			>
 				<div aria-hidden className="relative">
 					<Board
@@ -90,13 +90,14 @@ export default function TracksSection() {
 					/>
 				</div>
 			</Reveal>
+			<PlantedGround />
 
-			{/* Tri Nguyen: Dragon reading its book on top of the board, at the Figma dragon spot (516:98 desktop, 516:186 phones). */}
+			{/* Tri Nguyen: Dragon reading its book on top of the board, at the Figma dragon spot (516:98 desktop, 516:186 phones), moved with the smaller board so it still sits on its top right edge (phones: 54px in from the board's right edge). */}
 			<PageDragon
 				pose="book"
 				from="right"
 				sizes="150px"
-				className="left-[calc(100%-64px)] top-[167px] aspect-[374/326] w-[60px] lg:left-[1067px] lg:top-[141px] lg:w-[150px]"
+				className="left-[calc(50%+112.5px)] top-[187px] aspect-[374/326] w-[60px] lg:left-[1015px] lg:top-[177px] lg:w-[150px]"
 			/>
 
 		</section>
@@ -199,7 +200,7 @@ function Scenery() {
 				width={2064}
 				height={348}
 				sizes="(min-width: 1024px) 1560px, 920px"
-				className="absolute left-[calc(50%-455px)] top-[799.42px] h-auto w-[920px] max-w-none lg:left-[calc(50%-max(780px,50%))] lg:top-[770px] lg:w-[max(1560px,100%)] lg:-scale-x-100"
+				className={`top-[799.42px] lg:top-[770px] ${GROUND}`}
 			/>
 			{tree(
 				"left-[calc(50%-265px)] top-[426.6px] w-[150px] lg:left-[calc(50%-790px)] lg:top-[310px] lg:w-[380px]",
@@ -211,6 +212,30 @@ function Scenery() {
 				"left-[calc(50%-570px)] top-[490px] hidden w-[250px] lg:block",
 			)}
 			<Ridge />
+		</div>
+	);
+}
+
+// Tri Nguyen: The ground art's size and spot, shared by Scenery and PlantedGround so the two copies line up pixel for pixel. Desktop keeps the Figma 263px height and only stretches sideways on wide windows, so its top edge under the board stays where the legs expect it.
+const GROUND =
+	"absolute left-[calc(50%-455px)] h-auto w-[920px] max-w-none lg:left-[calc(50%-max(780px,50%))] lg:h-[263px] lg:w-[max(1560px,100%)] lg:-scale-x-100";
+
+// Tri Nguyen: A second copy of the ground drawn over the board, cut to the band from the bottom of the board's frame down to the ridge (phones 856.75 to 941.5, desktop 849 to 937.5). Where the ground is solid it covers the legs, so they end along the ground's own edge and look planted. It starts exactly at the frame's bottom (board top + its art height above the legs), so it never covers the frame, and it matches the ground behind pixel for pixel, so the cut never shows.
+// The board drops in behind it, so it lands into the ground. Decorative only.
+function PlantedGround() {
+	return (
+		<div
+			aria-hidden
+			className="pointer-events-none absolute inset-x-0 top-[856.75px] z-30 h-[84.75px] overflow-hidden lg:-inset-x-[var(--cq-gutter,0px)] lg:top-[849px] lg:h-[88.5px]"
+		>
+			<Image
+				src={QUEST_BOARD_ART.ground}
+				alt=""
+				width={2064}
+				height={348}
+				sizes="(min-width: 1024px) 1560px, 920px"
+				className={`-top-[57.33px] lg:-top-[79px] ${GROUND}`}
+			/>
 		</div>
 	);
 }
