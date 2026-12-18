@@ -55,8 +55,6 @@ export const SCENERY_ART = {
 	treesFirs: `${ART_DIR}/trees-firs-v2.webp`,
 	treesBirches: `${ART_DIR}/trees-birches-v2.webp`,
 	treesHedge: `${ART_DIR}/trees-hedge-v2.webp`,
-	// Tri Nguyen: The Sponsors pennant garland, denoised and recolored onto the site palette (cq-plum, cq-gold, parchment cream); the drawing is unchanged. The v2 name skips cached copies of the old file.
-	pennants: `${ART_DIR}/pennants-v2.webp`,
 	village: `${ART_DIR}/village-v2.webp`,
 } as const;
 
@@ -87,6 +85,16 @@ export const SPONSOR_FRAMES = {
 		height: 451,
 		open: [8.1, 16.1, 83.7, 68.8],
 	},
+} as const;
+
+// Tri Nguyen: Sponsors dusk art (landing/PatronsSection.tsx), from Figma Dusk v2. bannerLong is "banner" 483:6 (3840 x 593, drawn 1520 x 235, desktop), banner is "banner-reg (phone)" 486:155 (1920 x 538, drawn 430 x 120). wall is the castle wall 483:36 / 486:185 (2064 x 365, the same art on both). ridge and ridgeMobile are each one SVG of the Figma "Ridge into next screen" fill plus its "Ridge crest" line (483:37/38 desktop, 486:186/187 phones).
+const SPONSORS_DIR = `${ART_DIR}/sponsors`;
+export const SPONSORS_ART = {
+	bannerLong: `${SPONSORS_DIR}/banner-long.webp`,
+	banner: `${SPONSORS_DIR}/banner.webp`,
+	wall: `${SPONSORS_DIR}/wall.webp`,
+	ridge: `${SPONSORS_DIR}/ridge.svg`,
+	ridgeMobile: `${SPONSORS_DIR}/ridge-mobile.svg`,
 } as const;
 
 // Tri Nguyen: Organizer portrait frames (storybook/Portrait.tsx): the lead windows' castle window and the Order wheel's round rose window, drawn with ChatGPT in the site's ink style (Figma "Keepers · concept: storybook stained glass windows + rose window panes").

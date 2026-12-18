@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Reveal from "@/components/schedule/sky/Reveal";
-import { SCENERY_ART, SPONSOR_FRAMES } from "@/components/storybook/assets";
+import { SPONSOR_FRAMES, SPONSORS_ART } from "@/components/storybook/assets";
 import ChapterHeading from "@/components/storybook/ChapterHeading";
 import { ROUTES, SECTION_IDS } from "@/components/storybook/routes";
 import ScrollButton from "@/components/storybook/ScrollButton";
@@ -9,8 +9,6 @@ import { PATRONS_COPY } from "./content";
 import PageDragon from "./PageDragon";
 
 const HEADING_ID = "patrons-title";
-const SAND_BAND =
-	"bg-[linear-gradient(180deg,#F6ECD6_0%,#EDDBB8_25%,#EDDBB8_80%,#F6ECD6_100%)]";
 // Tri Nguyen: The canvas reaches this many % past the frame's opening on each side, so no gap shows at the frame's inner edge.
 const BLEED = 1;
 // Tri Nguyen: Gap between paintings popping in along one row.
@@ -70,7 +68,7 @@ function Painting({ tier }: { tier: TierId }) {
 		>
 			<div
 				className={cn(
-					"absolute flex items-center justify-center bg-[#FFF8E9] px-2 text-center font-grenze font-medium leading-tight text-cq-muted shadow-[inset_0_3px_8px_rgba(61,35,64,0.2)]",
+					"absolute flex items-center justify-center bg-[#FFF8E9] px-2 text-center font-grenze font-medium italic leading-tight text-[#6E5270] shadow-[inset_0_3px_8px_rgba(61,35,64,0.2)]",
 					TIER_STYLE[tier].text,
 				)}
 				style={{
@@ -93,37 +91,40 @@ function Painting({ tier }: { tier: TierId }) {
 	);
 }
 
-// Tri Nguyen: Sponsors (Figma calls it "Our Partners") (Figma 182:406 desktop, 182:611 mobile; painting gallery is "Sponsors · option B" on the "Dragon · per-page fly-out (concept v2)" page). A pennant garland strung across the top, a warm sand band, and a gallery of framed paintings, one row per sponsor tier (PATRONS_COPY.tiers).
+// Tri Nguyen: Sponsors (Figma calls it "Our Partners"; Dusk v2 "Sponsors" desktop 481:158, phones 486:154). A banner strung across the top, a gallery of framed paintings, one row per sponsor tier (PATRONS_COPY.tiers), and the castle wall and ridge at the bottom.
 // Desktop: about two screens tall, so LandingPage wraps it in a flow Screen and it scrolls. Phones: the rows wrap two paintings across.
 export default function PatronsSection() {
 	return (
 		<section
 			id={SECTION_IDS.patrons}
 			aria-labelledby={HEADING_ID}
-			className={`relative isolate overflow-x-clip pb-10 pt-[150px] lg:overflow-x-visible lg:bg-none lg:pt-[260px] ${SAND_BAND}`}
+			className="relative isolate overflow-x-clip bg-cq-dusk-4 pb-[218px] pt-[136px] lg:overflow-x-visible lg:pb-[323px] lg:pt-[246px]"
 		>
-			{/* Tri Nguyen: Desktop draws the sand band on a layer 20cqw wider than the stage on each side, so it still fills the window when a short window shrinks the stage. */}
+			{/* Tri Nguyen: The banner, wider than the stage so its end flags hang off the edges, as in Figma: the long one on desktop (483:6, 1520px at -40,-12), the regular one on phones (486:155, 430px at -20,-6). */}
 			<div
 				aria-hidden
-				className={`absolute -inset-x-[20cqw] inset-y-0 -z-10 hidden lg:block ${SAND_BAND}`}
-			/>
-			{/* Tri Nguyen: Pennant garland. Wider than the screen on phones so the end banners hang off the edges, as in Figma mobile. */}
-			<div
-				aria-hidden
-				className="pointer-events-none absolute left-1/2 top-[-10px] aspect-[1899/409] w-[130%] -translate-x-1/2 lg:w-[104.2%]"
+				className="pointer-events-none absolute left-1/2 top-[-6px] -z-10 aspect-[430/120] w-[110.26%] -translate-x-1/2 lg:top-[-12px] lg:aspect-[1520/235] lg:w-[105.56%]"
 			>
 				<Image
-					src={SCENERY_ART.pennants}
+					src={SPONSORS_ART.banner}
 					alt=""
 					fill
-					sizes="130vw"
-					className="object-contain object-top"
+					sizes="110vw"
+					className="object-contain lg:hidden"
+				/>
+				<Image
+					src={SPONSORS_ART.bannerLong}
+					alt=""
+					fill
+					sizes="106vw"
+					className="hidden object-contain lg:block"
 				/>
 			</div>
 
 			<ChapterHeading
 				id={HEADING_ID}
 				title={PATRONS_COPY.title}
+				dusk
 			/>
 
 			{/* Tri Nguyen: One row per tier, biggest first. To add a sponsor, raise its tier's slots in content.ts; the row wraps by itself. */}
@@ -162,13 +163,35 @@ export default function PatronsSection() {
 					{PATRONS_COPY.cta}
 				</ScrollButton>
 			</div>
-			{/* Tri Nguyen: Dragon with a pennant, just below the left end banner and left of the paintings (desktop). Mirrored so it faces the page. */}
+			{/* Tri Nguyen: Castle wall and ridge along the bottom (483:36/37/38 desktop, 486:185/186/187 phones). The wall is centered and wider than the stage; the ridge is the next section's color, with its crest line. */}
+			<Image
+				src={SPONSORS_ART.wall}
+				alt=""
+				aria-hidden
+				width={2064}
+				height={365}
+				sizes="(min-width: 1024px) 106vw, 182vw"
+				className="pointer-events-none absolute bottom-[62px] left-1/2 -z-10 h-auto w-[182%] max-w-none -translate-x-1/2 lg:bottom-[66px] lg:w-[105.56%]"
+			/>
+			<img
+				src={SPONSORS_ART.ridgeMobile}
+				alt=""
+				aria-hidden
+				className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[31.63px] w-full lg:hidden"
+			/>
+			<img
+				src={SPONSORS_ART.ridge}
+				alt=""
+				aria-hidden
+				className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-[114px] w-full lg:block"
+			/>
+			{/* Tri Nguyen: Dragon with a pennant, at the Figma dragon spot (494:30 desktop, 494:37 phones), by the top right of the title. Mirrored so it faces the page. */}
 			<PageDragon
 				pose="pennant"
-				from="left"
+				from="right"
 				flip
-				sizes="185px"
-				className="hidden aspect-[362/327] w-[185px] lg:left-[10px] lg:top-[320px] lg:block"
+				sizes="190px"
+				className="left-[75.9%] top-[122px] aspect-[362/327] w-[22.05%] lg:left-[79.86%] lg:top-[258px] lg:w-[13.19%]"
 			/>
 		</section>
 	);
