@@ -13,7 +13,7 @@ type ScrollButtonProps = {
 };
 
 // Tri Nguyen: Figma "Button / Scroll" (483:31). A cream parchment scroll with rolled ends that replaces boxed buttons on the storybook pages.
-// On hover the ends slide out a little and the paper stretches under them so no gap opens, and the label turns gold.
+// On hover the ends slide out a little and the paper slides out under them so no gap opens, and the label turns gold.
 // The paper grows on a layer behind the label, so the button keeps its width and nearby items do not shift.
 // Reduced motion keeps the color change only.
 export default function ScrollButton({
@@ -68,10 +68,10 @@ export function ScrollFace({
 					size === "md" ? "text-lg" : "px-7 text-xl",
 				)}
 			>
-				{/* Tri Nguyen: The paper tucks 1.5 under each roll (the Figma paper overlaps the rolls) and reaches out another 1.5 on hover, the distance the rolls travel. */}
+				{/* Tri Nguyen: The paper tucks 1.5 under each roll (the Figma paper overlaps the rolls) and reaches out another 1.5 on hover, the distance the rolls travel. It repeats sideways like the Figma tiled fill instead of stretching, so the torn edges never smear. */}
 				<span
 					aria-hidden
-					className="absolute inset-y-0 -left-1.5 -right-1.5 -z-10 bg-[length:100%_100%] transition-[left,right] duration-300 motion-safe:group-hover:-left-3 motion-safe:group-hover:-right-3"
+					className="absolute inset-y-0 -left-1.5 -right-1.5 -z-10 bg-[length:auto_100%] bg-repeat-x bg-left transition-[left,right] duration-300 motion-safe:group-hover:-left-3 motion-safe:group-hover:-right-3"
 					style={{
 						backgroundImage: `url(${SCROLL_BUTTON_ART.parchment})`,
 					}}
