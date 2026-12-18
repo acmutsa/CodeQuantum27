@@ -11,8 +11,8 @@ import KeepersSection from "./KeepersSection";
 import PatronsSection from "./PatronsSection";
 import TracksSection from "./TracksSection";
 
-// Tri Nguyen: Storybook landing page (Figma "Idea C · Book + Organizers", desktop and mobile). Rendered by app/page.tsx.
-// Chapters in order: Hero, I About, II Tracks (book), Patrons, V Keepers (organizers), FAQ, Footer. Routing notes are in components/storybook/README.md.
+// Tri Nguyen: Storybook landing page (Figma "Landing · Dusk v2 · scenes", desktop and mobile). Rendered by app/page.tsx.
+// Chapters in order: Hero, About, Quest Board (tracks), Patrons (sponsors), Keepers (The Team), FAQ, Footer. Routing notes are in components/storybook/README.md.
 export default function LandingPage() {
 	return (
 		<div

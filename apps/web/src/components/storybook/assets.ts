@@ -46,12 +46,6 @@ export const HERO_BACKDROP = `${ART_DIR}/hero-backdrop.webp`;
 // Tri Nguyen: Gold flourish under dusk chapter headings (storybook/ChapterHeading.tsx). Figma "Divider (simple)", node 492:28 (340x25 desktop, 210x15 mobile in 516:161).
 export const HEADING_ART = { divider: `${ART_DIR}/heading-divider.webp` } as const;
 
-export const SCENERY_ART = {
-	// Tri Nguyen: The two tree drawings the CloudBank uses, denoised and recolored onto the site palette (v2 files). The village and the extra tree-line clusters went away with the dusk FAQ.
-	treesLeft: `${ART_DIR}/trees-left-v2.webp`,
-	treesRight: `${ART_DIR}/trees-right-v2.webp`,
-} as const;
-
 // Tri Nguyen: Sponsor painting frames, one per tier (landing/PatronsSection.tsx), drawn with ChatGPT in the pennant garland's ink style, then given cartoon gems and flat two tone colouring (Figma "Sponsors · option B: same frames, cartoon colouring"). Each is 720 wide with a transparent background and an empty opening.
 // open is that opening as % of the art (left, top, width, height), so the logo canvas can sit right behind it. Remeasure it if a frame is redrawn.
 export const SPONSOR_FRAMES = {
@@ -124,7 +118,7 @@ export const PORTRAIT_ART = {
 // Tri Nguyen: The FAQ scenery (landing/FaqSection.tsx, Figma Dusk v2 desktop 481:253, phones 486:247): ground 483:42 (1520 x 300), the sleeping dragon 483:43 (520 x 173), the sword in the stone 483:44 (270 x 291), and the ridge into the footer as one SVG each (483:45 desktop, 486:276 phones). Phones use the same three images at a smaller size.
 const FAQ_DIR = `${ART_DIR}/faq`;
 export const FAQ_ART = {
-	ground: `${FAQ_DIR}/ground.webp`,
+	ground: `${ART_DIR}/ground.webp`,
 	dragon: `${FAQ_DIR}/dragon.webp`,
 	sword: `${FAQ_DIR}/sword.webp`,
 	ridge: `${FAQ_DIR}/ridge.svg`,
@@ -180,7 +174,7 @@ export const QUEST_BOARD_ART = {
 	paperWide: `${QUEST_DIR}/paper-wide.webp`,
 	paperSeal: `${QUEST_DIR}/paper-seal.webp`,
 	tree: `${QUEST_DIR}/tree.webp`,
-	ground: `${QUEST_DIR}/ground.webp`,
+	ground: `${ART_DIR}/ground.webp`,
 	ridge: `${QUEST_DIR}/ridge.svg`,
 	ridgeMobile: `${QUEST_DIR}/ridge-mobile.svg`,
 } as const;
