@@ -58,8 +58,6 @@ export const SCENERY_ART = {
 	// Tri Nguyen: The Sponsors pennant garland, denoised and recolored onto the site palette (cq-plum, cq-gold, parchment cream); the drawing is unchanged. The v2 name skips cached copies of the old file.
 	pennants: `${ART_DIR}/pennants-v2.webp`,
 	village: `${ART_DIR}/village-v2.webp`,
-	roseVines: [1, 2, 3, 4].map((n) => `${ART_DIR}/rose-vine-${n}.webp`),
-	roseGarland: `${ART_DIR}/rose-garland.webp`,
 } as const;
 
 // Tri Nguyen: Sponsor painting frames, one per tier (landing/PatronsSection.tsx), drawn with ChatGPT in the pennant garland's ink style, then given cartoon gems and flat two tone colouring (Figma "Sponsors · option B: same frames, cartoon colouring"). Each is 720 wide with a transparent background and an empty opening.
@@ -155,16 +153,18 @@ export const SCROLL_ART = {
 	ridgeMobile: `${ART_DIR}/about/ridge-mobile.svg`,
 } as const;
 
-export const BOOK_ART = {
-	open: `${ART_DIR}/book-open.webp`,
-	closed: `${ART_DIR}/book-closed.webp`,
-} as const;
-
-export const TRACK_ICON_ART = {
-	ai: `${ART_DIR}/track-ai.webp`,
-	map: `${ART_DIR}/track-map.webp`,
-	forge: `${ART_DIR}/track-forge.webp`,
-	game: `${ART_DIR}/track-game.webp`,
-	health: `${ART_DIR}/track-health.webp`,
-	squire: `${ART_DIR}/track-squire.webp`,
+// Tri Nguyen: The Quest Board from Figma Dusk v2 (landing/TracksSection.tsx, desktop 516:72, phones 516:136). Exported at their Figma box size, the 3px clear edge included, so the board and papers line up with the design.
+// The board is its top, a plank band repeated (3 on desktop, 22 on phones) and the bottom with the legs; the papers, trees and ground sit around it, and each ridge is one SVG of the Figma fill plus its crest line (516:82/83, 516:159/160).
+const QUEST_DIR = `${ART_DIR}/quest`;
+export const QUEST_BOARD_ART = {
+	boardTop: `${QUEST_DIR}/board-top.webp`,
+	boardBand: `${QUEST_DIR}/board-band.webp`,
+	boardBottom: `${QUEST_DIR}/board-bottom.webp`,
+	paperTorn: `${QUEST_DIR}/paper-torn.webp`,
+	paperWide: `${QUEST_DIR}/paper-wide.webp`,
+	paperSeal: `${QUEST_DIR}/paper-seal.webp`,
+	tree: `${QUEST_DIR}/tree.webp`,
+	ground: `${QUEST_DIR}/ground.webp`,
+	ridge: `${QUEST_DIR}/ridge.svg`,
+	ridgeMobile: `${QUEST_DIR}/ridge-mobile.svg`,
 } as const;

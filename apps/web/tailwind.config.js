@@ -244,6 +244,14 @@ module.exports = {
 					},
 					"100%": { opacity: "1", transform: "none" },
 				},
+				// Tri Nguyen: Quest board falling out of the sky (landing/TracksSection.tsx). Falls fast, squashes a little on landing, settles. The notes then pop in with cq-pop-in (HackTX pillow timing).
+				"cq-board-drop": {
+					"0%": { opacity: "0", transform: "translateY(-60vh) rotate(-2deg)" },
+					"15%": { opacity: "1" },
+					"70%": { transform: "translateY(2%) rotate(0.5deg) scaleY(0.97)" },
+					"86%": { transform: "translateY(-1%) scaleY(1.01)" },
+					"100%": { opacity: "1", transform: "none" },
+				},
 			},
 			animation: {
 				"accordion-down": "accordion-down 0.2s ease-out",
@@ -264,6 +272,7 @@ module.exports = {
 				"cq-twinkle": "cq-twinkle 2.4s ease-in-out infinite",
 				"cq-flap": "cq-flap 0.6s step-end infinite",
 				"cq-fly-in": "cq-fly-in var(--cq-fly-t, 0.9s) ease-out both",
+				"cq-board-drop": "cq-board-drop 0.6s cubic-bezier(0.22, 0.78, 0.3, 1.12) both",
 				"cq-pop-in":
 					"cq-pop-in 0.56s cubic-bezier(0.2, 0.85, 0.3, 1.25) both",
 				"cq-roll-in": "cq-roll-in 0.9s ease-out both",

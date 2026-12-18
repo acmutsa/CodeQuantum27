@@ -39,9 +39,9 @@ export default function ScrollButton({
 	);
 }
 
-// Tri Nguyen: The rolls and paper of the scroll, shared by ScrollButton and the book's page turn buttons.
+// Tri Nguyen: The rolls and paper of the scroll button.
 // It needs a parent with the "group" class so hover reaches it.
-export function ScrollFace({
+function ScrollFace({
 	size = "md",
 	children,
 }: {
