@@ -82,11 +82,12 @@ export default function AboutSection() {
 
 // Tri Nguyen: Background scenery behind the scroll: the dusk meadow with its winding path (Figma 481:300, 486:100) and the ridge along the bottom edge that leads into the next screen (481:320, 486:119).
 // It is clipped to the section so the meadow's overhang never spills into the next screen. Decorative only.
+// On desktop the box (and its dusk fill) reaches out by the stage gutter (--cq-gutter, set by Screen) on both sides, like the hero backdrop, so a short window that shrinks the stage shows no lighter strips at the sides. The meadow moves in by the same gutter so it stays put.
 function Meadow() {
 	return (
 		<div
 			aria-hidden
-			className="pointer-events-none absolute inset-0 overflow-hidden"
+			className="pointer-events-none absolute inset-0 overflow-hidden lg:-inset-x-[var(--cq-gutter,0px)] lg:bg-cq-dusk-2"
 		>
 			<Image
 				src={SCROLL_ART.meadow}
@@ -94,7 +95,7 @@ function Meadow() {
 				width={1584}
 				height={488}
 				sizes="(min-width: 1024px) 110cqw, 1298px"
-				className="absolute bottom-[22px] left-[calc(50%-665px)] h-[400px] w-[1298px] max-w-none lg:bottom-auto lg:left-[-2.5cqw] lg:top-[516px] lg:h-auto lg:w-[110.4cqw]"
+				className="absolute bottom-[22px] left-[calc(50%-665px)] h-[400px] w-[1298px] max-w-none lg:bottom-auto lg:left-[calc(var(--cq-gutter,0px)-2.5cqw)] lg:top-[516px] lg:h-auto lg:w-[110.4cqw]"
 			/>
 			<img
 				src={SCROLL_ART.ridgeMobile}
