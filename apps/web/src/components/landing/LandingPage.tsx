@@ -1,4 +1,4 @@
-import { grenze, grenzeGotisch } from "@/components/schedule/sky/fonts";
+import { grenze, grenzeGotisch, metamorphous } from "@/components/schedule/sky/fonts";
 import StoryFooter from "@/components/storybook/StoryFooter";
 import StoryNav from "@/components/storybook/StoryNav";
 import { ROUTES } from "@/components/storybook/routes";
@@ -18,7 +18,7 @@ import TracksSection from "./TracksSection";
 export default function LandingPage() {
 	return (
 		<div
-			className={`${grenze.variable} ${grenzeGotisch.variable} w-full overflow-x-clip bg-cq-dusk-1 font-grenze text-cq-cream motion-safe:animate-cq-page-in`}
+			className={`${grenze.variable} ${grenzeGotisch.variable} ${metamorphous.variable} w-full overflow-x-clip bg-cq-dusk-1 font-grenze text-cq-cream motion-safe:animate-cq-page-in`}
 		>
 			{/* Tri Nguyen: The nav carries the official MLH trust badge, which MLH requires on the site. */}
 			<StoryNav current={ROUTES.home} mlhBadge />

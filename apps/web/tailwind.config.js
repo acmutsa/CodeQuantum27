@@ -252,6 +252,7 @@ module.exports = {
 				oswald: ["var(--font-oswald)"],
 				grenze: ["var(--font-grenze)"],
 				gotisch: ["var(--font-grenze-gotisch)"],
+				metamorphous: ["var(--font-metamorphous)"],
 			},
 		},
 	},

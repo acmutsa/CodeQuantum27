@@ -15,7 +15,7 @@ type ChapterHeadingProps = {
 	// Tri Nguyen: Decorative art drawn around the title (the Tracks rose garland). It sits inside the <h2>, which is sized to the title, so it can be placed in % of the title.
 	decor?: ReactNode;
 	titleClassName?: string;
-	// Tri Nguyen: dusk draws the title and subtitle in cream and puts the Figma "Divider (simple)" art under the title (Figma 481:301 desktop, 486:99 mobile). Opt in only, so headings that do not pass it render as before.
+	// Tri Nguyen: dusk draws the title and subtitle in cream and puts the Figma "Divider (simple)" art under the title (Figma 481:301 desktop, 486:99 mobile). The title gap to the divider is 24px on phones and 13px on desktop, measured from Figma. The dusk divider replaces the decor art, so decor is not drawn when dusk is set. Opt in only, so headings that do not pass it render as before.
 	dusk?: boolean;
 };
 
@@ -42,13 +42,13 @@ export default function ChapterHeading({
 				id={id}
 				className={cn(
 					"mt-1 font-gotisch text-[44px] font-bold leading-[1.05] text-cq-title lg:text-[76px]",
-					dusk && "text-[40px] text-cq-cream lg:text-[60px]",
+					dusk && "font-metamorphous text-[40px] font-normal leading-normal text-cq-cream lg:text-[60px]",
 					night && MOONLIT_TEXT,
 					decor && "relative isolate",
 					titleClassName,
 				)}
 			>
-				{decor}
+				{!dusk && decor}
 				<InkText text={title} />
 			</h2>
 			{dusk && (
@@ -56,7 +56,7 @@ export default function ChapterHeading({
 					src={HEADING_ART.divider}
 					alt=""
 					aria-hidden
-					className="mt-3 h-[15px] w-[210px] lg:h-[25px] lg:w-[340px]"
+					className="mt-6 h-[15px] w-[210px] lg:mt-[13px] lg:h-[25px] lg:w-[340px]"
 				/>
 			)}
 			{subtitle && (
