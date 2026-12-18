@@ -29,10 +29,10 @@ export default function HeroSection() {
 					className="object-cover object-[66%_0] lg:object-right-top"
 				/>
 			</div>
-			{/* Tri Nguyen: Dusk hill edge and crest line along the bottom: Figma 481:32 and 481:33 on desktop (126px tall), 486:97 and 486:98 on phones (37px tall). Each is one SVG that stretches to the stage width. */}
+			{/* Tri Nguyen: Dusk hill edge and crest line along the bottom: Figma 481:32 and 481:33 on desktop (126px tall), 486:97 and 486:98 on phones (37px tall). Each is one SVG that stretches to the stage width. Like every section's bottom ridge it hangs 1px past the section, so its soft bottom edge hides under the next screen and the seam stays solid. */}
 			<div
 				aria-hidden
-				className="absolute bottom-0 left-0 h-[37px] w-full lg:left-[calc(var(--cq-gutter)*-1)] lg:h-[126px] lg:w-[calc(100%+var(--cq-gutter)*2)]"
+				className="absolute -bottom-px left-0 h-[37px] w-full lg:left-[calc(var(--cq-gutter)*-1)] lg:h-[126px] lg:w-[calc(100%+var(--cq-gutter)*2)]"
 			>
 				<Image
 					src={HERO_DUSK.hillMobile}

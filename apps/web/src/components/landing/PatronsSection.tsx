@@ -177,13 +177,13 @@ export default function PatronsSection() {
 				src={SPONSORS_ART.ridgeMobile}
 				alt=""
 				aria-hidden
-				className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[31.63px] w-full lg:hidden"
+				className="pointer-events-none absolute inset-x-0 -bottom-px -z-10 h-[31.63px] w-full lg:hidden"
 			/>
 			<img
 				src={SPONSORS_ART.ridge}
 				alt=""
 				aria-hidden
-				className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-[114px] w-full lg:block"
+				className="pointer-events-none absolute inset-x-0 -bottom-px -z-10 hidden h-[114px] w-full lg:block"
 			/>
 			{/* Tri Nguyen: Dragon with a pennant, at the Figma dragon spot (494:30 desktop, 494:37 phones), by the top right of the title. Mirrored so it faces the page. */}
 			<PageDragon

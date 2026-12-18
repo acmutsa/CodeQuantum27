@@ -67,13 +67,13 @@ export default function KeepersSection() {
 				src={KEEPERS_ART.ridgeMobile}
 				alt=""
 				aria-hidden
-				className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[33.7px] w-full lg:hidden"
+				className="pointer-events-none absolute inset-x-0 -bottom-px -z-10 h-[33.7px] w-full lg:hidden"
 			/>
 			<img
 				src={KEEPERS_ART.ridge}
 				alt=""
 				aria-hidden
-				className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-[120.5px] w-full lg:block"
+				className="pointer-events-none absolute inset-x-0 -bottom-px -z-10 hidden h-[120.5px] w-full lg:block"
 			/>
 
 			{/* Tri Nguyen: Dragon with a lantern, right of the title, at the Figma dragon spot (509:40 desktop, 509:41 phones). The art is centered in the Figma box (168 x 175, 58 x 60 on phones). */}

@@ -235,18 +235,3 @@
 		zoom: var(--cq-fit-zoom, var(--cq-zoom, 1));
 	}
 }
-
-/* Tri Nguyen: Screen to screen transition: the screen you leave dims and shrinks a little toward its center, the one you reach grows back in. Off for reduced motion.
-   It only scales inward (no sliding), so a screen never pokes into the next one. Snapping pages only (html.cq-snap). */
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-	.cq-screen > .cq-stage {
-		transition:
-			opacity 0.7s ease,
-			transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-	}
-
-	html.cq-snap .cq-screen[data-active="false"] > .cq-stage {
-		opacity: 0.35;
-		transform: scale(0.96);
-	}
-}

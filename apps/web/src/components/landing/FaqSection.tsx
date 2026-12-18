@@ -119,12 +119,12 @@ export default function FaqSection() {
 				<img
 					src={FAQ_ART.ridgeMobile}
 					alt=""
-					className="absolute inset-x-0 bottom-0 h-[14.86%] w-full lg:hidden"
+					className="absolute inset-x-0 -bottom-px h-[14.86%] w-full lg:hidden"
 				/>
 				<img
 					src={FAQ_ART.ridge}
 					alt=""
-					className="absolute inset-x-0 bottom-0 hidden h-[27.72%] w-full lg:block"
+					className="absolute inset-x-0 -bottom-px hidden h-[27.72%] w-full lg:block"
 				/>
 				{/* Tri Nguyen: Curious dragon above the ground on phones (Figma 494:39, 78 x 70 box, the art centered in it). */}
 				<PageDragon

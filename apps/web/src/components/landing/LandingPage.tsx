@@ -22,27 +22,27 @@ export default function LandingPage() {
 			<StoryNav current={ROUTES.home} mlhBadge dusk />
 			<ScreenScroll />
 			<main>
-				<Screen belowNav>
+				{/* Tri Nguyen: Each screen is painted behind its stage so the dark page canvas never shows around a zoomed stage: its own dusk color on the top half and the next section's color on the bottom half, the color its bottom ridge fills with (dusk-1 to dusk-7, top to bottom). That hides the empty band above or below a stage and the sub-pixel seam where two screens meet. */}
+				<Screen belowNav className="bg-gradient-to-b from-cq-dusk-1 from-50% to-cq-dusk-2 to-50%">
 					<HeroSection />
 				</Screen>
-				<Screen>
+				<Screen className="bg-gradient-to-b from-cq-dusk-2 from-50% to-cq-dusk-3 to-50%">
 					<AboutSection />
 				</Screen>
-				<Screen>
+				<Screen className="bg-gradient-to-b from-cq-dusk-3 from-50% to-cq-dusk-4 to-50%">
 					<TracksSection />
 				</Screen>
 				{/* Tri Nguyen: flow, because the four sponsor tiers make this section taller than one screen. */}
-				<Screen fit="flow">
+				<Screen fit="flow" className="bg-gradient-to-b from-cq-dusk-4 from-50% to-cq-dusk-5 to-50%">
 					<PatronsSection />
 				</Screen>
-				<Screen fit="flow">
+				<Screen fit="flow" className="bg-gradient-to-b from-cq-dusk-5 from-50% to-cq-dusk-6 to-50%">
 					<KeepersSection />
 				</Screen>
-				<Screen fit="flow">
+				<Screen fit="flow" className="bg-gradient-to-b from-cq-dusk-6 from-50% to-cq-dusk-7 to-50%">
 					<FaqSection />
 				</Screen>
 			</main>
-			{/* Tri Nguyen: The screen centers the footer in a full window, so it takes the footer color too; otherwise the light page canvas shows as a band above and below it. */}
 			<Screen className="bg-cq-dusk-7">
 				{/* Tri Nguyen: Dusk footer, Figma "Footer (plain)" (481:279 desktop, 486:277 phone): no castle strip and no goodbye dragon, since Figma draws neither here. */}
 				<StoryFooter dusk landscape={false} />

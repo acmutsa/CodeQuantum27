@@ -84,14 +84,14 @@ On desktop (1024px and wider) the landing page is laid out on the 1440px stage a
 
 -   `/` (`landing/LandingPage.tsx`) moves one screen at a time: each section is its own `<Screen>`, and `<ScreenScroll />` turns snapping on.
 -   A screen is the whole window high (`100svh`). The nav scrolls away, so nothing is subtracted, except on the first screen of a page (`<Screen belowNav>`: the landing hero), which fills the window minus the 72px bar (`NAV_HEIGHT`) and snaps by its end so the bar shows with it.
--   The screen fade (inactive screens dim and shrink) only runs while `html.cq-snap` is on (`globals.css`), which only the landing page sets.
+-   There is no screen-wide transition: backgrounds stay still while the snap scrolls, and each section brings its own content in (`Reveal`: the scroll rolls open, the quest board drops, the frames pop in). Each landing `<Screen>` takes its section's dusk color, so the page canvas never shows around a zoomed stage.
 
 | Piece                     | What it does                                                                                                                                                                                     |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `screen/Screen.tsx`       | Wraps one section. Lays it out on a 1440px stage (the Figma width) and zooms it to the screen. Marks itself `data-active` while in view for the transition.                                      |
+| `screen/Screen.tsx`       | Wraps one section. Lays it out on a 1440px stage (the Figma width) and zooms it to the screen. Sets `--cq-gutter` (the empty design px beside a stage) so edge art can reach the window edge.       |
 | `screen/screen-math.ts`   | The zoom rule. `fit="screen"` fits width and height. `fit="flow"` (tall sections: Keepers, FAQ) fits width only and scrolls.                                                                     |
 | `screen/ScreenScroll.tsx` | Put once on the landing page. Sets a first zoom guess before React loads (no sideways flash, anchors land right), turns on snapping for that page only, and re-aligns `#hash` links once zoomed. |
-| `app/globals.css`         | `.cq-stage`, `.cq-screen`, `html.cq-snap` rules and the screen to screen transition (landing page only).                                                                                         |
+| `app/globals.css`         | `.cq-stage`, `.cq-screen`, `html.cq-snap` rules (snapping is landing page only).                                                                                                                  |
 
 Rules for section code:
 
