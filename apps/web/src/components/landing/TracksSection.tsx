@@ -48,7 +48,7 @@ const VINES = [
 ] as const;
 
 // Tri Nguyen: Chapter II, The Book of Tracks (Figma 182:322 desktop, 182:519 mobile). The interactive book lives in tracks/TracksBook.
-// It has no cloud bank of its own (too many clouds on the page), so it ends on plain parchment that runs straight into the Journey chapter.
+// It has no cloud bank of its own (too many clouds on the page), so it ends on plain parchment that runs straight into the Patrons chapter.
 export default function TracksSection() {
 	return (
 		<section

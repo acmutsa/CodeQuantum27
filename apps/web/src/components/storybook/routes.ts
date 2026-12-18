@@ -18,7 +18,6 @@ export const ROUTES = {
 	// Tri Nguyen: Section anchors on the landing page. The ids live on each <section> (see SECTION_IDS).
 	about: "/#about",
 	tracks: "/#tracks",
-	journey: "/#journey",
 	patrons: "/#patrons",
 	keepers: "/#keepers",
 	faq: "/#faq",
@@ -27,7 +26,6 @@ export const ROUTES = {
 export const SECTION_IDS = {
 	about: "about",
 	tracks: "tracks",
-	journey: "journey",
 	patrons: "patrons",
 	keepers: "keepers",
 	faq: "faq",

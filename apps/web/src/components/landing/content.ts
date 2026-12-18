@@ -1,4 +1,3 @@
-import { CLOUD_VARIANTS } from "@/components/schedule/sky/assets";
 import {
 	CTA_CLOUD_ART,
 	TRACK_ICON_ART,
@@ -208,41 +207,6 @@ export const TRACKS: Track[] = [
 		workshop: "Your first hackathon · 9:30 AM",
 	},
 ];
-
-export const JOURNEY_COPY = {
-	title: "The Day’s Journey",
-	subtitle:
-		"From the opening horn to the final feast. Exact times are still being inked.",
-	cta: "View the full schedule",
-	// Tri Nguyen: The preview uses the first three /schedule event clouds (schedule/sky/assets.ts CLOUD_VARIANTS), so it matches the full schedule.
-	stops: [
-		{
-			numeral: "I",
-			time: "Morning",
-			title: "Opening Ceremony",
-			text: "Gather at the castle gates for the opening horn.",
-			// Tri Nguyen: Shorter line for the narrow phone cloud (Figma mobile).
-			textShort: "Gather at the castle gates",
-			cloud: CLOUD_VARIANTS[0].src,
-		},
-		{
-			numeral: "II",
-			time: "Midday",
-			title: "Workshops",
-			text: "Learn new spells from mentors between hacking.",
-			textShort: "Learn new spells from mentors",
-			cloud: CLOUD_VARIANTS[1].src,
-		},
-		{
-			numeral: "III",
-			time: "Evening",
-			title: "Demos & Feast",
-			text: "Show your creation to the court and claim treasure.",
-			textShort: "Show your creation to the court",
-			cloud: CLOUD_VARIANTS[2].src,
-		},
-	],
-} as const;
 
 export const PATRONS_COPY = {
 	title: "Sponsors",

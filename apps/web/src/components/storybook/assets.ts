@@ -33,7 +33,6 @@ export const STORY_DRAGON = {
 	down: `${ART_DIR}/dragon/down.webp`,
 	quill: `${ART_DIR}/dragon/quill.webp`,
 	book: `${ART_DIR}/dragon/book.webp`,
-	bank: `${ART_DIR}/dragon/bank.webp`,
 	pennant: `${ART_DIR}/dragon/pennant.webp`,
 	lantern: `${ART_DIR}/dragon/lantern.webp`,
 	curious: `${ART_DIR}/dragon/curious.webp`,
@@ -56,9 +55,6 @@ export const SCENERY_ART = {
 	treesFirs: `${ART_DIR}/trees-firs-v2.webp`,
 	treesBirches: `${ART_DIR}/trees-birches-v2.webp`,
 	treesHedge: `${ART_DIR}/trees-hedge-v2.webp`,
-	driftCloudA: `${ART_DIR}/drift-cloud-1.webp`,
-	driftCloudB: `${ART_DIR}/drift-cloud-2.webp`,
-	duskValley: `${ART_DIR}/dusk-valley.webp`,
 	// Tri Nguyen: The Sponsors pennant garland, denoised and recolored onto the site palette (cq-plum, cq-gold, parchment cream); the drawing is unchanged. The v2 name skips cached copies of the old file.
 	pennants: `${ART_DIR}/pennants-v2.webp`,
 	village: `${ART_DIR}/village-v2.webp`,

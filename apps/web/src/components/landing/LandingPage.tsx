@@ -7,14 +7,13 @@ import ScreenScroll from "@/components/storybook/screen/ScreenScroll";
 import AboutSection from "./AboutSection";
 import FaqSection from "./FaqSection";
 import HeroSection from "./HeroSection";
-import JourneySection from "./JourneySection";
 import KeepersSection from "./KeepersSection";
 import PageDragon from "./PageDragon";
 import PatronsSection from "./PatronsSection";
 import TracksSection from "./TracksSection";
 
 // Tri Nguyen: Storybook landing page (Figma "Idea C · Book + Organizers", desktop and mobile). Rendered by app/page.tsx.
-// Chapters in order: Hero, I About, II Tracks (book), III Journey, Patrons, V Keepers (organizers), FAQ, Footer. Routing notes are in components/storybook/README.md.
+// Chapters in order: Hero, I About, II Tracks (book), Patrons, V Keepers (organizers), FAQ, Footer. Routing notes are in components/storybook/README.md.
 export default function LandingPage() {
 	return (
 		<div
@@ -32,9 +31,6 @@ export default function LandingPage() {
 				</Screen>
 				<Screen>
 					<TracksSection />
-				</Screen>
-				<Screen>
-					<JourneySection />
 				</Screen>
 				{/* Tri Nguyen: flow, because the four sponsor tiers make this section taller than one screen. */}
 				<Screen fit="flow">
