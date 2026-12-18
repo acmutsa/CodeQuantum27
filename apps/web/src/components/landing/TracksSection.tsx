@@ -72,10 +72,10 @@ export default function TracksSection() {
 				}
 			/>
 
-			{/* Tri Nguyen: The board, centered: 333px wide on phones (90% of the Figma 370, top 206) and 1045px on desktop (85% of the Figma 1229, top 280). It sits low enough that its legs end inside the ground, where PlantedGround hides their feet. */}
+			{/* Tri Nguyen: The board, centered: 333px wide on phones (90% of the Figma 370, top 206) and 1045px on desktop (85% of the Figma 1229, top 280). It sits low enough that its legs end inside the ground, where PlantedGround hides their feet. On desktop the board, its dragon, PlantedGround and Scenery all sit 56px lower together (.cq-sink in globals.css), so the board stays planted and the snapped screen ends on the ridge. */}
 			<Reveal
 				animation={BOARD_DROP}
-				className="absolute inset-x-[10px] top-[206px] z-20 mx-auto max-w-[333px] lg:inset-x-auto lg:left-1/2 lg:top-[280px] lg:-ml-[522.5px] lg:w-[1045px] lg:max-w-none"
+				className="cq-sink absolute inset-x-[10px] top-[206px] z-20 mx-auto max-w-[333px] lg:inset-x-auto lg:left-1/2 lg:top-[280px] lg:-ml-[522.5px] lg:w-[1045px] lg:max-w-none"
 			>
 				<div aria-hidden className="relative">
 					<Board
@@ -97,7 +97,7 @@ export default function TracksSection() {
 				pose="book"
 				from="right"
 				sizes="150px"
-				className="left-[calc(50%+112.5px)] top-[187px] aspect-[374/326] w-[60px] lg:left-[1015px] lg:top-[177px] lg:w-[150px]"
+				className="cq-sink left-[calc(50%+112.5px)] top-[187px] aspect-[374/326] w-[60px] lg:left-[1015px] lg:top-[177px] lg:w-[150px]"
 			/>
 
 		</section>
@@ -192,7 +192,7 @@ function Scenery() {
 	return (
 		<div
 			aria-hidden
-			className="pointer-events-none absolute inset-0 -z-10 overflow-hidden lg:-inset-x-[var(--cq-gutter,0px)] lg:bg-cq-dusk-3"
+			className="cq-sink pointer-events-none absolute inset-0 -z-10 overflow-hidden lg:-inset-x-[var(--cq-gutter,0px)] lg:bg-cq-dusk-3"
 		>
 			<Image
 				src={QUEST_BOARD_ART.ground}
@@ -226,7 +226,7 @@ function PlantedGround() {
 	return (
 		<div
 			aria-hidden
-			className="pointer-events-none absolute inset-x-0 top-[856.75px] z-30 h-[84.75px] overflow-hidden lg:-inset-x-[var(--cq-gutter,0px)] lg:top-[849px] lg:h-[88.5px]"
+			className="cq-sink pointer-events-none absolute inset-x-0 top-[856.75px] z-30 h-[84.75px] overflow-hidden lg:-inset-x-[var(--cq-gutter,0px)] lg:top-[849px] lg:h-[88.5px]"
 		>
 			<Image
 				src={QUEST_BOARD_ART.ground}

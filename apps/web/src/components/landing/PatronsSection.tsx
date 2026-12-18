@@ -163,7 +163,7 @@ export default function PatronsSection() {
 					{PATRONS_COPY.cta}
 				</ScrollButton>
 			</div>
-			{/* Tri Nguyen: Castle wall and ridge along the bottom (483:36/37/38 desktop, 486:185/186/187 phones). The wall is centered and wider than the stage; the ridge is the next section's color, with its crest line. */}
+			{/* Tri Nguyen: Castle wall and ridge along the bottom (483:36/37/38 desktop, 486:185/186/187 phones). The wall is centered and wider than the stage; the ridge is the next section's color, with its crest line. Both sit 51px lower on desktop (.cq-sink in globals.css), so the snapped screen ends on the ridge. */}
 			<Image
 				src={SPONSORS_ART.wall}
 				alt=""
@@ -171,7 +171,7 @@ export default function PatronsSection() {
 				width={2064}
 				height={365}
 				sizes="(min-width: 1024px) 106vw, 182vw"
-				className="pointer-events-none absolute bottom-[62px] left-1/2 -z-10 h-auto w-[182%] max-w-none -translate-x-1/2 lg:bottom-[66px] lg:w-[105.56%]"
+				className="cq-sink pointer-events-none absolute bottom-[62px] left-1/2 -z-10 [--cq-sink:51px] h-auto w-[182%] max-w-none -translate-x-1/2 lg:bottom-[66px] lg:w-[105.56%]"
 			/>
 			<img
 				src={SPONSORS_ART.ridgeMobile}
@@ -183,7 +183,7 @@ export default function PatronsSection() {
 				src={SPONSORS_ART.ridge}
 				alt=""
 				aria-hidden
-				className="pointer-events-none absolute inset-x-0 -bottom-px -z-10 hidden h-[114px] w-full lg:block"
+				className="cq-sink pointer-events-none absolute inset-x-0 -bottom-px -z-10 hidden h-[114px] [--cq-sink:51px] w-full lg:block"
 			/>
 			{/* Tri Nguyen: Dragon with a pennant, at the Figma dragon spot (494:30 desktop, 494:37 phones), by the top right of the title. Mirrored so it faces the page. */}
 			<PageDragon

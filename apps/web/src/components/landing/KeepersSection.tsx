@@ -53,7 +53,7 @@ export default function KeepersSection() {
 				</div>
 			</ShowAfter>
 
-			{/* Tri Nguyen: Hills and the castle along the bottom (483:39 desktop, 486:244 phones: the same art, 910 wide and 260px off the left edge), then the ridge that leads into the next screen (483:40/41, 486:245/246). */}
+			{/* Tri Nguyen: Hills and the castle along the bottom (483:39 desktop, 486:244 phones: the same art, 910 wide and 260px off the left edge), then the ridge that leads into the next screen (483:40/41, 486:245/246). Both sit 41px lower on desktop (.cq-sink in globals.css), so the snapped screen ends on the ridge. */}
 			<Image
 				src={KEEPERS_ART.scene}
 				alt=""
@@ -61,7 +61,7 @@ export default function KeepersSection() {
 				width={2064}
 				height={342}
 				sizes="(min-width: 1024px) 100vw, 233vw"
-				className="pointer-events-none absolute bottom-8 left-[-66.67%] -z-10 h-auto w-[233.33%] max-w-none lg:bottom-14 lg:left-0 lg:w-full"
+				className="cq-sink pointer-events-none absolute bottom-8 left-[-66.67%] -z-10 [--cq-sink:41px] h-auto w-[233.33%] max-w-none lg:bottom-14 lg:left-0 lg:w-full"
 			/>
 			<img
 				src={KEEPERS_ART.ridgeMobile}
@@ -73,7 +73,7 @@ export default function KeepersSection() {
 				src={KEEPERS_ART.ridge}
 				alt=""
 				aria-hidden
-				className="pointer-events-none absolute inset-x-0 -bottom-px -z-10 hidden h-[120.5px] w-full lg:block"
+				className="cq-sink pointer-events-none absolute inset-x-0 -bottom-px -z-10 hidden h-[120.5px] [--cq-sink:41px] w-full lg:block"
 			/>
 
 			{/* Tri Nguyen: Dragon with a lantern, right of the title, at the Figma dragon spot (509:40 desktop, 509:41 phones). The art is centered in the Figma box (168 x 175, 58 x 60 on phones). */}

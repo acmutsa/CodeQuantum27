@@ -15,10 +15,10 @@ export default function HeroSection() {
 			aria-labelledby="hero-title"
 			className="relative overflow-x-clip bg-cq-dusk-1 pb-[60px] lg:overflow-x-visible lg:pb-[116px]"
 		>
-			{/* Tri Nguyen: The sky starts at the very top of the frame, under the nav, so it is pulled up by the nav height. On desktop it is widened by the stage gutter (--cq-gutter, set by Screen) on both sides so it reaches the window edges; object-right keeps the castle in view like Figma (backdrop at left -161 of the 1440 stage). Phones show the part of the art around the castle (Figma 486:16). */}
+			{/* Tri Nguyen: The sky starts at the very top of the frame, under the nav, so it is pulled up by the nav height. On desktop it is widened by the stage gutter (--cq-gutter, set by Screen) on both sides so it reaches the window edges; object-right keeps the castle in view like Figma (backdrop at left -161 of the 1440 stage). Phones show the part of the art around the castle (Figma 486:16). Sky and hill both sit 56px lower on desktop (.cq-sink in globals.css), so the snapped screen ends on the hill. */}
 			<div
 				aria-hidden
-				className="absolute left-0 top-[-64px] h-[790px] w-full overflow-hidden lg:left-[calc(var(--cq-gutter)*-1)] lg:top-[-35px] lg:h-[900px] lg:w-[calc(100%+var(--cq-gutter)*2)]"
+				className="cq-sink absolute left-0 top-[-64px] h-[790px] w-full overflow-hidden lg:left-[calc(var(--cq-gutter)*-1)] lg:top-[-35px] lg:h-[900px] lg:w-[calc(100%+var(--cq-gutter)*2)]"
 			>
 				<Image
 					src={HERO_DUSK.backdrop}
@@ -32,7 +32,7 @@ export default function HeroSection() {
 			{/* Tri Nguyen: Dusk hill edge and crest line along the bottom: Figma 481:32 and 481:33 on desktop (126px tall), 486:97 and 486:98 on phones (37px tall). Each is one SVG that stretches to the stage width. Like every section's bottom ridge it hangs 1px past the section, so its soft bottom edge hides under the next screen and the seam stays solid. */}
 			<div
 				aria-hidden
-				className="absolute -bottom-px left-0 h-[37px] w-full lg:left-[calc(var(--cq-gutter)*-1)] lg:h-[126px] lg:w-[calc(100%+var(--cq-gutter)*2)]"
+				className="cq-sink absolute -bottom-px left-0 h-[37px] w-full lg:left-[calc(var(--cq-gutter)*-1)] lg:h-[126px] lg:w-[calc(100%+var(--cq-gutter)*2)]"
 			>
 				<Image
 					src={HERO_DUSK.hillMobile}

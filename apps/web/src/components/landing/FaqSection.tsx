@@ -87,10 +87,10 @@ export default function FaqSection() {
 				.
 			</p>
 
-			{/* Tri Nguyen: The ground scene, sized and placed in % of its own box so it scales with the screen (Figma 483:42 to 483:45 desktop, 486:273 to 486:276 phones). The box runs from the top of the sword to the section bottom; the ground is wider than the screen and trimmed by the section. */}
+			{/* Tri Nguyen: The ground scene, sized and placed in % of its own box so it scales with the screen (Figma 483:42 to 483:45 desktop, 486:273 to 486:276 phones). The box runs from the top of the sword to the section bottom; the ground is wider than the screen and trimmed by the section. The whole scene sits 51px lower on desktop (.cq-sink in globals.css), so the snapped screen ends on the ridge. */}
 			<div
 				aria-hidden
-				className="pointer-events-none relative -mt-8 aspect-[390/188] w-full lg:mt-1.5 lg:aspect-[1440/372]"
+				className="cq-sink pointer-events-none relative -mt-8 aspect-[390/188] [--cq-sink:51px] w-full lg:mt-1.5 lg:aspect-[1440/372]"
 			>
 				<Image
 					src={FAQ_ART.ground}

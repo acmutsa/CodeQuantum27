@@ -230,6 +230,12 @@
 		zoom: var(--cq-zoom, 1);
 	}
 
+	/* Tri Nguyen: Bottom scenery (hills, castle, trees, ground) and the ridge into the next screen, moved down so a snapped screen ends on the ridge crest with only a 16px band of the next color under it, instead of an empty strip. Uses the translate property, so it stacks with the art's own transforms and animations.
+	   --cq-sink is each section's band under its crest minus 16 (56px unless the element sets it). Desktop only: phones scroll normally. */
+	.cq-sink {
+		translate: 0 var(--cq-sink, 56px);
+	}
+
 	/* Tri Nguyen: First guess for sections that fit one screen, until Screen sets the exact zoom. */
 	.cq-screen[data-fit="screen"] > .cq-stage {
 		zoom: var(--cq-fit-zoom, var(--cq-zoom, 1));

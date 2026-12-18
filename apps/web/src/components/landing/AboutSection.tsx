@@ -81,13 +81,13 @@ export default function AboutSection() {
 }
 
 // Tri Nguyen: Background scenery behind the scroll: the dusk meadow with its winding path (Figma 481:300, 486:100) and the ridge along the bottom edge that leads into the next screen (481:320, 486:119).
-// It is clipped to the section so the meadow's overhang never spills into the next screen. Decorative only.
+// It is clipped to the section so the meadow's overhang never spills into the next screen. Decorative only. On desktop the whole box sits 56px lower (.cq-sink in globals.css), so the snapped screen ends on the ridge.
 // On desktop the box (and its dusk fill) reaches out by the stage gutter (--cq-gutter, set by Screen) on both sides, like the hero backdrop, so a short window that shrinks the stage shows no lighter strips at the sides. The meadow keeps the stage center at 47.55% of its width (where Figma puts it: 756 of 1590) and grows past its Figma 110.4cqw once the box is wider than that allows, so its edges never show inside a wide window. It is pinned by its bottom (Figma top 516 + its 490 height = 110 past the 896 section), so any growth goes up behind the scroll and the hills and path keep their place.
 function Meadow() {
 	return (
 		<div
 			aria-hidden
-			className="pointer-events-none absolute inset-0 overflow-hidden lg:-inset-x-[var(--cq-gutter,0px)] lg:bg-cq-dusk-2"
+			className="cq-sink pointer-events-none absolute inset-0 overflow-hidden lg:-inset-x-[var(--cq-gutter,0px)] lg:bg-cq-dusk-2"
 		>
 			<Image
 				src={SCROLL_ART.meadow}
