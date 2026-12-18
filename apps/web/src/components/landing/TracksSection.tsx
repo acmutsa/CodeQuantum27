@@ -177,7 +177,7 @@ function Piece({ src, aspect }: { src: string; aspect: string }) {
 }
 
 // Tri Nguyen: The trees, ground and ridge behind the board (516:73 to 516:76 desktop, 516:137 to 516:139 phones). The right tree and the desktop ground are the left art mirrored, and the middle tree is desktop only. Anchored to the page center so they stay symmetric on any width.
-// On desktop the box (and its dusk fill) reaches out by the stage gutter (--cq-gutter, set by Screen) on both sides, like the About meadow, and the ground grows to the full width, so a wide window shows no bare strips at the sides. The section clips only top and bottom on desktop to allow this.
+// On desktop the box (and its dusk fill) reaches out by the stage gutter (--cq-gutter, set by Screen) on both sides, like the About meadow, and the ground grows to the full width, so a wide window shows no bare strips at the sides. The section clips only top and bottom on desktop to allow this. The .cq-sink drop is on an inner layer, not the filled box, so the box's top edge stays at the section top and never shows as a line in the gutters.
 function Scenery() {
 	const tree = (className: string) => (
 		<Image
@@ -192,26 +192,28 @@ function Scenery() {
 	return (
 		<div
 			aria-hidden
-			className="cq-sink pointer-events-none absolute inset-0 -z-10 overflow-hidden lg:-inset-x-[var(--cq-gutter,0px)] lg:bg-cq-dusk-3"
+			className="pointer-events-none absolute inset-0 -z-10 overflow-hidden lg:-inset-x-[var(--cq-gutter,0px)] lg:bg-cq-dusk-3"
 		>
-			<Image
-				src={QUEST_BOARD_ART.ground}
-				alt=""
-				width={2064}
-				height={348}
-				sizes="(min-width: 1024px) 1560px, 920px"
-				className={`top-[799.42px] lg:top-[770px] ${GROUND}`}
-			/>
-			{tree(
-				"left-[calc(50%-265px)] top-[426.6px] w-[150px] lg:left-[calc(50%-790px)] lg:top-[310px] lg:w-[380px]",
-			)}
-			{tree(
-				"left-[calc(50%+115px)] top-[426.6px] w-[150px] -scale-x-100 lg:left-[calc(50%+410px)] lg:top-[290px] lg:w-[380px]",
-			)}
-			{tree(
-				"left-[calc(50%-570px)] top-[490px] hidden w-[250px] lg:block",
-			)}
-			<Ridge />
+			<div className="cq-sink absolute inset-0">
+				<Image
+					src={QUEST_BOARD_ART.ground}
+					alt=""
+					width={2064}
+					height={348}
+					sizes="(min-width: 1024px) 1560px, 920px"
+					className={`top-[799.42px] lg:top-[770px] ${GROUND}`}
+				/>
+				{tree(
+					"left-[calc(50%-265px)] top-[426.6px] w-[150px] lg:left-[calc(50%-790px)] lg:top-[310px] lg:w-[380px]",
+				)}
+				{tree(
+					"left-[calc(50%+115px)] top-[426.6px] w-[150px] -scale-x-100 lg:left-[calc(50%+410px)] lg:top-[290px] lg:w-[380px]",
+				)}
+				{tree(
+					"left-[calc(50%-570px)] top-[490px] hidden w-[250px] lg:block",
+				)}
+				<Ridge />
+			</div>
 		</div>
 	);
 }
