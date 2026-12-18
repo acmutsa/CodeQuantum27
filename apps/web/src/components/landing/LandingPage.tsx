@@ -8,7 +8,6 @@ import AboutSection from "./AboutSection";
 import FaqSection from "./FaqSection";
 import HeroSection from "./HeroSection";
 import KeepersSection from "./KeepersSection";
-import PageDragon from "./PageDragon";
 import PatronsSection from "./PatronsSection";
 import TracksSection from "./TracksSection";
 
@@ -43,17 +42,10 @@ export default function LandingPage() {
 					<FaqSection />
 				</Screen>
 			</main>
-			<Screen>
-				{/* Tri Nguyen: StoryFooter is shared, so the landing page adds its own dragon around it: waving goodbye over the lake, right of the castle (desktop). */}
-				<div className="relative">
-					<StoryFooter />
-					<PageDragon
-						pose="goodbye"
-						from="right"
-						sizes="160px"
-						className="hidden aspect-[297/192] w-[160px] lg:left-[940px] lg:top-[470px] lg:block"
-					/>
-				</div>
+			{/* Tri Nguyen: The screen centers the footer in a full window, so it takes the footer color too; otherwise the light page canvas shows as a band above and below it. */}
+			<Screen className="bg-cq-dusk-7">
+				{/* Tri Nguyen: Dusk footer, Figma "Footer (plain)" (481:279 desktop, 486:277 phone): no castle strip and no goodbye dragon, since Figma draws neither here. */}
+				<StoryFooter dusk landscape={false} />
 			</Screen>
 		</div>
 	);
