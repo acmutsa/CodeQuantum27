@@ -82,7 +82,7 @@ export default function AboutSection() {
 
 // Tri Nguyen: Background scenery behind the scroll: the dusk meadow with its winding path (Figma 481:300, 486:100) and the ridge along the bottom edge that leads into the next screen (481:320, 486:119).
 // It is clipped to the section so the meadow's overhang never spills into the next screen. Decorative only.
-// On desktop the box (and its dusk fill) reaches out by the stage gutter (--cq-gutter, set by Screen) on both sides, like the hero backdrop, so a short window that shrinks the stage shows no lighter strips at the sides. The meadow moves in by the same gutter so it stays put.
+// On desktop the box (and its dusk fill) reaches out by the stage gutter (--cq-gutter, set by Screen) on both sides, like the hero backdrop, so a short window that shrinks the stage shows no lighter strips at the sides. The meadow keeps the stage center at 47.55% of its width (where Figma puts it: 756 of 1590) and grows past its Figma 110.4cqw once the box is wider than that allows, so its edges never show inside a wide window. It is pinned by its bottom (Figma top 516 + its 490 height = 110 past the 896 section), so any growth goes up behind the scroll and the hills and path keep their place.
 function Meadow() {
 	return (
 		<div
@@ -95,17 +95,17 @@ function Meadow() {
 				width={1584}
 				height={488}
 				sizes="(min-width: 1024px) 110cqw, 1298px"
-				className="absolute bottom-[22px] left-[calc(50%-665px)] h-[400px] w-[1298px] max-w-none lg:bottom-auto lg:left-[calc(var(--cq-gutter,0px)-2.5cqw)] lg:top-[516px] lg:h-auto lg:w-[110.4cqw]"
+				className="absolute bottom-[22px] left-[calc(50%-665px)] h-[400px] w-[1298px] max-w-none lg:bottom-[-110px] lg:left-[calc(50%-max(110.4cqw,105.2%)*0.4755)] lg:h-auto lg:w-[max(110.4cqw,105.2%)]"
 			/>
 			<img
 				src={SCROLL_ART.ridgeMobile}
 				alt=""
-				className="absolute inset-x-0 bottom-0 h-auto w-full lg:hidden"
+				className="absolute inset-x-0 -bottom-px h-auto w-full lg:hidden"
 			/>
 			<img
 				src={SCROLL_ART.ridge}
 				alt=""
-				className="absolute inset-x-0 bottom-0 hidden h-auto w-full lg:block"
+				className="absolute inset-x-0 -bottom-px hidden h-auto w-full lg:block"
 			/>
 		</div>
 	);

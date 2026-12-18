@@ -55,7 +55,7 @@ export default function TracksSection() {
 		<section
 			id={SECTION_IDS.tracks}
 			aria-labelledby={HEADING_ID}
-			className="relative isolate min-h-[971px] overflow-hidden bg-cq-dusk-3 pt-9 lg:min-h-[1060px] lg:pt-[66px]"
+			className="relative isolate min-h-[971px] overflow-hidden bg-cq-dusk-3 lg:overflow-x-visible lg:overflow-y-clip pt-9 lg:min-h-[1060px] lg:pt-[66px]"
 		>
 			<Scenery />
 
@@ -99,7 +99,6 @@ export default function TracksSection() {
 				className="left-[calc(100%-64px)] top-[167px] aspect-[374/326] w-[60px] lg:left-[1067px] lg:top-[141px] lg:w-[150px]"
 			/>
 
-			<Ridge />
 		</section>
 	);
 }
@@ -176,7 +175,8 @@ function Piece({ src, aspect }: { src: string; aspect: string }) {
 	);
 }
 
-// Tri Nguyen: The trees and the ground behind the board (516:73 to 516:76 desktop, 516:137 to 516:139 phones). The right tree and the desktop ground are the left art mirrored, and the middle tree is desktop only. Anchored to the page center so they stay symmetric on any width.
+// Tri Nguyen: The trees, ground and ridge behind the board (516:73 to 516:76 desktop, 516:137 to 516:139 phones). The right tree and the desktop ground are the left art mirrored, and the middle tree is desktop only. Anchored to the page center so they stay symmetric on any width.
+// On desktop the box (and its dusk fill) reaches out by the stage gutter (--cq-gutter, set by Screen) on both sides, like the About meadow, and the ground grows to the full width, so a wide window shows no bare strips at the sides. The section clips only top and bottom on desktop to allow this.
 function Scenery() {
 	const tree = (className: string) => (
 		<Image
@@ -191,7 +191,7 @@ function Scenery() {
 	return (
 		<div
 			aria-hidden
-			className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+			className="pointer-events-none absolute inset-0 -z-10 overflow-hidden lg:-inset-x-[var(--cq-gutter,0px)] lg:bg-cq-dusk-3"
 		>
 			<Image
 				src={QUEST_BOARD_ART.ground}
@@ -199,7 +199,7 @@ function Scenery() {
 				width={2064}
 				height={348}
 				sizes="(min-width: 1024px) 1560px, 920px"
-				className="absolute left-[calc(50%-455px)] top-[799.42px] h-auto w-[920px] max-w-none lg:left-[calc(50%-780px)] lg:top-[770px] lg:w-[1560px] lg:-scale-x-100"
+				className="absolute left-[calc(50%-455px)] top-[799.42px] h-auto w-[920px] max-w-none lg:left-[calc(50%-max(780px,50%))] lg:top-[770px] lg:w-[max(1560px,100%)] lg:-scale-x-100"
 			/>
 			{tree(
 				"left-[calc(50%-265px)] top-[426.6px] w-[150px] lg:left-[calc(50%-790px)] lg:top-[310px] lg:w-[380px]",
@@ -210,25 +210,24 @@ function Scenery() {
 			{tree(
 				"left-[calc(50%-570px)] top-[490px] hidden w-[250px] lg:block",
 			)}
+			<Ridge />
 		</div>
 	);
 }
 
-// Tri Nguyen: The ridge along the bottom that leads into the Sponsors screen (516:82/83 desktop, 516:159/160 phones), each one SVG of the Figma fill plus crest line. Extra height above the Figma top leaves room for the crest line's stroke; the fill runs to the section's bottom edge.
+// Tri Nguyen: The ridge along the bottom that leads into the Sponsors screen (516:82/83 desktop, 516:159/160 phones), each one SVG of the Figma fill plus crest line. Extra height above the Figma top leaves room for the crest line's stroke; the desktop fill runs 1.5px past the section's bottom edge (1060), so its soft edge hides under the next screen and the seam stays solid. Drawn last in Scenery, so it sits over the ground and trees but under the board's legs.
 function Ridge() {
 	return (
 		<>
 			<img
 				src={QUEST_BOARD_ART.ridgeMobile}
 				alt=""
-				aria-hidden
-				className="pointer-events-none absolute inset-x-0 top-[941.5px] h-[35.5px] w-full lg:hidden"
+				className="absolute inset-x-0 top-[941.5px] h-[35.5px] w-full lg:hidden"
 			/>
 			<img
 				src={QUEST_BOARD_ART.ridge}
 				alt=""
-				aria-hidden
-				className="pointer-events-none absolute inset-x-0 top-[937.5px] hidden h-[122px] w-full lg:block"
+				className="absolute inset-x-0 top-[937.5px] hidden h-[123.5px] w-full lg:block"
 			/>
 		</>
 	);
