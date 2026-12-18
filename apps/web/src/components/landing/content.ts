@@ -99,6 +99,8 @@ export const KEEPERS_COPY = {
 // Tri Nguyen: PLACEHOLDER answers. Confirm the details (age limit, cost, food) with the team before launch.
 export const FAQ_COPY = {
 	title: "Questions from the Village",
+	// Tri Nguyen: The desktop Figma title is just "FAQ" (481:255); phones keep the long title (486:248).
+	shortTitle: "FAQ",
 	footer: "Still curious? Ask the town criers on",
 	footerLink: "Discord",
 	items: [

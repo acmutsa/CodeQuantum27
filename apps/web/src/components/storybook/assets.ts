@@ -47,15 +47,9 @@ export const HERO_BACKDROP = `${ART_DIR}/hero-backdrop.webp`;
 export const HEADING_ART = { divider: `${ART_DIR}/heading-divider.webp` } as const;
 
 export const SCENERY_ART = {
-	// Tri Nguyen: The trees and the village are the original drawings, denoised and recolored onto the site palette like the pennants (v2 files): roofs to cq-plum, foliage to the design sage (#8FAB6E), lit windows to cq-gold, plaster to parchment.
+	// Tri Nguyen: The two tree drawings the CloudBank uses, denoised and recolored onto the site palette (v2 files). The village and the extra tree-line clusters went away with the dusk FAQ.
 	treesLeft: `${ART_DIR}/trees-left-v2.webp`,
 	treesRight: `${ART_DIR}/trees-right-v2.webp`,
-	// Tri Nguyen: Extra tree clusters for the tree lines, generated with Figma AI (nodes 320:2 to 320:5) in the style of trees-left/right, white keyed out.
-	treesOak: `${ART_DIR}/trees-oak-v2.webp`,
-	treesFirs: `${ART_DIR}/trees-firs-v2.webp`,
-	treesBirches: `${ART_DIR}/trees-birches-v2.webp`,
-	treesHedge: `${ART_DIR}/trees-hedge-v2.webp`,
-	village: `${ART_DIR}/village-v2.webp`,
 } as const;
 
 // Tri Nguyen: Sponsor painting frames, one per tier (landing/PatronsSection.tsx), drawn with ChatGPT in the pennant garland's ink style, then given cartoon gems and flat two tone colouring (Figma "Sponsors · option B: same frames, cartoon colouring"). Each is 720 wide with a transparent background and an empty opening.
@@ -125,6 +119,16 @@ export const PORTRAIT_ART = {
 		height: 460,
 		open: [17.2, 21.1, 65.6, 62.1],
 	},
+} as const;
+
+// Tri Nguyen: The FAQ scenery (landing/FaqSection.tsx, Figma Dusk v2 desktop 481:253, phones 486:247): ground 483:42 (1520 x 300), the sleeping dragon 483:43 (520 x 173), the sword in the stone 483:44 (270 x 291), and the ridge into the footer as one SVG each (483:45 desktop, 486:276 phones). Phones use the same three images at a smaller size.
+const FAQ_DIR = `${ART_DIR}/faq`;
+export const FAQ_ART = {
+	ground: `${FAQ_DIR}/ground.webp`,
+	dragon: `${FAQ_DIR}/dragon.webp`,
+	sword: `${FAQ_DIR}/sword.webp`,
+	ridge: `${FAQ_DIR}/ridge.svg`,
+	ridgeMobile: `${FAQ_DIR}/ridge-mobile.svg`,
 } as const;
 
 // Tri Nguyen: The Team scenery (landing/KeepersSection.tsx, Figma Dusk v2 desktop 481:189, phones 486:188). flourish is "Flourish (left)" 492:31 (299 x 32.8, the right one is it mirrored), scene is the hills and castle "ridge" 483:39 / 486:244 (1440 x 239 on desktop, the same art 910 x 151 on phones), and each ridge is one SVG of the Figma "Ridge into next screen" fill plus its crest line (483:40/41 desktop, 486:245/246 phones).
