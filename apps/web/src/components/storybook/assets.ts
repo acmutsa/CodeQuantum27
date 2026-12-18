@@ -146,13 +146,17 @@ export const SCROLL_BUTTON_ART = {
 } as const;
 
 export const SCROLL_ART = {
-	// Tri Nguyen: Phones use the tall scroll (parchment between a top and bottom roll), desktop the wide one (parchment between side rolls).
-	parchment: `${ART_DIR}/mobile-parchment.webp`,
-	rollTop: `${ART_DIR}/mobile-roll-top.webp`,
-	rollBottom: `${ART_DIR}/mobile-roll-bottom.webp`,
-	wideRollLeft: `${ART_DIR}/about/scroll-roll-left-v2.webp`,
-	wideParchment: `${ART_DIR}/about/scroll-parchment-v2.webp`,
-	wideRollRight: `${ART_DIR}/about/scroll-roll-right-v2.webp`,
+	// Tri Nguyen: The About scroll from Figma Dusk v2 (481:305 "scroll-long" desktop, 486:105 "scroll-tall" phones), cut into pieces so it can stretch: phones use a top roll, tall parchment and bottom roll, desktop a left roll, wide parchment and right roll. The tall scroll was resampled to its Figma display ratio (370 x 719) before cutting, as Figma stretches it.
+	rollTop: `${ART_DIR}/about/scroll-roll-top.webp`,
+	parchment: `${ART_DIR}/about/scroll-parchment-tall.webp`,
+	rollBottom: `${ART_DIR}/about/scroll-roll-bottom.webp`,
+	wideRollLeft: `${ART_DIR}/about/scroll-roll-left.webp`,
+	wideParchment: `${ART_DIR}/about/scroll-parchment.webp`,
+	wideRollRight: `${ART_DIR}/about/scroll-roll-right.webp`,
+	// Tri Nguyen: Dusk meadow with the winding path (481:300) and the two ridge shapes, each one SVG of the Figma "Ridge into next screen" fill plus its "Ridge crest" line (481:320/321 desktop, 486:119/120 phones).
+	meadow: `${ART_DIR}/about/meadow.webp`,
+	ridge: `${ART_DIR}/about/ridge.svg`,
+	ridgeMobile: `${ART_DIR}/about/ridge-mobile.svg`,
 	// Tri Nguyen: The cartoon wax seals from the hacker pass (Figma player card), shared so both pages show the same seals: knight shield for building, wizard moon for learning, archer bow for winning.
 	sealBuild: "/img/pass/seal-knight.webp",
 	sealLearn: "/img/pass/seal-wizard.webp",

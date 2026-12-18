@@ -1,40 +1,39 @@
 import Image from "next/image";
 import Reveal from "@/components/schedule/sky/Reveal";
-import { SCENERY_ART, SCROLL_ART } from "@/components/storybook/assets";
+import { SCROLL_ART } from "@/components/storybook/assets";
 import ChapterHeading from "@/components/storybook/ChapterHeading";
-import CloudBank from "@/components/storybook/CloudBank";
 import { SECTION_IDS } from "@/components/storybook/routes";
 import { ABOUT_COPY } from "./content";
 import PageDragon from "./PageDragon";
 
-// Tri Nguyen: Chapter I (Figma "About · A Quest Awaits", desktop 182:281, mobile 182:481).
-// One scroll serves both layouts: phones get a vertical scroll (rolls on top and bottom, one column), desktop unrolls it sideways (rolls left and right, tale | divider | perks).
+// Tri Nguyen: Chapter I on the dusk sky (Figma "About · A Quest Awaits" Dusk v2, desktop 481:118, mobile 486:99).
+// One scroll serves both layouts: phones get a vertical scroll (rolls on top and bottom, one column), desktop unrolls it sideways (rolls left and right, tale | line | perks).
+// The section is 896px tall on desktop and ends 277px under the scroll on phones, so the meadow and the ridge sit where Figma puts them.
 export default function AboutSection() {
 	return (
 		<section
 			id={SECTION_IDS.about}
 			aria-labelledby="about-title"
-			className="relative overflow-x-clip pb-[120px] pt-14 lg:overflow-x-visible lg:pb-[130px] lg:pt-[40px]"
+			className="relative overflow-x-clip bg-cq-dusk-2 pb-[277px] pt-10 lg:min-h-[896px] lg:overflow-x-visible lg:pb-0 lg:pt-[66px]"
 		>
-			<Decorations />
+			<Meadow />
 
-			<ChapterHeading id="about-title" title={ABOUT_COPY.title} />
+			<ChapterHeading id="about-title" title={ABOUT_COPY.title} dusk />
 
-			<Reveal className="relative mx-auto mt-[50px] flex w-[calc(100%-40px)] max-w-[480px] flex-col drop-shadow-[0_12px_11px_rgba(61,35,64,0.14)] lg:z-20 lg:mt-[24px] lg:w-[calc(100%-64px)] lg:max-w-[1180px] lg:flex-row lg:drop-shadow-[0_14px_13px_rgba(61,36,64,0.12)]">
+			<Reveal className="relative mx-auto mt-2 flex w-[calc(100%-20px)] max-w-[480px] flex-col lg:z-20 lg:mt-[7px] lg:w-[1140px] lg:max-w-none lg:flex-row">
 				<ScrollPiece
 					src={SCROLL_ART.rollTop}
-					className="aspect-[732/177] w-full lg:hidden"
+					className="aspect-[740/150] w-full lg:hidden"
 					sizes="480px"
 				/>
 				<ScrollPiece
 					src={SCROLL_ART.wideRollLeft}
-					className="hidden w-[clamp(118px,10.8cqw,155px)] shrink-0 lg:block"
-					sizes="155px"
+					className="hidden w-[124px] shrink-0 lg:block"
+					sizes="124px"
 				/>
 
-				{/* Tri Nguyen: The parchment tucks 6px under the top and bottom rolls on phones, and 4px under the side rolls on desktop.
-				    Phones: full width, because mobile-parchment.webp's paper (10% to 89% of the image) then lines up with the roll body (10% to 90%). */}
-				<div className="relative -my-[6px] lg:mx-[-4px] lg:my-0 lg:flex-1">
+				{/* Tri Nguyen: The parchment tucks under the rolls: 3px under the top and bottom rolls on phones, 6px under the side rolls on desktop (the art overlaps by that much). */}
+				<div className="relative -my-[3px] lg:mx-[-6px] lg:my-0 lg:flex-1">
 					<Image
 						src={SCROLL_ART.parchment}
 						alt=""
@@ -54,25 +53,54 @@ export default function AboutSection() {
 
 				<ScrollPiece
 					src={SCROLL_ART.wideRollRight}
-					className="hidden w-[clamp(118px,10.8cqw,155px)] shrink-0 lg:block"
-					sizes="155px"
+					className="hidden w-[124px] shrink-0 lg:block"
+					sizes="124px"
 				/>
 				<ScrollPiece
 					src={SCROLL_ART.rollBottom}
-					className="aspect-[732/177] w-full lg:hidden"
+					className="aspect-[740/148] w-full lg:hidden"
 					sizes="480px"
 				/>
 			</Reveal>
 
-			<CloudBank withTrees className="lg:h-[16cqw]" />
-			{/* Tri Nguyen: Dragon with a quill, above the left scroll roll (desktop). */}
+			{/* Tri Nguyen: Dragon with a quill, top right of the title (Figma 494:28 desktop 220x165 at 1150,20; 494:35 phones 104x78 at 282,92). */}
 			<PageDragon
 				pose="quill"
 				from="left"
 				sizes="220px"
-				className="hidden aspect-[436/278] w-[220px] lg:left-[120px] lg:top-0 lg:block"
+				className="aspect-[4/3] w-[104px] left-[calc(100%-108px)] top-[92px] lg:left-[1150px] lg:top-5 lg:w-[220px]"
 			/>
 		</section>
+	);
+}
+
+// Tri Nguyen: Background scenery behind the scroll: the dusk meadow with its winding path (Figma 481:300, 486:100) and the ridge along the bottom edge that leads into the next screen (481:320, 486:119).
+// It is clipped to the section so the meadow's overhang never spills into the next screen. Decorative only.
+function Meadow() {
+	return (
+		<div
+			aria-hidden
+			className="pointer-events-none absolute inset-0 overflow-hidden"
+		>
+			<Image
+				src={SCROLL_ART.meadow}
+				alt=""
+				width={1584}
+				height={488}
+				sizes="(min-width: 1024px) 110cqw, 1298px"
+				className="absolute bottom-[22px] left-[calc(50%-665px)] h-[400px] w-[1298px] max-w-none lg:bottom-auto lg:left-[-2.5cqw] lg:top-[516px] lg:h-auto lg:w-[110.4cqw]"
+			/>
+			<img
+				src={SCROLL_ART.ridgeMobile}
+				alt=""
+				className="absolute inset-x-0 bottom-0 h-auto w-full lg:hidden"
+			/>
+			<img
+				src={SCROLL_ART.ridge}
+				alt=""
+				className="absolute inset-x-0 bottom-0 hidden h-auto w-full lg:block"
+			/>
+		</div>
 	);
 }
 
@@ -93,16 +121,16 @@ function ScrollPiece({
 	);
 }
 
-// Tri Nguyen: The words on the scroll. Phones stack everything in one column with a short gold divider; desktop uses three columns with a tall divider in the middle.
-// Phones pad 16% so the words clear the paper's ragged inked border (it starts about 12% in).
+// Tri Nguyen: The words on the scroll, colors and sizes from Figma. Phones stack everything in one column (19% side padding keeps the words inside the paper's inked border) with a drop cap O; desktop uses tale | gold line | perks, and the O is drawn as the first letter of the Metamorphous heading line.
+// Each perk has a plum diamond instead of the old wax seals, as in the Dusk v2 design.
 function ScrollContent() {
 	return (
-		<div className="relative flex flex-col gap-[18px] px-[16%] pb-[34px] pt-[30px] lg:grid lg:min-h-[520px] lg:grid-cols-[minmax(0,390fr)_auto_minmax(0,370fr)] lg:items-center lg:gap-x-8 lg:py-[60px] lg:pl-[17px] lg:pr-[35px]">
-			<div className="flex flex-col gap-[18px] lg:gap-3">
-				<p className="flex items-center gap-2 lg:gap-2.5">
+		<div className="relative flex flex-col gap-7 px-[19%] pb-[17px] pt-3.5 text-cq-dusk-7 lg:grid lg:min-h-[489px] lg:grid-cols-[430px_auto_1fr] lg:items-center lg:gap-x-10 lg:py-0 lg:pl-[19px] lg:pr-9">
+			<div className="flex flex-col gap-[18px] lg:gap-4">
+				<p className="flex items-center gap-1.5 lg:gap-0">
 					<span
 						aria-hidden
-						className="font-gotisch text-[62px] font-bold leading-none text-[#B07F22] lg:text-[92px]"
+						className="font-gotisch text-[64px] font-bold leading-none text-[#6E2A3A] lg:font-metamorphous lg:text-[28px] lg:font-normal lg:text-cq-dusk-7"
 					>
 						{ABOUT_COPY.dropCap}
 					</span>
@@ -113,83 +141,44 @@ function ScrollContent() {
 					</span>
 					<span
 						aria-hidden
-						className="font-grenze text-[22px] italic leading-tight text-cq-plum lg:text-[28px]"
+						className="font-metamorphous text-[20px] leading-tight lg:text-[28px]"
 					>
 						{ABOUT_COPY.lead}
 					</span>
 				</p>
-				<p className="font-grenze text-[17px] leading-[1.5] text-cq-ink lg:text-[21px] lg:leading-[1.52]">
+				<p className="font-grenze text-[15px] leading-[1.4] lg:text-[20px]">
 					{ABOUT_COPY.body}
 				</p>
-				<p className="font-grenze text-[17px] font-semibold leading-[1.4] text-cq-plum lg:text-[21px]">
+				<p className="font-grenze text-[14px] italic text-[#6E2A3A] lg:text-[17px]">
 					{ABOUT_COPY.callout}
 				</p>
 			</div>
 
 			<div
 				aria-hidden
-				className="flex items-center gap-2 text-base font-semibold text-cq-gold lg:flex-col lg:text-[22px]"
-			>
-				<span className="h-[1.5px] w-[100px] max-w-[38%] bg-cq-gold lg:h-[120px] lg:w-0.5 lg:max-w-none lg:bg-cq-gold/70" />
-				✦
-				<span className="h-[1.5px] w-[100px] max-w-[38%] bg-cq-gold lg:h-[120px] lg:w-0.5 lg:max-w-none lg:bg-cq-gold/70" />
-			</div>
+				className="hidden h-[260px] w-[1.5px] bg-[#C9A86A] lg:block"
+			/>
 
-			<ul className="flex flex-col gap-[18px] lg:gap-[22px]">
+			<ul className="flex flex-col gap-[18px] lg:gap-3">
 				{ABOUT_COPY.features.map((feature) => (
-					<li
-						key={feature.title}
-						className="flex items-center gap-3 lg:gap-4"
-					>
-						<Image
-							src={feature.seal}
-							alt=""
-							width={68}
-							height={68}
-							className="size-[52px] shrink-0 lg:size-[68px]"
-						/>
+					<li key={feature.title} className="flex gap-1 lg:gap-2">
+						<span
+							aria-hidden
+							className="mt-[3px] flex size-[18px] shrink-0 items-center justify-center lg:mt-1.5 lg:size-[22.6px]"
+						>
+							<span className="size-[12.8px] rotate-45 bg-[#6E2A3A] lg:size-4" />
+						</span>
 						<div className="min-w-0">
-							<h3 className="font-gotisch text-[22px] font-bold leading-tight text-cq-title lg:text-[28px]">
+							<h3 className="font-grenze text-lg font-semibold leading-normal lg:text-[24px]">
 								{feature.title}
 							</h3>
-							<p className="font-grenze text-[15px] font-medium leading-[1.3] text-cq-muted lg:max-w-[286px] lg:text-lg lg:leading-[1.35]">
-								<span className="lg:hidden">
-									{feature.textShort}
-								</span>
-								<span className="hidden lg:inline">
-									{feature.text}
-								</span>
+							<p className="mt-1 font-grenze text-[14px] leading-[1.3] lg:max-w-[300px] lg:text-[17px]">
+								{feature.text}
 							</p>
 						</div>
 					</li>
 				))}
 			</ul>
-		</div>
-	);
-}
-
-// Tri Nguyen: Background art around the heading: two drifting clouds. Phones use the small Figma mobile positions.
-function Decorations() {
-	return (
-		<div aria-hidden className="pointer-events-none">
-			<div className="absolute left-[69%] top-20 aspect-[440/213] w-[110px] opacity-80 motion-safe:animate-cq-drift lg:left-[79.9%] lg:top-0 lg:w-[15.3%]">
-				<Image
-					src={SCENERY_ART.driftCloudA}
-					alt=""
-					fill
-					sizes="(min-width: 1024px) 16vw, 110px"
-					className="object-contain"
-				/>
-			</div>
-			<div className="absolute left-[-20px] top-[300px] aspect-[360/178] w-[90px] opacity-70 motion-safe:animate-cq-drift lg:left-[6.25%] lg:top-[200px] lg:w-[12.5%]">
-				<Image
-					src={SCENERY_ART.driftCloudB}
-					alt=""
-					fill
-					sizes="(min-width: 1024px) 13vw, 90px"
-					className="object-contain"
-				/>
-			</div>
 		</div>
 	);
 }
