@@ -46,9 +46,9 @@ export default function KeepersSection() {
 				<OrderWheel />
 			</div>
 
-			{/* Tri Nguyen: Hidden until ORDER_OPENS_AT (after the event). */}
+			{/* Tri Nguyen: Hidden until ORDER_OPENS_AT (after the event). Once shown the section simply grows; the bottom margin on desktop keeps the hills below it, since the hills reach higher than the section padding. */}
 			<ShowAfter at={ORDER_OPENS_AT}>
-				<div className="mt-16 lg:mt-[70px]">
+				<div className="mt-16 lg:mb-20 lg:mt-[70px]">
 					<JoinTheOrder />
 				</div>
 			</ShowAfter>
