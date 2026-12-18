@@ -76,7 +76,6 @@ export const GUILDS: Guild[] = [
 			"Mary Korolova",
 			"Martin Llano",
 			"Haritha Sadhish Kumar",
-			"Basil Khan",
 		]),
 	},
 	{

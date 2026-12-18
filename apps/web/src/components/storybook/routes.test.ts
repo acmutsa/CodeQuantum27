@@ -51,7 +51,7 @@ describe("hero clouds", () => {
 });
 
 describe("the Order", () => {
-	it("has four guilds, seven lead windows and seventeen wheel members", () => {
+	it("has four guilds, seven lead windows and sixteen wheel members", () => {
 		expect(GUILDS.map((g) => g.label)).toEqual([
 			"Tech",
 			"Design & Media",
@@ -59,14 +59,14 @@ describe("the Order", () => {
 			"Logistics",
 		]);
 		expect(LANDING_WINDOWS).toHaveLength(7);
-		expect(WHEEL_MEMBERS).toHaveLength(17);
+		expect(WHEEL_MEMBERS).toHaveLength(16);
 	});
 
 	// Tri Nguyen: Every organizer's id must be unique and their photo must exist in public/, so a typo in a name never ships a broken portrait.
 	it("gives everyone a unique id and a photo that exists", () => {
 		const everyone = [...DIRECTORS, ...LANDING_WINDOWS, ...WHEEL_MEMBERS];
 		const unique = new Map(everyone.map((p) => [p.id, p]));
-		expect(unique.size).toBe(24);
+		expect(unique.size).toBe(23);
 		for (const { photo } of unique.values()) {
 			expect(photo).toMatch(/^\/img\/organizers\/[a-z0-9-]+\.webp$/);
 			expect(existsSync(join(process.cwd(), "public", photo!))).toBe(
