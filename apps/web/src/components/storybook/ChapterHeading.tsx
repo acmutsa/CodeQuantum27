@@ -6,7 +6,8 @@ import InkText from "./InkText";
 
 type ChapterHeadingProps = {
 	id: string;
-	title: string;
+	// Tri Nguyen: A string inks in letter by letter (InkText). A node is drawn as given, for titles that change by screen size (the FAQ shows "FAQ" on desktop and a long title on phones), each part wrapping its own InkText.
+	title: ReactNode;
 	subtitle?: ReactNode;
 	className?: string;
 	// Tri Nguyen: Decorative art drawn around the title (the Tracks rose garland). It sits inside the <h2>, which is sized to the title, so it can be placed in % of the title.
@@ -44,7 +45,7 @@ export default function ChapterHeading({
 				)}
 			>
 				{!dusk && decor}
-				<InkText text={title} />
+				{typeof title === "string" ? <InkText text={title} /> : title}
 			</h2>
 			{dusk && (
 				<img

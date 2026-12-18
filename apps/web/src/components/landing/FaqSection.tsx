@@ -6,6 +6,7 @@ import { Accordion, AccordionItem } from "@/components/shadcn/ui/accordion";
 import { FAQ_ART } from "@/components/storybook/assets";
 import ChapterHeading from "@/components/storybook/ChapterHeading";
 import { EXTERNAL_LINKS, SECTION_IDS } from "@/components/storybook/routes";
+import InkText from "@/components/storybook/InkText";
 import SmartLink from "@/components/storybook/SmartLink";
 import { FAQ_COPY } from "./content";
 import PageDragon from "./PageDragon";
@@ -21,20 +22,21 @@ export default function FaqSection() {
 			aria-labelledby={HEADING_ID}
 			className="relative overflow-x-clip bg-cq-dusk-6 pt-8 lg:pt-10"
 		>
-			{/* Tri Nguyen: Desktop shows "FAQ" and phones the long title, as in Figma. Both are real headings; the hidden one is out of the accessibility tree, and the section is labelled by the phone one, which stays in the DOM. */}
+			{/* Tri Nguyen: One heading for both sizes: desktop shows "FAQ" and phones the long title, as in Figma (481:255, 486:248). The hidden part is display:none, so the section label matches what is on screen. */}
 			<ChapterHeading
 				id={HEADING_ID}
-				title={FAQ_COPY.title}
+				title={
+					<>
+						<span className="lg:hidden">
+							<InkText text={FAQ_COPY.title} />
+						</span>
+						<span className="hidden lg:inline">
+							<InkText text={FAQ_COPY.shortTitle} />
+						</span>
+					</>
+				}
 				dusk
-				className="lg:hidden"
-				titleClassName="-mb-[12px] text-[34px] leading-[1.15]"
-			/>
-			<ChapterHeading
-				id={`${HEADING_ID}-desktop`}
-				title={FAQ_COPY.shortTitle}
-				dusk
-				className="hidden lg:flex"
-				titleClassName="lg:mb-[5px] lg:text-[56px] lg:leading-[1.15]"
+				titleClassName="-mb-[12px] text-[34px] leading-[1.15] lg:mb-[5px] lg:text-[56px]"
 			/>
 
 			<Accordion
