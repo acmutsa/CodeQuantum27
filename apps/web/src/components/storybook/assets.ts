@@ -18,10 +18,11 @@ export const HERO_TITLE_ART = {
 	height: 175,
 } as const;
 
-// Tri Nguyen: Dusk hero art (landing/HeroSection.tsx), from Figma Hero 481:30. backdrop is "Backdrop (flat sky)" 481:31 (the sky, hills and castle, 2161 x 1215 drawn at 1601 x 900). hill is "Dusk hill edge" 481:32 plus "Hill crest line" 481:33 in one SVG (1440 x 126, stretches to any width).
+// Tri Nguyen: Dusk hero art (landing/HeroSection.tsx), from Figma Hero 481:30. backdrop is "Backdrop (flat sky)" 481:31 (the sky, hills and castle, 2161 x 1215 drawn at 1601 x 900). hill is "Dusk hill edge" 481:32 plus "Hill crest line" 481:33 in one SVG (1440 x 126, stretches to any width). hillMobile is the phone version, Figma 486:97 and 486:98 (390 x 37).
 export const HERO_DUSK = {
 	backdrop: `${ART_DIR}/hero-dusk-backdrop.webp`,
 	hill: `${ART_DIR}/hero-dusk-hill.svg`,
+	hillMobile: `${ART_DIR}/hero-dusk-hill-mobile.svg`,
 } as const;
 
 // Tri Nguyen: The landing page dragons (landing/PageDragon.tsx). Storybook restyle drawn with ChatGPT from the page art, color matched and smoothed by hand.

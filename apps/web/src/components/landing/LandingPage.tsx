@@ -21,7 +21,7 @@ export default function LandingPage() {
 			className={`${grenze.variable} ${grenzeGotisch.variable} ${metamorphous.variable} w-full overflow-x-clip bg-cq-dusk-1 font-grenze text-cq-cream motion-safe:animate-cq-page-in`}
 		>
 			{/* Tri Nguyen: The nav carries the official MLH trust badge, which MLH requires on the site. */}
-			<StoryNav current={ROUTES.home} mlhBadge />
+			<StoryNav current={ROUTES.home} mlhBadge dusk />
 			<ScreenScroll />
 			<main>
 				<Screen belowNav>

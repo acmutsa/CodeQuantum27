@@ -20,6 +20,12 @@ const WORD =
 	"text-cq-title group-hover:text-cq-plum group-focus-visible:text-cq-plum";
 const LINK =
 	"text-cq-muted hover:text-cq-plum focus-visible:text-cq-plum aria-[current=page]:text-cq-plum";
+// Tri Nguyen: Dusk version of the same three (Figma Dusk v2 nav, 481:34 desktop and 486:17 phone): a translucent cq-dusk-7 bar with cream words that turn role gold on hover.
+const DUSK_BAR = "border-cq-dusk-7 bg-cq-dusk-7/[0.82] backdrop-blur-[4px]";
+const DUSK_WORD =
+	"text-cq-cream group-hover:text-cq-rolegold group-focus-visible:text-cq-rolegold";
+const DUSK_LINK =
+	"text-cq-cream hover:text-cq-rolegold focus-visible:text-cq-rolegold aria-[current=page]:text-cq-rolegold";
 
 // Tri Nguyen: Top links from the Figma nav. Section links jump to anchors on the landing page, so they work from any page.
 export const NAV_LINKS: NavLink[] = [
@@ -35,6 +41,8 @@ type StoryNavProps = {
 	current?: string;
 	// Tri Nguyen: Hang the MLH trust badge under the button (landing and schedule pages).
 	mlhBadge?: boolean;
+	// Tri Nguyen: Dusk colors instead of parchment (landing page only). Layout and behavior stay the same.
+	dusk?: boolean;
 };
 
 // Tri Nguyen: Storybook navbar for the landing, schedule, and register pages.
@@ -46,6 +54,7 @@ type StoryNavProps = {
 export default async function StoryNav({
 	current,
 	mlhBadge = false,
+	dusk = false,
 }: StoryNavProps) {
 	const { userId } = await auth();
 	// Tri Nguyen: loadPass already reads the user row with its role, so admin status comes from it. Only an account with no pass falls back to getKeeper (cached, shared with the /admin layout). Not run in parallel: both would read the same row.
@@ -75,7 +84,7 @@ export default async function StoryNav({
 	};
 
 	return (
-		<header className={`relative z-40 h-16 border-b lg:h-[72px] ${BAR}`}>
+		<header className={`relative z-40 h-16 border-b lg:h-[72px] ${dusk ? DUSK_BAR : BAR}`}>
 			<div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 lg:px-12">
 				{/* Tri Nguyen: The wordmark and nav words pop out on hover or keyboard focus. They lift, grow a little, and get a soft gold glow so they stand off the parchment. Only transform changes, so the row never shifts, and with reduced motion only the color and glow change. */}
 				<Link
@@ -90,7 +99,7 @@ export default async function StoryNav({
 						className="size-8 transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:-rotate-6 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:-rotate-6 lg:size-9"
 					/>
 					<span
-						className={`inline-block origin-bottom-left font-gotisch text-[22px] font-bold ${POP_GROUP} lg:text-[26px] ${WORD}`}
+						className={`inline-block origin-bottom-left font-gotisch text-[22px] font-bold ${POP_GROUP} lg:text-[26px] ${dusk ? DUSK_WORD : WORD}`}
 					>
 						{c.hackathonName}
 					</span>
@@ -107,7 +116,7 @@ export default async function StoryNav({
 							ariaCurrent={
 								current === link.href ? "page" : undefined
 							}
-							className={`inline-block origin-bottom rounded-sm font-grenze text-[19px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold aria-[current=page]:font-semibold ${POP} ${LINK}`}
+							className={`inline-block origin-bottom rounded-sm font-grenze text-[19px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold aria-[current=page]:font-semibold ${POP} ${dusk ? DUSK_LINK : LINK}`}
 						>
 							{link.label}
 						</SmartLink>
@@ -124,7 +133,12 @@ export default async function StoryNav({
 						{cta.label}
 					</ScrollButton>
 
-					<StoryNavMenu links={NAV_LINKS} cta={cta} card={card} />
+					<StoryNavMenu
+						links={NAV_LINKS}
+						cta={cta}
+						card={card}
+						dusk={dusk}
+					/>
 					{mlhBadge && (
 						<MLHBadge className="absolute left-1/2 top-full -translate-x-1/2" />
 					)}
