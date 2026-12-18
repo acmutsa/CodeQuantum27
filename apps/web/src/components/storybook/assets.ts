@@ -133,9 +133,9 @@ export const CTA_CLOUD_ART = {
 
 // Tri Nguyen: Pieces of the parchment scroll button (left roll, stretchy middle, right roll).
 export const SCROLL_BUTTON_ART = {
-	rollLeft: `${ART_DIR}/scroll-roll-left.webp`,
-	parchment: `${ART_DIR}/scroll-parchment.webp`,
-	rollRight: `${ART_DIR}/scroll-roll-right.webp`,
+	rollLeft: `${ART_DIR}/scroll-roll-left-v2.webp`,
+	parchment: `${ART_DIR}/scroll-parchment-v2.webp`,
+	rollRight: `${ART_DIR}/scroll-roll-right-v2.webp`,
 } as const;
 
 export const SCROLL_ART = {
@@ -143,9 +143,9 @@ export const SCROLL_ART = {
 	parchment: `${ART_DIR}/mobile-parchment.webp`,
 	rollTop: `${ART_DIR}/mobile-roll-top.webp`,
 	rollBottom: `${ART_DIR}/mobile-roll-bottom.webp`,
-	wideRollLeft: `${ART_DIR}/about/scroll-roll-left.webp`,
-	wideParchment: `${ART_DIR}/about/scroll-parchment.webp`,
-	wideRollRight: `${ART_DIR}/about/scroll-roll-right.webp`,
+	wideRollLeft: `${ART_DIR}/about/scroll-roll-left-v2.webp`,
+	wideParchment: `${ART_DIR}/about/scroll-parchment-v2.webp`,
+	wideRollRight: `${ART_DIR}/about/scroll-roll-right-v2.webp`,
 	// Tri Nguyen: The cartoon wax seals from the hacker pass (Figma player card), shared so both pages show the same seals: knight shield for building, wizard moon for learning, archer bow for winning.
 	sealBuild: "/img/pass/seal-knight.webp",
 	sealLearn: "/img/pass/seal-wizard.webp",

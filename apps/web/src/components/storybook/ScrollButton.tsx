@@ -12,7 +12,7 @@ type ScrollButtonProps = {
 	ariaCurrent?: "page";
 };
 
-// Tri Nguyen: Figma "Scroll Button". A parchment scroll with rolled ends that replaces boxed buttons on the storybook pages.
+// Tri Nguyen: Figma "Button / Scroll" (483:31). A cream parchment scroll with rolled ends that replaces boxed buttons on the storybook pages.
 // On hover the ends slide out a little and the paper stretches under them so no gap opens, and the label turns gold.
 // The paper grows on a layer behind the label, so the button keeps its width and nearby items do not shift.
 // Reduced motion keeps the color change only.
@@ -49,8 +49,8 @@ export function ScrollFace({
 	children: ReactNode;
 }) {
 	const roll = cn(
-		"relative z-10 h-full w-[13px] shrink-0 bg-contain bg-no-repeat transition-transform duration-300",
-		size === "lg" && "w-[16px]",
+		"relative z-10 h-full w-5 shrink-0 bg-contain bg-no-repeat transition-transform duration-300",
+		size === "lg" && "w-[25px]",
 	);
 
 	return (
@@ -64,14 +64,14 @@ export function ScrollFace({
 			/>
 			<span
 				className={cn(
-					"relative isolate flex items-center whitespace-nowrap px-[22px] font-grenze font-semibold text-cq-title transition-colors duration-300 group-hover:text-[#B07F22]",
-					size === "md" ? "text-lg" : "px-7 text-[21px]",
+					"relative isolate flex items-center whitespace-nowrap px-[22px] font-grenze font-semibold text-cq-dusk-7 transition-colors duration-300 group-hover:text-[#B07F22]",
+					size === "md" ? "text-lg" : "px-7 text-xl",
 				)}
 			>
-				{/* Tri Nguyen: The paper reaches out by the same 1.5 the rolls travel, sliding under them. */}
+				{/* Tri Nguyen: The paper tucks 1.5 under each roll (the Figma paper overlaps the rolls) and reaches out another 1.5 on hover, the distance the rolls travel. */}
 				<span
 					aria-hidden
-					className="absolute inset-y-0 left-0 right-0 -z-10 bg-[length:100%_100%] transition-[left,right] duration-300 motion-safe:group-hover:-left-1.5 motion-safe:group-hover:-right-1.5"
+					className="absolute inset-y-0 -left-1.5 -right-1.5 -z-10 bg-[length:100%_100%] transition-[left,right] duration-300 motion-safe:group-hover:-left-3 motion-safe:group-hover:-right-3"
 					style={{
 						backgroundImage: `url(${SCROLL_BUTTON_ART.parchment})`,
 					}}
