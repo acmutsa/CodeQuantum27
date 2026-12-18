@@ -1,7 +1,6 @@
 import { CLOUD_VARIANTS } from "@/components/schedule/sky/assets";
 import {
 	CTA_CLOUD_ART,
-	SCROLL_ART,
 	TRACK_ICON_ART,
 } from "@/components/storybook/assets";
 import { type Href, ROUTES } from "@/components/storybook/routes";
@@ -50,23 +49,16 @@ export const ABOUT_COPY = {
 		"No experience needed. Bring curiosity, a laptop, and a little courage.",
 	features: [
 		{
-			seal: SCROLL_ART.sealBuild,
 			title: "Build anything",
 			text: "Web, mobile, hardware, games, AI. If you can dream it, you can ship it.",
-			// Tri Nguyen: Shorter line used on phones, like the mobile Figma frame.
-			textShort: "Web, mobile, hardware, games, AI.",
 		},
 		{
-			seal: SCROLL_ART.sealLearn,
 			title: "Learn from mentors",
 			text: "Workshops and side quests all day, plus mentors on call to help.",
-			textShort: "Workshops and side quests all day.",
 		},
 		{
-			seal: SCROLL_ART.sealWin,
 			title: "Win treasure",
 			text: "Prizes for the boldest, cleverest, and most magical creations.",
-			textShort: "Prizes for the most magical creations.",
 		},
 	],
 } as const;

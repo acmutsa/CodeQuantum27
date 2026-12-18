@@ -157,10 +157,6 @@ export const SCROLL_ART = {
 	meadow: `${ART_DIR}/about/meadow.webp`,
 	ridge: `${ART_DIR}/about/ridge.svg`,
 	ridgeMobile: `${ART_DIR}/about/ridge-mobile.svg`,
-	// Tri Nguyen: The cartoon wax seals from the hacker pass (Figma player card), shared so both pages show the same seals: knight shield for building, wizard moon for learning, archer bow for winning.
-	sealBuild: "/img/pass/seal-knight.webp",
-	sealLearn: "/img/pass/seal-wizard.webp",
-	sealWin: "/img/pass/seal-archer.webp",
 } as const;
 
 export const BOOK_ART = {

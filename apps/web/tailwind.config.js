@@ -207,6 +207,25 @@ module.exports = {
 					},
 					"100%": { opacity: "1", transform: "none" },
 				},
+				// Tri Nguyen: The About scroll rolling open (landing/AboutSection.tsx). A roll starts pulled toward the middle of the scroll by --cq-roll-x / --cq-roll-y (set on each roll, in % of the box it sits in) and slides out to its place (--cq-roll-x1 / --cq-roll-y1, 0 when not set); the parchment is revealed from the middle by --cq-clip while the rolls move; the words fade in over the last third.
+				"cq-roll-in": {
+					from: {
+						left: "var(--cq-roll-x, 0px)",
+						top: "var(--cq-roll-y, 0px)",
+					},
+					to: {
+						left: "var(--cq-roll-x1, 0px)",
+						top: "var(--cq-roll-y1, 0px)",
+					},
+				},
+				"cq-unroll": {
+					from: { clipPath: "var(--cq-clip)" },
+					to: { clipPath: "inset(0)" },
+				},
+				"cq-words-in": {
+					"0%, 65%": { opacity: "0" },
+					"100%": { opacity: "1" },
+				},
 				// Tri Nguyen: Sponsor paintings popping in (landing/PatronsSection.tsx), like the HackTX sponsor pillows. Drops in small and tilted, overshoots its size, then settles. Pair it with an origin near the bottom so it lands on its base.
 				"cq-pop-in": {
 					"0%": {
@@ -247,6 +266,9 @@ module.exports = {
 				"cq-fly-in": "cq-fly-in var(--cq-fly-t, 0.9s) ease-out both",
 				"cq-pop-in":
 					"cq-pop-in 0.56s cubic-bezier(0.2, 0.85, 0.3, 1.25) both",
+				"cq-roll-in": "cq-roll-in 0.9s ease-out both",
+				"cq-unroll": "cq-unroll 0.9s ease-out both",
+				"cq-words-in": "cq-words-in 0.9s ease-out both",
 			},
 			fontFamily: {
 				oswald: ["var(--font-oswald)"],

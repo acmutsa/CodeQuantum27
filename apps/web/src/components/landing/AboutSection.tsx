@@ -20,46 +20,52 @@ export default function AboutSection() {
 
 			<ChapterHeading id="about-title" title={ABOUT_COPY.title} dusk />
 
-			<Reveal className="relative mx-auto mt-2 flex w-[calc(100%-20px)] max-w-[480px] flex-col lg:z-20 lg:mt-[7px] lg:w-[1140px] lg:max-w-none lg:flex-row">
-				<ScrollPiece
-					src={SCROLL_ART.rollTop}
-					className="aspect-[740/150] w-full lg:hidden"
-					sizes="480px"
-				/>
+			<Reveal
+				animation="cq-rolling"
+				className="group/scroll relative mx-auto mt-2 flex w-[calc(100%-20px)] max-w-[480px] flex-col lg:z-20 lg:mt-[7px] lg:w-[1140px] lg:max-w-none lg:flex-row"
+			>
 				<ScrollPiece
 					src={SCROLL_ART.wideRollLeft}
-					className="hidden w-[124px] shrink-0 lg:block"
+					className="relative hidden w-[124px] shrink-0 [--cq-roll-x:calc(50%_-_124px)] lg:block"
 					sizes="124px"
 				/>
 
-				{/* Tri Nguyen: The parchment tucks under the rolls: 3px under the top and bottom rolls on phones, 6px under the side rolls on desktop (the art overlaps by that much). */}
-				<div className="relative -my-[3px] lg:mx-[-6px] lg:my-0 lg:flex-1">
-					<Image
-						src={SCROLL_ART.parchment}
-						alt=""
-						fill
+				{/* Tri Nguyen: The inner box is what the parchment reveal clips, so the rolls are not cut off. The parchment tucks under the rolls: 3px under the top and bottom rolls on phones, 6px under the side rolls on desktop (the art overlaps by that much).
+				    On phones the top and bottom rolls sit inside it (absolute, just outside its edges) so they can slide out from its middle in %, and its margins leave room for them: 20.27% and 20% of the scroll width are the rolls' heights (740:150 and 740:148 art). */}
+				<div className="relative mb-[calc(20%_-_3px)] mt-[calc(20.27%_-_3px)] lg:mx-[-6px] lg:my-0 lg:flex-1">
+					<div className="relative [--cq-clip:inset(50%_0)] motion-safe:group-[.cq-rolling]/scroll:animate-cq-unroll lg:h-full lg:[--cq-clip:inset(0_50%)]">
+						<Image
+							src={SCROLL_ART.parchment}
+							alt=""
+							fill
+							sizes="480px"
+							className="lg:hidden"
+						/>
+						<Image
+							src={SCROLL_ART.wideParchment}
+							alt=""
+							fill
+							sizes="900px"
+							className="hidden lg:block"
+						/>
+						<ScrollContent />
+					</div>
+					<ScrollPiece
+						src={SCROLL_ART.rollTop}
+						className="absolute inset-x-0 top-0 aspect-[740/150] -translate-y-[calc(100%_-_3px)] [--cq-roll-y:50%] lg:hidden"
 						sizes="480px"
-						className="lg:hidden"
 					/>
-					<Image
-						src={SCROLL_ART.wideParchment}
-						alt=""
-						fill
-						sizes="900px"
-						className="hidden lg:block"
+					<ScrollPiece
+						src={SCROLL_ART.rollBottom}
+						className="absolute inset-x-0 top-full aspect-[740/148] -translate-y-[3px] [--cq-roll-y1:100%] [--cq-roll-y:50%] lg:hidden"
+						sizes="480px"
 					/>
-					<ScrollContent />
 				</div>
 
 				<ScrollPiece
 					src={SCROLL_ART.wideRollRight}
-					className="hidden w-[124px] shrink-0 lg:block"
+					className="relative hidden w-[124px] shrink-0 [--cq-roll-x:calc(124px_-_50%)] lg:block"
 					sizes="124px"
-				/>
-				<ScrollPiece
-					src={SCROLL_ART.rollBottom}
-					className="aspect-[740/148] w-full lg:hidden"
-					sizes="480px"
 				/>
 			</Reveal>
 
@@ -104,7 +110,7 @@ function Meadow() {
 	);
 }
 
-// Tri Nguyen: One stretched piece of the scroll art. Rolls sit above the parchment so its edges tuck under them.
+// Tri Nguyen: One stretched piece of the scroll art. Rolls sit above the parchment so its edges tuck under them. When the scroll scrolls into view (Reveal adds cq-rolling) each roll slides out from the middle, see cq-roll-in in tailwind.config.js.
 function ScrollPiece({
 	src,
 	className,
@@ -115,17 +121,20 @@ function ScrollPiece({
 	sizes: string;
 }) {
 	return (
-		<div aria-hidden className={`relative z-[1] ${className}`}>
+		<div
+			aria-hidden
+			className={`z-[1] motion-safe:group-[.cq-rolling]/scroll:animate-cq-roll-in ${className}`}
+		>
 			<Image src={src} alt="" fill sizes={sizes} />
 		</div>
 	);
 }
 
-// Tri Nguyen: The words on the scroll, colors and sizes from Figma. Phones stack everything in one column (19% side padding keeps the words inside the paper's inked border) with a drop cap O; desktop uses tale | gold line | perks, and the O is drawn as the first letter of the Metamorphous heading line.
+// Tri Nguyen: The words on the scroll (they fade in as the scroll finishes opening), colors and sizes from Figma. Phones stack everything in one column (19% side padding keeps the words inside the paper's inked border) with a drop cap O; desktop uses tale | gold line | perks, and the O is drawn as the first letter of the Metamorphous heading line.
 // Each perk has a plum diamond instead of the old wax seals, as in the Dusk v2 design.
 function ScrollContent() {
 	return (
-		<div className="relative flex flex-col gap-7 px-[19%] pb-[17px] pt-3.5 text-cq-dusk-7 lg:grid lg:min-h-[489px] lg:grid-cols-[430px_auto_1fr] lg:items-center lg:gap-x-10 lg:py-0 lg:pl-[19px] lg:pr-9">
+		<div className="relative flex flex-col gap-7 motion-safe:group-[.cq-rolling]/scroll:animate-cq-words-in px-[19%] pb-[17px] pt-3.5 text-cq-dusk-7 lg:grid lg:min-h-[489px] lg:grid-cols-[430px_auto_1fr] lg:items-center lg:gap-x-10 lg:py-0 lg:pl-[19px] lg:pr-9">
 			<div className="flex flex-col gap-[18px] lg:gap-4">
 				<p className="flex items-center gap-1.5 lg:gap-0">
 					<span
