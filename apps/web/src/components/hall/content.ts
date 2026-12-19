@@ -17,14 +17,14 @@ export const HALL_ROUTES = {
 	exportAttendance: "/api/admin/export/attendance",
 } as const;
 
-// Tri Nguyen: Every piece of static text in the Keeper's Hall (app/admin layout and home). Edit wording here instead of inside components.
+// Tri Nguyen: Every piece of static text in the admin section (app/admin layout and home). On screen it is just "Admin"; the code and folder keep the old Keeper's Hall name (components/hall). Edit wording here instead of inside components.
 export const HALL_COPY = {
-	pageTitle: "Keeper's Hall",
-	hallLabel: "KEEPER'S HALL",
-	keeper: "Keeper",
+	pageTitle: "Admin",
+	hallLabel: "ADMIN",
+	keeper: "Admin",
 	signOut: "Sign out",
 	loading: "Loading…",
-	sidebarNav: "Keeper's Hall",
+	sidebarNav: "Admin",
 	welcome: (firstName: string) => `Welcome back, ${firstName}`,
 	// Tri Nguyen: Home page sections (app/admin/page.tsx), in page order.
 	kicker: "Sat · Feb 20, 2027 · Quest day",
@@ -72,7 +72,7 @@ export const HALL_COPY = {
 // Tri Nguyen: Phone "Quick actions" list on /admin. QuickActions.tsx maps each icon name to a lucide icon. Award points comes in Phase 3.
 export const HALL_ACTIONS = [
 	{
-		label: "Grant keeper access",
+		label: "Grant admin access",
 		note: "Make a teammate an admin or volunteer",
 		href: HALL_ROUTES.roles,
 		icon: "userPlus",
@@ -110,7 +110,7 @@ const LINK = {
 	hackers: { label: "Hackers", href: HALL_ROUTES.users, icon: "users" },
 	points: { label: "Points", href: HALL_ROUTES.points, icon: "star" },
 	events: { label: "Events", href: HALL_ROUTES.events, icon: "calendar" },
-	keepers: { label: "Keepers", href: HALL_ROUTES.roles, icon: "shield" },
+	keepers: { label: "Roles", href: HALL_ROUTES.roles, icon: "shield" },
 	settings: {
 		label: "Settings",
 		href: HALL_ROUTES.settings,

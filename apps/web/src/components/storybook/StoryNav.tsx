@@ -67,7 +67,7 @@ export default async function StoryNav({
 	// Tri Nguyen: Only hackers who haven't RSVP'd pay for the RSVP reads (load.ts loadRsvp); the menu note shows only while RSVPs are open.
 	const rsvp = pass && !pass.hacker.isRSVPed ? await loadRsvp(false) : null;
 	const cta = isKeeper
-		? { label: "Keeper's Hall", href: ROUTES.admin }
+		? { label: "Admin", href: ROUTES.admin }
 		: pass
 			? { label: "Hacker Pass", href: ROUTES.pass }
 			: { label: "Apply now", href: ROUTES.register };

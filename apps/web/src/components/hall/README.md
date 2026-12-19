@@ -1,5 +1,7 @@
 # Keeper's Hall (the admin section)
 
+On screen this section is just called "Admin" (tab title, sidebar label, nav button, phone pill, "Roles" link). The code keeps the Keeper's Hall name (`components/hall`, `currentKeeper`), so nothing had to move.
+
 The Hall is the whole `/admin` section: its frame (desktop night sidebar, phone top bar and bottom nav) wraps every `/admin` page, and its home is `/admin`. Built from the Figma file "CodeQuantum 27 – Schedule", page "Admin" (frames "Admin / Mobile — 1 Hall", "Admin / Desktop — Hall"), restyled to the dusk sky from page 537:18 "Signed in · Dusk v2". The HackKit admin tools (users, events, roles, toggles, scanners) keep their own data loading, server actions and permission checks; only the frame around them changed. `/hall` redirects to `/admin` (307, `next.config.mjs`). Written by Tri Nguyen.
 
 Spec: `docs/superpowers/specs/2026-12-02-keepers-hall-design.md`. Plans: `docs/superpowers/plans/2026-12-02-keepers-hall.md`, `docs/superpowers/plans/2026-12-02-admin-merge.md`.
@@ -35,7 +37,7 @@ Where each Hall button goes (all hrefs live in `HALL_ROUTES` / `HALL_LINKS` / `H
 | Hackers (search and check-in), search box | `/admin/users` |
 | Points | `/admin#top-questers` |
 | Events | `/admin/events` |
-| Keepers, Grant keeper access | `/admin/roles` |
+| Roles, Grant admin access | `/admin/roles` |
 | Settings (sidebar, phone Quick actions) | `/admin/toggles` |
 | Scan for this event (live card) | `/admin/scanner/[id]` |
 | Export hackers | `/api/admin/export` |
@@ -43,7 +45,7 @@ Where each Hall button goes (all hrefs live in `HALL_ROUTES` / `HALL_LINKS` / `H
 | Back to site, logo | `/` |
 | Sign out | Clerk sign out → `/` |
 
-The storybook nav (`components/storybook/StoryNav.tsx`) shows admins a "Keeper's Hall" button (`/admin`, `ROUTES.admin`) instead of "Hacker Pass" / "Apply now". Admins who also registered keep their class card in the phone menu, with an extra "My Hacker Pass" row.
+The storybook nav (`components/storybook/StoryNav.tsx`) shows admins an "Admin" button (`/admin`, `ROUTES.admin`) instead of "Hacker Pass" / "Apply now". Admins who also registered keep their class card in the phone menu, with an extra "My Hacker Pass" row.
 
 Active link: a nav link is marked current (`aria-current="page"`) on its own path and the paths under it (`/admin/users/[slug]` marks Hackers). Hall only matches `/admin` exactly.
 
@@ -59,7 +61,7 @@ Active link: a nav link is marked current (`aria-current="page"`) on its own pat
 
 - Dusk v2 (Figma page 537:18 "Signed in · Dusk v2"): the layout wrapper loads the Grenze and Metamorphous fonts, the Hall dusk gradient (`from-cq-dusk-5 via-cq-dusk-6 to-cq-dusk-7`, cream text) and `cq-dusk` (`app/globals.css`), which sets the shadcn colors to the dusk look (dusk-6 background, dusk-7 cards and popovers, cream text, rolegold primary and focus ring) so the HackKit forms and tables read on dusk.
 - `DuskBody.tsx` swaps `.dark` for `.cq-dusk` on `<body>` while an `/admin` page is open (and restores it on leave), because menus, dialogs, selects and toasts mount on `<body>` in portals, outside the wrapper.
-- Bars (desktop sidebar, phone top bar, phone bottom nav) are `bg-cq-night` with rolegold borders (`cq-night` is `#2E2B4C`, defined in `tailwind.config.js`); the keeper emblem (`public/img/hall/keeper-emblem.webp`, `HALL_EMBLEM`) sits above the keeper card and in the phone "Keeper" pill.
+- Bars (desktop sidebar, phone top bar, phone bottom nav) are `bg-cq-night` with rolegold borders (`cq-night` is `#2E2B4C`, defined in `tailwind.config.js`); the keeper emblem (`public/img/hall/keeper-emblem.webp`, `HALL_EMBLEM`) sits above the keeper card and in the phone "Admin" pill.
 - HackKit's toasts (`ClientToast`, top right) and a `Suspense` around each page stay in the layout. `app/admin/loading.tsx` shows the spinner inside the frame.
 
 ## Where things live
