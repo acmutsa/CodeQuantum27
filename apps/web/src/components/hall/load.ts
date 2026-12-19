@@ -25,7 +25,7 @@ export const getKeeper = cache(async (userId: string) => {
 });
 
 // Tri Nguyen: Guard for every /admin page (app/admin/layout.tsx). Signed out → /sign-in (middleware.ts normally catches this first).
-// keeper is null for non-admins: the layout then shows NotKeeper and pages render nothing, so hiding links is never the protection.
+// keeper is null for non-admins: the layout then redirects to /pass and pages render nothing, so hiding links is never the protection.
 export async function currentKeeper() {
 	const { userId } = await auth();
 	if (!userId) redirect("/sign-in");

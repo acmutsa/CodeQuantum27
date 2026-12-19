@@ -25,16 +25,6 @@ export const HALL_COPY = {
 	signOut: "Sign out",
 	loading: "Loading…",
 	sidebarNav: "Keeper's Hall",
-	notKeeper: {
-		title: "This hall is for Keepers",
-		body: (email: string) =>
-			`You're signed in as ${email}, which isn't on the keeper list. If you're helping run CodeQuantum, ask an admin to grant you access.`,
-		// Tri Nguyen: Used when the account has no user row yet (never registered), so there is no email to show.
-		bodyNoEmail:
-			"This account isn't on the keeper list. If you're helping run CodeQuantum, ask an admin to grant you access.",
-		backToPass: "Back to my pass",
-		switchAccount: "Switch account",
-	},
 	welcome: (firstName: string) => `Welcome back, ${firstName}`,
 	// Tri Nguyen: Home page sections (app/admin/page.tsx), in page order.
 	kicker: "Sat · Feb 20, 2027 · Quest day",
@@ -152,5 +142,5 @@ export const HALL_LINKS = {
 	],
 } satisfies Record<string, HallLink[]>;
 
-// Tri Nguyen: Wax seal art for the Not-a-Keeper screen, shared with the knight's pass card (public/img/pass).
-export const HALL_SEAL = "/img/pass/seal-knight.webp";
+// Tri Nguyen: Keeper emblem (key + lantern, 300x346, transparent) for the Hall sidebar and the phone "Keeper" pill (Figma page 537:18 "Signed in · Dusk v2").
+export const HALL_EMBLEM = "/img/hall/keeper-emblem.webp";

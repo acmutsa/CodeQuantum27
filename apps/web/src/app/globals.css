@@ -97,6 +97,53 @@
 		--sidebar-border: 296 30% 32%;
 		--sidebar-ring: 40 66% 54%;
 	}
+
+	/* Tri Nguyen: .cq-dusk is the Keeper's Hall (/admin) dusk theme (Figma page 537:18 "Signed in · Dusk v2"), so every HackKit table, form, dialog, select and toast reads cream on dusk.
+	   It sits after .dark so it wins on the same element. app/admin/layout.tsx puts it on the Hall wrapper, and DuskBody (components/hall) puts it on <body> too, because menus, dialogs and toasts mount there in portals.
+	   Colors: background dusk-6, cards and popovers dusk-7, muted night, text cream, primary and ring rolegold, borders dusk-1 (light enough to see inputs on dusk-6). */
+	.cq-dusk {
+		--background: 243 26% 41%;
+		--foreground: 43 85% 92%;
+
+		--nav: 245 27% 23%;
+		--hackathon-primary: 37 87% 72%;
+
+		--muted: 245 27% 23%;
+		--muted-foreground: 43 30% 78%;
+
+		--popover: 246 26% 31%;
+		--popover-foreground: 43 85% 92%;
+
+		--card: 246 26% 31%;
+		--card-foreground: 43 85% 92%;
+
+		--border: 245 25% 62%;
+		--input: 245 25% 62%;
+
+		--primary: 37 87% 72%;
+		--primary-foreground: 246 26% 31%;
+
+		--secondary: 243 24% 46%;
+		--secondary-foreground: 43 85% 92%;
+
+		--accent: 243 24% 46%;
+		--accent-foreground: 43 85% 92%;
+
+		/* Tri Nguyen: A light red so error text (text-destructive) still reads on dusk; destructive buttons put dusk-7 ink on it. */
+		--destructive: 0 85% 78%;
+		--destructive-foreground: 246 26% 31%;
+
+		--ring: 37 87% 72%;
+
+		--sidebar-background: 245 27% 23%;
+		--sidebar-foreground: 43 85% 92%;
+		--sidebar-primary: 37 87% 72%;
+		--sidebar-primary-foreground: 246 26% 31%;
+		--sidebar-accent: 243 24% 46%;
+		--sidebar-accent-foreground: 43 85% 92%;
+		--sidebar-border: 245 25% 62%;
+		--sidebar-ring: 37 87% 72%;
+	}
 }
 
 @layer base {

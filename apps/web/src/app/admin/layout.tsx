@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { type ReactNode, Suspense } from "react";
 import { HALL_COPY } from "@/components/hall/content";
+import DuskBody from "@/components/hall/DuskBody";
 import HallFrame from "@/components/hall/HallFrame";
-import LightBody from "@/components/hall/LightBody";
 import { currentKeeper } from "@/components/hall/load";
-import NotKeeper from "@/components/hall/NotKeeper";
-import { grenze, grenzeGotisch } from "@/components/schedule/sky/fonts";
+import {
+	grenze,
+	grenzeGotisch,
+	metamorphous,
+} from "@/components/schedule/sky/fonts";
 import ClientToast from "@/components/shared/ClientToast";
+import { ROUTES } from "@/components/storybook/routes";
 
 export const metadata: Metadata = { title: HALL_COPY.pageTitle };
 
 // Tri Nguyen: Keeper's Hall frame and admin guard for every /admin page. See components/hall/README.md.
 // Routing: middleware.ts keeps /admin sign-in only (not in publicRoutes); currentKeeper (components/hall/load.ts) checks the ADMIN permission here on the server. /hall redirects to /admin (next.config.mjs).
-// Non-admins get the "This hall is for Keepers" screen instead of the page. Each HackKit page below still runs its own finer permission check.
+// Non-admins are sent to /pass (which itself sends unregistered accounts to /register), so hackers never see any Hall screen.
+// That redirect is only UX: pages render alongside this layout, so the real protection is the server-side checks in each page (app/admin/page.tsx re-checks currentKeeper,
+// the HackKit pages check their own permission), in every server action (lib/safe-action.ts adminAction) and in every API route.
 // Routes in this frame:
 // /admin                       Hall home (page.tsx)
 // /admin/users, /users/[slug]  hackers list and one hacker
@@ -26,36 +33,29 @@ export default async function AdminLayout({
 }: {
 	children: ReactNode;
 }) {
-	const { user, keeper } = await currentKeeper();
+	const { keeper } = await currentKeeper();
+	if (!keeper) redirect(ROUTES.pass);
 
-	// Tri Nguyen: cq-light (globals.css) puts the parchment shadcn colors back on the HackKit forms and tables, since <body> carries the dark theme.
+	// Tri Nguyen: Dusk sky of the Hall (Figma page 537:18 "Signed in · Dusk v2"). cq-dusk (globals.css) gives the HackKit forms and tables dusk shadcn colors, and DuskBody does the same for portals on <body>.
 	return (
 		<div
-			className={`cq-light ${grenze.variable} ${grenzeGotisch.variable} min-h-dvh bg-cq-parchment font-grenze text-cq-ink`}
+			className={`cq-dusk ${grenze.variable} ${grenzeGotisch.variable} ${metamorphous.variable} min-h-dvh bg-gradient-to-b from-cq-dusk-5 via-cq-dusk-6 to-cq-dusk-7 font-grenze text-cq-cream`}
 		>
-			{keeper ? (
-				<>
-					<ClientToast duration={2500} position="top-right" />
-					<LightBody />
-					<HallFrame
-						name={`${keeper.firstName} ${keeper.lastName}`}
-						role={keeper.role?.name ?? HALL_COPY.keeper}
-						photo={keeper.profilePhoto}
-					>
-						<Suspense
-							fallback={
-								<p className="text-cq-muted">
-									{HALL_COPY.loading}
-								</p>
-							}
-						>
-							{children}
-						</Suspense>
-					</HallFrame>
-				</>
-			) : (
-				<NotKeeper email={user?.email} />
-			)}
+			<ClientToast duration={2500} position="top-right" />
+			<DuskBody />
+			<HallFrame
+				name={`${keeper.firstName} ${keeper.lastName}`}
+				role={keeper.role?.name ?? HALL_COPY.keeper}
+				photo={keeper.profilePhoto}
+			>
+				<Suspense
+					fallback={
+						<p className="text-cq-cream/70">{HALL_COPY.loading}</p>
+					}
+				>
+					{children}
+				</Suspense>
+			</HallFrame>
 		</div>
 	);
 }

@@ -1,12 +1,12 @@
 import { SignOutButton } from "@clerk/nextjs";
 import c from "config";
-import { LogOut, Shield } from "lucide-react";
+import { LogOut } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { POP_GROUP } from "@/components/storybook/pop";
 import { ROUTES } from "@/components/storybook/routes";
-import { HALL_COPY } from "./content";
+import { HALL_COPY, HALL_EMBLEM } from "./content";
 import { HallBottomNav, HallSideNav } from "./HallNav";
 
 type HallFrameProps = {
@@ -17,18 +17,12 @@ type HallFrameProps = {
 	children: ReactNode;
 };
 
-// Tri Nguyen: Crest + "CodeQuantum", back to the landing page (/). Same logo and hover as StoryNav.
-export function Wordmark({
-	light,
-	children,
-}: {
-	light?: boolean;
-	children?: ReactNode;
-}) {
+// Tri Nguyen: Crest + "CodeQuantum" in light ink on the night bars, back to the landing page (/). Same logo and hover as StoryNav.
+function Wordmark({ children }: { children?: ReactNode }) {
 	return (
 		<Link
 			href={ROUTES.home}
-			className="group flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold"
+			className="group flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-rolegold"
 		>
 			<Image
 				src={c.icon.sm}
@@ -39,7 +33,7 @@ export function Wordmark({
 			/>
 			<span className="flex flex-col">
 				<span
-					className={`inline-block origin-bottom-left font-gotisch text-[22px] font-bold leading-tight ${POP_GROUP} ${light ? "text-[#FFFCF4]" : "text-cq-title"}`}
+					className={`inline-block origin-bottom-left font-gotisch text-[22px] font-bold leading-tight ${POP_GROUP} text-cq-cream`}
 				>
 					{c.hackathonName}
 				</span>
@@ -50,7 +44,8 @@ export function Wordmark({
 }
 
 // Tri Nguyen: Frame for every /admin page (the Hall home and every HackKit admin tool) (Figma "Admin / Mobile — 1 Hall" and "Admin / Desktop — Hall").
-// Phones: top bar with the "Keeper" pill and a fixed bottom nav. Desktop (lg+): a 264px plum sidebar that stays in view, with the keeper card and Sign out (→ /) at the bottom.
+// Dusk look from Figma page 537:18 "Signed in · Dusk v2": night bars (bg-cq-night) over the dusk sky that app/admin/layout.tsx paints.
+// Phones: top bar with the "Keeper" pill and a fixed bottom nav. Desktop (lg+): a 264px night sidebar that stays in view, with the keeper emblem, the keeper card and Sign out (→ /) at the bottom.
 export default function HallFrame({
 	name,
 	role,
@@ -59,18 +54,26 @@ export default function HallFrame({
 }: HallFrameProps) {
 	return (
 		<div className="lg:flex">
-			<aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col gap-8 overflow-y-auto bg-cq-ink px-4 pb-4 pt-7 lg:flex">
+			<aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col gap-8 overflow-y-auto border-r border-cq-rolegold/20 bg-cq-night px-4 pb-4 pt-7 lg:flex">
 				<div className="px-2">
-					<Wordmark light>
-						<span className="text-[11px] font-semibold tracking-[0.14em] text-cq-gold">
+					<Wordmark>
+						<span className="text-[11px] font-semibold tracking-[0.14em] text-cq-rolegold">
 							{HALL_COPY.hallLabel}
 						</span>
 					</Wordmark>
 				</div>
 				<HallSideNav />
+				{/* Tri Nguyen: Keeper emblem (key + lantern) above the keeper card. Decorative, so empty alt. */}
+				<Image
+					src={HALL_EMBLEM}
+					alt=""
+					width={120}
+					height={138}
+					className="mx-auto w-[120px]"
+				/>
 				{/* Tri Nguyen: Keeper card: photo (or first initial), name and role name from the roles table. */}
-				<div className="flex items-center gap-3 rounded-xl bg-[#FFFCF4]/5 p-3">
-					<span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-cq-gold bg-cq-plum font-bold text-[#FFFCF4]">
+				<div className="flex items-center gap-3 rounded-xl bg-cq-dusk-7 p-3">
+					<span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-cq-rolegold bg-cq-dusk-5 font-bold text-cq-cream">
 						{name.charAt(0)}
 						{photo ? (
 							// eslint-disable-next-line @next/next/no-img-element -- Tri Nguyen: plain img like the pass avatar (QuestScroll.tsx); photos are Clerk image URLs.
@@ -82,10 +85,10 @@ export default function HallFrame({
 						) : null}
 					</span>
 					<span className="min-w-0 flex-1">
-						<span className="block truncate font-bold text-[#FFFCF4]">
+						<span className="block truncate font-bold text-cq-cream">
 							{name}
 						</span>
-						<span className="block truncate text-[13px] text-cq-gold">
+						<span className="block truncate text-[13px] text-cq-rolegold">
 							{role}
 						</span>
 					</span>
@@ -93,7 +96,7 @@ export default function HallFrame({
 						<button
 							type="button"
 							aria-label={HALL_COPY.signOut}
-							className="flex size-11 items-center justify-center rounded-lg text-[#F3E6CC] hover:bg-[#FFFCF4]/10 hover:text-cq-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold"
+							className="flex size-11 items-center justify-center rounded-lg text-cq-cream/80 hover:bg-cq-cream/10 hover:text-cq-rolegold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-rolegold"
 						>
 							<LogOut aria-hidden className="size-5" />
 						</button>
@@ -102,11 +105,17 @@ export default function HallFrame({
 			</aside>
 
 			<div className="min-w-0 flex-1">
-				<header className="flex h-16 items-center justify-between border-b border-[#D9C49A] bg-[#FBF5E6] px-4 lg:hidden">
+				<header className="flex h-16 items-center justify-between border-b border-cq-rolegold/30 bg-cq-night px-4 lg:hidden">
 					<Wordmark />
 					<span className="flex items-center gap-2">
-						<span className="flex items-center gap-1.5 rounded-full border-[1.5px] border-cq-gold bg-cq-ink px-3.5 py-1.5 text-[13px] font-semibold text-cq-gold">
-							<Shield aria-hidden className="size-3.5" />
+						<span className="flex items-center gap-1.5 rounded-full border-[1.5px] border-cq-rolegold bg-cq-night px-3.5 py-1.5 text-[13px] font-semibold text-cq-rolegold">
+							<Image
+								src={HALL_EMBLEM}
+								alt=""
+								width={14}
+								height={16}
+								className="h-4 w-auto"
+							/>
 							{HALL_COPY.keeper}
 						</span>
 						{/* Tri Nguyen: Phone sign out (the desktop one is in the sidebar). Clerk signs out, then goes to /. */}
@@ -114,7 +123,7 @@ export default function HallFrame({
 							<button
 								type="button"
 								aria-label={HALL_COPY.signOut}
-								className="flex size-11 items-center justify-center rounded-lg text-cq-title hover:text-cq-plum focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold"
+								className="flex size-11 items-center justify-center rounded-lg text-cq-cream hover:text-cq-rolegold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-rolegold"
 							>
 								<LogOut aria-hidden className="size-5" />
 							</button>
