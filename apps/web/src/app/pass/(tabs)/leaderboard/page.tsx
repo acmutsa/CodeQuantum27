@@ -23,6 +23,7 @@ export default async function Page() {
 	return (
 		<div className="mx-auto flex max-w-[640px] flex-col gap-5 py-4 lg:py-10">
 			<ChapterHeading
+				as="h1"
 				id="leaderboard-title"
 				dusk
 				title={PASS_COPY.leaderboard}

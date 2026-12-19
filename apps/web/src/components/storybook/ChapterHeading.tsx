@@ -13,9 +13,11 @@ type ChapterHeadingProps = {
 	titleClassName?: string;
 	// Tri Nguyen: dusk draws the title and subtitle in cream and puts the Figma "Divider (simple)" art under the title (Figma 481:301 desktop, 486:99 mobile). The title gap to the divider is 24px on phones and 13px on desktop, measured from Figma. Opt in only, so headings that do not pass it render as before.
 	dusk?: boolean;
+	// Tri Nguyen: h1 when the heading is the page title (the pass tabs), h2 for landing chapters inside a page.
+	as?: "h1" | "h2";
 };
 
-// Tri Nguyen: Section title used by every chapter (blackletter title, short subtitle). id goes on the <h2> so each <section> can point at it with aria-labelledby.
+// Tri Nguyen: Section title used by every chapter (blackletter title, short subtitle). id goes on the heading so each <section> can point at it with aria-labelledby.
 // Tri Nguyen: The title inks in letter by letter the first time it scrolls into view (InkText).
 export default function ChapterHeading({
 	id,
@@ -24,6 +26,7 @@ export default function ChapterHeading({
 	className,
 	titleClassName,
 	dusk = false,
+	as: Heading = "h2",
 }: ChapterHeadingProps) {
 	return (
 		<Reveal
@@ -32,7 +35,7 @@ export default function ChapterHeading({
 				className,
 			)}
 		>
-			<h2
+			<Heading
 				id={id}
 				className={cn(
 					"mt-1 font-gotisch text-[44px] font-bold leading-[1.05] text-cq-title lg:text-[76px]",
@@ -41,7 +44,7 @@ export default function ChapterHeading({
 				)}
 			>
 				{typeof title === "string" ? <InkText text={title} /> : title}
-			</h2>
+			</Heading>
 			{dusk && (
 				<img
 					src={HEADING_ART.divider}

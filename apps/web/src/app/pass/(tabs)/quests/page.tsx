@@ -30,6 +30,7 @@ export default async function Page({
 		<div className="mx-auto flex max-w-[640px] flex-col gap-5 py-4 lg:py-10">
 			{/* Tri Nguyen: Dusk title with the gold divider, same as the landing chapters, sized down for a tab page. */}
 			<ChapterHeading
+				as="h1"
 				id="quests-title"
 				dusk
 				title={PASS_COPY.questLog}
