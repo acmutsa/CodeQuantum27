@@ -52,7 +52,7 @@ export function NavItemsManager({ navItems }: NavItemsManagerProps) {
 	});
 
 	return (
-		<div className="mt-6 overflow-hidden rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4]">
+		<div className="mt-6 overflow-hidden rounded-2xl border border-border bg-card">
 			<Table>
 				{/* <TableCaption>A list of your recent invoices.</TableCaption> */}
 				{/* TODO: FIX MASSIVE BUG WHERE IF ENCODED IS DIFFERENT IT WILL ALL BREAK */}

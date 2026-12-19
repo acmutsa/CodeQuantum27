@@ -73,7 +73,7 @@ export async function AccountInfo({ user }: { user: Hacker }) {
 						<Cell title="Clerk ID" value={user.clerkID} />
 					</>
 				) : (
-					<div className="text-[#8A5A00]">
+					<div className="text-destructive">
 						Failed to find Clerk authentication data.
 					</div>
 				)}
@@ -91,8 +91,12 @@ function Cell({
 }) {
 	return (
 		<div>
-			<p className="whitespace-nowrap font-bold text-cq-ink">{title}</p>
-			<p className="break-all text-cq-muted">{value.toString()}</p>
+			<p className="whitespace-nowrap font-bold text-foreground">
+				{title}
+			</p>
+			<p className="break-all text-muted-foreground">
+				{value.toString()}
+			</p>
 		</div>
 	);
 }

@@ -37,7 +37,9 @@ export default async function Page({ params }: { params: { slug: string } }) {
 
 	if (!subject) {
 		return (
-			<p className="text-center font-bold text-cq-ink">User Not Found</p>
+			<p className="text-center font-bold text-foreground">
+				User Not Found
+			</p>
 		);
 	}
 
@@ -62,7 +64,7 @@ export default async function Page({ params }: { params: { slug: string } }) {
 			<div className="mb-5 flex w-full flex-wrap items-center justify-between gap-4">
 				<div className="flex items-center">
 					<div>
-						<h2 className="flex items-center gap-x-2 font-gotisch text-[32px] font-bold leading-tight text-cq-ink lg:text-[40px]">
+						<h2 className="flex items-center gap-x-2 font-gotisch text-[32px] font-bold leading-tight text-foreground lg:text-[40px]">
 							<Info />
 							User Info
 						</h2>
@@ -184,10 +186,10 @@ export default async function Page({ params }: { params: { slug: string } }) {
 							alt={`Profile Photo for ${subject.firstName} ${subject.lastName}`}
 						/>
 					</div>
-					<h1 className="mt-4 text-center font-gotisch text-3xl font-bold text-cq-ink">
+					<h1 className="mt-4 text-center font-gotisch text-3xl font-bold text-foreground">
 						{subject.firstName} {subject.lastName}
 					</h1>
-					<h2 className="font-mono text-cq-muted">
+					<h2 className="font-mono text-muted-foreground">
 						@{subject.hackerTag}
 					</h2>
 					{/* <p className="mt-5 text-sm">{team.bio}</p> */}
@@ -208,7 +210,7 @@ export default async function Page({ params }: { params: { slug: string } }) {
 						)}
 					</div>
 				</div>
-				<div className="min-w-0 overflow-x-hidden rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4] p-5 md:col-span-2 lg:p-6">
+				<div className="min-w-0 overflow-x-hidden rounded-2xl border border-border bg-card p-5 md:col-span-2 lg:p-6">
 					<PersonalInfo user={subject} />
 					<ProfileInfo user={subject} />
 					<AccountInfo user={subject} />

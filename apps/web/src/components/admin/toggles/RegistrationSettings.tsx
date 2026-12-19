@@ -57,8 +57,8 @@ export function RegistrationToggles({
 
 	return (
 		<>
-			<div className="rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4] p-5 lg:p-6">
-				<h2 className="pb-4 font-gotisch text-2xl font-bold text-cq-title">
+			<div className="rounded-2xl border border-border bg-card p-5 lg:p-6">
+				<h2 className="pb-4 font-gotisch text-2xl font-bold text-foreground">
 					Registration
 				</h2>
 				<div className="max-w-[500px]">
@@ -81,8 +81,8 @@ export function RegistrationToggles({
 					</div>
 				</div>
 			</div>
-			<div className="mt-5 rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4] p-5 lg:p-6">
-				<h2 className="pb-4 font-gotisch text-2xl font-bold text-cq-title">
+			<div className="mt-5 rounded-2xl border border-border bg-card p-5 lg:p-6">
+				<h2 className="pb-4 font-gotisch text-2xl font-bold text-foreground">
 					RSVPs
 				</h2>
 				<div className="max-w-[500px]">

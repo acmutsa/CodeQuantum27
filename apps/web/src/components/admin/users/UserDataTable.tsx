@@ -62,7 +62,7 @@ export function DataTable<TData, TValue>({
 
 	return (
 		<div className="w-full min-w-0">
-			<div className="space-y-3 overflow-hidden rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4]">
+			<div className="space-y-3 overflow-hidden rounded-2xl border border-border bg-card">
 				<div className="px-4 pt-4">
 					<Input
 						placeholder="Filter users..."

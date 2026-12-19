@@ -140,7 +140,7 @@ export default function RoleCard({
 			<AccordionContent>
 				<div className="grid gap-6 md:grid-cols-[1.5fr_0.5fr_0.5fr] md:gap-12">
 					<div>
-						<h4 className="font-semibold text-cq-title">
+						<h4 className="font-semibold text-foreground">
 							Permissions
 						</h4>
 						<div className="mt-2 space-y-2">
@@ -171,7 +171,7 @@ export default function RoleCard({
 						</div>
 					</div>
 					<div>
-						<h4 className="font-semibold text-cq-title">
+						<h4 className="font-semibold text-foreground">
 							Appearance
 						</h4>
 						<div className="mt-2 flex flex-col gap-y-2">

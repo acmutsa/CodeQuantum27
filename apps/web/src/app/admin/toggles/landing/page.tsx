@@ -9,7 +9,7 @@ export default async function Page() {
 	return (
 		<div className="w-full">
 			<div className="flex flex-wrap items-center justify-start gap-4">
-				<h2 className="font-gotisch text-[32px] font-bold leading-tight text-cq-ink lg:text-[40px]">
+				<h2 className="font-gotisch text-[32px] font-bold leading-tight text-foreground lg:text-[40px]">
 					Navbar Items
 				</h2>
 				<div className="ml-auto">

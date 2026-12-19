@@ -21,10 +21,10 @@ export default async function Page() {
 			<div className="mb-5 grid w-full grid-cols-2 gap-4">
 				<div className="flex items-center">
 					<div>
-						<h2 className="font-gotisch text-[32px] font-bold leading-tight text-cq-ink lg:text-[40px]">
+						<h2 className="font-gotisch text-[32px] font-bold leading-tight text-foreground lg:text-[40px]">
 							Users
 						</h2>
-						<p className="text-sm text-cq-muted">
+						<p className="text-sm text-muted-foreground">
 							Total Users: {userData.length}
 						</p>
 					</div>
@@ -45,7 +45,7 @@ export default async function Page() {
 					</>
 				) : (
 					<div className="flex w-full items-center justify-center">
-						<h1 className="text-cq-muted">No Results :(</h1>
+						<h1 className="text-muted-foreground">No Results :(</h1>
 					</div>
 				)}
 			</div>

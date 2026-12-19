@@ -29,10 +29,10 @@ export default async function Page() {
 			<div className="mb-5 grid w-full grid-cols-2 gap-4">
 				<div className="flex items-center">
 					<div>
-						<h2 className="font-gotisch text-[32px] font-bold leading-tight text-cq-ink lg:text-[40px]">
+						<h2 className="font-gotisch text-[32px] font-bold leading-tight text-foreground lg:text-[40px]">
 							Events
 						</h2>
-						<p className="text-sm text-cq-muted">
+						<p className="text-sm text-muted-foreground">
 							{events.length} Event{events.length != 1 && "s"}
 						</p>
 					</div>

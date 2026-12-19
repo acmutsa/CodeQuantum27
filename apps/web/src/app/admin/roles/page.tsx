@@ -16,12 +16,12 @@ export default async function Page() {
 	// pass serializable data to client
 	return (
 		<div className="mx-auto w-full max-w-7xl">
-			<h1 className="mb-4 font-gotisch text-[32px] font-bold leading-tight text-cq-ink lg:text-[40px]">
+			<h1 className="mb-4 font-gotisch text-[32px] font-bold leading-tight text-foreground lg:text-[40px]">
 				Roles
 			</h1>
 			<Suspense
 				fallback={
-					<div className="py-8 text-center text-cq-muted">
+					<div className="py-8 text-center text-muted-foreground">
 						Loading roles...
 					</div>
 				}

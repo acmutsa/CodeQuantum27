@@ -14,11 +14,11 @@ export default async function Page() {
 	return (
 		<div className="mx-auto max-w-3xl">
 			<div className="grid grid-cols-2">
-				<h1 className="font-gotisch text-[32px] font-bold leading-tight text-cq-ink lg:text-[40px]">
+				<h1 className="font-gotisch text-[32px] font-bold leading-tight text-foreground lg:text-[40px]">
 					New Event
 				</h1>
 			</div>
-			<div className="mt-4 rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4] p-4 lg:p-6">
+			<div className="mt-4 rounded-2xl border border-border bg-card p-4 lg:p-6">
 				<NewEventForm defaultDate={defaultDate} />
 			</div>
 		</div>

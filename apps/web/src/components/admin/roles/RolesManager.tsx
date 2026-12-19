@@ -130,7 +130,7 @@ export default function RolesManager({
 			</div>
 			<Accordion
 				type="multiple"
-				className="w-full overflow-hidden rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4]"
+				className="w-full overflow-hidden rounded-2xl border border-border bg-card"
 			>
 				{roles.map((r, i) => (
 					<RoleCard
