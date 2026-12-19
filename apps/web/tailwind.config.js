@@ -91,6 +91,8 @@ module.exports = {
 					"dusk-5": "#5C5990",
 					"dusk-6": "#514E85",
 					"dusk-7": "#3E3A63",
+					// Tri Nguyen: Bar color for the signed-in pages (pass tab bars, Keeper's Hall sidebar and top bar), one step darker than the dusk sky.
+					night: "#2E2B4C",
 					cream: "#FBF1D8",
 					rolegold: "#F6C77B",
 				},

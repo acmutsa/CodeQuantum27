@@ -10,10 +10,10 @@ export default function PassLoading() {
 			className="mx-auto flex w-full max-w-[560px] flex-col gap-4 py-6 motion-safe:animate-pulse lg:py-10"
 		>
 			<span className="sr-only">{PASS_COPY.loading}</span>
-			<div className="h-10 w-2/3 rounded-lg bg-[#EADBB8]" />
-			<div className="h-24 rounded-2xl bg-[#F3E7CB]" />
+			<div className="h-10 w-2/3 rounded-lg bg-cq-dusk-7/40" />
+			<div className="h-24 rounded-2xl bg-cq-dusk-7/40" />
 			{[0, 1, 2, 3].map((row) => (
-				<div key={row} className="h-14 rounded-xl bg-[#F3E7CB]" />
+				<div key={row} className="h-14 rounded-xl bg-cq-dusk-7/40" />
 			))}
 		</div>
 	);
