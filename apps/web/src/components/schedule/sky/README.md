@@ -17,15 +17,15 @@ Events come from the admin events page (`/admin/events`). Hidden events are filt
 
 ## Hero
 
-`ScheduleHero.tsx` reuses the landing hero art (`HERO_DUSK` in `components/storybook/assets.ts`): the flat dusk sky with the castle and the dusk hill. The title is gold Grenze on phones and cream Metamorphous on desktop, as Figma draws it.
+`ScheduleHero.tsx` reuses the landing hero art (`HERO_DUSK` in `components/storybook/assets.ts`): the flat dusk sky with the castle and the dusk hill. The title is gold Grenze on phones and cream Metamorphous on desktop, as Figma draws it. It takes `title` and `headingId`, so `/register` uses the same hero titled "Register" (see "Register page" in `components/storybook/README.md`).
 
 ## Finale
 
-`FinaleTransition.tsx` closes the page on the landing FAQ's ground scene (`FAQ_ART` and `SCROLL_ART.meadow`): meadow with the path, ground, the sleeping dragon, the sword in the stone, a goodbye dragon, then the ridge into the footer. It follows the last card in normal flow; every piece is placed in % of one scene box, so it scales with the screen.
+`FinaleTransition.tsx` closes the page on the landing FAQ's ground scene (`FAQ_ART` and `SCROLL_ART.meadow`): meadow with the path, ground, the sleeping dragon, the sword in the stone, a goodbye dragon, then the ridge into the footer. It follows the last card in normal flow; every piece is placed in % of one scene box, so it scales with the screen. `/register` closes on the same scene below its form card.
 
 ## Footer
 
-The page uses the landing page's dusk `StoryFooter` (`dusk landscape={false}`): crest, link groups, social coins and credits, no castle strip.
+The page uses the landing page's dusk `StoryFooter`: crest, link groups, social coins and credits.
 
 ## Animations
 
