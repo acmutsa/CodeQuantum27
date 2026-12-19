@@ -27,9 +27,10 @@ type ClassPanelProps = {
 	children?: ReactNode;
 };
 
+// Tri Nguyen: Dusk v2 "FAQ style" card and the pill buttons (gold = primary, cream = secondary) from Figma 537:18 "Signed in · Dusk v2".
 const BUTTON =
-	"rounded-[10px] px-6 py-3.5 text-[17px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
-const CARD = "rounded-2xl border-[1.5px] border-[#D3BC8E] bg-[#FBF5E6]/95";
+	"min-h-11 rounded-full px-6 py-3.5 text-[17px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-rolegold focus-visible:ring-offset-2 focus-visible:ring-offset-cq-dusk-2";
+const CARD = "rounded-2xl border border-cq-rolegold/25 bg-cq-dusk-7/[0.62]";
 
 // Tri Nguyen: Everything next to (desktop) or under (phones) the pass card on /pass: stats, the live or next event, a Quest Log preview and the QR buttons.
 // Figma Hackers page: "M1 My Pass" and "D1" frames. Quests come from load.ts (same events as /schedule + this hacker's scans).
@@ -53,7 +54,7 @@ export default function ClassPanel({
 			<div className="sr-only lg:not-sr-only">
 				<h1
 					id="pass-class-title"
-					className="font-gotisch text-[clamp(52px,5vw,72px)] font-bold leading-none text-cq-ink"
+					className="font-metamorphous text-[clamp(40px,4.4vw,60px)] font-bold leading-none text-cq-cream"
 				>
 					{hackerClass.order}
 				</h1>
@@ -85,17 +86,18 @@ export default function ClassPanel({
 			</dl>
 
 			{next && (
-				<div className="flex items-center gap-3 rounded-2xl border-[1.5px] border-cq-gold bg-[#FFFCF4] p-4">
+				// Tri Nguyen: The live or next event box sits on dusk-6 with a gold border; the pulsing dot only runs for motion-safe users.
+				<div className="flex items-center gap-3 rounded-2xl border-[1.5px] border-cq-rolegold bg-cq-dusk-6 p-4">
 					<span
 						aria-hidden
-						className={`size-3 shrink-0 rounded-full ring-4 ${live ? "bg-cq-gold ring-cq-gold/25 motion-safe:animate-pulse" : "bg-cq-sand ring-cq-sand/50"}`}
+						className={`size-3 shrink-0 rounded-full ring-4 ${live ? "bg-cq-rolegold ring-cq-rolegold/25 motion-safe:animate-pulse" : "bg-cq-cream/50 ring-cq-cream/15"}`}
 					/>
 					<div className="min-w-0 flex-1">
-						<p className="font-semibold text-cq-ink">
+						<p className="font-semibold text-cq-cream">
 							{live ? PASS_COPY.happeningNow : PASS_COPY.upNext} ·{" "}
 							{next.title}
 						</p>
-						<p className="text-sm text-cq-muted">
+						<p className="text-sm text-cq-cream/70">
 							{[
 								next.location,
 								next.points
@@ -110,7 +112,7 @@ export default function ClassPanel({
 						<QrDialog payload={qrPayload}>
 							<button
 								type="button"
-								className="shrink-0 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-sm font-semibold text-[#FFFCF4] hover:brightness-110"
+								className="min-h-11 shrink-0 rounded-full bg-cq-rolegold px-4 py-2 text-sm font-semibold text-cq-dusk-7 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-cream"
 							>
 								{PASS_COPY.showQrShort}
 							</button>
@@ -121,12 +123,12 @@ export default function ClassPanel({
 
 			<div className={`${CARD} px-5 pb-2 pt-4 lg:px-6`}>
 				<div className="flex items-center justify-between pb-2">
-					<h2 className="font-gotisch text-[26px] font-semibold text-cq-ink lg:text-[30px]">
+					<h2 className="font-metamorphous text-[22px] font-semibold text-cq-cream lg:text-[26px]">
 						{PASS_COPY.questLog}
 					</h2>
 					<Link
 						href={ROUTES.passQuests}
-						className="text-sm font-medium text-cq-muted underline-offset-4 hover:text-cq-plum hover:underline"
+						className="text-sm font-medium text-cq-rolegold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-rolegold"
 					>
 						{stats.done} of {quests.length} done ·{" "}
 						{PASS_COPY.seeAll}
@@ -135,7 +137,7 @@ export default function ClassPanel({
 				{quests.length ? (
 					<QuestList quests={quests.slice(0, 5)} />
 				) : (
-					<p className="pb-3 text-cq-muted">{PASS_COPY.noQuests}</p>
+					<p className="pb-3 text-cq-cream/70">{PASS_COPY.noQuests}</p>
 				)}
 			</div>
 
@@ -145,13 +147,13 @@ export default function ClassPanel({
 					<QrDialog payload={qrPayload}>
 						<button
 							type="button"
-							className={`${BUTTON} bg-[var(--accent)] text-[#FFFCF4] hover:brightness-110`}
+							className={`${BUTTON} bg-cq-rolegold text-cq-dusk-7 hover:brightness-105`}
 						>
 							{PASS_COPY.showQr}
 						</button>
 					</QrDialog>
 					<SavePassButton
-						className={`${BUTTON} border-[1.5px] border-[var(--accent)] bg-[#FBF5E6] text-[var(--accent)] hover:bg-white`}
+						className={`${BUTTON} border-[1.5px] border-cq-gold bg-cq-cream text-cq-dusk-7 hover:brightness-95`}
 					/>
 				</div>
 			)}
@@ -161,7 +163,7 @@ export default function ClassPanel({
 	);
 }
 
-// Tri Nguyen: One stat card. dark is the plum "Your points" card from Figma.
+// Tri Nguyen: One stat card. dark is the strong "Your points" card from Figma (solid dusk-7, brighter gold border, Metamorphous number).
 function Stat({
 	label,
 	value,
@@ -175,20 +177,20 @@ function Stat({
 }) {
 	return (
 		<div
-			className={`rounded-xl border-[1.5px] p-3 lg:p-4 ${dark ? "border-cq-gold bg-cq-ink" : "border-[#D3BC8E] bg-[#FBF5E6]/95"}`}
+			className={`rounded-xl border-[1.5px] p-3 lg:p-4 ${dark ? "border-cq-rolegold/55 bg-cq-dusk-7" : "border-cq-rolegold/25 bg-cq-dusk-7/[0.62]"}`}
 		>
 			<dt
-				className={`text-[10px] font-semibold uppercase tracking-[0.14em] lg:text-[11px] ${dark ? "text-cq-gold" : "text-cq-muted"}`}
+				className={`text-[10px] font-semibold uppercase tracking-[0.16em] text-cq-rolegold lg:text-[11px]`}
 			>
 				{label}
 			</dt>
 			<dd
-				className={`text-2xl font-bold tabular-nums lg:text-[28px] ${dark ? "text-[#FFFCF4]" : "text-cq-ink"}`}
+				className={`text-2xl font-bold tabular-nums lg:text-[28px] ${dark ? "font-metamorphous text-cq-rolegold" : "text-cq-cream"}`}
 			>
 				{value}
 			</dd>
 			{note && (
-				<dd className="text-[11px] text-cq-muted lg:text-xs">{note}</dd>
+				<dd className="text-[11px] text-cq-cream/70 lg:text-xs">{note}</dd>
 			)}
 		</div>
 	);

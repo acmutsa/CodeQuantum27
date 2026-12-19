@@ -46,7 +46,7 @@ function RsvpForm({ info, firstName }: { info: RsvpInfo; firstName: string }) {
 				{RSVP_COPY.sheetTitle} {firstName}
 			</h2>
 			<div className="w-full text-left">
-				<div className="flex justify-between text-[13px] font-semibold text-cq-muted">
+				<div className="flex justify-between text-[13px] font-semibold text-cq-cream/70">
 					<span id="rsvp-spots">{RSVP_COPY.spots}</span>
 					<span>
 						{info.taken} {RSVP_COPY.spotsCount}
@@ -58,24 +58,24 @@ function RsvpForm({ info, firstName }: { info: RsvpInfo; firstName: string }) {
 					aria-valuenow={info.taken}
 					aria-valuemin={0}
 					aria-valuemax={info.limit}
-					className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--accent)_15%,transparent)]"
+					className="mt-1 h-2 w-full overflow-hidden rounded-full bg-cq-cream/15"
 				>
 					<div
-						className="h-full rounded-full bg-[var(--accent)]"
+						className="h-full rounded-full bg-cq-rolegold"
 						style={{ width: `${percent}%` }}
 					/>
 				</div>
 			</div>
-			<p className="w-full text-left text-[15px] font-bold text-cq-ink">
+			<p className="w-full text-left text-[15px] font-bold text-cq-cream">
 				{RSVP_COPY.deadline}
-				<span className="block text-[13px] font-normal text-cq-muted">
+				<span className="block text-[13px] font-normal text-cq-cream/70">
 					{RSVP_COPY.deadlineNote}
 				</span>
 			</p>
 			{CHECKS.map((label, index) => (
 				<label
 					key={label}
-					className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-[10px] border-[1.5px] border-[#D3BC8E] bg-[#FBF5E6] px-3.5 text-left text-[15px] text-cq-ink"
+					className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-[10px] border-[1.5px] border-cq-rolegold/25 bg-cq-dusk-6 px-3.5 text-left text-[15px] text-cq-cream"
 				>
 					<input
 						type="checkbox"
@@ -88,18 +88,18 @@ function RsvpForm({ info, firstName }: { info: RsvpInfo; firstName: string }) {
 								),
 							)
 						}
-						className="size-5 shrink-0 accent-[var(--accent)]"
+						className="size-5 shrink-0 accent-cq-rolegold"
 					/>
 					{label}
 				</label>
 			))}
-			<p id="rsvp-hint" className="text-[13px] italic text-cq-muted">
+			<p id="rsvp-hint" className="text-[13px] italic text-cq-cream/70">
 				{RSVP_COPY.hint}
 			</p>
 			{result.serverError && (
 				<p
 					role="alert"
-					className="text-sm font-semibold text-[#8C2F2F]"
+					className="text-sm font-semibold text-cq-rolegold"
 				>
 					{result.serverError}
 				</p>
@@ -127,13 +127,13 @@ function RsvpMessage({ state }: { state: Exclude<RsvpInfo["state"], "open"> }) {
 			<h2 id="rsvp-title" className={SHEET_TITLE}>
 				{going ? RSVP_COPY.goingTitle : RSVP_TITLE[state]}
 			</h2>
-			<p className="text-[15px] leading-snug text-cq-muted">
+			<p className="text-[15px] leading-snug text-cq-cream/70">
 				{going ? RSVP_COPY.goingBody : RSVP_COPY.walkIns}
 			</p>
 			{!going && (
 				<SmartLink
 					href={EXTERNAL_LINKS.discord}
-					className="inline-flex min-h-11 items-center font-semibold text-[var(--accent)] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+					className="inline-flex min-h-11 items-center font-semibold text-cq-rolegold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-rolegold"
 				>
 					{RSVP_COPY.discord}
 				</SmartLink>

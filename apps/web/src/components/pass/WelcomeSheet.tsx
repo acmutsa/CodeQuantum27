@@ -26,13 +26,13 @@ export default function WelcomeSheet({
 	return (
 		<Sheet labelledBy="welcome-title">
 			<Image src={crest} alt="" width={96} height={96} className="size-24 object-contain" />
-			<p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-[#8C2F2F]">
+			<p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-cq-rolegold">
 				{PASS_COPY.welcomeKicker}
 			</p>
 			<h2 id="welcome-title" className={SHEET_TITLE}>
 				{PASS_COPY.welcomeTitle} {order}
 			</h2>
-			<p className="text-[15px] leading-snug text-cq-muted">
+			<p className="text-[15px] leading-snug text-cq-cream/70">
 				{askRsvp ? RSVP_COPY.welcomeLocked : PASS_COPY.welcomeBody}
 			</p>
 			<button
@@ -47,7 +47,7 @@ export default function WelcomeSheet({
 			>
 				{askRsvp ? RSVP_COPY.rsvpNow : PASS_COPY.welcomeButton}
 			</button>
-			<p className="text-[13px] italic text-cq-muted">{PASS_COPY.welcomeHint}</p>
+			<p className="text-[13px] italic text-cq-cream/70">{PASS_COPY.welcomeHint}</p>
 		</Sheet>
 	);
 }

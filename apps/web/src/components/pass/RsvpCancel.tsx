@@ -6,7 +6,7 @@ import { setMyRsvp } from "@/actions/rsvp";
 import { RSVP_COPY } from "./content";
 
 const BUTTON =
-	"min-h-11 rounded-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:opacity-50";
+	"min-h-11 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-rolegold disabled:opacity-50";
 
 // Tri Nguyen: After a cancel the lock card replaces the QR, so wait for its "RSVP now" link (RsvpLock.tsx) and focus it. Gives up after ~2 s (full/closed show no link).
 function focusRsvpNow(tries = 20) {
@@ -28,20 +28,20 @@ export default function RsvpCancel() {
 			<button
 				type="button"
 				onClick={() => setAsking(true)}
-				className={`${BUTTON} self-start text-sm font-medium text-cq-muted underline-offset-4 hover:text-cq-plum hover:underline`}
+				className={`${BUTTON} self-start text-sm font-medium text-cq-cream/70 underline-offset-4 hover:text-cq-cream hover:underline`}
 			>
 				{RSVP_COPY.cancelLink}
 			</button>
 		);
 
 	return (
-		<div className="flex flex-col gap-2 rounded-2xl border-[1.5px] border-[#D3BC8E] bg-[#FBF5E6]/95 p-4">
-			<p className="font-bold text-cq-ink">{RSVP_COPY.cancelTitle}</p>
-			<p className="text-sm text-cq-muted">{RSVP_COPY.cancelBody}</p>
+		<div className="flex flex-col gap-2 rounded-2xl border border-cq-rolegold/25 bg-cq-dusk-7/[0.62] p-4">
+			<p className="font-bold text-cq-cream">{RSVP_COPY.cancelTitle}</p>
+			<p className="text-sm text-cq-cream/70">{RSVP_COPY.cancelBody}</p>
 			{result.serverError && (
 				<p
 					role="alert"
-					className="text-sm font-semibold text-[#8C2F2F]"
+					className="text-sm font-semibold text-cq-rolegold"
 				>
 					{result.serverError}
 				</p>
@@ -52,7 +52,7 @@ export default function RsvpCancel() {
 					autoFocus
 					type="button"
 					onClick={() => setAsking(false)}
-					className={`${BUTTON} bg-[var(--accent)] px-4 text-[15px] font-semibold text-[#FFFCF4] hover:brightness-110`}
+					className={`${BUTTON} bg-cq-rolegold px-4 text-[15px] font-semibold text-cq-dusk-7 hover:brightness-105`}
 				>
 					{RSVP_COPY.keep}
 				</button>
@@ -60,7 +60,7 @@ export default function RsvpCancel() {
 					type="button"
 					disabled={isPending}
 					onClick={() => execute({ going: false })}
-					className={`${BUTTON} border-[1.5px] border-[#8C2F2F] px-4 text-[15px] font-semibold text-[#8C2F2F] hover:bg-white`}
+					className={`${BUTTON} border-[1.5px] border-cq-cream/60 px-4 text-[15px] font-semibold text-cq-cream hover:bg-cq-cream/10`}
 				>
 					{RSVP_COPY.cancel}
 				</button>

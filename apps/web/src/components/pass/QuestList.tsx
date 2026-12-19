@@ -4,13 +4,13 @@ import { QUEST_STATUS } from "./content";
 import { type Quest, type QuestStatus, pointsLabel } from "./points";
 
 const STATUS_COLOR: Record<QuestStatus, string> = {
-	done: "text-[var(--accent)]",
-	live: "text-[#B07F22]",
-	missed: "text-cq-muted",
-	upcoming: "text-cq-muted",
+	done: "text-cq-cream/60",
+	live: "text-cq-rolegold",
+	missed: "text-cq-cream/60",
+	upcoming: "text-cq-cream/60",
 };
 
-// Tri Nguyen: Quest rows shared by the Pass tab preview (ClassPanel) and /pass/quests.
+// Tri Nguyen: Quest rows (cream text, gold points, hairline gold dividers) so they read on any dusk card; shared by the Pass tab preview (ClassPanel) and /pass/quests.
 // Each row: status icon, title, "Type · time · room" (same events and wording as /schedule), points and the status in words.
 export default function QuestList({ quests }: { quests: Quest[] }) {
 	return (
@@ -18,16 +18,16 @@ export default function QuestList({ quests }: { quests: Quest[] }) {
 			{quests.map((quest) => (
 				<li
 					key={quest.id}
-					className="flex items-center gap-3.5 border-t border-[#D3BC8E]/70 py-3 first:border-t-0"
+					className="flex items-center gap-3.5 border-t border-cq-rolegold/15 py-3 first:border-t-0"
 				>
 					<QuestIcon status={quest.status} />
 					<div className="min-w-0 flex-1">
 						<p
-							className={`font-semibold lg:text-lg ${quest.status === "done" || quest.status === "live" ? "text-cq-ink" : "text-cq-muted"}`}
+							className={`font-semibold lg:text-lg ${quest.status === "done" || quest.status === "live" ? "text-cq-cream" : "text-cq-cream/55"}`}
 						>
 							{quest.title}
 						</p>
-						<p className="text-sm text-cq-muted">
+						<p className="text-sm text-cq-cream/60">
 							{[
 								quest.type,
 								formatTimeRange(
@@ -43,7 +43,7 @@ export default function QuestList({ quests }: { quests: Quest[] }) {
 					</div>
 					<div className="shrink-0 text-right">
 						<p
-							className={`font-semibold tabular-nums ${quest.points ? "text-cq-ink" : "text-[#B07F22]"}`}
+							className={`font-semibold tabular-nums ${"text-cq-rolegold"}`}
 						>
 							{pointsLabel(quest.type)}
 						</p>
@@ -59,7 +59,7 @@ export default function QuestList({ quests }: { quests: Quest[] }) {
 	);
 }
 
-// Tri Nguyen: Status icons from the Figma Quest Log: filled check (done), gold dot (live), crossed circle (missed), dashed circle (upcoming).
+// Tri Nguyen: Status icons from the Figma Quest Log: gold check (done), gold ring and dot (live), crossed cream disc (missed), dashed cream circle (upcoming).
 function QuestIcon({ status }: { status: QuestStatus }) {
 	return (
 		<svg
@@ -70,10 +70,10 @@ function QuestIcon({ status }: { status: QuestStatus }) {
 		>
 			{status === "done" && (
 				<>
-					<circle cx="12" cy="12" r="11" fill="var(--accent)" />
+					<circle cx="12" cy="12" r="11" fill="#F6C77B" />
 					<path
 						d="M7 12.5l3.2 3.2L17 9"
-						stroke="#FFFCF4"
+						stroke="#3E3A63"
 						strokeWidth="2.2"
 						strokeLinecap="round"
 						strokeLinejoin="round"
@@ -82,16 +82,16 @@ function QuestIcon({ status }: { status: QuestStatus }) {
 			)}
 			{status === "live" && (
 				<>
-					<circle cx="12" cy="12" r="10" stroke="#D7A33D" strokeWidth="2.5" />
-					<circle cx="12" cy="12" r="4.5" fill="#D7A33D" />
+					<circle cx="12" cy="12" r="10" stroke="#F6C77B" strokeWidth="2.5" />
+					<circle cx="12" cy="12" r="4.5" fill="#F6C77B" />
 				</>
 			)}
 			{status === "missed" && (
 				<>
-					<circle cx="12" cy="12" r="10" fill="#EBDDBF" />
+					<circle cx="12" cy="12" r="10" fill="#FFF9EC" fillOpacity="0.12" />
 					<path
 						d="M9 9l6 6M15 9l-6 6"
-						stroke="#A7866A"
+						stroke="#FFF9EC"
 						strokeWidth="2"
 						strokeLinecap="round"
 					/>
@@ -102,7 +102,7 @@ function QuestIcon({ status }: { status: QuestStatus }) {
 					cx="12"
 					cy="12"
 					r="10"
-					stroke="#6E5270"
+					stroke="#FFF9EC" strokeOpacity="0.7"
 					strokeWidth="1.8"
 					strokeDasharray="3 3"
 				/>

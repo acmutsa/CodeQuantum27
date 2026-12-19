@@ -9,11 +9,11 @@ import { PASS_QR_ID } from "./PassQr";
 const FOCUSABLE =
 	'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-// Tri Nguyen: Shared looks for the sheets' Gothic title and full-width class-color button (needs --accent from the tabs layout).
+// Tri Nguyen: Shared looks for the sheets' Metamorphous title and full-width gold pill button (Dusk v2, Figma 537:18).
 export const SHEET_TITLE =
-	"font-gotisch text-[28px] font-bold leading-tight text-cq-ink";
+	"font-metamorphous text-[26px] font-bold leading-tight text-cq-cream";
 export const SHEET_BUTTON =
-	"h-[52px] w-full rounded-[10px] bg-[var(--accent)] text-base font-bold text-[#FFFCF4] hover:brightness-110 disabled:opacity-50 disabled:hover:brightness-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
+	"h-[52px] w-full rounded-full bg-cq-rolegold text-base font-bold text-cq-dusk-7 hover:brightness-105 disabled:opacity-50 disabled:hover:brightness-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-cream focus-visible:ring-offset-2 focus-visible:ring-offset-cq-dusk-7";
 
 // Tri Nguyen: Closes any pass sheet by replacing the URL with /pass, so a refresh or the back button never shows it again.
 export function useCloseSheet() {
@@ -75,7 +75,7 @@ export default function Sheet({
 
 	return (
 		<div
-			className="fixed inset-0 z-50 flex items-end bg-cq-ink/50 lg:items-center lg:justify-center"
+			className="fixed inset-0 z-50 flex items-end bg-cq-dusk-7/70 lg:items-center lg:justify-center"
 			onClick={close}
 		>
 			<div
@@ -84,11 +84,11 @@ export default function Sheet({
 				aria-modal="true"
 				aria-labelledby={labelledBy}
 				onClick={(event) => event.stopPropagation()}
-				className="flex w-full flex-col items-center gap-2.5 rounded-t-[28px] bg-cq-parchment px-6 pb-[max(env(safe-area-inset-bottom),24px)] pt-3 text-center shadow-2xl motion-safe:animate-cq-rise-quick lg:max-w-md lg:rounded-[28px] lg:pb-8"
+				className="flex w-full flex-col items-center gap-2.5 rounded-t-[28px] border-t border-cq-rolegold/30 bg-cq-dusk-7 px-6 pb-[max(env(safe-area-inset-bottom),24px)] pt-3 text-center text-cq-cream shadow-2xl motion-safe:animate-cq-rise-quick lg:max-w-md lg:rounded-[28px] lg:border lg:pb-8"
 			>
 				<span
 					aria-hidden
-					className="mb-1 h-[5px] w-11 rounded-full bg-[#A7866A]/50 lg:hidden"
+					className="mb-1 h-[5px] w-11 rounded-full bg-cq-cream/30 lg:hidden"
 				/>
 				{children}
 			</div>
