@@ -59,7 +59,8 @@ export default async function Page() {
 			</section>
 
 			<section aria-labelledby="top-title" className={CARD}>
-				<div className="flex items-baseline justify-between pb-1">
+				{/* Tri Nguyen: The note wraps under the title on phones; Metamorphous is too wide to share one line at 390px. */}
+				<div className="flex flex-wrap items-baseline justify-between gap-x-3 pb-1">
 					<h2 id="top-title" className="font-metamorphous text-[22px] font-semibold text-cq-cream">
 						{PASS_COPY.topQuesters}
 					</h2>
