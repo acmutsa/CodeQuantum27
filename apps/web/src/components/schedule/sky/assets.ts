@@ -1,19 +1,12 @@
 // Tri Nguyen: Every image the sky schedule uses lives in /public/img/schedule. Swapping art is a one line change here.
 const ART_DIR = "/img/schedule";
 
-export const HERO_ART = {
-	castle: `${ART_DIR}/castle-art.jpg`,
-} as const;
-
 // Tri Nguyen: The schedule's old floating dragons. The schedule now uses landing/PageDragon, but the Hacker Pass classes (pass/classes.ts) still use these three.
 export const DRAGONS = {
 	plum: `${ART_DIR}/dragon-plum.png`,
 	gold: `${ART_DIR}/dragon-gold.png`,
 	chestnut: `${ART_DIR}/dragon-chestnut.png`,
 } as const;
-
-// Tri Nguyen: The footer castle landscape (the castle strip of StoryFooter, shown on /register): the original drawing, denoised, then color matched to the old parchment hero backdrop family by family in Lab: warm peach paper, lavender lake and mountains, olive sage trees. v3 so no cached copy of an older file lingers.
-export const FINALE_LANDSCAPE = `${ART_DIR}/finale-landscape-v3.webp`;
 
 // Tri Nguyen: Cloud art behind one event card. x, y, width, height are pixels inside the 560 x 246 card (CARD_WIDTH x CARD_HEIGHT).
 export type CloudVariant = {

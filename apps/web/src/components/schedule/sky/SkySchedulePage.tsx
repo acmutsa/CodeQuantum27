@@ -51,8 +51,8 @@ export default async function SkySchedulePage() {
 				)}
 			</main>
 
-			{/* Tri Nguyen: The landing page's dusk footer (Figma "Footer (plain)", 483:167 desktop, 487:162 phones), without the castle strip: the page already ends on the ground scene and the ridge into it. */}
-			<StoryFooter dusk landscape={false} />
+			{/* Tri Nguyen: The landing page's dusk footer (Figma "Footer (plain)", 483:167 desktop, 487:162 phones). The page already ends on the ground scene and the ridge into it. */}
+			<StoryFooter />
 		</div>
 	);
 }

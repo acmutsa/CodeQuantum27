@@ -1,4 +1,8 @@
-import { grenze, grenzeGotisch, metamorphous } from "@/components/schedule/sky/fonts";
+import {
+	grenze,
+	grenzeGotisch,
+	metamorphous,
+} from "@/components/schedule/sky/fonts";
 import StoryFooter from "@/components/storybook/StoryFooter";
 import StoryNav from "@/components/storybook/StoryNav";
 import { ROUTES } from "@/components/storybook/routes";
@@ -23,7 +27,10 @@ export default function LandingPage() {
 			<ScreenScroll />
 			<main>
 				{/* Tri Nguyen: Each screen is painted behind its stage so the dark page canvas never shows around a zoomed stage: its own dusk color on the top half and the next section's color on the bottom half, the color its bottom ridge fills with (dusk-1 to dusk-7, top to bottom). That hides the empty band above or below a stage and the sub-pixel seam where two screens meet. */}
-				<Screen belowNav className="bg-gradient-to-b from-cq-dusk-1 from-50% to-cq-dusk-2 to-50%">
+				<Screen
+					belowNav
+					className="bg-gradient-to-b from-cq-dusk-1 from-50% to-cq-dusk-2 to-50%"
+				>
 					<HeroSection />
 				</Screen>
 				<Screen className="bg-gradient-to-b from-cq-dusk-2 from-50% to-cq-dusk-3 to-50%">
@@ -33,19 +40,28 @@ export default function LandingPage() {
 					<TracksSection />
 				</Screen>
 				{/* Tri Nguyen: flow, because the four sponsor tiers make this section taller than one screen. */}
-				<Screen fit="flow" className="bg-gradient-to-b from-cq-dusk-4 from-50% to-cq-dusk-5 to-50%">
+				<Screen
+					fit="flow"
+					className="bg-gradient-to-b from-cq-dusk-4 from-50% to-cq-dusk-5 to-50%"
+				>
 					<PatronsSection />
 				</Screen>
-				<Screen fit="flow" className="bg-gradient-to-b from-cq-dusk-5 from-50% to-cq-dusk-6 to-50%">
+				<Screen
+					fit="flow"
+					className="bg-gradient-to-b from-cq-dusk-5 from-50% to-cq-dusk-6 to-50%"
+				>
 					<KeepersSection />
 				</Screen>
-				<Screen fit="flow" className="bg-gradient-to-b from-cq-dusk-6 from-50% to-cq-dusk-7 to-50%">
+				<Screen
+					fit="flow"
+					className="bg-gradient-to-b from-cq-dusk-6 from-50% to-cq-dusk-7 to-50%"
+				>
 					<FaqSection />
 				</Screen>
 			</main>
 			<Screen className="bg-cq-dusk-7">
-				{/* Tri Nguyen: Dusk footer, Figma "Footer (plain)" (481:279 desktop, 486:277 phone): no castle strip and no goodbye dragon, since Figma draws neither here. */}
-				<StoryFooter dusk landscape={false} />
+				{/* Tri Nguyen: Dusk footer, Figma "Footer (plain)" (481:279 desktop, 486:277 phone): no goodbye dragon, since Figma draws none here. */}
+				<StoryFooter />
 			</Screen>
 		</div>
 	);

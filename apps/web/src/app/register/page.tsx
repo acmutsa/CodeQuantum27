@@ -91,7 +91,7 @@ export default async function Page() {
 						<FinaleTransition />
 					</div>
 				</main>
-				<StoryFooter dusk landscape={false} />
+				<StoryFooter />
 			</div>
 		);
 	}

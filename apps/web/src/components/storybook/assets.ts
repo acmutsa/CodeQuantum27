@@ -1,14 +1,8 @@
-import { FINALE_LANDSCAPE, HERO_ART } from "@/components/schedule/sky/assets";
 import type { Glass } from "./order";
 
 // Tri Nguyen: Every image the storybook landing page (/) uses. Swapping art is a one line change here.
-// Tri Nguyen: New art lives in /public/img/landing as WebP exported from the Figma file "CodeQuantum 27 – Schedule". Shared art (castle, finale) is reused from the schedule page.
+// Tri Nguyen: New art lives in /public/img/landing as WebP exported from the Figma file "CodeQuantum 27 – Schedule".
 const ART_DIR = "/img/landing";
-
-export const SHARED_ART = {
-	castle: HERO_ART.castle,
-	finale: FINALE_LANDSCAPE,
-} as const;
 
 // Tri Nguyen: Cream "CodeQuantum" title with a dusk outline, exported from Figma "CodeQuantum title (cream)" (node 481:98, 720 x 174.931, viewBox 0 0 720 174.931).
 export const HERO_TITLE_ART = {
@@ -37,7 +31,9 @@ export const STORY_DRAGON = {
 } as const;
 
 // Tri Nguyen: Gold flourish under dusk chapter headings (storybook/ChapterHeading.tsx). Figma "Divider (simple)", node 492:28 (340x25 desktop, 210x15 mobile in 516:161).
-export const HEADING_ART = { divider: `${ART_DIR}/heading-divider.webp` } as const;
+export const HEADING_ART = {
+	divider: `${ART_DIR}/heading-divider.webp`,
+} as const;
 
 // Tri Nguyen: Sponsor painting frames, one per tier (landing/PatronsSection.tsx), drawn with ChatGPT in the pennant garland's ink style, then given cartoon gems and flat two tone colouring (Figma "Sponsors · option B: same frames, cartoon colouring"). Each is 720 wide with a transparent background and an empty opening.
 // open is that opening as % of the art (left, top, width, height), so the logo canvas can sit right behind it. Remeasure it if a frame is redrawn.
