@@ -4,7 +4,7 @@ import { QUEST_STATUS } from "./content";
 import { type Quest, type QuestStatus, pointsLabel } from "./points";
 
 const STATUS_COLOR: Record<QuestStatus, string> = {
-	done: "text-cq-cream/60",
+	done: "text-cq-cream",
 	live: "text-cq-rolegold",
 	missed: "text-cq-cream/60",
 	upcoming: "text-cq-cream/60",
@@ -43,7 +43,7 @@ export default function QuestList({ quests }: { quests: Quest[] }) {
 					</div>
 					<div className="shrink-0 text-right">
 						<p
-							className={`font-semibold tabular-nums ${"text-cq-rolegold"}`}
+							className="font-semibold tabular-nums text-cq-rolegold"
 						>
 							{pointsLabel(quest.type)}
 						</p>

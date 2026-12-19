@@ -14,7 +14,7 @@ export const DRAGONS = {
 	chestnut: `${ART_DIR}/dragon-chestnut.png`,
 } as const;
 
-// Tri Nguyen: Background mountains, denoised and tinted toward cq-night like FINALE_LANDSCAPE (v2 so no cached copy of the old files lingers).
+// Tri Nguyen: Background mountains, denoised and tinted toward the old night violet (#8F75A3) like FINALE_LANDSCAPE (v2 so no cached copy of the old files lingers).
 const PEAKS = {
 	a: `${ART_DIR}/peaks-a-v2.webp`,
 	b: `${ART_DIR}/peaks-b-v2.webp`,

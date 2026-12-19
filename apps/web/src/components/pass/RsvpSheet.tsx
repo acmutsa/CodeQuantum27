@@ -99,7 +99,7 @@ function RsvpForm({ info, firstName }: { info: RsvpInfo; firstName: string }) {
 			{result.serverError && (
 				<p
 					role="alert"
-					className="text-sm font-semibold text-cq-rolegold"
+					className="text-sm font-semibold text-[#F5A3A3]"
 				>
 					{result.serverError}
 				</p>

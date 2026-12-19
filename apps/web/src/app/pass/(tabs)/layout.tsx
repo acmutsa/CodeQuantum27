@@ -8,7 +8,7 @@ import StoryNav from "@/components/storybook/StoryNav";
 
 // Tri Nguyen: Shared frame for the four Hacker Pass tabs. "(tabs)" is a route group, so URLs stay /pass, /pass/quests, /pass/leaderboard, /pass/points.
 // Routing: middleware.ts keeps /pass/* sign-in only (not in publicRoutes); requirePass (components/pass/load.ts) then sends unregistered users to /register.
-// Dusk v2 look (Figma page 537:18 "Signed in · Dusk v2"): the landing sky gradient with cream text. --accent is the hacker's class color, now only used on the parchment card and quest icons.
+// Dusk v2 look (Figma page 537:18 "Signed in · Dusk v2"): the landing sky gradient with cream text. --accent is the hacker's class color, now only used for the class title on the parchment card.
 export default async function PassLayout({ children }: { children: ReactNode }) {
 	const { hackerClass } = await requirePass();
 

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { classById } from "@/components/pass/classes";
 import { PASS_COPY } from "@/components/pass/content";
-import ChapterHeading from "@/components/storybook/ChapterHeading";
 import { getBoard, requirePass } from "@/components/pass/load";
 import type { BoardRow } from "@/components/pass/points";
+import ChapterHeading from "@/components/storybook/ChapterHeading";
 
 export const metadata: Metadata = { title: PASS_COPY.leaderboard };
 
@@ -93,7 +93,7 @@ function Row({ row, isMe }: { row: BoardRow; isMe: boolean }) {
 	return (
 		<li
 			aria-current={isMe ? "true" : undefined}
-			className="flex items-center gap-3 border-t border-cq-rolegold/15 py-2.5 first:border-t-0 aria-[current=true]:-mx-2 aria-[current=true]:rounded-lg aria-[current=true]:border aria-[current=true]:border-cq-rolegold aria-[current=true]:bg-cq-rolegold/15 aria-[current=true]:px-2"
+			className="flex items-center gap-3 border border-transparent border-t-cq-rolegold/15 py-2.5 first:border-t-transparent aria-[current=true]:-mx-2 aria-[current=true]:rounded-lg aria-[current=true]:border-cq-rolegold aria-[current=true]:bg-cq-rolegold/15 aria-[current=true]:px-2"
 		>
 			<span className={`w-7 text-center font-bold tabular-nums ${row.rank <= 3 ? "text-cq-rolegold" : "text-cq-cream/70"}`}>{row.rank}</span>
 			<Image src={k.crest} alt={k.order} width={28} height={28} className="size-7 object-contain" />

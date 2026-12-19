@@ -62,7 +62,7 @@ export function RegistrationToggles({
 					Registration
 				</h2>
 				<div className="max-w-[500px]">
-					<div className="flex items-center border-y border-y-cq-rope py-4">
+					<div className="flex items-center border-y border-y-cq-rolegold/15 py-4">
 						<p className="text-sm font-bold">New Registrations</p>
 						<Switch
 							className="ml-auto"
@@ -86,7 +86,7 @@ export function RegistrationToggles({
 					RSVPs
 				</h2>
 				<div className="max-w-[500px]">
-					<div className="flex items-center border-t border-t-cq-rope py-4">
+					<div className="flex items-center border-t border-t-cq-rolegold/15 py-4">
 						<p className="text-sm font-bold">Allow RSVPs</p>
 						<Switch
 							className="ml-auto"
@@ -99,7 +99,7 @@ export function RegistrationToggles({
 							}}
 						/>
 					</div>
-					<div className="flex items-center border-y border-y-cq-rope py-4">
+					<div className="flex items-center border-y border-y-cq-rolegold/15 py-4">
 						<p className="mr-auto text-sm font-bold">RSVP Limit</p>
 						<UpdateItemWithConfirmation
 							defaultValue={SetRSVPLimitOptimisticData.statusSet}

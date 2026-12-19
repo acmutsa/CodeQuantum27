@@ -56,7 +56,7 @@ export default async function Page({
 					quests={pass.quests}
 					notice={
 						rsvp.state === "open" && (
-							<p className="self-start rounded-full bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] px-4 py-2 text-sm font-semibold text-[var(--accent)]">
+							<p className="self-start rounded-full bg-cq-rolegold/20 px-4 py-2 text-sm font-semibold text-cq-rolegold">
 								{RSVP_COPY.banner}
 							</p>
 						)
