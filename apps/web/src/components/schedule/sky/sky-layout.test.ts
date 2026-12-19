@@ -9,11 +9,11 @@ describe("buildSkyLayout", () => {
 		});
 	});
 
-	it("stacks cards 160px apart starting 24px from the top", () => {
-		expect(buildSkyLayout(3).cardTops).toEqual([24, 184, 344]);
+	it("stacks cards 128px apart starting 77px under the header", () => {
+		expect(buildSkyLayout(3).cardTops).toEqual([77, 205, 333]);
 	});
 
-	it("leaves room for the castle finale below the last card", () => {
-		expect(buildSkyLayout(10).height).toBe(2020);
+	it("ends one card slot below the last card, where the finale starts", () => {
+		expect(buildSkyLayout(10).height).toBe(77 + 9 * 128 + 204);
 	});
 });

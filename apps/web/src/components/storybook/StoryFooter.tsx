@@ -41,11 +41,11 @@ const LINK_CLASS = `${LINK_BASE} hover:text-cq-title focus-visible:ring-offset-c
 const DUSK_LINK_CLASS = `${LINK_BASE} hover:text-cq-rolegold focus-visible:ring-offset-cq-dusk-7`;
 
 // Tri Nguyen: Last chapter of the storybook pages. Crest and name, two link groups and the social coins on parchment, then the credit and copyright lines, then the castle on the lake as a short strip along the bottom.
-// Desktop: inside a Screen the footer is the closing page of the book. It fills the screen (--cq-screen-h from Screen), the castle strip keeps the same size it has at the end of /schedule, and the text is centered in the space above it.
+// Desktop: inside a Screen the footer is the closing page of the book. It fills the screen (--cq-screen-h from Screen), the castle strip keeps its 411px height, and the text is centered in the space above it.
 // Without a Screen (the var is unset) the min height falls back to auto, so it reads as a normal footer.
 // Phone: everything stacks in the middle, with the two link groups side by side.
-// Tri Nguyen: dusk is the landing page's look (Figma "Footer (plain)", 481:279 desktop and 486:277 phone): cq-dusk-7 background, cream names and links, role gold headings, muted lilac credits. Only LandingPage passes it, so /schedule and /register keep the parchment footer.
-// Tri Nguyen: landscape={false} drops the castle strip for a page that already ends on the castle: /schedule, which has its own finale castle right above the footer.
+// Tri Nguyen: dusk is the landing page's look (Figma "Footer (plain)", 481:279 desktop and 486:277 phone): cq-dusk-7 background, cream names and links, role gold headings, muted lilac credits. The landing page and /schedule pass it; /register keeps the parchment footer.
+// Tri Nguyen: landscape={false} drops the castle strip for a page that already ends on its own scenery right above the footer (the landing page and /schedule both end on the ground and ridge).
 export default function StoryFooter({
 	landscape = true,
 	dusk = false,
@@ -138,7 +138,7 @@ export default function StoryFooter({
 				</div>
 			</div>
 
-			{/* Tri Nguyen: The castle strip is 411px tall on the 1440 stage, like the /schedule finale, and does not grow. On desktop the art reaches 20cqw past each side so it meets the window edges when the screen shrinks to fit a short window. */}
+			{/* Tri Nguyen: The castle strip is 411px tall on the 1440 stage and does not grow. On desktop the art reaches 20cqw past each side so it meets the window edges when the screen shrinks to fit a short window. */}
 			{landscape && (
 				<div className="relative aspect-[1440/411] min-h-[150px] w-full shrink-0 lg:min-h-0">
 					<div

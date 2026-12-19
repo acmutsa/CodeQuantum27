@@ -2,12 +2,11 @@ import { FINALE_LANDSCAPE, HERO_ART } from "@/components/schedule/sky/assets";
 import type { Glass } from "./order";
 
 // Tri Nguyen: Every image the storybook landing page (/) uses. Swapping art is a one line change here.
-// Tri Nguyen: New art lives in /public/img/landing as WebP exported from the Figma file "CodeQuantum 27 – Schedule". Shared art (castle, cloud bank, finale) is reused from the schedule page.
+// Tri Nguyen: New art lives in /public/img/landing as WebP exported from the Figma file "CodeQuantum 27 – Schedule". Shared art (castle, finale) is reused from the schedule page.
 const ART_DIR = "/img/landing";
 
 export const SHARED_ART = {
 	castle: HERO_ART.castle,
-	cloudBank: HERO_ART.cloudBank,
 	finale: FINALE_LANDSCAPE,
 } as const;
 
@@ -36,10 +35,6 @@ export const STORY_DRAGON = {
 	curious: `${ART_DIR}/dragon/curious.webp`,
 	goodbye: `${ART_DIR}/dragon/goodbye.webp`,
 } as const;
-
-// Tri Nguyen: Landing hero backdrop behind the CodeQuantum title (landing/HeroSection.tsx), 1774 x 887. Drawn with ChatGPT from the site's own art: a simple storybook scene in parchment, lavender, sage and plum, with an empty sky and lake in the middle for the title, countdown and Apply cloud, and the castle off to the right.
-// The /schedule hero uses it too; /register still uses the older sepia castle (SHARED_ART.castle).
-export const HERO_BACKDROP = `${ART_DIR}/hero-backdrop.webp`;
 
 // Tri Nguyen: Gold flourish under dusk chapter headings (storybook/ChapterHeading.tsx). Figma "Divider (simple)", node 492:28 (340x25 desktop, 210x15 mobile in 516:161).
 export const HEADING_ART = { divider: `${ART_DIR}/heading-divider.webp` } as const;

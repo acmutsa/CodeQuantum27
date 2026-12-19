@@ -2,7 +2,7 @@ import c from "config";
 import { getAllEvents } from "db/functions";
 import { SCHEDULE_COPY } from "./content";
 import DayHeader from "./DayHeader";
-import { grenze, grenzeGotisch } from "./fonts";
+import { grenze, grenzeGotisch, metamorphous } from "./fonts";
 import ScheduleHero from "./ScheduleHero";
 import StoryFooter from "@/components/storybook/StoryFooter";
 import StoryNav from "@/components/storybook/StoryNav";
@@ -20,35 +20,36 @@ export default async function SkySchedulePage() {
 
 	return (
 		<div
-			className={`${grenze.variable} ${grenzeGotisch.variable} w-full overflow-x-clip bg-cq-parchment font-grenze text-cq-ink motion-safe:animate-cq-page-in`}
+			className={`${grenze.variable} ${grenzeGotisch.variable} ${metamorphous.variable} w-full overflow-x-clip bg-cq-dusk-2 font-grenze text-cq-cream motion-safe:animate-cq-page-in`}
 		>
-			{/* Tri Nguyen: Same storybook nav as the landing page, so visitors can move between them. */}
-			<StoryNav current={ROUTES.schedule} mlhBadge />
+			{/* Tri Nguyen: Same dusk storybook nav as the landing page, so visitors can move between them. */}
+			<StoryNav current={ROUTES.schedule} mlhBadge dusk />
 
 			<main>
 				<ScheduleHero />
 
 				{hackDay ? (
 					<section aria-labelledby={HACK_DAY_HEADING_ID}>
-						<DayHeader
-							headingId={HACK_DAY_HEADING_ID}
-							title={SCHEDULE_COPY.dayTitle}
-							label={SCHEDULE_COPY.dayLabel}
-						/>
 						<SkyTimeline
 							events={hackDay.events}
 							timezone={timezone}
-						/>
+						>
+							<DayHeader
+								headingId={HACK_DAY_HEADING_ID}
+								title={SCHEDULE_COPY.dayTitle}
+								label={SCHEDULE_COPY.dayLabel}
+							/>
+						</SkyTimeline>
 					</section>
 				) : (
-					<p className="relative z-20 px-6 pb-24 pt-28 text-center text-lg text-cq-muted">
+					<p className="relative z-20 px-6 pb-24 pt-28 text-center text-lg text-cq-cream/80">
 						{SCHEDULE_COPY.emptyState}
 					</p>
 				)}
 			</main>
 
-			{/* Tri Nguyen: Same footer as the landing page (crest, links, social coins, credits), minus its castle strip: the finale castle just above it already ends the page. */}
-			<StoryFooter landscape={false} />
+			{/* Tri Nguyen: The landing page's dusk footer (Figma "Footer (plain)", 483:167 desktop, 487:162 phones), without the castle strip: the page already ends on the ground scene and the ridge into it. */}
+			<StoryFooter dusk landscape={false} />
 		</div>
 	);
 }

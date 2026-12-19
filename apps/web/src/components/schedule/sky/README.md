@@ -1,13 +1,13 @@
 # Sky Schedule
 
-Storybook themed schedule page built from the Figma file "CodeQuantum 27 – Schedule" (frame "Schedule / Desktop — Storybook v4"). Written by Tri Nguyen.
+Storybook themed schedule page on the dusk look of the landing page, built from the Figma file "CodeQuantum 27 – Schedule" (page "Reimagine · Dusk storybook", frames "Schedule · Desktop (Dusk v2 · scenes)" 483:46 and "Schedule · Mobile 390 (Dusk v2 · scenes)" 487:18). Written by Tri Nguyen.
 
 ## Where things live
 
 -   `SkySchedulePage.tsx` is the entry. It loads events on the server and builds the page.
 -   Change wording in `content.ts`, including the date line next to "Hack Day".
--   Change or swap art in `assets.ts`. Images are in `apps/web/public/img/schedule`.
--   Change spacing of the cards in `sky-layout.ts`.
+-   Change or swap art in `assets.ts`. Images are in `apps/web/public/img/schedule`. The hero and finale art and the dragons come from `HERO_DUSK`, `FAQ_ART`, `SCROLL_ART` and `STORY_DRAGON` in `components/storybook/assets.ts`.
+-   Change spacing of the cards in `sky-layout.ts` (desktop numbers; `HEADER_HEIGHT` must match `DayHeader.tsx`). Desktop card left edges are `DESKTOP_LEFT` in `EventCloud.tsx`.
 -   Card time formatting and the 10 event limit are in `schedule-data.ts`.
 -   Colors and animations are the `cq` tokens in `apps/web/tailwind.config.js`.
 
@@ -15,17 +15,21 @@ Storybook themed schedule page built from the Figma file "CodeQuantum 27 – Sch
 
 Events come from the admin events page (`/admin/events`). Hidden events are filtered out on the server. CodeQuantum is one day, so visible events are shown under a single "Hack Day" heading (`buildHackDay` in `schedule-data.ts`). The page shows at most 10 events (`MAX_HACK_DAY_EVENTS`). The cards cycle through six cloud shapes (`CLOUD_VARIANTS` in `assets.ts`) drawn to match the landing hero's CTA clouds. Events after the 10th by start time are not shown, so keep the schedule to 10 events or raise that number.
 
-## Castle finale
+## Hero
 
-`FinaleTransition.tsx` is the castle and lake landscape at the bottom of the page, matching Figma v4. The room left for it below the last card is set by `FINALE_SPACE` in `sky-layout.ts`. Its last strip of foreground rocks fades (CSS mask) into the footer below.
+`ScheduleHero.tsx` reuses the landing hero art (`HERO_DUSK` in `components/storybook/assets.ts`): the flat dusk sky with the castle and the dusk hill. The title is gold Grenze on phones and cream Metamorphous on desktop, as Figma draws it.
+
+## Finale
+
+`FinaleTransition.tsx` closes the page on the landing FAQ's ground scene (`FAQ_ART` and `SCROLL_ART.meadow`): meadow with the path, ground, the sleeping dragon, the sword in the stone, a goodbye dragon, then the ridge into the footer. It follows the last card in normal flow; every piece is placed in % of one scene box, so it scales with the screen.
 
 ## Footer
 
-The page uses the same `StoryFooter` as the landing page (crest, link groups, social coins, credits) with `landscape={false}`, because this page already ends on the finale castle where the clouds end.
+The page uses the landing page's dusk `StoryFooter` (`dusk landscape={false}`): crest, link groups, social coins and credits, no castle strip.
 
 ## Animations
 
-Hero copy rises in, two dragons (the landing page's `PageDragon`: lantern in the hero, book beside the first cards) fly in once and then hover, clouds bob and fade in on scroll, and the page ends at the castle. There is no road between the clouds any more. Everything respects "reduce motion" in the operating system settings.
+The title rises in, three dragons (the landing page's `PageDragon`, the new FAQ-style poses: flying in the hero, flying in the top right margin, waving goodbye above the meadow) fly in once and then hover, the cards bob and fade in on scroll, and four faint deco clouds drift behind them (desktop only). Everything respects "reduce motion" in the operating system settings.
 
 ## MLH badge
 

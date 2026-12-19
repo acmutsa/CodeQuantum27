@@ -19,7 +19,15 @@ function toPercent(pixels: number, total: number): string {
 	return `${(pixels / total) * 100}%`;
 }
 
-// Tri Nguyen: One event drawn on cloud art. Stacked on mobile, zigzagging left and right from the lg breakpoint up.
+// Tri Nguyen: Desktop card left edges as % of the 1440 box, repeating every four cards like Figma (cloud art at x 252, 824, 252, 712; the card box starts 42px right of its art).
+const DESKTOP_LEFT = [
+	"lg:left-[20.42%]",
+	"lg:left-[60.14%]",
+	"lg:left-[20.42%]",
+	"lg:left-[52.36%]",
+];
+
+// Tri Nguyen: One event drawn on cloud art (Figma 526:26 onward). Stacked on phones, zigzagging from the lg breakpoint up. Card width 27.22% is the 392px card box (560 x 0.7) on the 1440 frame; its cloud art is the 420px Figma cloud.
 export default function EventCloud({
 	event,
 	index,
@@ -27,13 +35,12 @@ export default function EventCloud({
 	timezone,
 }: EventCloudProps) {
 	const cloud = CLOUD_VARIANTS[index % CLOUD_VARIANTS.length];
-	const isLeft = index % 2 === 0;
 
 	return (
 		<Reveal
 			className={cn(
-				"relative mx-auto w-full max-w-[440px] lg:absolute lg:top-[var(--card-top)] lg:z-10 lg:mx-0 lg:w-[clamp(340px,30.5%,440px)]",
-				isLeft ? "lg:left-[9%]" : "lg:right-[9%]",
+				"relative mx-auto w-full max-w-[440px] lg:absolute lg:top-[var(--card-top)] lg:z-10 lg:mx-0 lg:w-[27.22%]",
+				DESKTOP_LEFT[index % DESKTOP_LEFT.length],
 			)}
 			style={{ "--card-top": `${top}px` } as CSSProperties}
 		>
@@ -65,8 +72,9 @@ export default function EventCloud({
 					/>
 				</div>
 
-				<div className="relative flex w-full flex-col justify-center gap-1 break-words py-[7%] pl-[19%] pr-[14%]">
-					<p className="font-grenze text-sm font-semibold text-cq-plum lg:text-lg">
+				{/* Tri Nguyen: Text column and colors from Figma: time plum, title ink, place a soft brown; sizes phone then desktop. */}
+				<div className="relative flex w-full flex-col justify-center gap-1 break-words py-[7%] pl-[18%] pr-[20%] font-grenze">
+					<p className="text-[11.5px] font-semibold text-[#7A3E7C] lg:text-[14px]">
 						<time dateTime={event.startTime.toISOString()}>
 							{formatTimeRange(
 								event.startTime,
@@ -75,11 +83,11 @@ export default function EventCloud({
 							)}
 						</time>
 					</p>
-					<h3 className="font-gotisch text-xl font-semibold leading-[1.15] text-cq-ink lg:text-[24px]">
+					<h3 className="text-[17px] font-semibold leading-tight text-cq-ink lg:text-[21px]">
 						{event.title}
 					</h3>
 					{event.location && (
-						<p className="font-grenze text-[13px] italic text-cq-muted">
+						<p className="text-[11px] text-[#8A6A5A] lg:text-[13.5px]">
 							{event.location}
 						</p>
 					)}
