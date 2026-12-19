@@ -11,6 +11,8 @@ export type HackerClass = {
 	order: string;
 	lore: string;
 	accent: string;
+	// Tri Nguyen: Lighter accent for bars on the dusk sky (leaderboard Orders race), since the deep accents sink into the dark card.
+	bar: string;
 	tint: string;
 	avatarFrom: string;
 	crest: string;
@@ -27,6 +29,7 @@ export const HACKER_CLASSES: readonly HackerClass[] = [
 		order: "Order of the Knights",
 		lore: "The Knights hold the line. Steady, loyal, and first into the fray, your order keeps the realm standing until the very last commit.",
 		accent: "#8C2F2F",
+		bar: "#C0646C",
 		tint: "#E9C9BC",
 		avatarFrom: "#F1DDD3",
 		crest: `${PASS_ART}/crest-knight.webp`,
@@ -40,6 +43,7 @@ export const HACKER_CLASSES: readonly HackerClass[] = [
 		order: "Order of the Wizards",
 		lore: "The Wizards bend the code. Curious and clever, your order turns wild ideas into working spells before the final bell rings.",
 		accent: "#4E3A86",
+		bar: "#9C8AD6",
 		tint: "#D9CDEE",
 		avatarFrom: "#E5DEF2",
 		crest: `${PASS_ART}/crest-wizard.webp`,
@@ -53,6 +57,7 @@ export const HACKER_CLASSES: readonly HackerClass[] = [
 		order: "Order of the Archers",
 		lore: "The Archers never miss. Sharp-eyed and swift, your order picks its target early and lands every shot by demo time.",
 		accent: "#2F5B3B",
+		bar: "#7FAE84",
 		tint: "#CBDDBF",
 		avatarFrom: "#DCE7D2",
 		crest: `${PASS_ART}/crest-archer.webp`,

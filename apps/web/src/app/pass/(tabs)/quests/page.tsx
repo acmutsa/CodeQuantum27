@@ -5,11 +5,12 @@ import { PART_LABEL, PASS_COPY, QUEST_FILTERS } from "@/components/pass/content"
 import { requirePass } from "@/components/pass/load";
 import { filterQuests, groupByPartOfDay, parseFilter } from "@/components/pass/points";
 import QuestList from "@/components/pass/QuestList";
+import ChapterHeading from "@/components/storybook/ChapterHeading";
 import { ROUTES } from "@/components/storybook/routes";
 
 export const metadata: Metadata = { title: PASS_COPY.questLog };
 
-// Tri Nguyen: /pass/quests, the Quests tab (Figma "M4 Quest Log"). Every event on /schedule, grouped by part of the day.
+// Tri Nguyen: /pass/quests, the Quests tab (Figma "M4 Quest Log", page 537:18 "Signed in · Dusk v2"). Every event on /schedule, grouped by part of the day.
 // ?type= picks a filter chip; parseFilter whitelists it, anything unknown shows all.
 export default async function Page({
 	searchParams,
@@ -27,26 +28,31 @@ export default async function Page({
 
 	return (
 		<div className="mx-auto flex max-w-[640px] flex-col gap-5 py-4 lg:py-10">
-			<header className="flex items-center justify-between gap-4">
-				<div>
-					<h1 className="font-gotisch text-4xl font-bold text-cq-ink lg:text-5xl">
-						{PASS_COPY.questLog}
-					</h1>
-					<p className="text-cq-muted">
-						{pass.done} of {total} quests done · {PASS_COPY.questHint}
-					</p>
-				</div>
+			{/* Tri Nguyen: Dusk title with the gold divider, same as the landing chapters, sized down for a tab page. */}
+			<ChapterHeading
+				id="quests-title"
+				dusk
+				title={PASS_COPY.questLog}
+				titleClassName="text-[34px] lg:text-[44px]"
+				className="px-0"
+			/>
+			<div className="flex items-center justify-between gap-4">
+				<p className="text-cq-cream/70">
+					{pass.done} of {total} quests done · {PASS_COPY.questHint}
+				</p>
+				{/* Tri Nguyen: Progress ring, cream track with a rolegold arc. The arc is a conic gradient so the percent stays the only number used. */}
 				<p
 					aria-label={`${percent}% done`}
-					className="grid size-16 shrink-0 place-items-center rounded-full border-[3px] border-[var(--accent)] bg-[#FFFCF4] font-bold text-[var(--accent)]"
+					className="grid size-16 shrink-0 place-items-center rounded-full font-bold text-cq-rolegold"
+					style={{ background: `conic-gradient(#F6C77B ${percent}%, rgb(255 255 255 / 0.15) 0)` }}
 				>
-					{percent}%
+					<span className="grid size-[52px] place-items-center rounded-full bg-cq-dusk-2">{percent}%</span>
 				</p>
-			</header>
+			</div>
 
 			<nav
 				aria-label="Filter quests"
-				className="flex gap-1 rounded-full border border-[#D3BC8E] bg-[#FFFCF4] p-1"
+				className="flex gap-1 rounded-full bg-cq-dusk-7/55 p-1"
 			>
 				{QUEST_FILTERS.map((chip) => (
 					<Link
@@ -57,7 +63,7 @@ export default async function Page({
 								: `${ROUTES.passQuests}?type=${chip.id}`
 						}
 						aria-current={chip.id === filter ? "page" : undefined}
-						className="flex-1 rounded-full py-2 text-center text-sm font-semibold text-cq-muted hover:text-cq-plum aria-[current=page]:bg-[var(--accent)] aria-[current=page]:text-[#FFFCF4]"
+						className="min-h-11 flex-1 content-center rounded-full py-2 text-center text-sm font-semibold text-cq-cream/80 hover:text-cq-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-rolegold aria-[current=page]:bg-cq-rolegold aria-[current=page]:text-cq-dusk-7"
 					>
 						{chip.label}
 					</Link>
@@ -65,7 +71,7 @@ export default async function Page({
 			</nav>
 
 			{groups.length === 0 ? (
-				<p className="rounded-2xl border-[1.5px] border-[#D3BC8E] bg-[#FBF5E6]/95 p-6 text-center text-cq-muted">
+				<p className="rounded-2xl border border-cq-rolegold/25 bg-cq-dusk-7/[0.62] p-6 text-center text-cq-cream/70">
 					{total ? PASS_COPY.noFilterMatch : PASS_COPY.noQuests}
 				</p>
 			) : (
@@ -73,11 +79,11 @@ export default async function Page({
 					<section key={group.part} aria-labelledby={`quests-${group.part}`}>
 						<h2
 							id={`quests-${group.part}`}
-							className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-cq-muted"
+							className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-cq-rolegold"
 						>
 							{PART_LABEL[group.part]}
 						</h2>
-						<div className="rounded-2xl border-[1.5px] border-[#D3BC8E] bg-[#FBF5E6]/95 px-4 lg:px-6">
+						<div className="rounded-2xl border border-cq-rolegold/25 bg-cq-dusk-7/[0.62] px-4 lg:px-6">
 							<QuestList quests={group.quests} />
 						</div>
 					</section>
