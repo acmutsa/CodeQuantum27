@@ -1,6 +1,6 @@
 # Hacker Pass
 
-Login-only Hacker Pass, built from the Figma file "CodeQuantum 27 – Schedule", pages "Cards" (the card) and "Hackers" (tabs, menu, flow). Written by Tri Nguyen.
+Login-only Hacker Pass, built from the Figma file "CodeQuantum 27 – Schedule", pages "Cards" (the card) and "Hackers" (tabs, menu, flow), restyled to the dusk sky of page 537:18 "Signed in · Dusk v2" (file `9oqlic9CAVJ4uHbB8vb1C1`). Written by Tri Nguyen.
 
 ## Routes
 
@@ -13,7 +13,7 @@ Login-only Hacker Pass, built from the Figma file "CodeQuantum 27 – Schedule",
 | `/dash`, `/dash/*` | `next.config.mjs` | 307 redirect to `/pass` |
 | `/rsvp` | `next.config.mjs` | 307 redirect to `/pass?rsvp=1` |
 
-All four share `app/pass/(tabs)/layout.tsx`: it runs `requirePass` (signed out → `/sign-in`, not registered → `/register`), draws `StoryNav`, the tab bar (`PassTabs.tsx`) and the backdrop. `middleware.ts` also keeps `/pass/*` sign-in only (not in `publicRoutes`). `app/pass/(tabs)/loading.tsx` shows a skeleton the moment a tab is clicked and lets Next prefetch each tab's shell; `loadPass` sends its three reads in one round trip.
+All four share `app/pass/(tabs)/layout.tsx`: it runs `requirePass` (signed out → `/sign-in`, not registered → `/register`), draws `StoryNav`, the tab bar (`PassTabs.tsx`) and the backdrop (`PassBackdrop.tsx`). `middleware.ts` also keeps `/pass/*` sign-in only (not in `publicRoutes`). `app/pass/(tabs)/loading.tsx` shows a skeleton the moment a tab is clicked and lets Next prefetch each tab's shell; `loadPass` sends its three reads in one round trip.
 
 Flow: Apply now → `/register` → `/pass?welcome=1` → RSVP (`/pass?rsvp=1`) to unlock the QR. No approval. The nav button says "Hacker Pass" once registered, and the phone ☰ menu shows a class card with Quest Log and Leaderboard shortcuts plus Sign out (`StoryNav.tsx`, `StoryNavMenu.tsx`).
 
@@ -24,6 +24,18 @@ Flow: Apply now → `/register` → `/pass?welcome=1` → RSVP (`/pass?rsvp=1`) 
 -   `QuestScroll.tsx` is the card, `ClassPanel.tsx` the panel next to it, `QuestList.tsx` the quest rows, `PassQr.tsx` the QR dialog and PNG download. `Sheet.tsx` is the bottom sheet shared by `WelcomeSheet.tsx` and `RsvpSheet.tsx`.
 -   Class copy, colors and art are in `classes.ts`. Static text is in `content.ts`. Tab icons are in `icons.tsx`.
 -   Card art is in `apps/web/public/img/pass`. Peaks, clouds and dragons are shared from `apps/web/public/img/schedule`.
+
+## Look
+
+Same Dusk v2 look as the landing page, so signing in does not change the sky.
+
+-   Page: `from-cq-dusk-1 via-cq-dusk-2 to-cq-dusk-4` with cream text. Tab bars use `bg-cq-night` (`#2E2B4C`, a new token in `tailwind.config.js`, one step darker than the sky) with rolegold borders. Cards are `cq-dusk-7` with rolegold borders; one parchment card per screen (live event, QR card, how to earn) is `#FFF9EC` with dusk ink. Titles use Metamorphous, names and ranks Gotisch, numbers rolegold.
+-   Backdrop: the landing meadow (`SCROLL_ART.meadow`) pinned to the bottom, plus the class dragon. The old peaks and cloud images are gone.
+-   The pass card reuses the About scroll from the landing page: `QuestScroll.tsx` draws `SCROLL_ART.rollTop`, `parchment` and `rollBottom` (`components/storybook/assets.ts`, same as `landing/AboutSection.tsx`). The parchment stretches to fit the content; there is no unroll animation. The old `scroll-top/middle/bottom` images were deleted.
+-   Class art: the v4 crests (316 px) and wax seals (296 px) in `public/img/pass`, referenced from `classes.ts`. The Keeper's Hall emblem is `public/img/hall/keeper-emblem.webp`.
+-   `classes.ts` has a `bar` color per class: a lighter version of `accent` for the Orders race bars on the leaderboard, because the deep accents sink into the dark card.
+-   Page titles use `ChapterHeading` with `dusk` and `as="h1"` (default is `h2`, as on the landing page), so each tab has one h1.
+-   QR: `#3E3A63` modules on `#FFF9EC` (`PassQr.tsx`; the saved PNG border uses the same cream). It is dark on light on purpose: scanners need dark modules on a light background, so the QR never sits straight on dusk and nothing overlaps it. The full-screen dialog is a dusk panel with the QR on a parchment card.
 
 ## RSVP
 

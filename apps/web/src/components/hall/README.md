@@ -50,7 +50,8 @@ Active link: a nav link is marked current (`aria-current="page"`) on its own pat
 ## Guard
 
 - `middleware.ts` keeps `/admin` sign-in only (it is not in `publicRoutes`).
-- `app/admin/layout.tsx` calls `currentKeeper()` (`load.ts`): signed out → `/sign-in`, then `getUser` + `isUserAdmin` (role has the ADMIN permission). Non-admins are redirected to `/pass` (`ROUTES.pass`; `/pass` itself sends unregistered accounts to `/register`), so hackers never see any Hall UI. The redirect is UX only: pages render in parallel with the layout, so the real protection is the server-side checks in each page, server action (`lib/safe-action.ts` `adminAction`) and API route.
+- `app/admin/layout.tsx` calls `currentKeeper()` (`load.ts`): signed out → `/sign-in`, then `getUser` + `isUserAdmin` (role has the ADMIN permission). Non-admins are redirected to `/pass` (`ROUTES.pass`; `/pass` itself sends unregistered accounts to `/register`), so hackers never see any Hall UI. The redirect is UX only: pages render in parallel with the layout, so it protects nothing by itself.
+- Real protection is server-side and has to stay there: the check in each page (the Hall home re-checks `currentKeeper()`, the HackKit pages check their own permission), every server action (`lib/safe-action.ts` `adminAction` / `volunteerAction` require the ADMIN permission) and every API route under `/api/admin`. Hiding links or buttons is never the protection.
 - The Hall home calls `currentKeeper()` again and renders nothing without a keeper, because pages render alongside the layout. `getKeeper` is wrapped in React `cache`, so the layout, page and StoryNav share one read. The HackKit pages keep their own `getCurrentUser` + `userHasPermission` checks.
 - Client components (`HallNav.tsx`) get no user data. The frame only gets display strings (name, role name, photo URL), never Clerk IDs.
 
@@ -58,7 +59,7 @@ Active link: a nav link is marked current (`aria-current="page"`) on its own pat
 
 - Dusk v2 (Figma page 537:18 "Signed in · Dusk v2"): the layout wrapper loads the Grenze and Metamorphous fonts, the Hall dusk gradient (`from-cq-dusk-5 via-cq-dusk-6 to-cq-dusk-7`, cream text) and `cq-dusk` (`app/globals.css`), which sets the shadcn colors to the dusk look (dusk-6 background, dusk-7 cards and popovers, cream text, rolegold primary and focus ring) so the HackKit forms and tables read on dusk.
 - `DuskBody.tsx` swaps `.dark` for `.cq-dusk` on `<body>` while an `/admin` page is open (and restores it on leave), because menus, dialogs, selects and toasts mount on `<body>` in portals, outside the wrapper.
-- Bars (desktop sidebar, phone top bar, phone bottom nav) are `bg-cq-night` with rolegold borders; the keeper emblem (`public/img/hall/keeper-emblem.webp`, `HALL_EMBLEM`) sits above the keeper card and in the phone "Keeper" pill.
+- Bars (desktop sidebar, phone top bar, phone bottom nav) are `bg-cq-night` with rolegold borders (`cq-night` is `#2E2B4C`, defined in `tailwind.config.js`); the keeper emblem (`public/img/hall/keeper-emblem.webp`, `HALL_EMBLEM`) sits above the keeper card and in the phone "Keeper" pill.
 - HackKit's toasts (`ClientToast`, top right) and a `Suspense` around each page stay in the layout. `app/admin/loading.tsx` shows the spinner inside the frame.
 
 ## Where things live
@@ -76,6 +77,5 @@ Active link: a nav link is marked current (`aria-current="page"`) on its own pat
 
 ## Phases left
 
-- Restyling the HackKit pages in the Hall look (plan `2026-12-02-admin-merge.md`, Tasks 2 and 3).
-- Restyled scanner in the Hall (today Scan opens `/admin/check-in`).
+- A Hall-framed scanner screen (today Scan opens `/admin/check-in`, which is dusk-styled but a HackKit page).
 - Points ledger and awarding points.
