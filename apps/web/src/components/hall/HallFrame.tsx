@@ -6,7 +6,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { POP_GROUP } from "@/components/storybook/pop";
 import { ROUTES } from "@/components/storybook/routes";
-import { HALL_COPY, HALL_EMBLEM } from "./content";
+import { HALL_COPY } from "./content";
 import { HallBottomNav, HallSideNav } from "./HallNav";
 
 type HallFrameProps = {
@@ -63,14 +63,6 @@ export default function HallFrame({
 					</Wordmark>
 				</div>
 				<HallSideNav />
-				{/* Tri Nguyen: Keeper emblem (key + lantern) above the keeper card. Decorative, so empty alt. */}
-				<Image
-					src={HALL_EMBLEM}
-					alt=""
-					width={120}
-					height={138}
-					className="mx-auto w-[120px]"
-				/>
 				{/* Tri Nguyen: Keeper card: photo (or first initial), name and role name from the roles table. */}
 				<div className="flex items-center gap-3 rounded-xl bg-cq-dusk-7 p-3">
 					<span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-cq-rolegold bg-cq-dusk-5 font-bold text-cq-cream">
@@ -108,14 +100,7 @@ export default function HallFrame({
 				<header className="flex h-16 items-center justify-between border-b border-cq-rolegold/30 bg-cq-night px-4 lg:hidden">
 					<Wordmark />
 					<span className="flex items-center gap-2">
-						<span className="flex items-center gap-1.5 rounded-full border-[1.5px] border-cq-rolegold bg-cq-night px-3.5 py-1.5 text-[13px] font-semibold text-cq-rolegold">
-							<Image
-								src={HALL_EMBLEM}
-								alt=""
-								width={14}
-								height={16}
-								className="h-4 w-auto"
-							/>
+						<span className="rounded-full border-[1.5px] border-cq-rolegold bg-cq-night px-3.5 py-1.5 text-[13px] font-semibold text-cq-rolegold">
 							{HALL_COPY.keeper}
 						</span>
 						{/* Tri Nguyen: Phone sign out (the desktop one is in the sidebar). Clerk signs out, then goes to /. */}

@@ -141,6 +141,3 @@ export const HALL_LINKS = {
 		LINK.keepers,
 	],
 } satisfies Record<string, HallLink[]>;
-
-// Tri Nguyen: Keeper emblem (key + lantern, 300x346, transparent) for the Hall sidebar and the phone "Keeper" pill (Figma page 537:18 "Signed in · Dusk v2").
-export const HALL_EMBLEM = "/img/hall/keeper-emblem.webp";

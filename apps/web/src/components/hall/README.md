@@ -61,7 +61,7 @@ Active link: a nav link is marked current (`aria-current="page"`) on its own pat
 
 - Dusk v2 (Figma page 537:18 "Signed in · Dusk v2"): the layout wrapper loads the Grenze and Metamorphous fonts, the Hall dusk gradient (`from-cq-dusk-5 via-cq-dusk-6 to-cq-dusk-7`, cream text) and `cq-dusk` (`app/globals.css`), which sets the shadcn colors to the dusk look (dusk-6 background, dusk-7 cards and popovers, cream text, rolegold primary and focus ring) so the HackKit forms and tables read on dusk.
 - `DuskBody.tsx` swaps `.dark` for `.cq-dusk` on `<body>` while an `/admin` page is open (and restores it on leave), because menus, dialogs, selects and toasts mount on `<body>` in portals, outside the wrapper.
-- Bars (desktop sidebar, phone top bar, phone bottom nav) are `bg-cq-night` with rolegold borders (`cq-night` is `#2E2B4C`, defined in `tailwind.config.js`); the keeper emblem (`public/img/hall/keeper-emblem.webp`, `HALL_EMBLEM`) sits above the keeper card and in the phone "Admin" pill.
+- Bars (desktop sidebar, phone top bar, phone bottom nav) are `bg-cq-night` with rolegold borders (`cq-night` is `#2E2B4C`, defined in `tailwind.config.js`). There is no keeper emblem (the key and lantern art was removed); the phone "Admin" pill is text only.
 - HackKit's toasts (`ClientToast`, top right) and a `Suspense` around each page stay in the layout. `app/admin/loading.tsx` shows the spinner inside the frame.
 
 ## Where things live
