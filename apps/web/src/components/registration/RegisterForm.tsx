@@ -247,7 +247,8 @@ export default function RegisterForm({
 						HACKER_REGISTRATION_RESUME_STORAGE_KEY,
 					);
 					setTimeout(() => {
-						router.push("/dash");
+						// Tri Nguyen: New hackers land on their pass with the one-time welcome sheet (components/pass/WelcomeSheet.tsx).
+						router.push("/pass?welcome=1");
 					}, 200);
 				} else {
 					setIsLoading(false);
@@ -1523,7 +1524,7 @@ export default function RegisterForm({
 																?.length ?? 0) >
 															c.registration
 																.maxaccommodationNoteSize
-																? "text-red-800"
+																? "text-destructive"
 																: ""
 														}
 													>
@@ -1786,7 +1787,7 @@ export default function RegisterForm({
 															bioValue.length >
 															c.registration
 																.maxBioSize
-																? "text-red-500"
+																? "text-destructive"
 																: ""
 														}
 													>
@@ -1822,7 +1823,6 @@ export default function RegisterForm({
 														{...field}
 														placeholder="Type and then press enter to add a skill..."
 														tags={skills}
-														className="sm:min-w-[450px]"
 														setTags={(newTags) => {
 															setSkills(newTags);
 															field.onChange(
@@ -1885,7 +1885,7 @@ export default function RegisterForm({
 							</FormGroupWrapper>
 							<Button type="submit">Submit</Button>
 							{hasErrors && (
-								<p className="text-red-800">
+								<p className="text-destructive">
 									Something doesn't look right. Please check
 									your inputs.
 								</p>

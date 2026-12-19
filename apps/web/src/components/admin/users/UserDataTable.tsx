@@ -61,8 +61,8 @@ export function DataTable<TData, TValue>({
 	}, [columnFilters]);
 
 	return (
-		<div>
-			<div className="space-y-3 rounded-md border">
+		<div className="w-full min-w-0">
+			<div className="space-y-3 overflow-hidden rounded-2xl border border-border bg-card">
 				<div className="px-4 pt-4">
 					<Input
 						placeholder="Filter users..."

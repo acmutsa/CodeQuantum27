@@ -1,60 +1,31 @@
 import Image from "next/image";
-import { cn } from "@/lib/utils/client/cn";
-import { HERO_ART, SKY_DECORATIONS } from "./assets";
-import { FINALE_SPACE, ROW_SCALE } from "./sky-layout";
+import { SKY_DECORATIONS } from "./assets";
 
-const FRAME_WIDTH = 1440;
-const SWIRLS_HEIGHT = 2440;
-
-type SkyDecorationsProps = {
-	sectionHeight: number;
-};
-
-// Tri Nguyen: Turns a Figma x or width (on a 1440 frame) into a percentage so art scales with the screen.
-function toPercent(pixels: number): string {
-	return `${(pixels / FRAME_WIDTH) * 100}%`;
-}
-
-// Tri Nguyen: Background art behind the event clouds. Purely decorative, so it is hidden from screen readers and only shown on large screens.
-// Tri Nguyen: Positions come from Figma, so they are shrunk by ROW_SCALE to match the smaller rows. Art that would start inside the castle finale space is skipped.
-export default function SkyDecorations({ sectionHeight }: SkyDecorationsProps) {
-	const visibleDecorations = SKY_DECORATIONS.filter(
-		(decoration) =>
-			decoration.top * ROW_SCALE < sectionHeight - FINALE_SPACE,
-	);
-
+// Tri Nguyen: Faint drifting clouds behind the event clouds (Figma "deco cloud" 526:22 to 526:25). Decorative, so hidden from screen readers, and desktop only like Figma.
+// left and width are shares of the 1440 frame so they scale with the box; top stays in pixels from the section top, like the cards.
+export default function SkyDecorations() {
 	return (
 		<div
 			aria-hidden
-			className="pointer-events-none absolute inset-0 z-0 hidden lg:block"
+			className="pointer-events-none absolute inset-0 hidden lg:block"
 		>
-			<Image
-				src={HERO_ART.windSwirls}
-				alt=""
-				width={FRAME_WIDTH}
-				height={SWIRLS_HEIGHT}
-				unoptimized
-				className="absolute left-0 top-0 w-full opacity-80"
-				style={{ height: SWIRLS_HEIGHT * ROW_SCALE }}
-			/>
-
-			{visibleDecorations.map((decoration) => (
+			{SKY_DECORATIONS.map((cloud) => (
 				<div
-					key={`${decoration.src}-${decoration.top}`}
-					className={cn("absolute", decoration.animationClass)}
+					key={`${cloud.left}-${cloud.top}`}
+					className="absolute motion-safe:animate-cq-drift"
 					style={{
-						left: toPercent(decoration.left),
-						width: toPercent(decoration.width * ROW_SCALE),
-						aspectRatio: `${decoration.width} / ${decoration.height}`,
-						top: decoration.top * ROW_SCALE,
-						opacity: decoration.opacity,
+						left: `${(cloud.left / 1440) * 100}%`,
+						width: `${(cloud.width / 1440) * 100}%`,
+						top: cloud.top,
+						aspectRatio: "2.19", // Tri Nguyen: The Figma deco cloud boxes (220 x 100); object-contain fits the art inside.
+						opacity: cloud.opacity,
 					}}
 				>
 					<Image
-						src={decoration.src}
+						src={cloud.src}
 						alt=""
 						fill
-						sizes="20vw"
+						sizes="16vw"
 						className="object-contain"
 					/>
 				</div>

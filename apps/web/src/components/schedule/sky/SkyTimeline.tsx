@@ -1,48 +1,49 @@
-import type { CSSProperties } from "react";
-import Image from "next/image";
+import type { CSSProperties, ReactNode } from "react";
+import PageDragon from "@/components/landing/PageDragon";
 import type { EventType } from "@/lib/types/events";
-import { PATH_START_CLOUD } from "./assets";
 import EventCloud from "./EventCloud";
 import FinaleTransition from "./FinaleTransition";
 import SkyDecorations from "./SkyDecorations";
 import { buildSkyLayout } from "./sky-layout";
-import WindingPath from "./WindingPath";
 
 type SkyTimelineProps = {
 	events: EventType[];
 	timezone: string;
+	// Tri Nguyen: The day header (DayHeader), drawn at the top of the 1440 box so the art below shares its coordinates.
+	children: ReactNode;
 };
 
-// Tri Nguyen: The hack day's events. Large screens get the absolute positioned zigzag layout. Small screens get a simple stacked list. Both end in the castle finale.
-export default function SkyTimeline({ events, timezone }: SkyTimelineProps) {
+// Tri Nguyen: The hack day's events (Figma "Hack Day timeline", desktop 483:117, phones 487:107). Desktop zigzags the clouds in a 1440 box, phones stack them. Both end on the meadow and ground finale.
+export default function SkyTimeline({
+	events,
+	timezone,
+	children,
+}: SkyTimelineProps) {
 	const layout = buildSkyLayout(events.length);
 
-	// Tri Nguyen: z-10 paints the timeline over the faded tail of the hero cloud bank, so the path and first card are never hidden under it. overflow-x-clip trims wide art at the sides but lets the path cloud poke up above the top.
 	return (
-		<div className="relative z-10 overflow-x-clip">
-			<div
-				className="relative mx-auto max-w-[1440px] lg:h-[var(--sky-height)]"
-				style={
-					{ "--sky-height": `${layout.height}px` } as CSSProperties
-				}
-			>
-				<SkyDecorations sectionHeight={layout.height} />
-				<WindingPath layout={layout} />
-				{/* Tri Nguyen: Small cloud over the start of the path, like Figma, so the road drifts out of the sky instead of starting in mid air. It is centered 12px left of the path because the drift animation moves it 24px right. */}
-				<div
-					aria-hidden
-					className="pointer-events-none absolute left-[calc(50%-100px)] top-[-36px] z-0 hidden aspect-[206/102] w-[176px] motion-safe:animate-cq-drift lg:block"
-				>
-					<Image
-						src={PATH_START_CLOUD}
-						alt=""
-						fill
-						sizes="176px"
-						className="object-contain"
-					/>
-				</div>
+		<div className="relative overflow-x-clip">
+			<div className="relative mx-auto max-w-[1440px]">
+				<SkyDecorations />
+				{/* Tri Nguyen: Second dragon, banking in the top right margin (Figma "dragon · bank" 494:33, 240 x 137 at 1120, 120). Mirrored so it flies into the page. Desktop only, like Figma. */}
+				<PageDragon
+					pose="fly"
+					from="right"
+					flip
+					sizes="240px"
+					className="right-[5.56%] top-[120px] z-20 hidden aspect-[240/137] w-[16.67%] lg:block"
+				/>
+				{children}
 
-				<ol className="flex flex-col gap-6 px-8 pt-4 lg:block lg:p-0">
+				{/* Tri Nguyen: Phones: one column, 17.4% / 6.4% side padding puts the cloud art where Figma has it (x 36 to 354 of 390). */}
+				<ol
+					className="flex flex-col gap-5 pb-8 pl-[17.4%] pr-[6.4%] pt-12 lg:relative lg:block lg:h-[var(--sky-height)] lg:p-0"
+					style={
+						{
+							"--sky-height": `${layout.height}px`,
+						} as CSSProperties
+					}
+				>
 					{events.map((event, index) => (
 						<li key={event.id}>
 							<EventCloud
@@ -56,7 +57,6 @@ export default function SkyTimeline({ events, timezone }: SkyTimelineProps) {
 				</ol>
 			</div>
 
-			{/* Tri Nguyen: The finale sits outside the 1440px box so its clouds reach both edges of wide screens. */}
 			<FinaleTransition />
 		</div>
 	);

@@ -127,9 +127,9 @@ export default function CheckinScanner({
 
 	return (
 		<>
-			<div className="flex h-full flex-col items-center justify-center pt-32">
+			<div className="flex h-full flex-col items-center justify-center pt-2 lg:pt-6">
 				<div className="flex w-full flex-col items-center justify-center gap-5">
-					<div className="mx-auto aspect-square w-full max-w-[500px] overflow-hidden">
+					<div className="mx-auto aspect-square w-full max-w-[500px] overflow-hidden rounded-2xl border border-border bg-card">
 						<Scanner
 							onScan={(result) => {
 								const params = new URLSearchParams(
@@ -169,7 +169,8 @@ export default function CheckinScanner({
 				onClose={() => router.replace(path)}
 				open={hasScanned || scanLoading}
 			>
-				<DrawerContent>
+				{/* Tri Nguyen: The scan result drawer is a parchment sheet with a gold top edge over the dusk Hall (Figma page 537:18 "Signed in · Dusk v2"). The .cq-dusk theme vars are cream, so text and buttons in here get dusk ink explicitly. */}
+				<DrawerContent className="border-x-0 border-b-0 border-t-4 border-cq-gold bg-[#FFF9EC] text-cq-dusk-7">
 					{scanLoading ? (
 						<>
 							<DrawerHeader>
@@ -179,6 +180,7 @@ export default function CheckinScanner({
 								<Button
 									onClick={() => router.replace(path)}
 									variant="outline"
+									className="border-cq-dusk-7/30 bg-transparent text-cq-dusk-7 hover:bg-cq-dusk-7/10 hover:text-cq-dusk-7"
 								>
 									Cancel
 								</Button>
@@ -189,13 +191,13 @@ export default function CheckinScanner({
 							<DrawerHeader>
 								<DrawerTitle
 									className={clsx("mx-auto", {
-										"text-red-500": !hasRSVP || checkedIn,
+										"text-[#6E2A3A]": !hasRSVP || checkedIn,
 									})}
 								>
 									{drawerTitle}
 								</DrawerTitle>
 							</DrawerHeader>
-							<DrawerDescription className="mx-auto">
+							<DrawerDescription className="mx-auto text-cq-dusk-5">
 								{drawerDescription}
 							</DrawerDescription>
 							<DrawerFooter>
@@ -210,6 +212,7 @@ export default function CheckinScanner({
 											handleScanCreate();
 										}}
 										variant="outline"
+										className="border-transparent bg-cq-dusk-7 text-cq-rolegold hover:bg-cq-dusk-7 hover:text-cq-rolegold hover:brightness-125"
 									>
 										{drawerFooterButtonText}
 									</Button>
@@ -217,6 +220,7 @@ export default function CheckinScanner({
 								<Button
 									onClick={() => router.replace(path)}
 									variant="outline"
+									className="border-cq-dusk-7/30 bg-transparent text-cq-dusk-7 hover:bg-cq-dusk-7/10 hover:text-cq-dusk-7"
 								>
 									Cancel
 								</Button>

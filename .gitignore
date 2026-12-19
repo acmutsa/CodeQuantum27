@@ -45,3 +45,11 @@ yarn-error.log*
 *.env
 !.env.example
 .env
+
+# Tri Nguyen: Private working notes and AI tool files stay off the public repo. Plans and specs live only on each machine.
+docs/
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+**/.claude/
+**/CLAUDE.md

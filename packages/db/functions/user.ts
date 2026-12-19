@@ -1,4 +1,4 @@
-import { db, eq } from "..";
+import { count, db, eq } from "..";
 import { userCommonData, userHackerData } from "../schema";
 import { HackerData, User } from "../types";
 
@@ -70,4 +70,13 @@ export function updateUserResume(userID: string, url: string) {
 			resume: url,
 		})
 		.where(eq(userHackerData.clerkID, userID));
+}
+
+// Tri Nguyen: How many hackers have RSVP'd. Used for the RSVP limit and the "Spots claimed" bar (apps/web/src/components/pass/load.ts).
+export async function countRsvps(): Promise<number> {
+	const [row] = await db
+		.select({ total: count() })
+		.from(userCommonData)
+		.where(eq(userCommonData.isRSVPed, true));
+	return row?.total ?? 0;
 }

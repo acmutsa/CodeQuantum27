@@ -14,6 +14,8 @@ type RevealProps = {
 	className?: string;
 	style?: CSSProperties;
 	delayMs?: number;
+	// Tri Nguyen: Entrance played once in view. Defaults to the fade up; PageDragon passes its fly-in.
+	animation?: string;
 };
 
 // Tri Nguyen: Fades its children up the first time they scroll into view. Users who prefer reduced motion see the content right away.
@@ -22,6 +24,7 @@ export default function Reveal({
 	className,
 	style,
 	delayMs = 0,
+	animation = "motion-safe:animate-cq-rise",
 }: RevealProps) {
 	const ref = useRef<HTMLDivElement>(null);
 	const [isVisible, setIsVisible] = useState(false);
@@ -49,9 +52,7 @@ export default function Reveal({
 			ref={ref}
 			className={cn(
 				className,
-				isVisible
-					? "motion-safe:animate-cq-rise"
-					: "motion-safe:opacity-0",
+				isVisible ? animation : "motion-safe:opacity-0",
 			)}
 			style={{ ...style, animationDelay: `${delayMs}ms` }}
 		>
