@@ -67,7 +67,7 @@ Notes:
 
 `/register` (`app/register/page.tsx`, Figma option B: desktop 563:564, phones 563:840) reuses the schedule pieces instead of copying them:
 
--   **Order on the page:** `StoryNav dusk`, then `schedule/sky/ScheduleHero.tsx` with `title="Register"`, a bank `PageDragon` (desktop only), the "Welcome Hacker!" lines, `RegisterForm` on the dusk card, `schedule/sky/FinaleTransition.tsx`, and `StoryFooter`.
+-   **Order on the page:** `StoryNav dusk`, then `schedule/sky/ScheduleHero.tsx` with `title="Register"`, a bank `PageDragon` (desktop only), the "Welcome Hacker!" lines, `RegisterForm` on the dusk card, `schedule/sky/FinaleTransition.tsx` with `goodbye={false}` (no waving dragon), and `StoryFooter`.
 -   **Server checks before anything renders:** no session goes to `/sign-up`, and a registered hacker goes to `/pass`. The open or closed switch is the redis key `config:registration:registrationEnabled`, set in `/admin/toggles/registration`. When it is closed, the page shows the plain "Registration Is Currently Closed" message.
 -   **The dark card:**
     -   The card has `cq-dusk registration-form`. `.cq-dusk` gives cream text and gold primary, and `.registration-form` in `app/globals.css` sets the card, input and border colors, the ink Submit text and the gold `--legend` used by `registration/FormGroupWrapper.tsx`.

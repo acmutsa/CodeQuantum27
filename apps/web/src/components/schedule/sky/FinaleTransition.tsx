@@ -38,9 +38,14 @@ const PIECES = [
 	},
 ] as const;
 
-// Tri Nguyen: Closes /schedule (SkyTimeline) and /register (app/register/page.tsx, Figma 563:635 to 563:740, the same scene) on the landing FAQ's ground scene: the dusk meadow with its path, the ground, the sleeping dragon and the sword in the stone, a goodbye dragon, then the ridge into the footer.
+// Tri Nguyen: Closes /schedule (SkyTimeline) and /register (app/register/page.tsx, Figma 563:635 to 563:740, the same scene without the goodbye dragon) on the landing FAQ's ground scene: the dusk meadow with its path, the ground, the sleeping dragon and the sword in the stone, a goodbye dragon, then the ridge into the footer.
 // Figma: desktop 483:250 to 483:256 and 494:34 (scene box 1440 x 670 from y 1446), phones 487:157 to 487:161 and 494:40 (390 x 420 from y 1541).
-export default function FinaleTransition() {
+// goodbye={false} leaves out the waving dragon (/register).
+export default function FinaleTransition({
+	goodbye = true,
+}: {
+	goodbye?: boolean;
+}) {
 	return (
 		<div
 			aria-hidden
@@ -68,12 +73,14 @@ export default function FinaleTransition() {
 				className="absolute inset-x-0 -bottom-px hidden h-[15.39%] w-full lg:block"
 			/>
 			{/* Tri Nguyen: Goodbye dragon above the meadow (Figma 494:34, 200 x 124 at 1000, 1456 desktop; 494:40, 130 x 81 at 230, 1581 phones). */}
-			<PageDragon
-				pose="goodbye"
-				from="right"
-				sizes="(min-width: 1024px) 200px, 130px"
-				className="left-[58.97%] top-[9.52%] aspect-[200/124] w-[33.33%] lg:left-[69.44%] lg:top-[1.49%] lg:w-[13.89%]"
-			/>
+			{goodbye && (
+				<PageDragon
+					pose="goodbye"
+					from="right"
+					sizes="(min-width: 1024px) 200px, 130px"
+					className="left-[58.97%] top-[9.52%] aspect-[200/124] w-[33.33%] lg:left-[69.44%] lg:top-[1.49%] lg:w-[13.89%]"
+				/>
+			)}
 		</div>
 	);
 }

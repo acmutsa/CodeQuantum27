@@ -86,9 +86,9 @@ export default async function Page() {
 							/>
 						</div>
 					</div>
-					{/* Tri Nguyen: The schedule's finale scene (meadow, sleeping dragon, sword, goodbye dragon, ridge) closes the page into the footer. */}
+					{/* Tri Nguyen: The schedule's finale scene (meadow, sleeping dragon, sword, ridge) closes the page into the footer, without the waving goodbye dragon. */}
 					<div className="mt-12 lg:mt-[110px]">
-						<FinaleTransition />
+						<FinaleTransition goodbye={false} />
 					</div>
 				</main>
 				<StoryFooter />
