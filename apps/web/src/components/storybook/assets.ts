@@ -162,7 +162,7 @@ export const SCROLL_ART = {
 } as const;
 
 // Tri Nguyen: The Quest Board from Figma Dusk v2 (landing/TracksSection.tsx, desktop 516:72, phones 516:136). Exported at their Figma box size, the 3px clear edge included, so the board and papers line up with the design.
-// The board is its top, a plank band repeated (3 on desktop, 22 on phones) and the bottom with the legs; the papers, trees and ground sit around it, and each ridge is one SVG of the Figma fill plus its crest line (516:82/83, 516:159/160).
+// The board is its top, a plank band repeated (3 on desktop, 22 on phones) and the bottom with the legs. The wood is recolored from brown to a dusk night plank (Figma "Quest Board · recolor options", option B: hue 246, HLS lightness and saturation pulled toward the dusk sky) so it no longer stands out from the page; the papers, trees and ground sit around it, and each ridge is one SVG of the Figma fill plus its crest line (516:82/83, 516:159/160).
 const QUEST_DIR = `${ART_DIR}/quest`;
 export const QUEST_BOARD_ART = {
 	boardTop: `${QUEST_DIR}/board-top.webp`,
