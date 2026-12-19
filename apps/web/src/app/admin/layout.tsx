@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { type ReactNode, Suspense } from "react";
 import { HALL_COPY } from "@/components/hall/content";
-import DuskBody from "@/components/hall/DuskBody";
+import DuskBody from "@/components/storybook/DuskBody";
 import HallFrame from "@/components/hall/HallFrame";
 import { currentKeeper } from "@/components/hall/load";
 import {

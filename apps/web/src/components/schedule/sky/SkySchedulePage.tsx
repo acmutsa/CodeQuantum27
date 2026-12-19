@@ -26,7 +26,10 @@ export default async function SkySchedulePage() {
 			<StoryNav current={ROUTES.schedule} mlhBadge dusk />
 
 			<main>
-				<ScheduleHero />
+				<ScheduleHero
+					title={SCHEDULE_COPY.title}
+					headingId="schedule-title"
+				/>
 
 				{hackDay ? (
 					<section aria-labelledby={HACK_DAY_HEADING_ID}>

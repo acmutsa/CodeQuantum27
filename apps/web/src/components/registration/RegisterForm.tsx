@@ -1823,7 +1823,8 @@ export default function RegisterForm({
 														{...field}
 														placeholder="Type and then press enter to add a skill..."
 														tags={skills}
-														className="sm:min-w-[450px]"
+														// Tri Nguyen: No fixed min width, so the field fills its half of the 800px dusk card instead of running past its edge.
+														className="w-full"
 														setTags={(newTags) => {
 															setSkills(newTags);
 															field.onChange(
@@ -1886,7 +1887,7 @@ export default function RegisterForm({
 							</FormGroupWrapper>
 							<Button type="submit">Submit</Button>
 							{hasErrors && (
-								<p className="text-red-800">
+								<p className="text-destructive">
 									Something doesn't look right. Please check
 									your inputs.
 								</p>

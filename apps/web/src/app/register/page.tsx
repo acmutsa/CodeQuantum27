@@ -9,9 +9,20 @@ import { redisMGet } from "@/lib/utils/server/redis";
 import { parseRedisBoolean } from "@/lib/utils/server/redis";
 import { Button } from "@/components/shadcn/ui/button";
 import { getHacker } from "db/functions";
-import RegisterBackdrop from "@/components/registration/RegisterBackdrop";
-import { grenze, grenzeGotisch } from "@/components/schedule/sky/fonts";
+import PageDragon from "@/components/landing/PageDragon";
+import FinaleTransition from "@/components/schedule/sky/FinaleTransition";
+import ScheduleHero from "@/components/schedule/sky/ScheduleHero";
+import {
+	grenze,
+	grenzeGotisch,
+	metamorphous,
+} from "@/components/schedule/sky/fonts";
+import DuskBody from "@/components/storybook/DuskBody";
+import StoryFooter from "@/components/storybook/StoryFooter";
 
+// Tri Nguyen: /register (sign-in required by middleware.ts). Signed-out visitors go to /sign-up and registered hackers go to /pass before anything renders.
+// When registration is open (redis config:registration:registrationEnabled, set in /admin/toggles/registration) it shows the dusk page (Figma option B, 563:564 desktop and 563:840 phones):
+// the /schedule hero titled "Register", the welcome lines, RegisterForm on a dusk card, and the /schedule finale and dusk footer. Otherwise it shows the closed message below.
 export default async function Page() {
 	const { userId } = await auth();
 	if (!userId) return redirect("/sign-up");
@@ -30,33 +41,44 @@ export default async function Page() {
 	if (parseRedisBoolean(defaultRegistrationEnabled, true) === true) {
 		return (
 			<div
-				className={`${grenze.variable} ${grenzeGotisch.variable} cq-light bg-cq-parchment font-grenze text-cq-ink motion-safe:animate-cq-page-in`}
+				className={`${grenze.variable} ${grenzeGotisch.variable} ${metamorphous.variable} overflow-x-clip bg-cq-dusk-2 font-grenze text-cq-cream motion-safe:animate-cq-page-in`}
 			>
-				{/* Tri Nguyen: Storybook nav, so "Apply now" on the landing page lands on a page with the same look. */}
-				<StoryNav current={ROUTES.register} />
-				{/* Tri Nguyen: cq-light keeps the parchment theme here even when the site is in dark mode (see globals.css). Fonts and art match the schedule page. */}
-				<main className="relative overflow-x-hidden">
-					<RegisterBackdrop />
-					<div className="relative mx-auto min-h-screen max-w-5xl px-5 pb-40 pt-[14vh]">
-						<h1 className="font-gotisch text-6xl font-bold leading-none text-cq-title motion-safe:animate-cq-rise md:text-8xl">
-							Register
-						</h1>
-						<p className="mt-5 text-lg font-medium">
-							<span className="font-bold">Welcome Hacker!</span>{" "}
-							Please fill out the form below to complete your
-							registration for {c.hackathonName}.
-						</p>
-						<p className="pb-10 pt-3 text-sm text-cq-muted">
-							Psttt... Running into a issue? Please let us know on{" "}
-							<Link
-								className="text-cq-plum underline"
-								href={c.links.discord}
-							>
-								Discord
-							</Link>
-							!
-						</p>
-						<div className="registration-form rounded-xl border border-[#D9C49A] bg-card/90 p-5 text-lg shadow-md backdrop-blur-sm md:p-8">
+				{/* Tri Nguyen: Selects, comboboxes and dialogs in the form mount on <body>, so DuskBody gives them the dusk colors too. */}
+				<DuskBody />
+				<StoryNav current={ROUTES.register} dusk />
+				<main>
+					<ScheduleHero title="Register" headingId="register-title" />
+					<div className="relative mx-auto max-w-[1440px] px-5">
+						{/* Tri Nguyen: Bank dragon in the top right margin, as on /schedule (Figma 563:739, 240 x 137 at 1120, 120). Desktop only. */}
+						<PageDragon
+							pose="fly"
+							from="right"
+							flip
+							sizes="240px"
+							className="right-[5.56%] top-[120px] z-20 hidden aspect-[240/137] w-[16.67%] lg:block"
+						/>
+						{/* Tri Nguyen: Figma 563:761 to 563:763 (desktop) and 563:1024 to 563:1026 (phones). */}
+						<div className="pt-[34px] text-center lg:pt-10">
+							<h2 className="font-metamorphous text-[30px] leading-tight text-cq-rolegold lg:text-[44px]">
+								Welcome Hacker!
+							</h2>
+							<p className="mx-auto mt-1 max-w-[342px] text-[15px] font-medium lg:mt-4 lg:max-w-none lg:text-xl">
+								Please fill out the form below to complete your
+								registration for {c.hackathonName}.
+							</p>
+							<p className="mt-4 text-sm text-cq-cream/80 lg:mt-3 lg:text-base">
+								Psttt... Running into an issue? Let us know on{" "}
+								<Link
+									className="text-cq-rolegold underline"
+									href={c.links.discord}
+								>
+									Discord
+								</Link>
+								!
+							</p>
+						</div>
+						{/* Tri Nguyen: Dusk form card (Figma 563:764, 800 wide on desktop). .cq-dusk plus .registration-form (globals.css) restyle every shadcn input, select, checkbox and error message inside it. */}
+						<div className="registration-form cq-dusk relative z-10 mx-auto mt-7 max-w-[800px] rounded-xl border border-cq-rolegold/45 bg-card p-5 text-lg text-card-foreground shadow-xl lg:mt-9 lg:p-10">
 							<RegisterForm
 								defaultEmail={
 									user.emailAddresses[0]?.emailAddress || ""
@@ -64,7 +86,12 @@ export default async function Page() {
 							/>
 						</div>
 					</div>
+					{/* Tri Nguyen: The schedule's finale scene (meadow, sleeping dragon, sword, goodbye dragon, ridge) closes the page into the footer. */}
+					<div className="mt-12 lg:mt-[110px]">
+						<FinaleTransition />
+					</div>
 				</main>
+				<StoryFooter dusk landscape={false} />
 			</div>
 		);
 	}

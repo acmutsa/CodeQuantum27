@@ -1,14 +1,19 @@
 import Image from "next/image";
 import PageDragon from "@/components/landing/PageDragon";
 import { HERO_DUSK } from "@/components/storybook/assets";
-import { SCHEDULE_COPY } from "./content";
 
-// Tri Nguyen: Top of the schedule on the Dusk v2 design (Figma "Hero", desktop 483:47, phones 487:19): the landing hero's flat dusk sky with the castle (HERO_DUSK), the title, the flying dragon, and the dusk hill along the bottom edge.
+// Tri Nguyen: Dusk page hero (Figma "Hero", desktop 483:47, phones 487:19). Used by /schedule (SkySchedulePage) and /register (app/register/page.tsx, Figma 563:565 and 563:841), which differ only in the title. It holds the landing hero's flat dusk sky with the castle (HERO_DUSK), the title, the flying dragon, and the dusk hill along the bottom edge.
 // Figma frames include the nav (72px desktop, 64px phones), so every Figma top here has the nav height taken off. Keep every z-index at z-30 or below so the nav and its MLH badge (z-40) stay on top.
-export default function ScheduleHero() {
+export default function ScheduleHero({
+	title,
+	headingId,
+}: {
+	title: string;
+	headingId: string;
+}) {
 	return (
 		<section
-			aria-labelledby="schedule-title"
+			aria-labelledby={headingId}
 			className="relative h-[356px] overflow-x-clip bg-cq-dusk-1 lg:h-[568px]"
 		>
 			{/* Tri Nguyen: The sky reaches up under the see-through nav and is cut at the hero's bottom edge. Phones show the part around the castle (Figma 487:20, 747px wide from x -257); desktop shows the whole art from y -21 (483:48). */}
@@ -58,10 +63,10 @@ export default function ScheduleHero() {
 
 			{/* Tri Nguyen: As in Figma, the title is gold Grenze on phones (487:103, 72px) and cream Metamorphous on desktop (483:115, 120px). */}
 			<h1
-				id="schedule-title"
+				id={headingId}
 				className="relative z-10 pt-14 text-center font-grenze text-[72px] font-medium leading-tight text-cq-rolegold motion-safe:animate-cq-rise lg:pt-32 lg:font-metamorphous lg:text-[120px] lg:font-normal lg:text-cq-cream"
 			>
-				{SCHEDULE_COPY.title}
+				{title}
 			</h1>
 		</section>
 	);

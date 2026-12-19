@@ -38,7 +38,7 @@ const PIECES = [
 	},
 ] as const;
 
-// Tri Nguyen: Closes the schedule on the landing FAQ's ground scene: the dusk meadow with its path, the ground, the sleeping dragon and the sword in the stone, a goodbye dragon, then the ridge into the footer.
+// Tri Nguyen: Closes /schedule (SkyTimeline) and /register (app/register/page.tsx, Figma 563:635 to 563:740, the same scene) on the landing FAQ's ground scene: the dusk meadow with its path, the ground, the sleeping dragon and the sword in the stone, a goodbye dragon, then the ridge into the footer.
 // Figma: desktop 483:250 to 483:256 and 494:34 (scene box 1440 x 670 from y 1446), phones 487:157 to 487:161 and 494:40 (390 x 420 from y 1541).
 export default function FinaleTransition() {
 	return (

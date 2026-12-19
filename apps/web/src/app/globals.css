@@ -3,9 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-	/* Tri Nguyen: .cq-light re-applies the parchment colors on themed pages (register) even when the body has .dark. */
-	:root,
-	.cq-light {
+	:root {
 		--background: 38 100% 92%;
 		--foreground: 298 27% 19%;
 
@@ -99,7 +97,7 @@
 	}
 
 	/* Tri Nguyen: .cq-dusk is the Keeper's Hall (/admin) dusk theme (Figma page 537:18 "Signed in · Dusk v2"), so every HackKit table, form, dialog, select and toast reads cream on dusk.
-	   It sits after .dark so it wins on the same element. app/admin/layout.tsx puts it on the Hall wrapper, and DuskBody (components/hall) puts it on <body> too, because menus, dialogs and toasts mount there in portals.
+	   It sits after .dark so it wins on the same element. app/admin/layout.tsx puts it on the Hall wrapper, app/register/page.tsx on the form card, and DuskBody (components/storybook) puts it on <body> too, because menus, dialogs and toasts mount there in portals.
 	   Colors: background dusk-6, cards and popovers dusk-7, muted night, text cream, primary and ring rolegold, borders dusk-1 (light enough to see inputs on dusk-6). */
 	.cq-dusk {
 		--background: 243 26% 41%;
@@ -217,7 +215,18 @@
 	}
 }
 
-/* Tri Nguyen: Gives registration inputs and dropdowns the theme background so they match the form card. */
+/* Tri Nguyen: Dusk form card on /register (Figma option B, 563:764 desktop and 563:1027 phones). The card also has .cq-dusk for cream text and the gold primary; these win over it because they sit outside @layer.
+   card #2B2748 (the card and the legend chips), background #3E3A63 (inputs, see below), border and input #6E6A9A, primary-foreground cq-ink (Submit text and checkbox ticks on gold), legend rolegold (FormGroupWrapper). */
+.registration-form {
+	--card: 247 30% 22%;
+	--background: 246 25% 32%;
+	--border: 245 19% 51%;
+	--input: 245 19% 51%;
+	--primary-foreground: 294 29% 19%;
+	--legend: 37 87% 72%;
+}
+
+/* Tri Nguyen: Gives registration inputs and dropdowns the theme background so they stand out on the form card. */
 .registration-form input:not([type="checkbox"]):not([type="file"]),
 .registration-form textarea,
 .registration-form button[role="combobox"] {

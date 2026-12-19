@@ -60,7 +60,7 @@ Active link: a nav link is marked current (`aria-current="page"`) on its own pat
 ## Look
 
 - Dusk v2 (Figma page 537:18 "Signed in · Dusk v2"): the layout wrapper loads the Grenze and Metamorphous fonts, the Hall dusk gradient (`from-cq-dusk-5 via-cq-dusk-6 to-cq-dusk-7`, cream text) and `cq-dusk` (`app/globals.css`), which sets the shadcn colors to the dusk look (dusk-6 background, dusk-7 cards and popovers, cream text, rolegold primary and focus ring) so the HackKit forms and tables read on dusk.
-- `DuskBody.tsx` swaps `.dark` for `.cq-dusk` on `<body>` while an `/admin` page is open (and restores it on leave), because menus, dialogs, selects and toasts mount on `<body>` in portals, outside the wrapper.
+- `storybook/DuskBody.tsx` (shared with `/register`) swaps `.dark` for `.cq-dusk` on `<body>` while an `/admin` page is open (and restores it on leave), because menus, dialogs, selects and toasts mount on `<body>` in portals, outside the wrapper.
 - Bars (desktop sidebar, phone top bar, phone bottom nav) are `bg-cq-night` with rolegold borders (`cq-night` is `#2E2B4C`, defined in `tailwind.config.js`). There is no keeper emblem (the key and lantern art was removed); the phone "Admin" pill is text only.
 - HackKit's toasts (`ClientToast`, top right) and a `Suspense` around each page stay in the layout. `app/admin/loading.tsx` shows the spinner inside the frame.
 
@@ -69,7 +69,7 @@ Active link: a nav link is marked current (`aria-current="page"`) on its own pat
 - `load.ts` (server only): `getKeeper` / `currentKeeper` (the guard), `loadHall` (everything the home page shows).
 - `hall.ts`: pure Hall summary (live event, stats, recent activity), unit tested in `hall.test.ts`. Data comes from `packages/db/functions/hall.ts` (recent scans and check-ins, scans per event, RSVP count), the same events as `/schedule` (`buildHackDay`) and the same points as the pass (`components/pass/points.ts`).
 - Stat cards (`HallStats.tsx`): Registered (every hacker with a hacker row), RSVP'd, Checked in, Points given, Workshops, Meals served.
-- `HallFrame.tsx`: phone top bar and desktop sidebar with the keeper card. `HallNav.tsx`: sidebar links and the phone bottom nav (marks the current page). `QuickActions.tsx`: phone-only shortcuts. `DuskBody.tsx`: dusk theme on `<body>` for portals.
+- `HallFrame.tsx`: phone top bar and desktop sidebar with the keeper card. `HallNav.tsx`: sidebar links and the phone bottom nav (marks the current page). `QuickActions.tsx`: phone-only shortcuts.
 - All copy and links are in `content.ts`.
 
 ## Exports
