@@ -45,7 +45,7 @@ function Wordmark({ children }: { children?: ReactNode }) {
 
 // Tri Nguyen: Frame for every /admin page (the Hall home and every HackKit admin tool) (Figma "Admin / Mobile — 1 Hall" and "Admin / Desktop — Hall").
 // Dusk look from Figma page 537:18 "Signed in · Dusk v2": night bars (bg-cq-night) over the dusk sky that app/admin/layout.tsx paints.
-// Phones: top bar with the "Keeper" pill and a fixed bottom nav. Desktop (lg+): a 264px night sidebar that stays in view, with the keeper emblem, the keeper card and Sign out (→ /) at the bottom.
+// Phones: top bar with the "Keeper" pill and a fixed bottom nav. Desktop (lg+): a 264px night sidebar that stays in view, with the keeper card and Sign out (→ /) at the bottom.
 export default function HallFrame({
 	name,
 	role,
