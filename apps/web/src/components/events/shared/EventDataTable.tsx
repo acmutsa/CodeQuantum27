@@ -32,7 +32,7 @@ export function EventDataTable<TData, TValue>({
 	});
 
 	return (
-		<div className="rounded-md border">
+		<div className="overflow-hidden rounded-2xl border border-[#D3BC8E] bg-[#FFFCF4]">
 			<Table>
 				<TableHeader>
 					{table.getHeaderGroups().map((headerGroup) => (

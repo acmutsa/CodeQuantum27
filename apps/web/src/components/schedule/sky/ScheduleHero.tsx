@@ -1,16 +1,18 @@
 import Image from "next/image";
-import { DRAGONS, HERO_ART } from "./assets";
+import PageDragon from "@/components/landing/PageDragon";
+import { HERO_BACKDROP } from "@/components/storybook/assets";
+import { HERO_ART } from "./assets";
 import { SCHEDULE_COPY } from "./content";
 
-// Tri Nguyen: Top of the page. Castle art, two floating dragons, the title copy, and the cloud bank that blends into the schedule.
-// Tri Nguyen: Keep every z-index at z-20 or below so the MLH badge (z-50) always stays on top.
+// Tri Nguyen: Top of the page. The landing hero's storybook backdrop (HERO_BACKDROP), the lantern dragon, the title copy, and the cloud bank that blends into the schedule.
+// Tri Nguyen: Keep every z-index at z-20 or below so the nav and its MLH badge (z-40) always stay on top.
 export default function ScheduleHero() {
 	return (
 		<section
 			aria-labelledby="schedule-title"
 			className="relative h-[380px] lg:h-[440px]"
 		>
-			{/* Tri Nguyen: The art fades out at the bottom so its edge never shows as a hard line between the cloud puffs. */}
+			{/* Tri Nguyen: The art fades out at the bottom so its edge never shows as a hard line between the cloud puffs. object-[center_75%] keeps the lake and castle above the cloud bank on wide windows. */}
 			<div
 				aria-hidden
 				className="absolute inset-0"
@@ -22,49 +24,32 @@ export default function ScheduleHero() {
 				}}
 			>
 				<Image
-					src={HERO_ART.castle}
+					src={HERO_BACKDROP}
 					alt=""
 					fill
 					priority
 					sizes="100vw"
-					className="object-cover"
+					className="object-cover object-[center_75%]"
 				/>
 			</div>
-			{/* Tri Nguyen: Parchment fade so the copy stays readable on top of the busy art. */}
+			{/* Tri Nguyen: Parchment wash like the landing hero (a quarter parchment over the art), a little stronger toward the cloud bank. */}
 			<div
 				aria-hidden
-				className="absolute inset-0 bg-gradient-to-b from-cq-parchment/5 via-cq-parchment/20 to-cq-parchment/55"
+				className="absolute inset-0 bg-gradient-to-b from-cq-parchment/25 via-cq-parchment/25 to-cq-parchment/45"
 			/>
 
-			<div
-				aria-hidden
-				className="absolute right-[4%] top-[56px] hidden aspect-[330/197] w-[18%] opacity-[0.92] motion-safe:animate-cq-float md:block"
-			>
-				<Image
-					src={DRAGONS.plum}
-					alt=""
-					fill
-					sizes="18vw"
-					className="object-contain"
-				/>
-			</div>
-			<div
-				aria-hidden
-				className="absolute left-[11%] top-[120px] hidden aspect-[230/124] w-[12.5%] opacity-[0.85] motion-safe:animate-cq-float-slow md:block"
-			>
-				<Image
-					src={DRAGONS.gold}
-					alt=""
-					fill
-					sizes="13vw"
-					className="object-contain"
-				/>
-			</div>
+			{/* Tri Nguyen: The schedule's own dragon (same PageDragon as the landing page): it flies in from the right once and hovers right of the title, lantern lighting the way. */}
+			<PageDragon
+				pose="lantern"
+				from="right"
+				sizes="(min-width: 768px) 20vw, 0px"
+				className="right-[10%] top-[40px] z-20 hidden aspect-[427/304] w-[20%] max-w-[300px] md:block"
+			/>
 
-			{/* Tri Nguyen: Soft glow behind the title, same radial fade as Figma. */}
+			{/* Tri Nguyen: Soft glow behind the title, the same strength and width as the landing hero glow. */}
 			<div
 				aria-hidden
-				className="absolute left-1/2 top-[110px] h-[250px] w-[660px] max-w-full -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(246,236,214,0.75),rgba(246,236,214,0))]"
+				className="absolute left-1/2 top-[80px] h-[300px] w-[920px] max-w-full -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(246,236,214,0.85),rgba(246,236,214,0))]"
 			/>
 
 			<div className="relative z-10 flex flex-col items-center gap-3 px-4 pt-[100px] text-center lg:pt-[120px]">
@@ -74,12 +59,6 @@ export default function ScheduleHero() {
 				>
 					{SCHEDULE_COPY.title}
 				</h1>
-				<p
-					className="font-grenze text-lg font-medium text-cq-ink motion-safe:animate-cq-rise lg:text-xl"
-					style={{ animationDelay: "150ms" }}
-				>
-					{SCHEDULE_COPY.subtitle}
-				</p>
 			</div>
 
 			{/* Tri Nguyen: Like Figma, about a third of the cloud bank (7vw) overlaps the bottom of the hero so the puffs fully cover the art's edge. It keeps the art's own shape (2880 x 560) so the soft parchment fade at its bottom is never cut off. It is pulled 3% left to hide a grey sliver on the art's left edge, and its tail is masked out so it melts into the page. */}

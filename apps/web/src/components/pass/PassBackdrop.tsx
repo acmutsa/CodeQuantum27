@@ -1,12 +1,8 @@
 import Image from "next/image";
-import { HERO_ART } from "@/components/schedule/sky/assets";
+import { SCROLL_ART } from "@/components/storybook/assets";
 import type { HackerClass } from "./classes";
 
-// Tri Nguyen: Peaks and cloud images are shared with the schedule page (public/img/schedule).
-const PEAKS_LEFT = "/img/schedule/peaks-a.png";
-const PEAKS_RIGHT = "/img/schedule/peaks-b.png";
-
-// Tri Nguyen: Decorative art behind the pass, pinned to the bottom of the page like the Figma frames. Phones only get the faint peaks.
+// Tri Nguyen: Decorative art behind the pass (Figma "Signed in · Dusk v2"), pinned to the bottom of the page: the same dusk meadow the landing uses. Phones show it wider than the screen and centered, desktop full width.
 export default function PassBackdrop({
 	dragon,
 }: {
@@ -18,28 +14,11 @@ export default function PassBackdrop({
 			className="pointer-events-none absolute inset-0 overflow-hidden"
 		>
 			<Image
-				src={PEAKS_LEFT}
+				src={SCROLL_ART.meadow}
 				alt=""
-				width={580}
-				height={227}
-				unoptimized
-				className="absolute -bottom-7 left-1/2 w-[580px] max-w-none -translate-x-1/2 opacity-55 lg:bottom-[97px] lg:left-0 lg:translate-x-0 lg:opacity-60"
-			/>
-			<Image
-				src={PEAKS_RIGHT}
-				alt=""
-				width={600}
-				height={212}
-				unoptimized
-				className="absolute bottom-[92px] right-0 hidden w-[600px] opacity-60 lg:block"
-			/>
-			<Image
-				src={HERO_ART.cloudBank}
-				alt=""
-				width={1440}
-				height={280}
-				unoptimized
-				className="absolute -bottom-14 left-0 hidden h-[280px] w-full object-cover opacity-90 lg:block"
+				width={1584}
+				height={488}
+				className="absolute bottom-0 left-1/2 h-[300px] w-[975px] max-w-none -translate-x-1/2 lg:h-auto lg:w-full"
 			/>
 			{/* Tri Nguyen: Class dragon floats on the right. Motion stops for people who ask for reduced motion. */}
 			<Image

@@ -17,11 +17,11 @@ export default async function Page() {
 	const userData = await getAllUsers();
 
 	return (
-		<div className="mx-auto max-w-7xl px-5">
-			<div className="mb-5 grid w-full grid-cols-2">
+		<div className="mx-auto max-w-7xl">
+			<div className="mb-5 grid w-full grid-cols-2 gap-4">
 				<div className="flex items-center">
 					<div>
-						<h2 className="text-3xl font-bold tracking-tight">
+						<h2 className="font-gotisch text-[32px] font-bold leading-tight text-foreground lg:text-[40px]">
 							Users
 						</h2>
 						<p className="text-sm text-muted-foreground">
@@ -45,7 +45,7 @@ export default async function Page() {
 					</>
 				) : (
 					<div className="flex w-full items-center justify-center">
-						<h1>No Results :(</h1>
+						<h1 className="text-muted-foreground">No Results :(</h1>
 					</div>
 				)}
 			</div>

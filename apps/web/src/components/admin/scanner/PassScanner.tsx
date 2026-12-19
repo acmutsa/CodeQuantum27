@@ -96,9 +96,9 @@ export default function PassScanner({
 
 	return (
 		<>
-			<div className="flex h-dvh flex-col items-center justify-center pt-32">
-				<div className="flex w-screen flex-col items-center justify-center gap-5">
-					<div className="mx-auto aspect-square w-screen max-w-[500px] overflow-hidden">
+			<div className="flex flex-col items-center justify-center pt-2 lg:pt-6">
+				<div className="flex w-full flex-col items-center justify-center gap-5">
+					<div className="mx-auto aspect-square w-full max-w-[500px] overflow-hidden rounded-2xl border border-border bg-card">
 						<Scanner
 							onScan={(result) => {
 								const params = new URLSearchParams(
@@ -125,14 +125,14 @@ export default function PassScanner({
 							onError={(error) => console.log(error)}
 							styles={{
 								container: {
-									width: "100vw",
+									width: "100%",
 									maxWidth: "500px",
 									margin: "0",
 								},
 							}}
 						/>
 					</div>
-					<div className="mx-auto flex w-screen max-w-[500px] justify-center gap-x-2 overflow-hidden">
+					<div className="mx-auto flex w-full max-w-[500px] justify-center gap-x-2 overflow-hidden">
 						<Link href={"/admin/events"}>
 							<Button>Return To Events</Button>
 						</Link>
@@ -143,17 +143,19 @@ export default function PassScanner({
 				onClose={() => router.replace(path)}
 				open={hasScanned || scanLoading}
 			>
-				<DrawerContent>
+				{/* Tri Nguyen: The scan result drawer is a parchment sheet with a gold top edge over the dusk Hall (Figma page 537:18 "Signed in · Dusk v2"). The .cq-dusk theme vars are cream, so text and buttons in here get dusk ink explicitly. */}
+				<DrawerContent className="border-x-0 border-b-0 border-t-4 border-cq-gold bg-[#FFF9EC] text-cq-dusk-7">
 					{scanLoading ? (
 						<>
 							<DrawerHeader>
 								<DrawerTitle>Loading Scan...</DrawerTitle>
-								<DrawerDescription></DrawerDescription>
+								<DrawerDescription className="text-cq-dusk-5"></DrawerDescription>
 							</DrawerHeader>
 							<DrawerFooter>
 								<Button
 									onClick={() => router.replace(path)}
 									variant="outline"
+									className="border-cq-dusk-7/30 bg-transparent text-cq-dusk-7 hover:bg-cq-dusk-7/10 hover:text-cq-dusk-7"
 								>
 									Cancel
 								</Button>
@@ -165,7 +167,7 @@ export default function PassScanner({
 								<DrawerTitle>
 									New Scan for {event.title}
 								</DrawerTitle>
-								<DrawerDescription className="flex flex-col">
+								<DrawerDescription className="flex flex-col text-cq-dusk-5">
 									<>
 										{scanUser?.firstName}{" "}
 										{scanUser?.lastName}
@@ -189,7 +191,10 @@ export default function PassScanner({
 								</DrawerDescription>
 							</DrawerHeader>
 							<DrawerFooter>
-								<Button onClick={() => handleScanCreate()}>
+								<Button
+									onClick={() => handleScanCreate()}
+									className="bg-cq-dusk-7 text-cq-rolegold hover:bg-cq-dusk-7 hover:brightness-125"
+								>
 									{scan
 										? "Add Additional Scan"
 										: "Scan User In"}
@@ -197,6 +202,7 @@ export default function PassScanner({
 								<Button
 									onClick={() => router.replace(path)}
 									variant="outline"
+									className="border-cq-dusk-7/30 bg-transparent text-cq-dusk-7 hover:bg-cq-dusk-7/10 hover:text-cq-dusk-7"
 								>
 									Cancel
 								</Button>

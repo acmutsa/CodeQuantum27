@@ -7,21 +7,23 @@ export const HERO_ART = {
 	windSwirls: `${ART_DIR}/wind-swirls.svg`,
 } as const;
 
+// Tri Nguyen: The schedule's old floating dragons. The schedule now uses landing/PageDragon, but the Hacker Pass classes (pass/classes.ts) still use these three.
 export const DRAGONS = {
 	plum: `${ART_DIR}/dragon-plum.png`,
 	gold: `${ART_DIR}/dragon-gold.png`,
-	ice: `${ART_DIR}/dragon-ice.png`,
 	chestnut: `${ART_DIR}/dragon-chestnut.png`,
 } as const;
 
+// Tri Nguyen: Background mountains, denoised and tinted toward the old night violet (#8F75A3) like FINALE_LANDSCAPE (v2 so no cached copy of the old files lingers).
 const PEAKS = {
-	a: `${ART_DIR}/peaks-a.png`,
-	b: `${ART_DIR}/peaks-b.png`,
+	a: `${ART_DIR}/peaks-a-v2.webp`,
+	b: `${ART_DIR}/peaks-b-v2.webp`,
 } as const;
 
-export const FINALE_LANDSCAPE = `${ART_DIR}/finale-landscape.png`;
+// Tri Nguyen: The footer castle landscape (schedule finale and landing StoryFooter): the original drawing, denoised, then color matched to the hero backdrop (HERO_BACKDROP) family by family in Lab: warm peach paper, lavender lake and mountains, olive sage trees. v3 so no cached copy of an older file lingers.
+export const FINALE_LANDSCAPE = `${ART_DIR}/finale-landscape-v3.webp`;
 
-// Tri Nguyen: Cloud art behind one event card. x, y, width, height are pixels inside a 560 x 246 card, copied from Figma.
+// Tri Nguyen: Cloud art behind one event card. x, y, width, height are pixels inside the 560 x 246 card (CARD_WIDTH x CARD_HEIGHT).
 export type CloudVariant = {
 	src: string;
 	x: number;
@@ -30,24 +32,14 @@ export type CloudVariant = {
 	height: number;
 };
 
-// Tri Nguyen: One cloud shape per card, in order. The page caps at 10 events (MAX_HACK_DAY_EVENTS), so each shape is used once.
+// Tri Nguyen: Cloud shapes behind the event cards, drawn in the style of the landing hero's four CTA clouds but blank, so the card text sits on them. EventCloud cycles through them in order (index % 6). Each box keeps its art's own aspect ratio.
 export const CLOUD_VARIANTS: CloudVariant[] = [
-	{ src: `${ART_DIR}/cloud-01.png`, x: -31, y: -27, width: 500, height: 247 },
-	{ src: `${ART_DIR}/cloud-02.png`, x: -32, y: -15, width: 495, height: 237 },
-	{ src: `${ART_DIR}/cloud-03.png`, x: -86, y: -14, width: 507, height: 238 },
-	{ src: `${ART_DIR}/cloud-04.png`, x: -30, y: -38, width: 513, height: 254 },
-	{
-		src: `${ART_DIR}/cloud-05.png`,
-		x: -102,
-		y: -26,
-		width: 512,
-		height: 248,
-	},
-	{ src: `${ART_DIR}/cloud-06.png`, x: -27, y: -34, width: 558, height: 258 },
-	{ src: `${ART_DIR}/cloud-07.png`, x: -19, y: -26, width: 521, height: 250 },
-	{ src: `${ART_DIR}/cloud-08.png`, x: -55, y: -75, width: 676, height: 327 },
-	{ src: `${ART_DIR}/cloud-09.png`, x: -14, y: -37, width: 513, height: 254 },
-	{ src: `${ART_DIR}/cloud-10.png`, x: -29, y: -63, width: 586, height: 290 },
+	{ src: `${ART_DIR}/cloud-1.webp`, x: -60, y: -20, width: 600, height: 273 },
+	{ src: `${ART_DIR}/cloud-2.webp`, x: -60, y: -11, width: 600, height: 256 },
+	{ src: `${ART_DIR}/cloud-3.webp`, x: -60, y: -4, width: 600, height: 241 },
+	{ src: `${ART_DIR}/cloud-4.webp`, x: -60, y: -2, width: 600, height: 239 },
+	{ src: `${ART_DIR}/cloud-5.webp`, x: -60, y: -10, width: 600, height: 254 },
+	{ src: `${ART_DIR}/cloud-6.webp`, x: -60, y: -1, width: 600, height: 236 },
 ];
 
 // Tri Nguyen: A background picture in the sky section. left, top, and width are Figma pixels on a 1440 frame.
@@ -61,9 +53,6 @@ export type Decoration = {
 	animationClass?: string;
 };
 
-// Tri Nguyen: Figma's "Deco Cloud 1". It sits over the top of the winding path so the road looks like it comes out of a cloud.
-export const PATH_START_CLOUD = `${ART_DIR}/deco-cloud-01.png`;
-
 export const SKY_DECORATIONS: Decoration[] = [
 	{ src: PEAKS.a, left: 0, top: 353, width: 580, height: 227, opacity: 0.9 },
 	{
@@ -75,33 +64,6 @@ export const SKY_DECORATIONS: Decoration[] = [
 		opacity: 0.9,
 	},
 	{ src: PEAKS.a, left: 0, top: 1503, width: 580, height: 227, opacity: 0.9 },
-	{
-		src: DRAGONS.ice,
-		left: 1130,
-		top: 300,
-		width: 240,
-		height: 190,
-		opacity: 0.6,
-		animationClass: "motion-safe:animate-cq-float-slow",
-	},
-	{
-		src: DRAGONS.chestnut,
-		left: 40,
-		top: 1110,
-		width: 230,
-		height: 166,
-		opacity: 0.55,
-		animationClass: "motion-safe:animate-cq-float",
-	},
-	{
-		src: DRAGONS.gold,
-		left: 1170,
-		top: 1600,
-		width: 210,
-		height: 113,
-		opacity: 0.5,
-		animationClass: "motion-safe:animate-cq-float-slow",
-	},
 	{
 		src: `${ART_DIR}/deco-cloud-02.png`,
 		left: 1230,
