@@ -1524,7 +1524,7 @@ export default function RegisterForm({
 																?.length ?? 0) >
 															c.registration
 																.maxaccommodationNoteSize
-																? "text-red-800"
+																? "text-destructive"
 																: ""
 														}
 													>
@@ -1787,7 +1787,7 @@ export default function RegisterForm({
 															bioValue.length >
 															c.registration
 																.maxBioSize
-																? "text-red-500"
+																? "text-destructive"
 																: ""
 														}
 													>
@@ -1823,8 +1823,6 @@ export default function RegisterForm({
 														{...field}
 														placeholder="Type and then press enter to add a skill..."
 														tags={skills}
-														// Tri Nguyen: No fixed min width, so the field fills its half of the 800px dusk card instead of running past its edge.
-														className="w-full"
 														setTags={(newTags) => {
 															setSkills(newTags);
 															field.onChange(
