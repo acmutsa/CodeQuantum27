@@ -6,7 +6,7 @@ import Countdown from "./hero/Countdown";
 import CtaCloud from "./hero/CtaCloud";
 
 // Tri Nguyen: Top of the landing page on the Dusk v2 design (Figma "Hero", desktop 481:30, mobile 486:15). Starts right under StoryNav, which scrolls away with the page.
-// The flat dusk sky with the castle (HERO_DUSK.backdrop), the cream title, the countdown cards, the flapping dragon, the four CTA clouds, then the dusk hill along the bottom edge.
+// The flat dusk sky with the castle (HERO_DUSK.backdrop), the cream title, the countdown cards, the flying dragon, the four CTA clouds, then the dusk hill along the bottom edge.
 // Keep every z-index at z-30 or below so the nav (z-40) and the MLH badge hanging from it stay on top.
 
 export default function HeroSection() {
@@ -50,9 +50,9 @@ export default function HeroSection() {
 				/>
 			</div>
 
-			{/* Tri Nguyen: Hero dragon, flapping, moved to the Figma spot (481:117 desktop, 486:92 phone). On desktop it rises from the castle on load and ends up left of the title. On phones it sits right of the countdown and the same offset brings it in from the right edge. */}
+			{/* Tri Nguyen: Hero dragon in its flying pose (one still image, no wing frames), at the Figma spot (481:117 desktop, 486:92 phone). On desktop it rises from the castle on load and ends up left of the title. On phones it sits right of the countdown and the same offset brings it in from the right edge. */}
 			<PageDragon
-				pose="flap"
+				pose="fly"
 				from="castle"
 				flip
 				sizes="(min-width: 1024px) 262px, 150px"

@@ -4,14 +4,6 @@ import Reveal from "@/components/schedule/sky/Reveal";
 import { STORY_DRAGON } from "@/components/storybook/assets";
 import { cn } from "@/lib/utils/client/cn";
 
-// Tri Nguyen: One flap, wings up, level, down, level. Each frame shows for a quarter of cq-flap (0.6s), picked by its negative delay.
-const FLAP = [
-	STORY_DRAGON.up,
-	STORY_DRAGON.mid,
-	STORY_DRAGON.down,
-	STORY_DRAGON.mid,
-] as const;
-
 // Tri Nguyen: Where the fly-in (cq-fly-in) starts, as an offset from the dragon's spot. cqw is 1% of the landing stage width (on /schedule, which has no stage, 1% of the viewport), so it scales with the page.
 const FROM = {
 	left: { "--cq-fly-x": "-30cqw", "--cq-fly-y": "10cqw" },
@@ -26,8 +18,8 @@ const FROM = {
 } as const;
 
 type PageDragonProps = {
-	// Tri Nguyen: A pose from STORY_DRAGON, or "flap" for the hero's wing loop.
-	pose: keyof typeof STORY_DRAGON | "flap";
+	// Tri Nguyen: A pose from STORY_DRAGON.
+	pose: keyof typeof STORY_DRAGON;
 	from: keyof typeof FROM;
 	// Tri Nguyen: Position, size, aspect ratio and when it shows (e.g. "hidden lg:block"), in the section's own coordinates. The art fills this box.
 	className: string;
@@ -38,7 +30,7 @@ type PageDragonProps = {
 
 // Tri Nguyen: A decorative storybook dragon, used on the landing page and the schedule page (Figma page "Dragon · per-page fly-out (concept v2)"). Each section places one, absolute, inside its root element.
 // The first time it scrolls into view it flies into its spot (Reveal), then stays there bobbing. One per section, each in its own pose, reads as one dragon travelling down the page.
-// With reduced motion it just sits in its spot, still (wings up for the flap).
+// With reduced motion it just sits in its spot, still.
 export default function PageDragon({
 	pose,
 	from,
@@ -46,7 +38,6 @@ export default function PageDragon({
 	sizes,
 	flip,
 }: PageDragonProps) {
-	const art = pose === "flap" ? FLAP : [STORY_DRAGON[pose]];
 	return (
 		<div
 			aria-hidden
@@ -58,31 +49,13 @@ export default function PageDragon({
 				style={FROM[from] as CSSProperties}
 			>
 				<div className="relative h-full w-full motion-safe:animate-cq-float">
-					{art.map((src, i) => (
-						<Image
-							key={i}
-							src={src}
-							alt=""
-							fill
-							sizes={sizes}
-							className={cn(
-								"object-contain",
-								flip && "-scale-x-100",
-								pose === "flap" &&
-									cn(
-										"motion-safe:animate-cq-flap",
-										i > 0 && "opacity-0",
-									),
-							)}
-							style={
-								pose === "flap"
-									? {
-											animationDelay: `${i === 0 ? 0 : (i - 4) * 150}ms`,
-										}
-									: undefined
-							}
-						/>
-					))}
+					<Image
+						src={STORY_DRAGON[pose]}
+						alt=""
+						fill
+						sizes={sizes}
+						className={cn("object-contain", flip && "-scale-x-100")}
+					/>
 				</div>
 			</Reveal>
 		</div>

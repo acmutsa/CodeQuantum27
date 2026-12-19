@@ -189,11 +189,6 @@ module.exports = {
 					"0%, 100%": { opacity: "0.55", transform: "scale(0.85)" },
 					"50%": { opacity: "1", transform: "scale(1.1)" },
 				},
-				// Tri Nguyen: Landing dragon flap (PageDragon.tsx). Each pose image is visible for the first quarter of the loop; its negative animation-delay picks which quarter.
-				"cq-flap": {
-					"0%": { opacity: "1" },
-					"25%, 100%": { opacity: "0" },
-				},
 				// Tri Nguyen: Storybook dragon fly-in on the landing and schedule pages (PageDragon.tsx). Starts small and off to the side at (--cq-fly-x, --cq-fly-y), swoops up past its spot, then settles. PageDragon sets the variables per edge.
 				"cq-fly-in": {
 					"0%": {
@@ -271,7 +266,6 @@ module.exports = {
 				"cq-slash": "cq-slash 140ms steps(4, end) forwards",
 				"cq-spark": "cq-spark 320ms ease-out forwards",
 				"cq-twinkle": "cq-twinkle 2.4s ease-in-out infinite",
-				"cq-flap": "cq-flap 0.6s step-end infinite",
 				"cq-fly-in": "cq-fly-in var(--cq-fly-t, 0.9s) ease-out both",
 				"cq-board-drop": "cq-board-drop 0.6s cubic-bezier(0.22, 0.78, 0.3, 1.12) both",
 				"cq-pop-in":

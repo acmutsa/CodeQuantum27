@@ -25,12 +25,10 @@ export const HERO_DUSK = {
 	hillMobile: `${ART_DIR}/hero-dusk-hill-mobile.svg`,
 } as const;
 
-// Tri Nguyen: The landing page dragons (landing/PageDragon.tsx). Storybook restyle drawn with ChatGPT from the page art, color matched and smoothed by hand.
-// up, mid and down are the hero's flap frames: they share one 480x440 canvas lined up on the body, so swapping them only moves the wings. The rest are one pose per section.
+// Tri Nguyen: The landing and schedule dragons (landing/PageDragon.tsx), one pose per section. They are the FAQ sleeping dragon (FAQ_ART.dragon) in new poses: generated in Figma (gpt-image, "Dragons · FAQ sleeping-dragon style" section, v3 row), cut off the white background, then color matched to the sleeping dragon's pixels.
+// Each is about 520px on its long side with a transparent background. Section boxes keep their old aspect ratios; the art sits centered inside (object-contain), as in the approved Figma preview.
 export const STORY_DRAGON = {
-	up: `${ART_DIR}/dragon/up.webp`,
-	mid: `${ART_DIR}/dragon/mid.webp`,
-	down: `${ART_DIR}/dragon/down.webp`,
+	fly: `${ART_DIR}/dragon/fly.webp`,
 	quill: `${ART_DIR}/dragon/quill.webp`,
 	book: `${ART_DIR}/dragon/book.webp`,
 	pennant: `${ART_DIR}/dragon/pennant.webp`,
