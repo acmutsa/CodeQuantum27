@@ -9,10 +9,18 @@ import type { HallActivity } from "./hall";
 const PHONE_ROWS = 3;
 const COLUMNS = "lg:grid lg:grid-cols-[minmax(0,1fr)_160px_96px_72px] lg:gap-4";
 
-// Tri Nguyen: Class crest in a gold ring, from the hacker's group (components/pass/classes.ts). Also used by TopQuesters.tsx.
-export function HallCrest({ group }: { group: number }) {
+// Tri Nguyen: Class crest on a night dot with a gold ring, from the hacker's group (components/pass/classes.ts). Also used by TopQuesters.tsx.
+export function HallCrest({
+	group,
+	gold = false,
+}: {
+	group: number;
+	gold?: boolean;
+}) {
 	return (
-		<span className="flex size-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-cq-gold bg-[#FBF5E6]">
+		<span
+			className={`flex size-10 shrink-0 items-center justify-center rounded-full bg-cq-night ring-1 ${gold ? "ring-cq-rolegold" : "ring-cq-rolegold/50"}`}
+		>
 			<Image
 				src={getHackerClass(group).crest}
 				alt=""
@@ -36,23 +44,23 @@ export default function RecentCheckins({
 	return (
 		<section
 			id="checkins"
-			className={`group scroll-mt-6 overflow-hidden rounded-2xl border border-cq-rope bg-[#FFFCF4] ${className}`}
+			className={`group scroll-mt-6 overflow-hidden rounded-2xl border border-cq-rolegold/25 bg-cq-dusk-7/[0.62] ${className}`}
 		>
 			<div className="flex items-center justify-between gap-3 px-4 py-4 lg:px-5">
-				<h2 className="flex items-center gap-3 font-gotisch text-2xl font-bold text-cq-title">
+				<h2 className="flex items-center gap-3 font-metamorphous text-2xl font-bold text-cq-cream">
 					<span className="lg:hidden">{HALL_COPY.recent}</span>
 					<span className="hidden lg:inline">
 						{HALL_COPY.liveCheckins}
 					</span>
-					<span className="hidden items-center gap-1.5 rounded-full bg-[#DCE7D2] px-2.5 py-0.5 font-grenze text-xs font-bold uppercase tracking-[0.1em] text-[#2F5B3B] lg:flex">
-						<span className="size-1.5 rounded-full bg-[#2F5B3B]" />
+					<span className="hidden items-center gap-1.5 rounded-full bg-[#7FAE84]/20 px-2.5 py-0.5 font-grenze text-xs font-bold uppercase tracking-[0.1em] text-[#7FAE84] lg:flex">
+						<span className="size-1.5 rounded-full bg-[#7FAE84]" />
 						{HALL_COPY.livePill}
 					</span>
 				</h2>
 				{recent.length > PHONE_ROWS ? (
 					<a
 						href="#checkins"
-						className="inline-flex min-h-11 items-center text-sm font-bold text-cq-gold group-target:hidden lg:hidden"
+						className="inline-flex min-h-11 items-center text-sm font-bold text-cq-rolegold group-target:hidden lg:hidden"
 					>
 						{HALL_COPY.seeAll}
 					</a>
@@ -66,7 +74,7 @@ export default function RecentCheckins({
 							key={href}
 							download
 							href={href}
-							className="text-sm font-bold text-cq-gold hover:underline"
+							className="text-sm font-bold text-cq-rolegold hover:underline"
 						>
 							{label}
 						</a>
@@ -75,14 +83,14 @@ export default function RecentCheckins({
 			</div>
 
 			{recent.length === 0 ? (
-				<p className="border-t border-cq-rope px-4 py-6 text-sm text-cq-muted lg:px-5">
+				<p className="border-t border-cq-rolegold/15 px-4 py-6 text-sm text-cq-cream/70 lg:px-5">
 					{HALL_COPY.noCheckins}
 				</p>
 			) : (
-				<ul className="divide-y divide-cq-rope border-t border-cq-rope">
+				<ul className="divide-y divide-cq-rolegold/15 border-t border-cq-rolegold/15">
 					<li
 						aria-hidden
-						className={`hidden bg-[#FBF5E6] px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-cq-muted ${COLUMNS}`}
+						className={`hidden bg-cq-night/50 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-cq-rolegold ${COLUMNS}`}
 					>
 						{HALL_COPY.columns.map((column) => (
 							<span key={column}>{column}</span>
@@ -107,24 +115,24 @@ export default function RecentCheckins({
 								<span className="flex min-w-0 flex-1 items-center gap-3">
 									<HallCrest group={row.group} />
 									<span className="min-w-0">
-										<span className="block truncate font-bold text-cq-ink">
+										<span className="block truncate font-bold text-cq-cream">
 											{row.name}
 										</span>
-										<span className="hidden truncate text-xs text-cq-muted lg:block">
+										<span className="hidden truncate text-xs text-cq-cream/70 lg:block">
 											{row.email}
 										</span>
-										<span className="block truncate text-[13px] text-cq-muted lg:hidden">
+										<span className="block truncate text-[13px] text-cq-cream/70 lg:hidden">
 											{row.label} · {time}
 										</span>
 									</span>
 								</span>
-								<span className="hidden truncate text-cq-ink lg:block">
+								<span className="hidden truncate text-cq-cream lg:block">
 									<span className="sr-only">
 										{HALL_COPY.columns[1]}:{" "}
 									</span>
 									{row.label}
 								</span>
-								<span className="hidden text-cq-muted lg:block">
+								<span className="hidden text-cq-cream/70 lg:block">
 									<span className="sr-only">
 										{HALL_COPY.columns[2]}:{" "}
 									</span>
@@ -133,8 +141,8 @@ export default function RecentCheckins({
 								<span
 									className={
 										points === "Meal"
-											? "font-gotisch text-lg font-bold text-[#2F5B3B]"
-											: "font-bold text-cq-gold"
+											? "font-gotisch text-lg font-bold text-[#7FAE84]"
+											: "font-bold text-cq-rolegold"
 									}
 								>
 									<span className="sr-only">

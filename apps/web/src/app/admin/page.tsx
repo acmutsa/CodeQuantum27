@@ -19,10 +19,10 @@ export default async function Page() {
 		<>
 			<header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
 				<div>
-					<p className="text-sm italic text-cq-muted">
+					<p className="text-sm italic text-cq-cream/75">
 						{HALL_COPY.kicker}
 					</p>
-					<h1 className="mt-1 font-gotisch text-[32px] font-bold leading-tight text-cq-ink lg:text-[44px]">
+					<h1 className="mt-1 font-metamorphous text-[32px] font-bold leading-tight text-cq-cream lg:text-[44px]">
 						{HALL_COPY.welcome(keeper.firstName)}
 					</h1>
 				</div>
@@ -30,14 +30,14 @@ export default async function Page() {
 					{/* Tri Nguyen: app/admin/users/page.tsx reads no search param (its table filters on the client), so this is a link styled as a search box, not a form. */}
 					<Link
 						href={HALL_ROUTES.users}
-						className="flex h-12 w-80 items-center gap-3 rounded-xl border border-cq-rope bg-[#FFFCF4] px-4 text-sm text-cq-muted hover:border-cq-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-gold"
+						className="flex h-12 w-80 items-center gap-3 rounded-full border border-cq-gold bg-[#FFF9EC] px-4 text-sm text-cq-dusk-5 hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-rolegold"
 					>
 						<Search aria-hidden className="size-5" />
 						{HALL_COPY.search}
 					</Link>
 					<Link
 						href={HALL_ROUTES.scan}
-						className="flex h-12 items-center gap-2 rounded-xl bg-cq-gold px-5 font-bold text-cq-ink hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-ink"
+						className="flex h-12 items-center gap-2 rounded-full bg-cq-rolegold px-5 font-semibold text-cq-dusk-7 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-cream"
 					>
 						<QrCode aria-hidden className="size-5" />
 						{HALL_COPY.openScanner}

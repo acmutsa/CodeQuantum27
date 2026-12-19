@@ -27,19 +27,19 @@ function Stat({
 	bar?: number;
 }) {
 	return (
-		<div className="rounded-2xl border border-cq-rope bg-[#FFFCF4] p-4 lg:p-5">
-			<p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-cq-muted">
-				<Icon aria-hidden className="size-4 text-cq-gold" />
+		<div className="rounded-2xl border border-cq-rolegold/25 bg-cq-dusk-7/[0.62] p-4 lg:p-5">
+			<p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-cq-rolegold">
+				<Icon aria-hidden className="size-4 text-cq-rolegold" />
 				{label}
 			</p>
-			<p className="mt-3 text-[28px] font-bold leading-none text-cq-ink">
+			<p className="mt-3 font-metamorphous text-[28px] font-bold leading-none text-cq-cream">
 				{value}
 			</p>
-			<p className="mt-2 text-[13px] text-cq-muted">{note}</p>
+			<p className="mt-2 text-[13px] text-cq-cream/70">{note}</p>
 			{bar === undefined ? null : (
-				<div className="mt-3 h-1.5 overflow-hidden rounded-full bg-cq-sand">
+				<div className="mt-3 h-1.5 overflow-hidden rounded-full bg-cq-cream/15">
 					<div
-						className="h-full rounded-full bg-[#2F5B3B]"
+						className="h-full rounded-full bg-[#7FAE84]"
 						style={{ width: `${bar}%` }}
 					/>
 				</div>
