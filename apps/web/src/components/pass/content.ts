@@ -74,7 +74,7 @@ export const RSVP_TITLE = {
 	closed: "RSVPs are closed",
 } as const;
 
-// Tri Nguyen: RSVP text (spec: docs/superpowers/specs/2026-12-02-pass-rsvp-design.md). Shown on the Pass tab, the ?rsvp=1 sheet and the phone menu.
+// Tri Nguyen: RSVP text. Shown on the Pass tab, the ?rsvp=1 sheet and the phone menu.
 export const RSVP_COPY = {
 	banner: "You're registered! One step left: RSVP",
 	lockTitle: "RSVP to get your QR",

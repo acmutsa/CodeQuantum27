@@ -2,8 +2,6 @@
 
 Shared pieces for the storybook themed pages: the landing page (`/`), plus the nav and footer on `/schedule` and `/register`. Built from the Figma file "CodeQuantum 27 – Schedule" (frame "Landing · Dusk v2 · scenes", desktop 481:29, mobile 486:14). Written by Tri Nguyen.
 
-The build plan, Figma node ids, and the rules every section follows are in `docs/superpowers/plans/2026-11-26-storybook-landing.md`.
-
 ## Where things live
 
 | What                                                                           | File                                                                                                                                                                                                                                                                                       |

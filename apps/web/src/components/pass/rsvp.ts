@@ -1,4 +1,4 @@
-// Tri Nguyen: RSVP states for the Hacker Pass (spec: docs/superpowers/specs/2026-12-02-pass-rsvp-design.md).
+// Tri Nguyen: RSVP states for the Hacker Pass.
 // going = QR unlocked. open = can RSVP. full = limit reached. closed = organizers turned RSVPs off (app/admin/toggles/registration).
 export type RsvpState = "going" | "open" | "full" | "closed";
 

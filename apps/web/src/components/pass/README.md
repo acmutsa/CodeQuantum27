@@ -39,7 +39,7 @@ Same Dusk v2 look as the landing page, so signing in does not change the sky.
 
 ## RSVP
 
-The pass works right after registering, but the check-in QR stays locked until the hacker RSVPs. Quests, Leaderboard and Points stay open. Spec: `docs/superpowers/specs/2026-12-02-pass-rsvp-design.md`.
+The pass works right after registering, but the check-in QR stays locked until the hacker RSVPs. Quests, Leaderboard and Points stay open.
 
 | State | When | Card (`RsvpLock.tsx`) | `?rsvp=1` sheet (`RsvpSheet.tsx`) |
 |---|---|---|---|

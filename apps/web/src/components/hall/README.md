@@ -4,8 +4,6 @@ On screen this section is just called "Admin" (tab title, sidebar label, nav but
 
 The Hall is the whole `/admin` section: its frame (desktop night sidebar, phone top bar and bottom nav) wraps every `/admin` page, and its home is `/admin`. Built from the Figma file "CodeQuantum 27 – Schedule", page "Admin" (frames "Admin / Mobile — 1 Hall", "Admin / Desktop — Hall"), restyled to the dusk sky from page 537:18 "Signed in · Dusk v2". The HackKit admin tools (users, events, roles, toggles, scanners) keep their own data loading, server actions and permission checks; only the frame around them changed. `/hall` redirects to `/admin` (307, `next.config.mjs`). Written by Tri Nguyen.
 
-Spec: `docs/superpowers/specs/2026-12-02-keepers-hall-design.md`. Plans: `docs/superpowers/plans/2026-12-02-keepers-hall.md`, `docs/superpowers/plans/2026-12-02-admin-merge.md`.
-
 ## Routes
 
 Every route below renders inside `app/admin/layout.tsx` (Hall frame + admin guard). The permission column is the page's own extra check on top of the admin guard.
