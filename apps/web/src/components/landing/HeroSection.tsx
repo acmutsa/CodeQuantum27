@@ -4,6 +4,7 @@ import PageDragon from "./PageDragon";
 import { CTA_CLOUDS, HERO_COPY } from "./content";
 import Countdown from "./hero/Countdown";
 import CtaCloud from "./hero/CtaCloud";
+import HeroCloudscape from "./hero/HeroCloudscape";
 
 // Tri Nguyen: Top of the landing page on the Dusk v2 design (Figma "Hero", desktop 481:30, mobile 486:15). Starts right under StoryNav, which scrolls away with the page.
 // The flat dusk sky with the castle (HERO_DUSK.backdrop), the cream title, the countdown cards, the flying dragon, the four CTA clouds, then the dusk hill along the bottom edge.
@@ -29,6 +30,7 @@ export default function HeroSection() {
 					className="object-cover object-[66%_0] lg:object-right-top"
 				/>
 			</div>
+			<HeroCloudscape />
 			{/* Tri Nguyen: Dusk hill edge and crest line along the bottom: Figma 481:32 and 481:33 on desktop (126px tall), 486:97 and 486:98 on phones (37px tall). Each is one SVG that stretches to the stage width. Like every section's bottom ridge it hangs 1px past the section, so its soft bottom edge hides under the next screen and the seam stays solid. */}
 			<div
 				aria-hidden

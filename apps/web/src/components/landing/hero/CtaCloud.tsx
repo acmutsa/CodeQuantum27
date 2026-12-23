@@ -52,6 +52,7 @@ export default function CtaCloud({
 					width={width}
 					height={height}
 					sizes={sizes}
+					unoptimized
 					priority={priority}
 					className="h-auto w-full"
 				/>

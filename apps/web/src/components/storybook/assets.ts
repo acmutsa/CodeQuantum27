@@ -126,12 +126,19 @@ export const KEEPERS_ART = {
 	ridgeMobile: `${KEEPERS_DIR}/ridge-mobile.svg`,
 } as const;
 
-// Tri Nguyen: The four hero clouds. Apply, Mentor, and Volunteer have their lettering painted in. Judges has its curved lettering rendered from Figma into the same image, with a capital uncial G so it reads clearly.
+// The hero cloud formation (landing/hero/HeroCloudscape.tsx), hand drawn by the design team: bank is the two-tone cloud bank, trio the three light clouds, pair the two darker clouds. Trimmed to the art and sized to the largest they are drawn at (no upscaling), served as the original files. Only the pair is in use (top left of the hero); bank and trio are kept for later.
+export const HERO_CLOUD_ART = {
+	bank: `${ART_DIR}/hero/cloud-bank.webp`,
+	trio: `${ART_DIR}/hero/cloud-trio.webp`,
+	pair: `${ART_DIR}/hero/cloud-pair.webp`,
+} as const;
+
+// The four hero CTA clouds, hand drawn by the design team with the lettering painted in (the Apply cloud reads "Register"). Each file keeps the old art's canvas shape and art area at 3x size, so the sizes and layout in HeroSection did not change.
 export const CTA_CLOUD_ART = {
-	apply: `${ART_DIR}/cta-apply.webp`,
-	mentor: `${ART_DIR}/cta-mentor.webp`,
-	judge: `${ART_DIR}/cta-judges.webp`,
-	volunteer: `${ART_DIR}/cta-volunteer.webp`,
+	apply: `${ART_DIR}/cta-register-v2.webp`,
+	mentor: `${ART_DIR}/cta-mentor-v2.webp`,
+	judge: `${ART_DIR}/cta-judge-v2.webp`,
+	volunteer: `${ART_DIR}/cta-volunteer-v2.webp`,
 } as const;
 
 // Tri Nguyen: Pieces of the parchment scroll button (left roll, stretchy middle, right roll).
