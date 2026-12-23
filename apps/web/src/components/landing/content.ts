@@ -44,17 +44,19 @@ export const ABOUT_COPY = {
 	title: "A Quest Awaits",
 	dropCap: "O",
 	lead: "nce upon a hackathon...",
-	body: "CodeQuantum is ACM UTSA’s hackathon: one day where students from every corner of the realm gather to build something new. Beginners and veterans alike form parties, learn from mentors, and turn a wild idea into a working project before the sun sets.",
+	body: "CodeQuantum is a 12-hour, student-run hackathon hosted by ACM at UTSA. First line of code or fiftieth project, you’ll trade ideas with fellow students and turn a creative spark into a working project before the sun sets.",
+	mission:
+		"Built for students underrepresented in tech: a place to share an untested idea, learn from a peer, and pass on what you know.",
 	callout:
 		"No experience needed. Bring curiosity, a laptop, and a little courage.",
 	features: [
 		{
-			title: "Build anything",
-			text: "Web, mobile, hardware, games, AI. If you can dream it, you can ship it.",
+			title: "Start with a question",
+			text: "Pick a problem you’ve noticed, compare ideas with your party, and build one piece you can test.",
 		},
 		{
-			title: "Learn from mentors",
-			text: "Workshops and side quests all day, plus mentors on call to help.",
+			title: "Learn side by side",
+			text: "Workshops, mentors, and fellow hackers who see the same challenge in a new light.",
 		},
 		{
 			title: "Win treasure",

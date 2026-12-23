@@ -161,6 +161,9 @@ function ScrollContent() {
 				<p className="font-grenze text-[15px] leading-[1.4] lg:text-[20px]">
 					{ABOUT_COPY.body}
 				</p>
+				<p className="font-grenze text-[15px] leading-[1.4] lg:text-[18px]">
+					{ABOUT_COPY.mission}
+				</p>
 				<p className="font-grenze text-[14px] italic text-[#6E2A3A] lg:text-[17px]">
 					{ABOUT_COPY.callout}
 				</p>
