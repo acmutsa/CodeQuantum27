@@ -50,7 +50,7 @@ type StoryNavProps = {
 // The button has three cases:
 // - admins (keepers) see "Keeper's Hall" (/admin). If they also registered, the phone menu keeps their class card and adds a "My Hacker Pass" row.
 // - registered hackers see "Hacker Pass" (/pass), and their phone menu opens with a class card (loadPass, shared with the pass tabs, so a /pass page does not read the database twice).
-// - everyone else sees "Apply now" (/register, which sends signed out visitors to sign up first).
+// - everyone else sees "Register" (/register, which sends signed out visitors to sign up first).
 export default async function StoryNav({
 	current,
 	mlhBadge = false,
@@ -70,7 +70,7 @@ export default async function StoryNav({
 		? { label: "Admin", href: ROUTES.admin }
 		: pass
 			? { label: "Hacker Pass", href: ROUTES.pass }
-			: { label: "Apply now", href: ROUTES.register };
+			: { label: "Register", href: ROUTES.register };
 	// Tri Nguyen: Only these few fields go to the client menu, never the full hacker record.
 	const card = pass && {
 		crest: pass.hackerClass.crest,
