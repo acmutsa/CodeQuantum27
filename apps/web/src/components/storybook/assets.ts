@@ -105,11 +105,13 @@ export const PORTRAIT_ART = {
 } as const;
 
 // Tri Nguyen: The FAQ scenery (landing/FaqSection.tsx, Figma Dusk v2 desktop 481:253, phones 486:247): ground 483:42 (1520 x 300), the sleeping dragon 483:43 (520 x 173), the sword in the stone 483:44 (270 x 291), and the ridge into the footer as one SVG each (483:45 desktop, 486:276 phones). Phones use the same three images at a smaller size.
+// The ground, dragon, sword and bushes are hand drawn art from the design team (replacing the earlier generated art). ground is the top 520px of the 2560 x 1440 hill export; below that it is flat fill hidden by the ridge. bushes is spare art, not placed yet.
 const FAQ_DIR = `${ART_DIR}/faq`;
 export const FAQ_ART = {
-	ground: `${ART_DIR}/ground.webp`,
-	dragon: `${FAQ_DIR}/dragon.webp`,
-	sword: `${FAQ_DIR}/sword.webp`,
+	ground: `${FAQ_DIR}/ground.webp`,
+	dragon: `${FAQ_DIR}/dragon-sleeping.webp`,
+	sword: `${FAQ_DIR}/sword-stone.webp`,
+	bushes: `${FAQ_DIR}/bushes.webp`,
 	ridge: `${FAQ_DIR}/ridge.svg`,
 	ridgeMobile: `${FAQ_DIR}/ridge-mobile.svg`,
 } as const;
@@ -152,18 +154,14 @@ export const SCROLL_ART = {
 	ridgeMobile: `${ART_DIR}/about/ridge-mobile.svg`,
 } as const;
 
-// Tri Nguyen: The Quest Board from Figma Dusk v2 (landing/TracksSection.tsx, desktop 516:72, phones 516:136). Exported at their Figma box size, the 3px clear edge included, so the board and papers line up with the design.
-// The board is its top, a plank band repeated (3 on desktop, 22 on phones) and the bottom with the legs. The wood is recolored from brown to a dusk night plank (Figma "Quest Board · recolor options", option B: hue 246, HLS lightness and saturation pulled toward the dusk sky) so it no longer stands out from the page; the papers, trees and ground sit around it, and each ridge is one SVG of the Figma fill plus its crest line (516:82/83, 516:159/160).
+// The Quest Board (landing/TracksSection.tsx), hand drawn art from the design team. board is one image with the "Quest" plaque drawn in (2056 x 1557, trimmed to the art). wall is a seamless brick tile (1288 x 1454) repeated behind the board. The three papers are trimmed to their art; their spots on the board come from the team's reference mockup. Each ridge is one SVG of the Figma fill plus its crest line (516:82/83, 516:159/160) leading into Sponsors.
 const QUEST_DIR = `${ART_DIR}/quest`;
 export const QUEST_BOARD_ART = {
-	boardTop: `${QUEST_DIR}/board-top.webp`,
-	boardBand: `${QUEST_DIR}/board-band.webp`,
-	boardBottom: `${QUEST_DIR}/board-bottom.webp`,
-	paperTorn: `${QUEST_DIR}/paper-torn.webp`,
-	paperWide: `${QUEST_DIR}/paper-wide.webp`,
-	paperSeal: `${QUEST_DIR}/paper-seal.webp`,
-	tree: `${QUEST_DIR}/tree.webp`,
-	ground: `${ART_DIR}/ground.webp`,
+	board: `${QUEST_DIR}/board.webp`,
+	wall: `${QUEST_DIR}/wall.webp`,
+	paperTorn: `${QUEST_DIR}/note-torn.webp`,
+	paperWide: `${QUEST_DIR}/note-wide.webp`,
+	paperSeal: `${QUEST_DIR}/note-seal.webp`,
 	ridge: `${QUEST_DIR}/ridge.svg`,
 	ridgeMobile: `${QUEST_DIR}/ridge-mobile.svg`,
 } as const;
