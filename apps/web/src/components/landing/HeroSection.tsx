@@ -14,8 +14,9 @@ export default function HeroSection() {
 	return (
 		<section
 			aria-labelledby="hero-title"
-			className="relative overflow-x-clip bg-cq-dusk-1 pb-[60px] lg:overflow-x-visible lg:pb-[116px]"
+			className="relative overflow-x-clip bg-cq-dusk-1 pb-[60px] lg:overflow-x-visible lg:bg-[#9291B0] lg:pb-[116px]"
 		>
+			{/* On desktop the sky below sits 21px under the section top (pulled up 35px, then sunk 56px by .cq-sink), so the section color shows in a band under the nav. lg:bg-[#9291B0] is the flat sky color along the top edge of the backdrop art, so that band blends into the sky. Change it if the backdrop art changes. */}
 			{/* Tri Nguyen: The sky starts at the very top of the frame, under the nav, so it is pulled up by the nav height. On desktop it is widened by the stage gutter (--cq-gutter, set by Screen) on both sides so it reaches the window edges; object-right keeps the castle in view like Figma (backdrop at left -161 of the 1440 stage). Phones show the part of the art around the castle (Figma 486:16). Sky and hill both sit 56px lower on desktop (.cq-sink in globals.css), so the snapped screen ends on the hill. */}
 			<div
 				aria-hidden

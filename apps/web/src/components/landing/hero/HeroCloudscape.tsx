@@ -15,21 +15,21 @@ const SIZE = {
 	pair: { width: 2200, height: 972 },
 } as const;
 
-// One cloud: the darker pair in the top-left sky behind the flying dragon, desktop only. Add more entries here to build a formation; the other cloud art (bank, trio) is in HERO_CLOUD_ART.
+// One cloud: the darker pair in the top-left sky behind the flying dragon, desktop only. It is placed from the stage's left edge (past the gutter) and sized so the whole cloud stays on screen at every window size, instead of running off the left edge. Add more entries here to build a formation; the other cloud art (bank, trio) is in HERO_CLOUD_ART.
 const CLOUDS: Cloud[] = [
 	{
 		art: "pair",
 		className:
-			"hidden lg:block lg:left-[calc(50%-920px)] lg:top-[-10px] lg:w-[640px]",
+			"hidden lg:block lg:left-[calc(var(--cq-gutter)+8px)] lg:top-[86px] lg:w-[440px]",
 	},
 ];
 
-// The clouds in the hero (hand drawn cloud art from the design team), layered between the backdrop and the hero content. Decorative only. It sits 56px lower on desktop with the backdrop and hill (.cq-sink), and is clipped to the hero so nothing spills into the next section; the dusk hill is drawn after it, so the hill's crest cuts across the clouds.
+// The clouds in the hero (hand drawn cloud art from the design team), layered between the backdrop and the hero content. Decorative only. On desktop it starts 91px above the section, so after .cq-sink moves it 56px down it begins at the top of the hero (the backdrop itself starts 21px lower) and nothing near the top gets trimmed; and is clipped to the hero so nothing spills into the next section; the dusk hill is drawn after it, so the hill's crest cuts across the clouds.
 export default function HeroCloudscape() {
 	return (
 		<div
 			aria-hidden
-			className="cq-sink pointer-events-none absolute inset-x-0 bottom-0 top-[-64px] overflow-hidden lg:left-[calc(var(--cq-gutter)*-1)] lg:top-[-35px] lg:w-[calc(100%+var(--cq-gutter)*2)]"
+			className="cq-sink pointer-events-none absolute inset-x-0 bottom-0 top-[-64px] overflow-hidden lg:left-[calc(var(--cq-gutter)*-1)] lg:top-[-91px] lg:w-[calc(100%+var(--cq-gutter)*2)]"
 		>
 			{CLOUDS.map((cloud, i) => (
 				<Image
