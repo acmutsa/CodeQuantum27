@@ -14,27 +14,27 @@ const PIECES = [
 	},
 	{
 		src: FAQ_ART.ground,
-		width: 2064,
-		height: 348,
+		width: 2560,
+		height: 520,
 		sizes: "(min-width: 1024px) 106vw, 195vw",
 		className:
-			"left-[-46.15%] top-[66.77%] h-[35.71%] w-[194.87%] lg:left-[-2.78%] lg:top-[49.25%] lg:h-[44.78%] lg:w-[105.56%]",
+			"left-[-46.15%] top-[66.77%] h-[36.76%] w-[194.87%] lg:left-[-2.78%] lg:top-[49.25%] lg:h-[46.08%] lg:w-[105.56%]",
 	},
 	{
 		src: FAQ_ART.dragon,
-		width: 1388,
-		height: 461,
-		sizes: "(min-width: 1024px) 520px, 200px",
+		width: 1465,
+		height: 1055,
+		sizes: "(min-width: 1024px) 292px, 111px",
 		className:
-			"left-[2.56%] top-[68.67%] h-[15.84%] w-[51.28%] lg:left-[4.86%] lg:top-[59.7%] lg:h-[25.82%] lg:w-[36.11%]",
+			"left-[2.56%] top-[65.48%] h-[19.05%] w-[28.46%] lg:left-[6%] lg:top-[54.18%] lg:h-[31.34%] lg:w-[20.26%]",
 	},
 	{
 		src: FAQ_ART.sword,
-		width: 696,
-		height: 750,
+		width: 1129,
+		height: 1047,
 		sizes: "(min-width: 1024px) 270px, 96px",
 		className:
-			"left-[71.79%] top-[54.86%] h-[24.63%] w-[24.62%] lg:left-[73.61%] lg:top-[44.78%] lg:h-[43.43%] lg:w-[18.75%]",
+			"left-[71.79%] top-[58.31%] h-[21.19%] w-[24.62%] lg:left-[73.61%] lg:top-[50.84%] lg:h-[37.37%] lg:w-[18.75%]",
 	},
 ] as const;
 
