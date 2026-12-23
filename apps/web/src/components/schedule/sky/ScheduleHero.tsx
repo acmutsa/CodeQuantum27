@@ -27,7 +27,7 @@ export default function ScheduleHero({
 						alt=""
 						fill
 						priority
-						sizes="(min-width: 1024px) 100vw, 750px"
+						unoptimized
 						className="object-cover object-[72%_0] lg:object-top"
 					/>
 				</div>

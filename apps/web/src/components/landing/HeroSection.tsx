@@ -25,7 +25,7 @@ export default function HeroSection() {
 					alt=""
 					fill
 					priority
-					sizes="(min-width: 1024px) 100vw, 1405px"
+					unoptimized
 					className="object-cover object-[66%_0] lg:object-right-top"
 				/>
 			</div>
