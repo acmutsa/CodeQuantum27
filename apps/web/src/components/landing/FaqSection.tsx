@@ -97,7 +97,7 @@ export default function FaqSection() {
 					alt=""
 					width={2560}
 					height={520}
-					sizes="(min-width: 1024px) 106vw, 195vw"
+					unoptimized
 					className="absolute left-[-46.15%] top-[24.47%] h-[82.12%] w-[194.87%] max-w-none object-contain lg:left-[-2.78%] lg:top-[8.06%] lg:h-[83%] lg:w-[105.56%]"
 				/>
 				<Image
@@ -105,7 +105,7 @@ export default function FaqSection() {
 					alt=""
 					width={1465}
 					height={1055}
-					sizes="(min-width: 1024px) 292px, 111px"
+					unoptimized
 					className="absolute left-[2.56%] top-[21.54%] h-[42.55%] w-[28.46%] max-w-none object-contain lg:left-[6%] lg:top-[16.13%] lg:h-[56.45%] lg:w-[20.26%]"
 				/>
 				<Image
@@ -113,7 +113,7 @@ export default function FaqSection() {
 					alt=""
 					width={1129}
 					height={1047}
-					sizes="(min-width: 1024px) 270px, 96px"
+					unoptimized
 					className="absolute left-[71.79%] top-[7.71%] h-[47.34%] w-[24.62%] max-w-none object-contain lg:left-[73.61%] lg:top-[10.92%] lg:h-[67.31%] lg:w-[18.75%]"
 				/>
 				<img

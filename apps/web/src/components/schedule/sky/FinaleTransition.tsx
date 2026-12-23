@@ -9,6 +9,7 @@ const PIECES = [
 		width: 1584,
 		height: 488,
 		sizes: "(min-width: 1024px) 113vw, 333vw",
+		unoptimized: false,
 		className:
 			"left-[-120.51%] top-0 h-[95.34%] w-[333.33%] lg:left-[-6.25%] lg:h-[74.48%] lg:w-[112.5%]",
 	},
@@ -16,7 +17,8 @@ const PIECES = [
 		src: FAQ_ART.ground,
 		width: 2560,
 		height: 520,
-		sizes: "(min-width: 1024px) 106vw, 195vw",
+		sizes: undefined,
+		unoptimized: true,
 		className:
 			"left-[-46.15%] top-[66.77%] h-[36.76%] w-[194.87%] lg:left-[-2.78%] lg:top-[49.25%] lg:h-[46.08%] lg:w-[105.56%]",
 	},
@@ -24,7 +26,8 @@ const PIECES = [
 		src: FAQ_ART.dragon,
 		width: 1465,
 		height: 1055,
-		sizes: "(min-width: 1024px) 292px, 111px",
+		sizes: undefined,
+		unoptimized: true,
 		className:
 			"left-[2.56%] top-[65.48%] h-[19.05%] w-[28.46%] lg:left-[6%] lg:top-[54.18%] lg:h-[31.34%] lg:w-[20.26%]",
 	},
@@ -32,7 +35,8 @@ const PIECES = [
 		src: FAQ_ART.sword,
 		width: 1129,
 		height: 1047,
-		sizes: "(min-width: 1024px) 270px, 96px",
+		sizes: undefined,
+		unoptimized: true,
 		className:
 			"left-[71.79%] top-[58.31%] h-[21.19%] w-[24.62%] lg:left-[73.61%] lg:top-[50.84%] lg:h-[37.37%] lg:w-[18.75%]",
 	},
@@ -59,6 +63,7 @@ export default function FinaleTransition({
 					width={piece.width}
 					height={piece.height}
 					sizes={piece.sizes}
+					unoptimized={piece.unoptimized}
 					className={`absolute max-w-none object-contain ${piece.className}`}
 				/>
 			))}

@@ -105,7 +105,7 @@ export const PORTRAIT_ART = {
 } as const;
 
 // Tri Nguyen: The FAQ scenery (landing/FaqSection.tsx, Figma Dusk v2 desktop 481:253, phones 486:247): ground 483:42 (1520 x 300), the sleeping dragon 483:43 (520 x 173), the sword in the stone 483:44 (270 x 291), and the ridge into the footer as one SVG each (483:45 desktop, 486:276 phones). Phones use the same three images at a smaller size.
-// The ground, dragon, sword and bushes are hand drawn art from the design team (replacing the earlier generated art). ground is the top 520px of the 2560 x 1440 hill export; below that it is flat fill hidden by the ridge. bushes is spare art, not placed yet.
+// The ground, dragon, sword and bushes are hand drawn art from the design team (replacing the earlier generated art). Saved as lossless WebP and drawn with next/image "unoptimized": the optimizer re-encodes at quality 75, which blurs flat line art. Keep both if you swap the files. ground is the top 520px of the 2560 x 1440 hill export; below that it is flat fill hidden by the ridge. bushes is spare art, not placed yet.
 const FAQ_DIR = `${ART_DIR}/faq`;
 export const FAQ_ART = {
 	ground: `${FAQ_DIR}/ground.webp`,
@@ -154,7 +154,7 @@ export const SCROLL_ART = {
 	ridgeMobile: `${ART_DIR}/about/ridge-mobile.svg`,
 } as const;
 
-// The Quest Board (landing/TracksSection.tsx), hand drawn art from the design team. board is one image with the "Quest" plaque drawn in (2056 x 1557, trimmed to the art). wall is a seamless brick tile (1288 x 1454) repeated behind the board. The three papers are trimmed to their art; their spots on the board come from the team's reference mockup. Each ridge is one SVG of the Figma fill plus its crest line (516:82/83, 516:159/160) leading into Sponsors.
+// The Quest Board (landing/TracksSection.tsx), hand drawn art from the design team, saved as lossless WebP and drawn "unoptimized" (see FAQ_ART) so the line art stays sharp. board is one image with the "Quest" plaque drawn in (2056 x 1557, trimmed to the art). wall is a seamless brick tile (1288 x 1454) repeated behind the board. The three papers are trimmed to their art; their spots on the board come from the team's reference mockup. Each ridge is one SVG of the Figma fill plus its crest line (516:82/83, 516:159/160) leading into Sponsors.
 const QUEST_DIR = `${ART_DIR}/quest`;
 export const QUEST_BOARD_ART = {
 	board: `${QUEST_DIR}/board.webp`,
