@@ -39,8 +39,8 @@ const NOTES: Note[] = [
 	["torn", 62.84, 47.21, 21.25],
 ];
 
-// Brick tile size: the bricks keep the mockup's scale next to the board (the board is 920px wide on desktop, 370px at most on phones).
-const WALL = "bg-[length:232px_auto] lg:bg-[length:576px_auto]";
+// Brick tile size: scaled with the board so the bricks keep the mockup's ratio to it (the board is 760px wide on desktop, 330px at most on phones).
+const WALL = "bg-[length:206px_auto] lg:bg-[length:476px_auto]";
 
 // Tri Nguyen: Chapter II, Choose Your Quest. Display only for now: the tracks are not announced, so the board shows blank notes under "COMING SOON" with no text and no click.
 // The Quest board hangs on a castle wall (the team's reference mockup): the brick wall fills the section, the board is centered under the heading, and the ridge along the bottom leads into Sponsors.
@@ -67,10 +67,10 @@ export default function TracksSection() {
 				}
 			/>
 
-			{/* The board, centered: up to 370px wide on phones and 920px on desktop. On desktop it sits 56px lower with the ridge (.cq-sink in globals.css), so the snapped screen ends on the ridge with a strip of wall above it. */}
+			{/* The board, centered: up to 330px wide on phones and 760px on desktop, with wall showing on all sides. On desktop it sits 56px lower with the ridge (.cq-sink in globals.css), so the snapped screen ends on the ridge with a strip of wall above it. */}
 			<Reveal
 				animation={BOARD_DROP}
-				className="cq-sink absolute inset-x-[10px] top-[200px] z-20 mx-auto max-w-[370px] lg:inset-x-auto lg:left-1/2 lg:top-[215px] lg:-ml-[460px] lg:w-[920px] lg:max-w-none"
+				className="cq-sink absolute inset-x-[10px] top-[205px] z-20 mx-auto max-w-[330px] lg:inset-x-auto lg:left-1/2 lg:top-[262px] lg:-ml-[380px] lg:w-[760px] lg:max-w-none"
 			>
 				<Board />
 			</Reveal>
@@ -79,8 +79,8 @@ export default function TracksSection() {
 			<PageDragon
 				pose="book"
 				from="right"
-				sizes="150px"
-				className="cq-sink left-[calc(50%+112.5px)] top-[162px] aspect-[374/326] w-[60px] lg:left-[980px] lg:top-[120px] lg:w-[150px]"
+				sizes="128px"
+				className="cq-sink left-[calc(50%+95px)] top-[166px] aspect-[374/326] w-[56px] lg:left-[935px] lg:top-[183px] lg:w-[128px]"
 			/>
 		</section>
 	);
