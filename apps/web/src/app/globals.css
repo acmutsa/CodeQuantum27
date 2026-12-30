@@ -297,3 +297,11 @@
 		zoom: var(--cq-fit-zoom, var(--cq-zoom, 1));
 	}
 }
+
+/* Hides the scrollbar of a sideways scroll box that still scrolls by touch, trackpad and keys (landing organizer carousel). */
+.cq-no-scrollbar {
+	scrollbar-width: none;
+}
+.cq-no-scrollbar::-webkit-scrollbar {
+	display: none;
+}

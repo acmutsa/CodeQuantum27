@@ -89,6 +89,8 @@ export const KEEPERS_COPY = {
 	title: "The Team",
 	leadsDivider: "Leads",
 	orderDivider: "Organizers",
+	// The organizer carousel (keepers/OrganizerCarousel.tsx).
+	carouselLabel: "The CodeQuantum organizers. Scroll sideways to see everyone.",
 	// Tri Nguyen: Wheel controls and the screen reader line read out each time the wheel stops on someone.
 	wheelLabel:
 		"The Order wheel. Use the left and right arrow keys to turn it.",

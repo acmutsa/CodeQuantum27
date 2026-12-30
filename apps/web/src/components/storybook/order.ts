@@ -128,3 +128,73 @@ export const LANDING_WINDOWS = [
 export const WHEEL_MEMBERS = GUILDS.flatMap((guild) =>
 	guild.members.map((member) => ({ ...member, guild: guild.label })),
 );
+
+// The landing Keepers carousel (landing/keepers/OrganizerCarousel.tsx): everyone in one list, directors first, then the team leads, then the organizers, as on the team's Notion roster.
+// title is only for directors and team leads (shown in gold); everyone else shows just their team(s). teams lists every team the person is on.
+// Photos are /public/img/organizers/v2/<id>.webp: 480 x 792 crops shaped for the window opening, re-cut from the photoshoot originals. The older crops one folder up are kept for the wheel.
+// GUILDS, LANDING_WINDOWS and WHEEL_MEMBERS above are the previous leads-and-wheel layout (LeadWindows, OrderWheel). The landing page no longer shows them.
+export type Team = "Tech" | "PR" | "Logistics" | "Media/Design";
+
+export type RosterMember = {
+	id: string;
+	name: string;
+	title: string | null;
+	teams: Team[];
+	glass: Glass;
+	photo: string;
+};
+
+// The window color follows the person's first team; directors get the plum crown glass.
+const TEAM_GLASS: Record<Team, Glass> = {
+	Tech: "tech",
+	"Media/Design": "design",
+	PR: "prFinance",
+	Logistics: "logistics",
+};
+
+const member = (
+	name: string,
+	teams: Team[],
+	title: string | null = null,
+	glass: Glass = TEAM_GLASS[teams[0]],
+): RosterMember => {
+	const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+	return {
+		id,
+		name,
+		title,
+		teams,
+		glass,
+		photo: `/img/organizers/v2/${id}.webp`,
+	};
+};
+
+export const ORGANIZERS: RosterMember[] = [
+	member(
+		"Marcopolo Agostadero",
+		["Tech", "Logistics"],
+		"CQ Director · Tech Lead",
+		"crown",
+	),
+	member("Anam Sultana", ["PR"], "CQ Director", "crown"),
+	member("Tri Nguyen", ["Tech", "Logistics"], "Tech Lead"),
+	member("Layla Mendiola", ["PR"], "PR Lead"),
+	member("Elisa Moran", ["PR"], "PR Lead"),
+	member("Josie Sauceda", ["Logistics", "Media/Design"], "Logistics Lead"),
+	member("Savanah Schaefer", ["Media/Design"], "Media/Design Lead"),
+	member("Martin Llano", ["Tech"]),
+	member("Aminah Robinson", ["Media/Design", "Logistics"]),
+	member("Victoria Rivas", ["PR"]),
+	member("Aylin Garcia", ["Logistics", "PR"]),
+	member("Paula Com", ["PR"]),
+	member("Haritha Sadish Kumar", ["Tech"]),
+	member("Alanis Stewart", ["Tech", "Media/Design"]),
+	member("Francisco Espinoza", ["PR"]),
+	member("Sanjana Sathish", ["Media/Design"]),
+	member("Shaun Philippe Hernandez", ["Logistics"]),
+	member("Carlington Miller", ["Media/Design"]),
+	member("Ryzen Wagas", ["Logistics"]),
+	member("Dominic Milone", ["Logistics"]),
+	member("Devika Nair", ["Media/Design"]),
+	member("Roman Garanzuay", ["Logistics"]),
+];
