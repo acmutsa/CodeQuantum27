@@ -82,7 +82,13 @@ export const PATRONS_COPY = {
 		{ id: "silver", name: "Silver", slots: 4 },
 	],
 	slotLabel: "Your painting here",
-	cta: "Become a sponsor",
+	// The partner card under the paintings: email the admin inbox, or read about the organization on cqhacks.org.
+	partner: {
+		title: "Interested in partnering with us?",
+		text: "Join us in supporting innovation, students, and the tech community here at UTSA!",
+		contact: "Contact Us",
+		learnMore: "Learn more",
+	},
 } as const;
 
 export const KEEPERS_COPY = {

@@ -2,8 +2,8 @@ import Image from "next/image";
 import Reveal from "@/components/schedule/sky/Reveal";
 import { SPONSOR_FRAMES, SPONSORS_ART } from "@/components/storybook/assets";
 import ChapterHeading from "@/components/storybook/ChapterHeading";
-import { ROUTES, SECTION_IDS } from "@/components/storybook/routes";
-import ScrollButton from "@/components/storybook/ScrollButton";
+import { EXTERNAL_LINKS, SECTION_IDS } from "@/components/storybook/routes";
+import SmartLink from "@/components/storybook/SmartLink";
 import { cn } from "@/lib/utils/client/cn";
 import { PATRONS_COPY } from "./content";
 import PageDragon from "./PageDragon";
@@ -159,10 +159,8 @@ export default function PatronsSection({
 				})}
 			</div>
 
-			<div className="relative z-10 mt-8 flex justify-center lg:mt-10">
-				<ScrollButton href={ROUTES.contact} size="lg">
-					{PATRONS_COPY.cta}
-				</ScrollButton>
+			<div className="relative z-10 mx-5 mt-8 flex justify-center lg:mt-10">
+				<PartnerCard />
 			</div>
 			{/* Tri Nguyen: Castle wall and ridge along the bottom (483:36/37/38 desktop, 486:185/186/187 phones). The wall is centered and wider than the stage; the ridge is the next section's color, with its crest line. Both sit 51px lower on desktop (.cq-sink in globals.css), so the snapped screen ends on the ridge. */}
 			<Image
@@ -195,5 +193,41 @@ export default function PatronsSection({
 				className="left-[75.9%] top-[122px] aspect-[362/327] w-[22.05%] lg:left-[79.86%] lg:top-[258px] lg:w-[13.19%]"
 			/>
 		</section>
+	);
+}
+
+// "Interested in partnering with us?" card under the paintings: the FAQ cards' dusk glass with a gold rim, the heading in Metamorphous, and two outlined buttons (gold for the email, cream for cqhacks.org).
+function PartnerCard() {
+	const copy = PATRONS_COPY.partner;
+	const button =
+		"inline-flex min-w-[104px] items-center justify-center rounded-[10px] border px-3 py-2 lg:px-5 font-grenze text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cq-rolegold/70 lg:min-w-[136px] lg:text-[16px]";
+	return (
+		<div className="relative w-full max-w-[320px] rounded-[14px] lg:max-w-[400px] border border-cq-rolegold/40 bg-cq-dusk-7/[0.62] px-5 pb-5 pt-4 text-center shadow-[0_10px_30px_rgba(30,26,60,0.35)] lg:px-8 lg:pb-6 lg:pt-5">
+			{/* A thin inner rim, like the gilded frames above. */}
+			<div
+				aria-hidden
+				className="pointer-events-none absolute inset-[4px] rounded-[11px] border border-cq-rolegold/15"
+			/>
+			<h3 className="text-balance font-metamorphous text-[19px] leading-tight text-cq-cream lg:text-[22px]">
+				{copy.title}
+			</h3>
+			<p className="mx-auto mt-2 max-w-[320px] text-balance font-grenze text-[14px] leading-snug text-cq-cream/80 lg:text-[15px]">
+				{copy.text}
+			</p>
+			<div className="mt-4 flex flex-wrap justify-center gap-2.5 lg:mt-5 lg:gap-3">
+				<SmartLink
+					href={EXTERNAL_LINKS.contactEmail}
+					className={`${button} border-cq-rolegold/80 text-cq-rolegold hover:bg-cq-rolegold/10`}
+				>
+					{copy.contact}
+				</SmartLink>
+				<SmartLink
+					href={EXTERNAL_LINKS.cqhacks}
+					className={`${button} border-cq-cream/80 bg-cq-dusk-7/50 text-cq-cream hover:bg-cq-cream/10`}
+				>
+					{copy.learnMore}
+				</SmartLink>
+			</div>
+		</div>
 	);
 }

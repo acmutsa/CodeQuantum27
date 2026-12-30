@@ -41,6 +41,10 @@ export const EXTERNAL_LINKS = {
 	acm: "https://acmutsa.org/",
 	openSource: "https://github.com/acmutsa/CodeQuantum27",
 	hackkit: "https://github.com/acmutsa/HackKit",
+	// The Sponsors "Contact Us" button: opens the visitor's email app with a new message to the admin inbox.
+	contactEmail: "mailto:admin@cqhacks.org",
+	// The Sponsors "Learn more" button.
+	cqhacks: "https://cqhacks.org/",
 } as const;
 
 // Tri Nguyen: A link target, or null for a button that is not wired up yet (it renders as "coming soon" instead of a dead link).
