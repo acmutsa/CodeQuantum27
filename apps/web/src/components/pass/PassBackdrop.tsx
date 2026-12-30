@@ -27,7 +27,7 @@ export default function PassBackdrop({
 				width={dragon.width}
 				height={dragon.height}
 				unoptimized
-				className="absolute right-6 top-[46%] hidden opacity-75 motion-safe:animate-cq-bob lg:block"
+				className="absolute right-6 top-[46%] hidden motion-safe:animate-cq-bob lg:block"
 			/>
 		</div>
 	);

@@ -19,16 +19,17 @@ export const HERO_DUSK = {
 	hillMobile: `${ART_DIR}/hero-dusk-hill-mobile.svg`,
 } as const;
 
-// Tri Nguyen: The landing and schedule dragons (landing/PageDragon.tsx), one pose per section. They are the FAQ sleeping dragon (FAQ_ART.dragon) in new poses: generated in Figma (gpt-image, "Dragons · FAQ sleeping-dragon style" section, v3 row), cut off the white background, then color matched to the sleeping dragon's pixels.
-// Each is about 520px on its long side with a transparent background. Section boxes keep their old aspect ratios; the art sits centered inside (object-contain), as in the approved Figma preview.
+// The landing and schedule dragons (landing/PageDragon.tsx), one pose per section. Hand drawn art from the design team (dragon/v2), replacing the earlier generated set in dragon/ (kept on disk, no longer used). Several poses share a drawing, since the new set has five.
+// Lossless WebP at full export size (about 900 to 1000px on the long side) with a transparent background; PageDragon draws them unoptimized so the line art stays crisp. Section boxes keep their old aspect ratios; the art sits centered inside (object-contain).
+const DRAGON_V2 = `${ART_DIR}/dragon/v2`;
 export const STORY_DRAGON = {
-	fly: `${ART_DIR}/dragon/fly.webp`,
-	quill: `${ART_DIR}/dragon/quill.webp`,
-	book: `${ART_DIR}/dragon/book.webp`,
-	pennant: `${ART_DIR}/dragon/pennant.webp`,
-	lantern: `${ART_DIR}/dragon/lantern.webp`,
-	curious: `${ART_DIR}/dragon/curious.webp`,
-	goodbye: `${ART_DIR}/dragon/goodbye.webp`,
+	fly: `${DRAGON_V2}/cheer.webp`,
+	quill: `${DRAGON_V2}/perch.webp`,
+	book: `${DRAGON_V2}/reading.webp`,
+	pennant: `${DRAGON_V2}/cheer.webp`,
+	lantern: `${DRAGON_V2}/perch.webp`,
+	curious: `${DRAGON_V2}/curious.webp`,
+	goodbye: `${DRAGON_V2}/wave.webp`,
 } as const;
 
 // Tri Nguyen: Gold flourish under dusk chapter headings (storybook/ChapterHeading.tsx). Figma "Divider (simple)", node 492:28 (340x25 desktop, 210x15 mobile in 516:161).

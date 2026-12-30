@@ -34,7 +34,7 @@ export const HACKER_CLASSES: readonly HackerClass[] = [
 		avatarFrom: "#F1DDD3",
 		crest: `${PASS_ART}/crest-knight.webp`,
 		seal: `${PASS_ART}/seal-knight.webp`,
-		dragon: { src: DRAGONS.chestnut, width: 220, height: 159 },
+		dragon: { src: DRAGONS.chestnut, width: 190, height: 204 },
 	},
 	{
 		id: "wizard",
@@ -48,7 +48,7 @@ export const HACKER_CLASSES: readonly HackerClass[] = [
 		avatarFrom: "#E5DEF2",
 		crest: `${PASS_ART}/crest-wizard.webp`,
 		seal: `${PASS_ART}/seal-wizard.webp`,
-		dragon: { src: DRAGONS.plum, width: 220, height: 131 },
+		dragon: { src: DRAGONS.plum, width: 190, height: 204 },
 	},
 	{
 		id: "archer",
@@ -62,7 +62,7 @@ export const HACKER_CLASSES: readonly HackerClass[] = [
 		avatarFrom: "#DCE7D2",
 		crest: `${PASS_ART}/crest-archer.webp`,
 		seal: `${PASS_ART}/seal-archer.webp`,
-		dragon: { src: DRAGONS.gold, width: 220, height: 119 },
+		dragon: { src: DRAGONS.gold, width: 220, height: 191 },
 	},
 ];
 

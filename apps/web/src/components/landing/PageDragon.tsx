@@ -25,6 +25,7 @@ type PageDragonProps = {
 	className: string;
 	sizes: string;
 	// Tri Nguyen: Mirrors the art so the dragon faces into the page.
+	// The v2 art faces left while the old art faced right, so the image is mirrored by default and flip shows it as drawn: every call site keeps its old facing.
 	flip?: boolean;
 };
 
@@ -54,7 +55,8 @@ export default function PageDragon({
 						alt=""
 						fill
 						sizes={sizes}
-						className={cn("object-contain", flip && "-scale-x-100")}
+						unoptimized
+						className={cn("object-contain", !flip && "-scale-x-100")}
 					/>
 				</div>
 			</Reveal>
