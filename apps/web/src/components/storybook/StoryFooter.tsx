@@ -1,6 +1,6 @@
 import c from "config";
 import Image from "next/image";
-import { EXTERNAL_LINKS, ROUTES } from "./routes";
+import { EXTERNAL_LINKS, REGISTER_CTA, ROUTES } from "./routes";
 import { POP } from "./pop";
 import SmartLink from "./SmartLink";
 import SocialIcons from "./SocialIcons";
@@ -10,7 +10,7 @@ const LINK_GROUPS = [
 	{
 		title: "Resources",
 		links: [
-			{ label: "Register", href: ROUTES.register },
+			REGISTER_CTA,
 			{ label: "FAQ", href: ROUTES.faq },
 			{ label: "Schedule", href: ROUTES.schedule },
 			{ label: "Code of Conduct", href: EXTERNAL_LINKS.codeOfConduct },

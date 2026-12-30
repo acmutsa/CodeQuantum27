@@ -50,6 +50,13 @@ export const EXTERNAL_LINKS = {
 // Tri Nguyen: A link target, or null for a button that is not wired up yet (it renders as "coming soon" instead of a dead link).
 export type Href = string | null;
 
+// Public registration switch. While false, every public "Register" button (nav, phone menu, hero cloud, footer) reads "Coming Soon" and cannot be clicked, and the FAQ says registration opens soon.
+// The /register page and the registration flow are untouched: set this to true to bring every button back as it was.
+export const REGISTRATION_OPEN = false;
+export const REGISTER_CTA: { label: string; href: Href } = REGISTRATION_OPEN
+	? { label: "Register", href: ROUTES.register }
+	: { label: "Coming Soon", href: null };
+
 // Tri Nguyen: Anything that leaves the site opens in a new tab with rel="noopener noreferrer" (see SmartLink).
 export function isExternal(href: string) {
 	return /^https?:\/\//.test(href) || href.startsWith("mailto:");

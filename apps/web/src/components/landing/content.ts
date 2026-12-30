@@ -1,5 +1,10 @@
 import { CTA_CLOUD_ART } from "@/components/storybook/assets";
-import { type Href, ROUTES } from "@/components/storybook/routes";
+import {
+	type Href,
+	REGISTER_CTA,
+	REGISTRATION_OPEN,
+	ROUTES,
+} from "@/components/storybook/routes";
 
 // Tri Nguyen: Every piece of text on the landing page (/), copied from Figma "Idea C · Book + Organizers". Edit wording here instead of inside components.
 // Comments marked PLACEHOLDER point at copy that still needs real details from the team.
@@ -13,7 +18,7 @@ export const HERO_COPY = {
 		started: "The quest has begun!",
 	},
 	// Tri Nguyen: Caption shown under a cloud whose page is not built yet (href null).
-	comingSoon: "Coming soon",
+	comingSoon: "Coming Soon",
 } as const;
 
 export type CtaCloud = {
@@ -26,10 +31,11 @@ export type CtaCloud = {
 // Tri Nguyen: The four hero clouds. Apply is the big one on top, the other three sit in a row under it (Judges in the middle, slightly lower).
 // To wire up Mentor, Judges, or Volunteer later, replace null with the route, for example "/mentor".
 export const CTA_CLOUDS = {
+	// The cloud art has "Register" painted in. While registration is closed (REGISTRATION_OPEN in storybook/routes.ts) it cannot be clicked and, like Mentor, Judges and Volunteer, fades and shows "Coming Soon" on hover.
 	apply: {
-		label: "Register",
+		label: REGISTER_CTA.label,
 		art: CTA_CLOUD_ART.apply,
-		href: ROUTES.register,
+		href: REGISTER_CTA.href,
 	},
 	mentor: { label: "Mentor", art: CTA_CLOUD_ART.mentor, href: null },
 	judge: { label: "Judges", art: CTA_CLOUD_ART.judge, href: null },
@@ -96,7 +102,8 @@ export const KEEPERS_COPY = {
 	leadsDivider: "Leads",
 	orderDivider: "Organizers",
 	// The organizer carousel (keepers/OrganizerCarousel.tsx).
-	carouselLabel: "The CodeQuantum organizers. Scroll sideways to see everyone.",
+	carouselLabel:
+		"The CodeQuantum organizers. Scroll sideways to see everyone.",
 	// Tri Nguyen: Wheel controls and the screen reader line read out each time the wheel stops on someone.
 	wheelLabel:
 		"The Order wheel. Use the left and right arrow keys to turn it.",
@@ -140,7 +147,9 @@ const FAQ_ITEMS: FaqItem[] = [
 	},
 	{
 		question: "How do I register, and is it free?",
-		answer: "It is completely free, thanks to our partners. Use the Register button on this site to sign up.",
+		answer: REGISTRATION_OPEN
+			? "It is completely free, thanks to our partners. Use the Register button on this site to sign up."
+			: "It is completely free, thanks to our partners. Registration opens soon: check back here, or join our Discord to hear the moment it does.",
 	},
 	{
 		question: "Do I need a team before I arrive?",
