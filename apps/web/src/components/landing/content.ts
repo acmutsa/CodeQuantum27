@@ -66,6 +66,8 @@ export const ABOUT_COPY = {
 } as const;
 
 export const TRACKS_COPY = {
+	// Hides the Quests (tracks) screen on the landing page until the tracks are final. TracksSection and its art are untouched; set to true to bring the screen back as it was.
+	published: false,
 	title: "Choose Your Quest",
 	subtitle: "COMING SOON",
 } as const;

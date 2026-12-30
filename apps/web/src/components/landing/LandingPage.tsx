@@ -9,6 +9,7 @@ import { ROUTES } from "@/components/storybook/routes";
 import Screen from "@/components/storybook/screen/Screen";
 import ScreenScroll from "@/components/storybook/screen/ScreenScroll";
 import AboutSection from "./AboutSection";
+import { TRACKS_COPY } from "./content";
 import FaqSection from "./FaqSection";
 import HeroSection from "./HeroSection";
 import KeepersSection from "./KeepersSection";
@@ -37,15 +38,17 @@ export default function LandingPage() {
 				<Screen className="bg-gradient-to-b from-cq-dusk-2 from-50% to-cq-dusk-3 to-50%">
 					<AboutSection />
 				</Screen>
-				<Screen className="bg-gradient-to-b from-cq-dusk-3 from-50% to-cq-dusk-4 to-50%">
-					<TracksSection />
-				</Screen>
+				{TRACKS_COPY.published && (
+					<Screen className="bg-gradient-to-b from-cq-dusk-3 from-50% to-cq-dusk-4 to-50%">
+						<TracksSection />
+					</Screen>
+				)}
 				{/* Tri Nguyen: flow, because the four sponsor tiers make this section taller than one screen. */}
 				<Screen
 					fit="flow"
-					className="bg-gradient-to-b from-cq-dusk-4 from-50% to-cq-dusk-5 to-50%"
+					className={`bg-gradient-to-b ${TRACKS_COPY.published ? "from-cq-dusk-4" : "from-cq-dusk-3"} from-50% to-cq-dusk-5 to-50%`}
 				>
-					<PatronsSection />
+					<PatronsSection blendTop={!TRACKS_COPY.published} />
 				</Screen>
 				<Screen
 					fit="flow"

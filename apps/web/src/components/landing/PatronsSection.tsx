@@ -93,12 +93,17 @@ function Painting({ tier }: { tier: TierId }) {
 
 // Tri Nguyen: Sponsors (Figma calls it "Our Partners"; Dusk v2 "Sponsors" desktop 481:158, phones 486:154). A banner strung across the top, a gallery of framed paintings, one row per sponsor tier (PATRONS_COPY.tiers), and the castle wall and ridge at the bottom.
 // Desktop: about two screens tall, so LandingPage wraps it in a flow Screen and it scrolls. Phones: the rows wrap two paintings across.
-export default function PatronsSection() {
+// blendTop: set while the Quests screen is hidden (TRACKS_COPY.published false), so this section follows About directly. About's ridge fills with dusk-3 (the Quests color), so the top fades from dusk-3 into this section's dusk-4 instead of meeting it at a hard line.
+export default function PatronsSection({
+	blendTop = false,
+}: {
+	blendTop?: boolean;
+}) {
 	return (
 		<section
 			id={SECTION_IDS.patrons}
 			aria-labelledby={HEADING_ID}
-			className="relative isolate overflow-x-clip bg-cq-dusk-4 pb-[218px] pt-[136px] lg:overflow-x-visible lg:pb-[323px] lg:pt-[246px]"
+			className={`relative isolate overflow-x-clip ${blendTop ? "bg-[linear-gradient(to_bottom,#726FA2,#67649A_320px)]" : "bg-cq-dusk-4"} pb-[218px] pt-[136px] lg:overflow-x-visible lg:pb-[323px] lg:pt-[246px]`}
 		>
 			{/* Tri Nguyen: The banner, wider than the stage so its end flags hang off the edges, as in Figma: the long one on desktop (483:6, 1520px at -40,-12), the regular one on phones (486:155, 430px at -20,-6). */}
 			<div
@@ -121,11 +126,7 @@ export default function PatronsSection() {
 				/>
 			</div>
 
-			<ChapterHeading
-				id={HEADING_ID}
-				title={PATRONS_COPY.title}
-				dusk
-			/>
+			<ChapterHeading id={HEADING_ID} title={PATRONS_COPY.title} dusk />
 
 			{/* Tri Nguyen: One row per tier, biggest first. To add a sponsor, raise its tier's slots in content.ts; the row wraps by itself. */}
 			<div className="relative z-10 mx-auto mt-8 flex w-full max-w-[1180px] flex-col gap-8 px-6 lg:gap-10">
@@ -171,7 +172,7 @@ export default function PatronsSection() {
 				width={2064}
 				height={365}
 				sizes="(min-width: 1024px) 106vw, 182vw"
-				className="cq-sink pointer-events-none absolute bottom-[62px] left-1/2 -z-10 [--cq-sink:51px] h-auto w-[182%] max-w-none -translate-x-1/2 lg:bottom-[66px] lg:w-[105.56%]"
+				className="cq-sink pointer-events-none absolute bottom-[62px] left-1/2 -z-10 h-auto w-[182%] max-w-none -translate-x-1/2 [--cq-sink:51px] lg:bottom-[66px] lg:w-[105.56%]"
 			/>
 			<img
 				src={SPONSORS_ART.ridgeMobile}
@@ -183,7 +184,7 @@ export default function PatronsSection() {
 				src={SPONSORS_ART.ridge}
 				alt=""
 				aria-hidden
-				className="cq-sink pointer-events-none absolute inset-x-0 -bottom-px -z-10 hidden h-[114px] [--cq-sink:51px] w-full lg:block"
+				className="cq-sink pointer-events-none absolute inset-x-0 -bottom-px -z-10 hidden h-[114px] w-full [--cq-sink:51px] lg:block"
 			/>
 			{/* Tri Nguyen: Dragon with a pennant, at the Figma dragon spot (494:30 desktop, 494:37 phones), by the top right of the title. Mirrored so it faces the page. */}
 			<PageDragon
