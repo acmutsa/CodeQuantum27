@@ -37,32 +37,32 @@ export const HEADING_ART = {
 	divider: `${ART_DIR}/heading-divider.webp`,
 } as const;
 
-// Tri Nguyen: Sponsor painting frames, one per tier (landing/PatronsSection.tsx), drawn with ChatGPT in the pennant garland's ink style, then given cartoon gems and flat two tone colouring (Figma "Sponsors · option B: same frames, cartoon colouring"). Each is 720 wide with a transparent background and an empty opening.
-// open is that opening as % of the art (left, top, width, height), so the logo canvas can sit right behind it. Remeasure it if a frame is redrawn.
+// Sponsor painting frames, one per tier (landing/PatronsSection.tsx). Hand drawn by the design team (the -v2 files; the earlier frame-<tier>.webp files are kept but no longer used): gem-studded gold for Diamond, silver filigree for Platinum, carved gold for Gold, plain silver for Silver.
+// Trimmed to the art with a transparent background and saved as lossless WebP; PatronsSection draws them unoptimized so the line art stays crisp. open is the empty opening as % of the art (left, top, width, height), so the logo canvas can sit right behind it. Remeasure it if a frame is redrawn.
 export const SPONSOR_FRAMES = {
 	diamond: {
-		src: `${ART_DIR}/sponsors/frame-diamond.webp`,
-		width: 720,
-		height: 541,
-		open: [9.4, 28, 81.1, 55.7],
+		src: `${ART_DIR}/sponsors/frame-diamond-v2.webp`,
+		width: 900,
+		height: 726,
+		open: [18.4, 30.4, 63, 39],
 	},
 	platinum: {
-		src: `${ART_DIR}/sponsors/frame-platinum.webp`,
-		width: 720,
-		height: 541,
-		open: [8.8, 25.4, 82.4, 58.8],
+		src: `${ART_DIR}/sponsors/frame-platinum-v2.webp`,
+		width: 898,
+		height: 592,
+		open: [18, 26.5, 63.8, 46.8],
 	},
 	gold: {
-		src: `${ART_DIR}/sponsors/frame-gold.webp`,
-		width: 720,
-		height: 530,
-		open: [8.6, 25.6, 82.6, 61.6],
+		src: `${ART_DIR}/sponsors/frame-gold-v2.webp`,
+		width: 808,
+		height: 558,
+		open: [14.9, 24.7, 70.2, 50.4],
 	},
 	silver: {
-		src: `${ART_DIR}/sponsors/frame-silver.webp`,
-		width: 720,
-		height: 451,
-		open: [8.1, 16.1, 83.7, 68.8],
+		src: `${ART_DIR}/sponsors/frame-silver-v2.webp`,
+		width: 748,
+		height: 494,
+		open: [11.6, 21.3, 76.6, 57.3],
 	},
 } as const;
 

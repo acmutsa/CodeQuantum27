@@ -28,26 +28,26 @@ const TIER_STYLE: Record<
 	}
 > = {
 	diamond: {
-		width: "w-[80%] lg:w-[400px]",
-		sizes: "(min-width: 1024px) 400px, 80vw",
+		width: "w-[88%] lg:w-[460px]",
+		sizes: "(min-width: 1024px) 460px, 88vw",
 		gap: "lg:gap-x-14",
 		text: "text-xl lg:text-2xl",
 	},
 	platinum: {
-		width: "w-[46%] lg:w-[320px]",
-		sizes: "(min-width: 1024px) 320px, 46vw",
+		width: "w-[62%] lg:w-[350px]",
+		sizes: "(min-width: 1024px) 350px, 62vw",
 		gap: "lg:gap-x-12",
 		text: "text-base lg:text-[21px]",
 	},
 	gold: {
-		width: "w-[46%] lg:w-[250px]",
-		sizes: "(min-width: 1024px) 250px, 46vw",
+		width: "w-[48%] lg:w-[270px]",
+		sizes: "(min-width: 1024px) 270px, 48vw",
 		gap: "lg:gap-x-10",
 		text: "text-sm lg:text-lg",
 	},
 	silver: {
-		width: "w-[46%] lg:w-[190px]",
-		sizes: "(min-width: 1024px) 190px, 46vw",
+		width: "w-[46%] lg:w-[210px]",
+		sizes: "(min-width: 1024px) 210px, 46vw",
 		gap: "lg:gap-x-8",
 		text: "text-sm lg:text-[15px]",
 	},
@@ -85,6 +85,7 @@ function Painting({ tier }: { tier: TierId }) {
 				alt=""
 				fill
 				sizes={TIER_STYLE[tier].sizes}
+				unoptimized
 				className="pointer-events-none object-contain"
 			/>
 		</div>
