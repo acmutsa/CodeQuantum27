@@ -16,7 +16,10 @@ const HACK_DAY_HEADING_ID = "schedule-hack-day";
 // Tri Nguyen: Rendered by apps/web/src/app/schedule/page.tsx. The storybook nav and the landing page "View the full schedule" button link here.
 export default async function SkySchedulePage() {
 	const timezone = c.hackathonTimezone;
-	const hackDay = buildHackDay(await getAllEvents(), timezone);
+	// Events are only read once the schedule is published.
+	const hackDay = SCHEDULE_COPY.published
+		? buildHackDay(await getAllEvents(), timezone)
+		: null;
 
 	return (
 		<div
@@ -31,7 +34,21 @@ export default async function SkySchedulePage() {
 					headingId="schedule-title"
 				/>
 
-				{hackDay ? (
+				{!SCHEDULE_COPY.published ? (
+					// Schedule not confirmed yet: the same timeline with no event clouds, and the "still being written" line in their place.
+					<section aria-labelledby={HACK_DAY_HEADING_ID}>
+						<SkyTimeline events={[]} timezone={timezone}>
+							<DayHeader
+								headingId={HACK_DAY_HEADING_ID}
+								title={SCHEDULE_COPY.dayTitle}
+								label={SCHEDULE_COPY.dayLabel}
+							/>
+							<p className="relative z-20 px-6 pb-24 pt-16 text-center text-lg text-cq-cream/80 lg:pb-40 lg:pt-24 lg:text-[22px]">
+								{SCHEDULE_COPY.emptyState}
+							</p>
+						</SkyTimeline>
+					</section>
+				) : hackDay ? (
 					<section aria-labelledby={HACK_DAY_HEADING_ID}>
 						<SkyTimeline
 							events={hackDay.events}
