@@ -31,29 +31,29 @@ const TIER_STYLE: Record<
 		width: "w-[88%] lg:w-[460px]",
 		sizes: "(min-width: 1024px) 460px, 88vw",
 		gap: "lg:gap-x-14",
-		text: "text-xl lg:text-2xl",
+		text: "text-7xl lg:text-8xl",
 	},
 	platinum: {
 		width: "w-[62%] lg:w-[350px]",
 		sizes: "(min-width: 1024px) 350px, 62vw",
 		gap: "lg:gap-x-12",
-		text: "text-base lg:text-[21px]",
+		text: "text-6xl lg:text-7xl",
 	},
 	gold: {
 		width: "w-[48%] lg:w-[270px]",
 		sizes: "(min-width: 1024px) 270px, 48vw",
 		gap: "lg:gap-x-10",
-		text: "text-sm lg:text-lg",
+		text: "text-5xl lg:text-6xl",
 	},
 	silver: {
 		width: "w-[46%] lg:w-[210px]",
 		sizes: "(min-width: 1024px) 210px, 46vw",
 		gap: "lg:gap-x-8",
-		text: "text-sm lg:text-[15px]",
+		text: "text-4xl lg:text-5xl",
 	},
 };
 
-// Tri Nguyen: One sponsor painting: a cream canvas sitting in the opening of the tier's frame art. The canvas will hold the sponsor's logo once sponsors are confirmed.
+// Tri Nguyen: One sponsor painting: a cream canvas sitting in the opening of the tier's frame art, showing a big "?" until sponsors are confirmed, then the sponsor's logo.
 function Painting({ tier }: { tier: TierId }) {
 	const {
 		src,
@@ -68,7 +68,7 @@ function Painting({ tier }: { tier: TierId }) {
 		>
 			<div
 				className={cn(
-					"absolute flex items-center justify-center bg-[#FFF8E9] px-2 text-center font-grenze font-medium italic leading-tight text-[#6E5270] shadow-[inset_0_3px_8px_rgba(61,35,64,0.2)]",
+					"absolute flex items-center justify-center bg-[#FFF8E9] px-2 text-center font-metamorphous leading-none text-[#6E5270] shadow-[inset_0_3px_8px_rgba(61,35,64,0.2)]",
 					TIER_STYLE[tier].text,
 				)}
 				style={{
@@ -78,7 +78,8 @@ function Painting({ tier }: { tier: TierId }) {
 					height: `${h + BLEED * 2}%`,
 				}}
 			>
-				{PATRONS_COPY.slotLabel}
+				<span aria-hidden>?</span>
+				<span className="sr-only">{PATRONS_COPY.slotLabel}</span>
 			</div>
 			<Image
 				src={src}

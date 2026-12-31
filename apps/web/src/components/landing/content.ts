@@ -102,7 +102,8 @@ export const PATRONS_COPY = {
 		{ id: "gold", name: "Gold", slots: 3 },
 		{ id: "silver", name: "Silver", slots: 4 },
 	],
-	slotLabel: "Your painting here",
+	// Tri Nguyen: Each empty painting shows a big "?" until sponsors are confirmed; screen readers hear this line instead of "question mark".
+	slotLabel: "Sponsor to be announced",
 	// The partner card under the paintings: email the admin inbox, or read about the organization on cqhacks.org.
 	partner: {
 		title: "Interested in partnering with us?",
