@@ -127,7 +127,7 @@ export const KEEPERS_ART = {
 	ridgeMobile: `${KEEPERS_DIR}/ridge-mobile.svg`,
 } as const;
 
-// The hero cloud formation (landing/hero/HeroCloudscape.tsx), hand drawn by the design team: bank is the two-tone cloud bank, trio the three light clouds, pair the two darker clouds. Trimmed to the art and sized to the largest they are drawn at (no upscaling), served as the original files. Only the pair is in use (top left of the hero); bank and trio are kept for later.
+// The hero cloud formation (landing/hero/HeroCloudscape.tsx), hand drawn by the design team: bank is the two-tone cloud bank, trio the three light clouds, pair the two darker clouds. Trimmed to the art and sized to the largest they are drawn at (no upscaling), served as the original files. None are in use right now: the pair behind the hero dragon was turned off (see the note in HeroSection.tsx); all three are kept for later.
 export const HERO_CLOUD_ART = {
 	bank: `${ART_DIR}/hero/cloud-bank.webp`,
 	trio: `${ART_DIR}/hero/cloud-trio.webp`,
