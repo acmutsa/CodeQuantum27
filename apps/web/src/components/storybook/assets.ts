@@ -142,6 +142,14 @@ export const CTA_CLOUD_ART = {
 	volunteer: `${ART_DIR}/cta-volunteer-v2.webp`,
 } as const;
 
+// Tri Nguyen: The same four clouds reading "Coming Soon", shown on hover while a cloud has no page (landing/hero/CtaCloud.tsx). Made in Figma ("New page full" > "Hero CTA clouds · Coming Soon"): the painted word was erased from the art above and "Coming Soon" lettered in Eagle Lake, ink #72695B. Each file has the exact pixel size of its pair above, so the two stack perfectly.
+export const CTA_CLOUD_SOON_ART = {
+	apply: `${ART_DIR}/cta-register-soon.webp`,
+	mentor: `${ART_DIR}/cta-mentor-soon.webp`,
+	judge: `${ART_DIR}/cta-judge-soon.webp`,
+	volunteer: `${ART_DIR}/cta-volunteer-soon.webp`,
+} as const;
+
 // Tri Nguyen: Pieces of the parchment scroll button (left roll, stretchy middle, right roll).
 export const SCROLL_BUTTON_ART = {
 	rollLeft: `${ART_DIR}/scroll-roll-left-v2.webp`,
