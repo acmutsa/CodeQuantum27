@@ -15,7 +15,9 @@ vi.mock("config", () => ({
 	},
 }));
 
-const { ROUTES, SECTION_IDS, isExternal } = await import("./routes");
+const { REGISTER_CTA, ROUTES, SECTION_IDS, isExternal } = await import(
+	"./routes"
+);
 const { CTA_CLOUDS } = await import("@/components/landing/content");
 const { DIRECTORS, GUILDS, LANDING_WINDOWS, WHEEL_MEMBERS, linkedInUrl } =
 	await import("./order");
@@ -36,17 +38,28 @@ describe("storybook routes", () => {
 });
 
 describe("hero clouds", () => {
-	it("has exactly the four clouds, with only Apply wired up", () => {
+	// Tri Nguyen: Apply follows the registration switch (REGISTER_CTA in routes.ts), so it is /register only while REGISTRATION_OPEN is true.
+	it("has exactly the four clouds; Apply follows REGISTER_CTA", () => {
 		expect(Object.keys(CTA_CLOUDS)).toEqual([
 			"apply",
 			"mentor",
 			"judge",
 			"volunteer",
 		]);
-		expect(CTA_CLOUDS.apply.href).toBe(ROUTES.register);
+		expect(CTA_CLOUDS.apply.href).toBe(REGISTER_CTA.href);
 		expect(CTA_CLOUDS.mentor.href).toBeNull();
 		expect(CTA_CLOUDS.judge.href).toBeNull();
 		expect(CTA_CLOUDS.volunteer.href).toBeNull();
+	});
+
+	// Tri Nguyen: Each cloud's art and its "Coming Soon" twin must exist in public/, or the hover swap shows a broken image.
+	it("ships both art files for every cloud", () => {
+		for (const { art, soonArt } of Object.values(CTA_CLOUDS)) {
+			expect(existsSync(join(process.cwd(), "public", art))).toBe(true);
+			expect(existsSync(join(process.cwd(), "public", soonArt))).toBe(
+				true,
+			);
+		}
 	});
 });
 

@@ -1,4 +1,7 @@
-import { CTA_CLOUD_ART } from "@/components/storybook/assets";
+import {
+	CTA_CLOUD_ART,
+	CTA_CLOUD_SOON_ART,
+} from "@/components/storybook/assets";
 import {
 	type Href,
 	REGISTER_CTA,
@@ -17,13 +20,13 @@ export const HERO_COPY = {
 		label: "CodeQuantum 27 begins February 20, 2027.",
 		started: "The quest has begun!",
 	},
-	// Tri Nguyen: Caption shown under a cloud whose page is not built yet (href null).
-	comingSoon: "Coming Soon",
 } as const;
 
 export type CtaCloud = {
 	label: string;
 	art: string;
+	// Tri Nguyen: The same cloud reading "Coming Soon" (storybook/assets.ts CTA_CLOUD_SOON_ART), swapped in on hover while href is null.
+	soonArt: string;
 	// Tri Nguyen: null = page not built yet. The cloud still shows but says "coming soon" instead of linking anywhere.
 	href: Href;
 };
@@ -31,17 +34,29 @@ export type CtaCloud = {
 // Tri Nguyen: The four hero clouds. Apply is the big one on top, the other three sit in a row under it (Judges in the middle, slightly lower).
 // To wire up Mentor, Judges, or Volunteer later, replace null with the route, for example "/mentor".
 export const CTA_CLOUDS = {
-	// The cloud art has "Register" painted in. While registration is closed (REGISTRATION_OPEN in storybook/routes.ts) it cannot be clicked and, like Mentor, Judges and Volunteer, fades and shows "Coming Soon" on hover.
+	// The cloud art has "Register" painted in. While registration is closed (REGISTRATION_OPEN in storybook/routes.ts) it cannot be clicked and, like Mentor, Judges and Volunteer, turns into its "Coming Soon" cloud on hover.
 	apply: {
 		label: REGISTER_CTA.label,
 		art: CTA_CLOUD_ART.apply,
+		soonArt: CTA_CLOUD_SOON_ART.apply,
 		href: REGISTER_CTA.href,
 	},
-	mentor: { label: "Mentor", art: CTA_CLOUD_ART.mentor, href: null },
-	judge: { label: "Judges", art: CTA_CLOUD_ART.judge, href: null },
+	mentor: {
+		label: "Mentor",
+		art: CTA_CLOUD_ART.mentor,
+		soonArt: CTA_CLOUD_SOON_ART.mentor,
+		href: null,
+	},
+	judge: {
+		label: "Judges",
+		art: CTA_CLOUD_ART.judge,
+		soonArt: CTA_CLOUD_SOON_ART.judge,
+		href: null,
+	},
 	volunteer: {
 		label: "Volunteer",
 		art: CTA_CLOUD_ART.volunteer,
+		soonArt: CTA_CLOUD_SOON_ART.volunteer,
 		href: null,
 	},
 } satisfies Record<string, CtaCloud>;
