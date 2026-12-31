@@ -43,7 +43,7 @@ Where each Hall button goes (all hrefs live in `HALL_ROUTES` / `HALL_LINKS` / `H
 | Back to site, logo | `/` |
 | Sign out | Clerk sign out → `/` |
 
-The storybook nav (`components/storybook/StoryNav.tsx`) shows admins an "Admin" button (`/admin`, `ROUTES.admin`) instead of "Hacker Pass" / "Apply now". Admins who also registered keep their class card in the phone menu, with an extra "My Hacker Pass" row.
+The storybook nav (`components/storybook/StoryNav.tsx`) shows admins an "Admin" button (`/admin`, `ROUTES.admin`) instead of "Hacker Pass" / "Register". Admins who also registered keep their class card in the phone menu, with an extra "My Hacker Pass" row.
 
 Active link: a nav link is marked current (`aria-current="page"`) on its own path and the paths under it (`/admin/users/[slug]` marks Hackers). Hall only matches `/admin` exactly.
 

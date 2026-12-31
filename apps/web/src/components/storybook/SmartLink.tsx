@@ -38,6 +38,15 @@ export default function SmartLink({
 		);
 	}
 
+	// Email links open the mail app in place: a new tab would be left blank in some browsers.
+	if (href.startsWith("mailto:")) {
+		return (
+			<a href={href} aria-label={ariaLabel} className={className}>
+				{children}
+			</a>
+		);
+	}
+
 	if (isExternal(href)) {
 		return (
 			<a

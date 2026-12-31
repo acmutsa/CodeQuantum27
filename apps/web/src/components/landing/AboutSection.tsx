@@ -69,12 +69,12 @@ export default function AboutSection() {
 				/>
 			</Reveal>
 
-			{/* Tri Nguyen: Dragon with a quill, top right of the title (Figma 494:28 desktop 220x165 at 1150,20; 494:35 phones 104x78 at 282,92). */}
+			{/* Reading dragon (STORY_DRAGON.book, the design team's reading drawing), top right of the title. Earlier: dragon with a quill, (Figma 494:28 desktop 220x165 at 1150,20; 494:35 phones 104x78 at 282,92). */}
 			<PageDragon
-				pose="quill"
+				pose="book"
 				from="left"
-				sizes="220px"
-				className="aspect-[4/3] w-[104px] left-[calc(100%-108px)] top-[92px] lg:left-[1150px] lg:top-5 lg:w-[220px]"
+				sizes="200px"
+				className="aspect-[1014/926] w-[84px] left-[calc(100%-92px)] top-[122px] lg:left-[1160px] lg:top-[18px] lg:w-[200px]"
 			/>
 		</section>
 	);
@@ -160,6 +160,9 @@ function ScrollContent() {
 				</p>
 				<p className="font-grenze text-[15px] leading-[1.4] lg:text-[20px]">
 					{ABOUT_COPY.body}
+				</p>
+				<p className="font-grenze text-[15px] leading-[1.4] lg:text-[18px]">
+					{ABOUT_COPY.mission}
 				</p>
 				<p className="font-grenze text-[14px] italic text-[#6E2A3A] lg:text-[17px]">
 					{ABOUT_COPY.callout}

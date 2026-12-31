@@ -15,7 +15,7 @@ Login-only Hacker Pass, built from the Figma file "CodeQuantum 27 – Schedule",
 
 All four share `app/pass/(tabs)/layout.tsx`: it runs `requirePass` (signed out → `/sign-in`, not registered → `/register`), draws `StoryNav`, the tab bar (`PassTabs.tsx`) and the backdrop (`PassBackdrop.tsx`). `middleware.ts` also keeps `/pass/*` sign-in only (not in `publicRoutes`). `app/pass/(tabs)/loading.tsx` shows a skeleton the moment a tab is clicked and lets Next prefetch each tab's shell; `loadPass` sends its three reads in one round trip.
 
-Flow: Apply now → `/register` → `/pass?welcome=1` → RSVP (`/pass?rsvp=1`) to unlock the QR. No approval. The nav button says "Hacker Pass" once registered, and the phone ☰ menu shows a class card with Quest Log and Leaderboard shortcuts plus Sign out (`StoryNav.tsx`, `StoryNavMenu.tsx`).
+Flow: Register → `/register` → `/pass?welcome=1` → RSVP (`/pass?rsvp=1`) to unlock the QR. No approval. The nav button says "Hacker Pass" once registered, and the phone ☰ menu shows a class card with Quest Log and Leaderboard shortcuts plus Sign out (`StoryNav.tsx`, `StoryNavMenu.tsx`).
 
 ## Where things live
 

@@ -1,3 +1,4 @@
+import { REGISTER_CTA, REGISTRATION_OPEN } from "@/components/storybook/routes";
 import Link from "next/link";
 import Image from "next/image";
 import c from "config";
@@ -56,22 +57,34 @@ export default async function Navbar({ className }: NavbarProps) {
 						<div className="hidden gap-x-4 md:flex">
 							{user ? (
 								<>
-									<Link
-										href={
-											registrationIsComplete
-												? "/dash"
-												: "/register"
-										}
-									>
+									{/* While REGISTRATION_OPEN (storybook/routes.ts) is false, the registration button is a disabled "Coming Soon" instead of a link. */}
+									{registrationIsComplete ||
+									REGISTRATION_OPEN ? (
+										<Link
+											href={
+												registrationIsComplete
+													? "/dash"
+													: "/register"
+											}
+										>
+											<Button
+												variant={"outline"}
+												className="bg-nav hover:bg-background"
+											>
+												{registrationIsComplete
+													? "Dashboard"
+													: "Complete Registration"}
+											</Button>
+										</Link>
+									) : (
 										<Button
 											variant={"outline"}
-											className="bg-nav hover:bg-background"
+											className="bg-nav"
+											disabled
 										>
-											{registrationIsComplete
-												? "Dashboard"
-												: "Complete Registration"}
+											{REGISTER_CTA.label}
 										</Button>
-									</Link>
+									)}
 								</>
 							) : (
 								<>
@@ -83,9 +96,15 @@ export default async function Navbar({ className }: NavbarProps) {
 											Sign In
 										</Button>
 									</Link>
-									<Link href={"/register"}>
-										<Button>Register</Button>
-									</Link>
+									{REGISTRATION_OPEN ? (
+										<Link href={"/register"}>
+											<Button>Register</Button>
+										</Link>
+									) : (
+										<Button disabled>
+											{REGISTER_CTA.label}
+										</Button>
+									)}
 								</>
 							)}
 						</div>

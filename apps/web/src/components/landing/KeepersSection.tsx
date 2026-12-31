@@ -8,13 +8,12 @@ import { KEEPERS_COPY } from "./content";
 import PageDragon from "./PageDragon";
 import FlourishLabel from "./keepers/FlourishLabel";
 import JoinTheOrder from "./keepers/JoinTheOrder";
-import LeadWindows from "./keepers/LeadWindows";
-import OrderWheel from "./keepers/OrderWheel";
+import OrganizerCarousel from "./keepers/OrganizerCarousel";
 
 const HEADING_ID = "keepers-heading";
 
 // Tri Nguyen: The Team on the dusk sky (Figma "The Team" Dusk v2, desktop 481:189, phones 486:188), plain dusk with hills and the castle along the bottom.
-// The seven lead windows, the turning Order wheel, and the locked "Join the Order" seat, which stays hidden until after the event. /organizers redirects here (next.config.mjs).
+// The organizer carousel (every organizer in a window) and the locked "Join the Order" seat, which stays hidden until after the event. /organizers redirects here (next.config.mjs).
 export default function KeepersSection() {
 	return (
 		<section
@@ -22,28 +21,16 @@ export default function KeepersSection() {
 			aria-labelledby={HEADING_ID}
 			className="relative isolate overflow-x-clip bg-cq-dusk-5 pb-[221px] pt-8 lg:overflow-x-visible lg:pb-[220px] lg:pt-[79px]"
 		>
-			<ChapterHeading
-				id={HEADING_ID}
-				title={KEEPERS_COPY.title}
-				dusk
-			/>
+			<ChapterHeading id={HEADING_ID} title={KEEPERS_COPY.title} dusk />
 
-			<FlourishLabel
-				label={KEEPERS_COPY.leadsDivider}
-				flourish="w-[115px] lg:w-[299px]"
-				className="-mt-[5px] lg:mt-[47px]"
-			/>
-			<div className="mt-[17px] lg:mt-[41px]">
-				<LeadWindows />
-			</div>
-
+			{/* Everyone in one drifting row of windows (directors, leads and organizers together). LeadWindows and OrderWheel, the earlier leads row and wheel, are no longer shown here. */}
 			<FlourishLabel
 				label={KEEPERS_COPY.orderDivider}
 				flourish="w-[74px] lg:w-[299px]"
-				className="mt-[42px] lg:mt-[98px]"
+				className="-mt-[5px] lg:mt-[47px]"
 			/>
-			<div className="-mt-1 lg:mt-8">
-				<OrderWheel />
+			<div className="relative z-10 mt-[17px] lg:mt-[41px]">
+				<OrganizerCarousel />
 			</div>
 
 			{/* Tri Nguyen: Hidden until ORDER_OPENS_AT (after the event). Once shown the section simply grows; the bottom margin on desktop keeps the hills below it, since the hills reach higher than the section padding. */}
@@ -61,7 +48,7 @@ export default function KeepersSection() {
 				width={2064}
 				height={342}
 				sizes="(min-width: 1024px) 100vw, 233vw"
-				className="cq-sink pointer-events-none absolute bottom-8 left-[-66.67%] -z-10 [--cq-sink:41px] h-auto w-[233.33%] max-w-none lg:bottom-14 lg:left-0 lg:w-full"
+				className="cq-sink pointer-events-none absolute bottom-8 left-[-66.67%] -z-10 h-auto w-[233.33%] max-w-none [--cq-sink:41px] lg:bottom-14 lg:left-0 lg:w-full"
 			/>
 			<img
 				src={KEEPERS_ART.ridgeMobile}
@@ -73,7 +60,7 @@ export default function KeepersSection() {
 				src={KEEPERS_ART.ridge}
 				alt=""
 				aria-hidden
-				className="cq-sink pointer-events-none absolute inset-x-0 -bottom-px -z-10 hidden h-[120.5px] [--cq-sink:41px] w-full lg:block"
+				className="cq-sink pointer-events-none absolute inset-x-0 -bottom-px -z-10 hidden h-[120.5px] w-full [--cq-sink:41px] lg:block"
 			/>
 
 			{/* Tri Nguyen: Dragon with a lantern, right of the title, at the Figma dragon spot (509:40 desktop, 509:41 phones). The art is centered in the Figma box (168 x 175, 58 x 60 on phones). */}

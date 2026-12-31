@@ -41,10 +41,21 @@ export const EXTERNAL_LINKS = {
 	acm: "https://acmutsa.org/",
 	openSource: "https://github.com/acmutsa/CodeQuantum27",
 	hackkit: "https://github.com/acmutsa/HackKit",
+	// The Sponsors "Contact Us" button: opens the visitor's email app with a new message to the admin inbox.
+	contactEmail: "mailto:admin@cqhacks.org",
+	// The Sponsors "Learn more" button.
+	cqhacks: "https://cqhacks.org/",
 } as const;
 
 // Tri Nguyen: A link target, or null for a button that is not wired up yet (it renders as "coming soon" instead of a dead link).
 export type Href = string | null;
+
+// Public registration switch. While false, every public "Register" button (nav, phone menu, hero cloud, footer) reads "Coming Soon" and cannot be clicked, and the FAQ says registration opens soon.
+// The /register page and the registration flow are untouched: set this to true to bring every button back as it was.
+export const REGISTRATION_OPEN = false;
+export const REGISTER_CTA: { label: string; href: Href } = REGISTRATION_OPEN
+	? { label: "Register", href: ROUTES.register }
+	: { label: "Coming Soon", href: null };
 
 // Tri Nguyen: Anything that leaves the site opens in a new tab with rel="noopener noreferrer" (see SmartLink).
 export function isExternal(href: string) {

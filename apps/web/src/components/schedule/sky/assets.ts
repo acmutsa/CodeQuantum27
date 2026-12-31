@@ -1,11 +1,11 @@
 // Tri Nguyen: Every image the sky schedule uses lives in /public/img/schedule. Swapping art is a one line change here.
 const ART_DIR = "/img/schedule";
 
-// Tri Nguyen: The schedule's old floating dragons. The schedule now uses landing/PageDragon, but the Hacker Pass classes (pass/classes.ts) still use these three.
+// The Hacker Pass class dragons (pass/classes.ts). They now use the design team's hand drawn dragons (landing/dragon/v2), one pose per class; the old dragon-*.png files here stay on disk but are no longer used.
 export const DRAGONS = {
-	plum: `${ART_DIR}/dragon-plum.png`,
-	gold: `${ART_DIR}/dragon-gold.png`,
-	chestnut: `${ART_DIR}/dragon-chestnut.png`,
+	plum: "/img/landing/dragon/v2/curious.webp",
+	gold: "/img/landing/dragon/v2/cheer.webp",
+	chestnut: "/img/landing/dragon/v2/perch.webp",
 } as const;
 
 // Tri Nguyen: Cloud art behind one event card. x, y, width, height are pixels inside the 560 x 246 card (CARD_WIDTH x CARD_HEIGHT).

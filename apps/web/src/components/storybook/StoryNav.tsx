@@ -7,12 +7,12 @@ import { getKeeper } from "@/components/hall/load";
 import { loadPass, loadRsvp } from "@/components/pass/load";
 import { isUserAdmin } from "@/lib/utils/server/admin";
 import { POP, POP_GROUP } from "./pop";
-import { EXTERNAL_LINKS, ROUTES } from "./routes";
+import { EXTERNAL_LINKS, type Href, REGISTER_CTA, ROUTES } from "./routes";
 import ScrollButton from "./ScrollButton";
 import SmartLink from "./SmartLink";
 import StoryNavMenu from "./StoryNavMenu";
 
-export type NavLink = { label: string; href: string };
+export type NavLink = { label: string; href: Href };
 
 // Tri Nguyen: Colors of the parchment bar. The gold hover glow comes from POP_GROUP and POP.
 const BAR = "border-[#D9C49A] bg-cq-parchment/[0.82] backdrop-blur-[4px]";
@@ -50,7 +50,7 @@ type StoryNavProps = {
 // The button has three cases:
 // - admins (keepers) see "Keeper's Hall" (/admin). If they also registered, the phone menu keeps their class card and adds a "My Hacker Pass" row.
 // - registered hackers see "Hacker Pass" (/pass), and their phone menu opens with a class card (loadPass, shared with the pass tabs, so a /pass page does not read the database twice).
-// - everyone else sees "Apply now" (/register, which sends signed out visitors to sign up first).
+// - everyone else sees "Register" (/register, which sends signed out visitors to sign up first).
 export default async function StoryNav({
 	current,
 	mlhBadge = false,
@@ -70,7 +70,7 @@ export default async function StoryNav({
 		? { label: "Admin", href: ROUTES.admin }
 		: pass
 			? { label: "Hacker Pass", href: ROUTES.pass }
-			: { label: "Apply now", href: ROUTES.register };
+			: REGISTER_CTA;
 	// Tri Nguyen: Only these few fields go to the client menu, never the full hacker record.
 	const card = pass && {
 		crest: pass.hackerClass.crest,
@@ -84,7 +84,9 @@ export default async function StoryNav({
 	};
 
 	return (
-		<header className={`relative z-40 h-16 border-b lg:h-[72px] ${dusk ? DUSK_BAR : BAR}`}>
+		<header
+			className={`relative z-40 h-16 border-b lg:h-[72px] ${dusk ? DUSK_BAR : BAR}`}
+		>
 			<div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 lg:px-12">
 				{/* Tri Nguyen: The wordmark and nav words pop out on hover or keyboard focus. They lift, grow a little, and get a soft gold glow so they stand off the parchment. Only transform changes, so the row never shifts, and with reduced motion only the color and glow change. */}
 				<Link

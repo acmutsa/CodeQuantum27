@@ -13,21 +13,23 @@ export const HERO_TITLE_ART = {
 
 // Tri Nguyen: Dusk hero art (landing/HeroSection.tsx), from Figma Hero 481:30. backdrop is "Backdrop (flat sky)" 481:31 (the sky, hills and castle, 2161 x 1215 drawn at 1601 x 900). hill is "Dusk hill edge" 481:32 plus "Hill crest line" 481:33 in one SVG (1440 x 126, stretches to any width). hillMobile is the phone version, Figma 486:97 and 486:98 (390 x 37).
 export const HERO_DUSK = {
-	backdrop: `${ART_DIR}/hero-dusk-backdrop.webp`,
+	// The dusk sky, hills, path and castle: hand drawn art from the design team (2161 x 1215, the same layout as the earlier backdrop, so the crops below did not change). Served as the original file ("unoptimized"), so the line art is not re-encoded.
+	backdrop: `${ART_DIR}/hero-backdrop.webp`,
 	hill: `${ART_DIR}/hero-dusk-hill.svg`,
 	hillMobile: `${ART_DIR}/hero-dusk-hill-mobile.svg`,
 } as const;
 
-// Tri Nguyen: The landing and schedule dragons (landing/PageDragon.tsx), one pose per section. They are the FAQ sleeping dragon (FAQ_ART.dragon) in new poses: generated in Figma (gpt-image, "Dragons · FAQ sleeping-dragon style" section, v3 row), cut off the white background, then color matched to the sleeping dragon's pixels.
-// Each is about 520px on its long side with a transparent background. Section boxes keep their old aspect ratios; the art sits centered inside (object-contain), as in the approved Figma preview.
+// The landing and schedule dragons (landing/PageDragon.tsx), one pose per section. Hand drawn art from the design team (dragon/v2), replacing the earlier generated set in dragon/ (kept on disk, no longer used). Several poses share a drawing, since the new set has five.
+// Lossless WebP at full export size (about 900 to 1000px on the long side) with a transparent background; PageDragon draws them unoptimized so the line art stays crisp. Section boxes keep their old aspect ratios; the art sits centered inside (object-contain).
+const DRAGON_V2 = `${ART_DIR}/dragon/v2`;
 export const STORY_DRAGON = {
-	fly: `${ART_DIR}/dragon/fly.webp`,
-	quill: `${ART_DIR}/dragon/quill.webp`,
-	book: `${ART_DIR}/dragon/book.webp`,
-	pennant: `${ART_DIR}/dragon/pennant.webp`,
-	lantern: `${ART_DIR}/dragon/lantern.webp`,
-	curious: `${ART_DIR}/dragon/curious.webp`,
-	goodbye: `${ART_DIR}/dragon/goodbye.webp`,
+	fly: `${DRAGON_V2}/cheer.webp`,
+	quill: `${DRAGON_V2}/perch.webp`,
+	book: `${DRAGON_V2}/reading.webp`,
+	pennant: `${DRAGON_V2}/cheer.webp`,
+	lantern: `${DRAGON_V2}/perch.webp`,
+	curious: `${DRAGON_V2}/curious.webp`,
+	goodbye: `${DRAGON_V2}/wave.webp`,
 } as const;
 
 // Tri Nguyen: Gold flourish under dusk chapter headings (storybook/ChapterHeading.tsx). Figma "Divider (simple)", node 492:28 (340x25 desktop, 210x15 mobile in 516:161).
@@ -35,32 +37,32 @@ export const HEADING_ART = {
 	divider: `${ART_DIR}/heading-divider.webp`,
 } as const;
 
-// Tri Nguyen: Sponsor painting frames, one per tier (landing/PatronsSection.tsx), drawn with ChatGPT in the pennant garland's ink style, then given cartoon gems and flat two tone colouring (Figma "Sponsors · option B: same frames, cartoon colouring"). Each is 720 wide with a transparent background and an empty opening.
-// open is that opening as % of the art (left, top, width, height), so the logo canvas can sit right behind it. Remeasure it if a frame is redrawn.
+// Sponsor painting frames, one per tier (landing/PatronsSection.tsx). Hand drawn by the design team (the -v2 files; the earlier frame-<tier>.webp files are kept but no longer used): gem-studded gold for Diamond, silver filigree for Platinum, carved gold for Gold, plain silver for Silver.
+// Trimmed to the art with a transparent background and saved as lossless WebP; PatronsSection draws them unoptimized so the line art stays crisp. open is the empty opening as % of the art (left, top, width, height), so the logo canvas can sit right behind it. Remeasure it if a frame is redrawn.
 export const SPONSOR_FRAMES = {
 	diamond: {
-		src: `${ART_DIR}/sponsors/frame-diamond.webp`,
-		width: 720,
-		height: 541,
-		open: [9.4, 28, 81.1, 55.7],
+		src: `${ART_DIR}/sponsors/frame-diamond-v2.webp`,
+		width: 900,
+		height: 726,
+		open: [18.4, 30.4, 63, 39],
 	},
 	platinum: {
-		src: `${ART_DIR}/sponsors/frame-platinum.webp`,
-		width: 720,
-		height: 541,
-		open: [8.8, 25.4, 82.4, 58.8],
+		src: `${ART_DIR}/sponsors/frame-platinum-v2.webp`,
+		width: 898,
+		height: 592,
+		open: [18, 26.5, 63.8, 46.8],
 	},
 	gold: {
-		src: `${ART_DIR}/sponsors/frame-gold.webp`,
-		width: 720,
-		height: 530,
-		open: [8.6, 25.6, 82.6, 61.6],
+		src: `${ART_DIR}/sponsors/frame-gold-v2.webp`,
+		width: 808,
+		height: 558,
+		open: [14.9, 24.7, 70.2, 50.4],
 	},
 	silver: {
-		src: `${ART_DIR}/sponsors/frame-silver.webp`,
-		width: 720,
-		height: 451,
-		open: [8.1, 16.1, 83.7, 68.8],
+		src: `${ART_DIR}/sponsors/frame-silver-v2.webp`,
+		width: 748,
+		height: 494,
+		open: [11.6, 21.3, 76.6, 57.3],
 	},
 } as const;
 
@@ -105,11 +107,13 @@ export const PORTRAIT_ART = {
 } as const;
 
 // Tri Nguyen: The FAQ scenery (landing/FaqSection.tsx, Figma Dusk v2 desktop 481:253, phones 486:247): ground 483:42 (1520 x 300), the sleeping dragon 483:43 (520 x 173), the sword in the stone 483:44 (270 x 291), and the ridge into the footer as one SVG each (483:45 desktop, 486:276 phones). Phones use the same three images at a smaller size.
+// The ground, dragon, sword and bushes are hand drawn art from the design team (replacing the earlier generated art). Saved as lossless WebP and drawn with next/image "unoptimized": the optimizer re-encodes at quality 75, which blurs flat line art. Keep both if you swap the files. ground is the top 520px of the 2560 x 1440 hill export; below that it is flat fill hidden by the ridge. bushes is spare art, not placed yet.
 const FAQ_DIR = `${ART_DIR}/faq`;
 export const FAQ_ART = {
-	ground: `${ART_DIR}/ground.webp`,
-	dragon: `${FAQ_DIR}/dragon.webp`,
-	sword: `${FAQ_DIR}/sword.webp`,
+	ground: `${FAQ_DIR}/ground.webp`,
+	dragon: `${FAQ_DIR}/dragon-sleeping.webp`,
+	sword: `${FAQ_DIR}/sword-stone.webp`,
+	bushes: `${FAQ_DIR}/bushes.webp`,
 	ridge: `${FAQ_DIR}/ridge.svg`,
 	ridgeMobile: `${FAQ_DIR}/ridge-mobile.svg`,
 } as const;
@@ -123,12 +127,19 @@ export const KEEPERS_ART = {
 	ridgeMobile: `${KEEPERS_DIR}/ridge-mobile.svg`,
 } as const;
 
-// Tri Nguyen: The four hero clouds. Apply, Mentor, and Volunteer have their lettering painted in. Judges has its curved lettering rendered from Figma into the same image, with a capital uncial G so it reads clearly.
+// The hero cloud formation (landing/hero/HeroCloudscape.tsx), hand drawn by the design team: bank is the two-tone cloud bank, trio the three light clouds, pair the two darker clouds. Trimmed to the art and sized to the largest they are drawn at (no upscaling), served as the original files. Only the pair is in use (top left of the hero); bank and trio are kept for later.
+export const HERO_CLOUD_ART = {
+	bank: `${ART_DIR}/hero/cloud-bank.webp`,
+	trio: `${ART_DIR}/hero/cloud-trio.webp`,
+	pair: `${ART_DIR}/hero/cloud-pair.webp`,
+} as const;
+
+// The four hero CTA clouds, hand drawn by the design team with the lettering painted in (the Apply cloud reads "Register"). Each file keeps the old art's canvas shape and art area at 3x size, so the sizes and layout in HeroSection did not change.
 export const CTA_CLOUD_ART = {
-	apply: `${ART_DIR}/cta-apply.webp`,
-	mentor: `${ART_DIR}/cta-mentor.webp`,
-	judge: `${ART_DIR}/cta-judges.webp`,
-	volunteer: `${ART_DIR}/cta-volunteer.webp`,
+	apply: `${ART_DIR}/cta-register-v2.webp`,
+	mentor: `${ART_DIR}/cta-mentor-v2.webp`,
+	judge: `${ART_DIR}/cta-judge-v2.webp`,
+	volunteer: `${ART_DIR}/cta-volunteer-v2.webp`,
 } as const;
 
 // Tri Nguyen: Pieces of the parchment scroll button (left roll, stretchy middle, right roll).
@@ -152,18 +163,14 @@ export const SCROLL_ART = {
 	ridgeMobile: `${ART_DIR}/about/ridge-mobile.svg`,
 } as const;
 
-// Tri Nguyen: The Quest Board from Figma Dusk v2 (landing/TracksSection.tsx, desktop 516:72, phones 516:136). Exported at their Figma box size, the 3px clear edge included, so the board and papers line up with the design.
-// The board is its top, a plank band repeated (3 on desktop, 22 on phones) and the bottom with the legs. The wood is recolored from brown to a dusk night plank (Figma "Quest Board · recolor options", option B: hue 246, HLS lightness and saturation pulled toward the dusk sky) so it no longer stands out from the page; the papers, trees and ground sit around it, and each ridge is one SVG of the Figma fill plus its crest line (516:82/83, 516:159/160).
+// The Quest Board (landing/TracksSection.tsx), hand drawn art from the design team, saved as lossless WebP and drawn "unoptimized" (see FAQ_ART) so the line art stays sharp. board is one image with the "Quest" plaque drawn in (2056 x 1557, trimmed to the art). wall is a seamless brick tile (1288 x 1454) repeated behind the board. The three papers are trimmed to their art; their spots on the board come from the team's reference mockup. Each ridge is one SVG of the Figma fill plus its crest line (516:82/83, 516:159/160) leading into Sponsors.
 const QUEST_DIR = `${ART_DIR}/quest`;
 export const QUEST_BOARD_ART = {
-	boardTop: `${QUEST_DIR}/board-top.webp`,
-	boardBand: `${QUEST_DIR}/board-band.webp`,
-	boardBottom: `${QUEST_DIR}/board-bottom.webp`,
-	paperTorn: `${QUEST_DIR}/paper-torn.webp`,
-	paperWide: `${QUEST_DIR}/paper-wide.webp`,
-	paperSeal: `${QUEST_DIR}/paper-seal.webp`,
-	tree: `${QUEST_DIR}/tree.webp`,
-	ground: `${ART_DIR}/ground.webp`,
+	board: `${QUEST_DIR}/board.webp`,
+	wall: `${QUEST_DIR}/wall.webp`,
+	paperTorn: `${QUEST_DIR}/note-torn.webp`,
+	paperWide: `${QUEST_DIR}/note-wide.webp`,
+	paperSeal: `${QUEST_DIR}/note-seal.webp`,
 	ridge: `${QUEST_DIR}/ridge.svg`,
 	ridgeMobile: `${QUEST_DIR}/ridge-mobile.svg`,
 } as const;

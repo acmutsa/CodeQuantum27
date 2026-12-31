@@ -1,6 +1,6 @@
 import c from "config";
 import Image from "next/image";
-import { EXTERNAL_LINKS, ROUTES } from "./routes";
+import { EXTERNAL_LINKS, REGISTER_CTA, ROUTES } from "./routes";
 import { POP } from "./pop";
 import SmartLink from "./SmartLink";
 import SocialIcons from "./SocialIcons";
@@ -10,7 +10,7 @@ const LINK_GROUPS = [
 	{
 		title: "Resources",
 		links: [
-			{ label: "Register", href: ROUTES.register },
+			REGISTER_CTA,
 			{ label: "FAQ", href: ROUTES.faq },
 			{ label: "Schedule", href: ROUTES.schedule },
 			{ label: "Code of Conduct", href: EXTERNAL_LINKS.codeOfConduct },
@@ -23,6 +23,18 @@ const LINK_GROUPS = [
 		links: [
 			{ label: "Open Source", href: EXTERNAL_LINKS.openSource },
 			{ label: "Hacker Pass", href: ROUTES.pass },
+		],
+	},
+	{
+		// Shoutouts to other student hackathons, like the RowdyHacks and CodeQuantum 2025 footers. Each link was checked against the hackathon's own live site (Dec 2026). Left out until they have a working official site again: RowdyDatathon (no event after 2024), HackUTA (hackuta.org shows an empty file listing) and HackUNT (old site is gone). Hacklahoma's main domain does not load, so it points at their current-year site.
+		title: "Other Hackathons",
+		links: [
+			{ label: "RowdyHacks", href: "https://rowdyhacks.org/" },
+			{ label: "TAMUhack", href: "https://tamuhack.org/" },
+			{ label: "WEHack", href: "https://www.wehackutd.com/" },
+			{ label: "HackUTD", href: "https://hackutd.co/" },
+			{ label: "HackTX", href: "https://hacktx.com/" },
+			{ label: "Hacklahoma", href: "https://2027.hacklahoma.org/" },
 		],
 	},
 ] as const;
@@ -55,14 +67,24 @@ export default function StoryFooter() {
 
 					<nav
 						aria-label="Footer"
-						className="grid grid-cols-2 gap-x-12 gap-y-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:gap-x-20"
+						className="grid grid-cols-2 gap-x-12 gap-y-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:grid-cols-[auto_auto_auto] lg:gap-x-16"
 					>
-						{LINK_GROUPS.map((group) => (
-							<div key={group.title}>
+						{LINK_GROUPS.map((group, i) => (
+							// On phones the third group (Other Hackathons) gets its own full-width row, with its links in two columns.
+							<div
+								key={group.title}
+								className={
+									i === 2
+										? "col-span-2 lg:col-span-1"
+										: undefined
+								}
+							>
 								<h2 className="font-grenze text-sm font-semibold uppercase tracking-[0.18em] text-cq-rolegold lg:text-base">
 									{group.title}
 								</h2>
-								<ul className="mt-3 flex flex-col gap-2 font-grenze text-base font-medium lg:mt-4 lg:gap-2.5 lg:text-xl">
+								<ul
+									className={`mt-3 gap-2 font-grenze ${i === 2 ? "grid grid-cols-2 gap-x-12 lg:flex lg:flex-col" : "flex flex-col"} text-base font-medium lg:mt-4 lg:gap-2.5 lg:text-xl`}
+								>
 									{group.links.map((link) => (
 										<li key={link.label}>
 											<SmartLink

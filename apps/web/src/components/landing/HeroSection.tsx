@@ -4,6 +4,7 @@ import PageDragon from "./PageDragon";
 import { CTA_CLOUDS, HERO_COPY } from "./content";
 import Countdown from "./hero/Countdown";
 import CtaCloud from "./hero/CtaCloud";
+import HeroCloudscape from "./hero/HeroCloudscape";
 
 // Tri Nguyen: Top of the landing page on the Dusk v2 design (Figma "Hero", desktop 481:30, mobile 486:15). Starts right under StoryNav, which scrolls away with the page.
 // The flat dusk sky with the castle (HERO_DUSK.backdrop), the cream title, the countdown cards, the flying dragon, the four CTA clouds, then the dusk hill along the bottom edge.
@@ -13,8 +14,9 @@ export default function HeroSection() {
 	return (
 		<section
 			aria-labelledby="hero-title"
-			className="relative overflow-x-clip bg-cq-dusk-1 pb-[60px] lg:overflow-x-visible lg:pb-[116px]"
+			className="relative overflow-x-clip bg-cq-dusk-1 pb-[60px] lg:overflow-x-visible lg:bg-[#9291B0] lg:pb-[116px]"
 		>
+			{/* On desktop the sky below sits 21px under the section top (pulled up 35px, then sunk 56px by .cq-sink), so the section color shows in a band under the nav. lg:bg-[#9291B0] is the flat sky color along the top edge of the backdrop art, so that band blends into the sky. Change it if the backdrop art changes. */}
 			{/* Tri Nguyen: The sky starts at the very top of the frame, under the nav, so it is pulled up by the nav height. On desktop it is widened by the stage gutter (--cq-gutter, set by Screen) on both sides so it reaches the window edges; object-right keeps the castle in view like Figma (backdrop at left -161 of the 1440 stage). Phones show the part of the art around the castle (Figma 486:16). Sky and hill both sit 56px lower on desktop (.cq-sink in globals.css), so the snapped screen ends on the hill. */}
 			<div
 				aria-hidden
@@ -25,10 +27,11 @@ export default function HeroSection() {
 					alt=""
 					fill
 					priority
-					sizes="(min-width: 1024px) 100vw, 1405px"
+					unoptimized
 					className="object-cover object-[66%_0] lg:object-right-top"
 				/>
 			</div>
+			<HeroCloudscape />
 			{/* Tri Nguyen: Dusk hill edge and crest line along the bottom: Figma 481:32 and 481:33 on desktop (126px tall), 486:97 and 486:98 on phones (37px tall). Each is one SVG that stretches to the stage width. Like every section's bottom ridge it hangs 1px past the section, so its soft bottom edge hides under the next screen and the seam stays solid. */}
 			<div
 				aria-hidden
