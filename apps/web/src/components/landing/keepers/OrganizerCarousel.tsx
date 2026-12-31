@@ -11,7 +11,7 @@ const SPEED = 28;
 const RESUME_AFTER_MS = 2500;
 
 // Every organizer in one row of stained glass windows (Portrait "window" art) that drifts slowly to the left and loops.
-// It is a normal horizontal scroll box, so people can also swipe, drag the scrollbar or use the arrow keys. Hovering or focusing it holds it still.
+// It is a normal horizontal scroll box, so people can also swipe, use the arrow keys or click and drag it with a mouse. Hovering or focusing it holds it still.
 // The list is drawn twice back to back; when the first copy has scrolled fully out of view the scroll jumps back by one copy, which looks seamless. The second copy is hidden from screen readers (it has nothing focusable; if links are added to the windows, keep them out of its tab order).
 // People who ask for reduced motion get the same row without the drift. It also stops while the row is off screen.
 export default function OrganizerCarousel() {
@@ -52,10 +52,37 @@ export default function OrganizerCarousel() {
 		const onHand = () => {
 			touchedAt.current = performance.now();
 		};
+		// Tri Nguyen: Click and drag for mice. Touch and pens already scroll the box natively, so only the mouse is handled here.
+		let dragX: number | null = null;
+		const onDown = (e: PointerEvent) => {
+			onHand();
+			if (e.pointerType !== "mouse" || e.button !== 0) return;
+			dragX = e.clientX;
+			box.setPointerCapture(e.pointerId);
+			// Stops text selection and the browser's image ghost-drag from taking over. That also skips the click's focus, so focus by hand to keep the arrow keys working.
+			e.preventDefault();
+			box.focus({ preventScroll: true });
+		};
+		const onMove = (e: PointerEvent) => {
+			if (dragX === null) return;
+			onHand();
+			// Moves by the distance since the last event and wraps it here, because the browser clamps scrollLeft at 0 before wrap() can loop a fast drag.
+			const width = loopWidth();
+			if (width > 0)
+				box.scrollLeft =
+					(box.scrollLeft - (e.clientX - dragX) + width) % width;
+			dragX = e.clientX;
+		};
+		// Fires on release, cancel, or when the browser takes the pointer away.
+		const onDragEnd = () => {
+			dragX = null;
+		};
 		box.addEventListener("scroll", wrap, { passive: true });
 		box.addEventListener("wheel", onHand, { passive: true });
 		box.addEventListener("touchstart", onHand, { passive: true });
-		box.addEventListener("pointerdown", onHand);
+		box.addEventListener("pointerdown", onDown);
+		box.addEventListener("pointermove", onMove);
+		box.addEventListener("lostpointercapture", onDragEnd);
 		box.addEventListener("keydown", onHand);
 
 		let frame = 0;
@@ -84,7 +111,9 @@ export default function OrganizerCarousel() {
 			box.removeEventListener("scroll", wrap);
 			box.removeEventListener("wheel", onHand);
 			box.removeEventListener("touchstart", onHand);
-			box.removeEventListener("pointerdown", onHand);
+			box.removeEventListener("pointerdown", onDown);
+			box.removeEventListener("pointermove", onMove);
+			box.removeEventListener("lostpointercapture", onDragEnd);
 			box.removeEventListener("keydown", onHand);
 		};
 	}, [reducedMotion]);
@@ -101,7 +130,7 @@ export default function OrganizerCarousel() {
 				onPointerLeave={() => (held.current = false)}
 				onFocus={() => (held.current = true)}
 				onBlur={() => (held.current = false)}
-				className="cq-no-scrollbar flex overflow-x-auto overscroll-x-contain rounded-sm py-2 outline-none [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] focus-visible:ring-2 focus-visible:ring-cq-rolegold/70"
+				className="cq-no-scrollbar flex select-none overflow-x-auto overscroll-x-contain rounded-sm py-2 outline-none [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] focus-visible:ring-2 focus-visible:ring-cq-rolegold/70"
 			>
 				<RosterRow ref={firstCopy} />
 				<RosterRow hidden />
