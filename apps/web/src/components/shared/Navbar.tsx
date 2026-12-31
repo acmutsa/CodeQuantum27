@@ -6,14 +6,9 @@ import { Button } from "../shadcn/ui/button";
 import ProfileButton from "./ProfileButton";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import NavBarLinksGrouper from "./NavBarLinksGrouper";
-import { Oswald } from "next/font/google";
+import { oswald } from "@/components/schedule/sky/fonts";
 import { cn } from "@/lib/utils/client/cn";
 import { getUser } from "db/functions";
-
-const oswald = Oswald({
-	variable: "--font-oswald",
-	subsets: ["latin"],
-});
 
 interface NavbarProps {
 	className?: string;

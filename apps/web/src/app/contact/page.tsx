@@ -1,13 +1,8 @@
 import Navbar from "@/components/shared/Navbar";
-import { Oswald } from "next/font/google";
+import { oswald } from "@/components/schedule/sky/fonts";
 import c from "config";
 import { Instagram, Facebook, Twitter, Github } from "lucide-react";
 import Link from "next/link";
-
-const oswald = Oswald({
-	variable: "--font-oswald",
-	subsets: ["latin"],
-});
 
 export default function Page() {
 	return (
